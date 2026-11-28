@@ -1,0 +1,879 @@
+# 暮紫玻璃 — 浅色模式（霞雾暮紫玻璃） — iPadNumericLandscape
+preeditHeight: 26
+toolbarHeight: 44
+keyboardHeight: 370
+transparentBackgroundStyle:
+  buttonStyleType: geometry
+  normalColor: "#F1EDF801"
+  highlightColor: "#F1EDF801"
+preeditStyle:
+  backgroundStyle: transparentBackgroundStyle
+  foregroundStyle: preeditForegroundStyle
+  insets:
+    top: 2
+    left: 8
+    bottom: 1
+    right: 8
+preeditForegroundStyle:
+  buttonStyleType: text
+  fontSize: 15
+  fontWeight: medium
+  textColor: "#5C42AD"
+toolbarStyle:
+  backgroundStyle: transparentBackgroundStyle
+  insets:
+    left: 4
+    right: 4
+toolbarLayout:
+- HStack:
+    subviews:
+    - Cell: toolbarMenuButton
+    - Cell: toolbarSpacer
+    - Cell: toolbarDismissButton
+toolbarMenuButton:
+  size:
+    width: 44
+  action:
+    shortcut: "#keyboardMenu"
+  foregroundStyle: toolbarMenuButtonIcon
+toolbarMenuButtonIcon:
+  buttonStyleType: systemImage
+  systemImageName: command
+  fontSize: 17
+  fontWeight: regular
+  normalColor: "#463866D9"
+  highlightColor: "#5C42AD"
+toolbarSpacer: {}
+toolbarDismissButton:
+  size:
+    width: 44
+  action: dismissKeyboard
+  foregroundStyle: toolbarDismissButtonIcon
+toolbarDismissButtonIcon:
+  buttonStyleType: systemImage
+  systemImageName: keyboard.chevron.compact.down
+  fontSize: 18
+  fontWeight: regular
+  normalColor: "#463866D9"
+  highlightColor: "#5C42AD"
+horizontalCandidatesStyle:
+  backgroundStyle: transparentBackgroundStyle
+  insets:
+    top: 3
+    left: 6
+    bottom: 2
+    right: 4
+horizontalCandidatesLayout:
+- HStack:
+    subviews:
+    - Cell: horizontalCandidatesCell
+    - Cell: candidatesExpandButton
+horizontalCandidatesCell:
+  type: horizontalCandidates
+  candidateStyle: candidateCellStyle
+  maxColumns: 7
+candidatesExpandButton:
+  size:
+    width: 44
+  action:
+    shortcut: "#candidateFilterPanelToggle"
+  foregroundStyle: candidatesExpandButtonIcon
+candidatesExpandButtonIcon:
+  buttonStyleType: systemImage
+  systemImageName: chevron.down
+  fontSize: 15
+  fontWeight: medium
+  normalColor: "#463866D9"
+  highlightColor: "#5C42AD"
+candidateFilterPanelStyle:
+  textColor: "#221A36"
+  selected:
+    textColor: "#4F359E"
+    backgroundColor: "#7D61D426"
+  pressed:
+    textColor: "#4F359E"
+    backgroundColor: "#7D61D43A"
+  stroke:
+    textColor: "#463866D9"
+    selected:
+      textColor: "#FFFFFF"
+      backgroundColor: "#6F54C4"
+    pressed:
+      textColor: "#4F359E"
+      backgroundColor: "#7D61D43A"
+  tool:
+    textColor: "#463866D9"
+    selected:
+      textColor: "#FFFFFF"
+      backgroundColor: "#6F54C4"
+    pressed:
+      textColor: "#5C42AD"
+      backgroundColor: "#7D61D426"
+  heading:
+    textColor: "#6F618FC4"
+candidateCellStyle:
+  insets:
+    top: 3
+    left: 0
+    bottom: 3
+    right: 0
+  backgroundCornerRadius: 8
+  textFontSize: 17
+  commentFontSize: 12
+  indexFontSize: 11
+  textColor: "#221A36"
+  commentColor: "#6F618FC4"
+  indexColor: "#7D6E9EB0"
+  preferredBackgroundColor: "#7D61D426"
+  preferredTextColor: "#4F359E"
+  preferredCommentColor: "#6146B0CC"
+  preferredIndexColor: "#6146B0B8"
+  highlightBackgroundColor: "#7D61D43A"
+candidateContextMenu:
+- name: 复制
+  action:
+    shortcut: "#copy"
+keyboardStyle:
+  backgroundStyle: transparentBackgroundStyle
+keyPressScale:
+  animationType: scale
+  scale: 0.94
+  pressDuration: 45
+  releaseDuration: 95
+  isAutoReverse: false
+letterKeyBackground:
+  buttonStyleType: geometry
+  insets: &id002
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 11
+  normalColor:
+  - "#FFFFFFDB"
+  - "#F5F0FCCB"
+  highlightColor:
+  - "#E8E0FAE3"
+  - "#D8C9F7D6"
+  colorLocation:
+  - 0
+  - 1
+  colorStartPoint:
+    x: 0.5
+    "y": 0
+  colorEndPoint:
+    x: 0.5
+    "y": 1
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: "#FFFFFFF2"
+  highlightBorderColor: "#8D73E09E"
+  normalShadowColor: "#32245226"
+  highlightShadowColor: "#32245226"
+  shadowOpacity: 0.45
+  shadowRadius: 2.2
+  shadowOffset:
+    x: 0
+    "y": 1.5
+spaceKeyBackground:
+  buttonStyleType: geometry
+  insets: *id002
+  cornerRadius: 11
+  normalColor:
+  - "#FFFFFFD4"
+  - "#F2EDFAC2"
+  highlightColor:
+  - "#E8E0FAE3"
+  - "#D8C9F7D6"
+  colorLocation:
+  - 0
+  - 1
+  colorStartPoint:
+    x: 0.5
+    "y": 0
+  colorEndPoint:
+    x: 0.5
+    "y": 1
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: "#FFFFFFEB"
+  highlightBorderColor: "#8D73E099"
+  normalShadowColor: "#32245226"
+  highlightShadowColor: "#32245226"
+  shadowOpacity: 0.45
+  shadowRadius: 2.2
+  shadowOffset:
+    x: 0
+    "y": 1.5
+functionalKeyBackground:
+  buttonStyleType: geometry
+  insets: *id002
+  cornerRadius: 11
+  normalColor:
+  - "#E5DDF5BA"
+  - "#D6CBEBAA"
+  highlightColor:
+  - "#D7C9F2CF"
+  - "#C7B5EAC4"
+  colorLocation:
+  - 0
+  - 1
+  colorStartPoint:
+    x: 0.5
+    "y": 0
+  colorEndPoint:
+    x: 0.5
+    "y": 1
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: "#FFFFFFCC"
+  highlightBorderColor: "#8D73E085"
+  normalShadowColor: "#32245226"
+  highlightShadowColor: "#32245226"
+  shadowOpacity: 0.45
+  shadowRadius: 2.2
+  shadowOffset:
+    x: 0
+    "y": 1.5
+enterKeyBackground:
+  buttonStyleType: geometry
+  insets: *id002
+  cornerRadius: 11
+  normalColor:
+  - "#DDD2F7C7"
+  - "#CBBCEFB8"
+  highlightColor:
+  - "#CCB9F4DB"
+  - "#B9A2ECE0"
+  colorLocation:
+  - 0
+  - 1
+  colorStartPoint:
+    x: 0.5
+    "y": 0
+  colorEndPoint:
+    x: 0.5
+    "y": 1
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: "#FFFFFFD6"
+  highlightBorderColor: "#7559CC9E"
+  normalShadowColor: "#32245226"
+  highlightShadowColor: "#32245226"
+  shadowOpacity: 0.45
+  shadowRadius: 2.2
+  shadowOffset:
+    x: 0
+    "y": 1.5
+enterAccentKeyBackground:
+  buttonStyleType: geometry
+  insets: *id002
+  cornerRadius: 11
+  normalColor:
+  - "#886CDCF0"
+  - "#6B4EC2EB"
+  highlightColor:
+  - "#7A5ED1F5"
+  - "#5C40B3F0"
+  colorLocation:
+  - 0
+  - 1
+  colorStartPoint:
+    x: 0.5
+    "y": 0
+  colorEndPoint:
+    x: 0.5
+    "y": 1
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: "#D2C2FF9E"
+  highlightBorderColor: "#E8DEFFBF"
+  normalShadowColor: "#32245226"
+  highlightShadowColor: "#32245226"
+  shadowOpacity: 0.45
+  shadowRadius: 2.2
+  shadowOffset:
+    x: 0
+    "y": 1.5
+operatorKeyBackground:
+  buttonStyleType: geometry
+  insets: *id002
+  cornerRadius: 11
+  normalColor:
+  - "#D8DDF2C4"
+  - "#C6CCEBB5"
+  highlightColor:
+  - "#C5CEF0D9"
+  - "#B0BCE8CC"
+  colorLocation:
+  - 0
+  - 1
+  colorStartPoint:
+    x: 0.5
+    "y": 0
+  colorEndPoint:
+    x: 0.5
+    "y": 1
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: "#FFFFFFD4"
+  highlightBorderColor: "#7559CC99"
+  normalShadowColor: "#32245226"
+  highlightShadowColor: "#32245226"
+  shadowOpacity: 0.45
+  shadowRadius: 2.2
+  shadowOffset:
+    x: 0
+    "y": 1.5
+colNarrow:
+  size:
+    width: "82/1000"
+colWide:
+  size:
+    width: "105/1000"
+colNarrowRight:
+  size:
+    width: "83/1000"
+colGap:
+  size:
+    width: "40/1000"
+colCategory:
+  size:
+    width: "480/1000"
+layoutSpacer: {}
+numericCategoryPanel:
+  type: categorySymbols
+  backgroundStyle: spaceKeyBackground
+  separatorLineColor: "#4B3C6B24"
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+keyboardLayout:
+- VStack:
+    style: colNarrow
+    subviews:
+    - Cell: numericSymbolList
+    - Cell: symbolicButton
+- VStack:
+    style: colWide
+    subviews:
+    - Cell: oneButton
+    - Cell: fourButton
+    - Cell: sevenButton
+    - Cell: returnLastKeyboardButton
+- VStack:
+    style: colWide
+    subviews:
+    - Cell: twoButton
+    - Cell: fiveButton
+    - Cell: eightButton
+    - Cell: zeroButton
+- VStack:
+    style: colWide
+    subviews:
+    - Cell: threeButton
+    - Cell: sixButton
+    - Cell: nineButton
+    - Cell: spaceButton
+- VStack:
+    style: colNarrowRight
+    subviews:
+    - Cell: backspaceButton
+    - Cell: periodButton
+    - Cell: equalButton
+    - Cell: enterButton
+- VStack:
+    style: colGap
+    subviews:
+    - Cell: layoutSpacer
+- VStack:
+    style: colCategory
+    subviews:
+    - Cell: numericCategoryPanel
+numericSymbolList:
+  type: numericSymbols
+  backgroundStyle: spaceKeyBackground
+  separatorLineColor: "#4B3C6B24"
+  insets:
+    top: 6
+    left: 4
+    bottom: 4
+    right: 4
+symbolicButton:
+  size:
+    height: "1/4"
+  action:
+    keyboardType: symbolic
+  animation:
+  - keyPressScale
+  backgroundStyle: functionalKeyBackground
+  foregroundStyle: symbolicButtonLabel
+symbolicButtonLabel:
+  buttonStyleType: text
+  text: "#+="
+  fontSize: 17
+  fontWeight: medium
+  normalColor: "#3B2E5E"
+  highlightColor: "#21173B"
+oneButton:
+  action:
+    character: '1'
+  swipeUpAction:
+    character: "!"
+  animation:
+  - keyPressScale
+  backgroundStyle: letterKeyBackground
+  foregroundStyle:
+  - oneLabel
+  - oneBadge
+oneLabel:
+  buttonStyleType: text
+  text: '1'
+  fontSize: 26
+  fontWeight: regular
+  center:
+    "y": 0.55
+  normalColor: "#211933"
+  highlightColor: "#130D21"
+oneBadge:
+  buttonStyleType: text
+  text: "!"
+  fontSize: 10.0
+  center:
+    "y": 0.21
+  normalColor: "#655685A6"
+  highlightColor: "#655685A6"
+twoButton:
+  action:
+    character: '2'
+  swipeUpAction:
+    character: "@"
+  animation:
+  - keyPressScale
+  backgroundStyle: letterKeyBackground
+  foregroundStyle:
+  - twoLabel
+  - twoBadge
+twoLabel:
+  buttonStyleType: text
+  text: '2'
+  fontSize: 26
+  fontWeight: regular
+  center:
+    "y": 0.55
+  normalColor: "#211933"
+  highlightColor: "#130D21"
+twoBadge:
+  buttonStyleType: text
+  text: "@"
+  fontSize: 10.0
+  center:
+    "y": 0.21
+  normalColor: "#655685A6"
+  highlightColor: "#655685A6"
+threeButton:
+  action:
+    character: '3'
+  swipeUpAction:
+    character: "#"
+  animation:
+  - keyPressScale
+  backgroundStyle: letterKeyBackground
+  foregroundStyle:
+  - threeLabel
+  - threeBadge
+threeLabel:
+  buttonStyleType: text
+  text: '3'
+  fontSize: 26
+  fontWeight: regular
+  center:
+    "y": 0.55
+  normalColor: "#211933"
+  highlightColor: "#130D21"
+threeBadge:
+  buttonStyleType: text
+  text: "#"
+  fontSize: 10.0
+  center:
+    "y": 0.21
+  normalColor: "#655685A6"
+  highlightColor: "#655685A6"
+fourButton:
+  action:
+    character: '4'
+  swipeUpAction:
+    character: "$"
+  animation:
+  - keyPressScale
+  backgroundStyle: letterKeyBackground
+  foregroundStyle:
+  - fourLabel
+  - fourBadge
+fourLabel:
+  buttonStyleType: text
+  text: '4'
+  fontSize: 26
+  fontWeight: regular
+  center:
+    "y": 0.55
+  normalColor: "#211933"
+  highlightColor: "#130D21"
+fourBadge:
+  buttonStyleType: text
+  text: "$"
+  fontSize: 10.0
+  center:
+    "y": 0.21
+  normalColor: "#655685A6"
+  highlightColor: "#655685A6"
+fiveButton:
+  action:
+    character: '5'
+  swipeUpAction:
+    character: "%"
+  animation:
+  - keyPressScale
+  backgroundStyle: letterKeyBackground
+  foregroundStyle:
+  - fiveLabel
+  - fiveBadge
+fiveLabel:
+  buttonStyleType: text
+  text: '5'
+  fontSize: 26
+  fontWeight: regular
+  center:
+    "y": 0.55
+  normalColor: "#211933"
+  highlightColor: "#130D21"
+fiveBadge:
+  buttonStyleType: text
+  text: "%"
+  fontSize: 10.0
+  center:
+    "y": 0.21
+  normalColor: "#655685A6"
+  highlightColor: "#655685A6"
+sixButton:
+  action:
+    character: '6'
+  swipeUpAction:
+    character: ^
+  animation:
+  - keyPressScale
+  backgroundStyle: letterKeyBackground
+  foregroundStyle:
+  - sixLabel
+  - sixBadge
+sixLabel:
+  buttonStyleType: text
+  text: '6'
+  fontSize: 26
+  fontWeight: regular
+  center:
+    "y": 0.55
+  normalColor: "#211933"
+  highlightColor: "#130D21"
+sixBadge:
+  buttonStyleType: text
+  text: ^
+  fontSize: 10.0
+  center:
+    "y": 0.21
+  normalColor: "#655685A6"
+  highlightColor: "#655685A6"
+sevenButton:
+  action:
+    character: '7'
+  swipeUpAction:
+    character: "&"
+  animation:
+  - keyPressScale
+  backgroundStyle: letterKeyBackground
+  foregroundStyle:
+  - sevenLabel
+  - sevenBadge
+sevenLabel:
+  buttonStyleType: text
+  text: '7'
+  fontSize: 26
+  fontWeight: regular
+  center:
+    "y": 0.55
+  normalColor: "#211933"
+  highlightColor: "#130D21"
+sevenBadge:
+  buttonStyleType: text
+  text: "&"
+  fontSize: 10.0
+  center:
+    "y": 0.21
+  normalColor: "#655685A6"
+  highlightColor: "#655685A6"
+eightButton:
+  action:
+    character: '8'
+  swipeUpAction:
+    character: "*"
+  animation:
+  - keyPressScale
+  backgroundStyle: letterKeyBackground
+  foregroundStyle:
+  - eightLabel
+  - eightBadge
+eightLabel:
+  buttonStyleType: text
+  text: '8'
+  fontSize: 26
+  fontWeight: regular
+  center:
+    "y": 0.55
+  normalColor: "#211933"
+  highlightColor: "#130D21"
+eightBadge:
+  buttonStyleType: text
+  text: "*"
+  fontSize: 10.0
+  center:
+    "y": 0.21
+  normalColor: "#655685A6"
+  highlightColor: "#655685A6"
+nineButton:
+  action:
+    character: '9'
+  swipeUpAction:
+    character: (
+  animation:
+  - keyPressScale
+  backgroundStyle: letterKeyBackground
+  foregroundStyle:
+  - nineLabel
+  - nineBadge
+nineLabel:
+  buttonStyleType: text
+  text: '9'
+  fontSize: 26
+  fontWeight: regular
+  center:
+    "y": 0.55
+  normalColor: "#211933"
+  highlightColor: "#130D21"
+nineBadge:
+  buttonStyleType: text
+  text: (
+  fontSize: 10.0
+  center:
+    "y": 0.21
+  normalColor: "#655685A6"
+  highlightColor: "#655685A6"
+zeroButton:
+  action:
+    character: '0'
+  swipeUpAction:
+    character: )
+  animation:
+  - keyPressScale
+  backgroundStyle: letterKeyBackground
+  foregroundStyle:
+  - zeroLabel
+  - zeroBadge
+zeroLabel:
+  buttonStyleType: text
+  text: '0'
+  fontSize: 26
+  fontWeight: regular
+  center:
+    "y": 0.55
+  normalColor: "#211933"
+  highlightColor: "#130D21"
+zeroBadge:
+  buttonStyleType: text
+  text: )
+  fontSize: 10.0
+  center:
+    "y": 0.21
+  normalColor: "#655685A6"
+  highlightColor: "#655685A6"
+returnLastKeyboardButton:
+  action: returnLastKeyboard
+  animation:
+  - keyPressScale
+  backgroundStyle: functionalKeyBackground
+  foregroundStyle: returnLastKeyboardLabel
+returnLastKeyboardLabel:
+  buttonStyleType: text
+  text: 返回
+  fontSize: 17
+  fontWeight: medium
+  normalColor: "#3B2E5E"
+  highlightColor: "#21173B"
+spaceButton:
+  action: space
+  swipeUpAction:
+    shortcut: "#次选上屏"
+  animation:
+  - keyPressScale
+  backgroundStyle: spaceKeyBackground
+  foregroundStyle: spaceButtonLabel
+  notification:
+  - spacePreeditNotification
+spaceButtonLabel:
+  buttonStyleType: systemImage
+  systemImageName: space
+  fontSize: 18
+  normalColor: "#534475DB"
+  highlightColor: "#211933"
+spaceButtonCommitLabel:
+  buttonStyleType: text
+  text: 选定
+  fontSize: 17.5
+  fontWeight: medium
+  normalColor: "#534475DB"
+  highlightColor: "#211933"
+spacePreeditNotification:
+  notificationType: preeditChanged
+  backgroundStyle: spaceKeyBackground
+  foregroundStyle: spaceButtonCommitLabel
+backspaceButton:
+  action: backspace
+  repeatAction: backspace
+  animation:
+  - keyPressScale
+  backgroundStyle: functionalKeyBackground
+  foregroundStyle: backspaceIcon
+backspaceIcon:
+  buttonStyleType: systemImage
+  systemImageName: delete.left
+  highlightSystemImageName: delete.left.fill
+  fontSize: 21
+  normalColor: "#3B2E5E"
+  highlightColor: "#21173B"
+periodButton:
+  action:
+    symbol: .
+  preeditStateAction:
+    character: .
+  swipeUpAction:
+    character: ","
+  animation:
+  - keyPressScale
+  backgroundStyle: functionalKeyBackground
+  foregroundStyle:
+  - periodLabel
+  - periodBadge
+periodLabel:
+  buttonStyleType: text
+  text: .
+  fontSize: 26
+  center:
+    "y": 0.52
+  normalColor: "#3B2E5E"
+  highlightColor: "#21173B"
+periodBadge:
+  buttonStyleType: text
+  text: ","
+  fontSize: 10.0
+  center:
+    "y": 0.21
+  normalColor: "#655685A6"
+  highlightColor: "#655685A6"
+equalButton:
+  action:
+    character: '='
+  swipeUpAction:
+    character: +
+  animation:
+  - keyPressScale
+  backgroundStyle: operatorKeyBackground
+  foregroundStyle:
+  - equalLabel
+  - equalBadge
+equalLabel:
+  buttonStyleType: text
+  text: '='
+  fontSize: 25
+  center:
+    "y": 0.55
+  normalColor: "#3E3378"
+  highlightColor: "#21173B"
+equalBadge:
+  buttonStyleType: text
+  text: +
+  fontSize: 10.0
+  center:
+    "y": 0.21
+  normalColor: "#3E3378"
+  highlightColor: "#21173B"
+enterButton:
+  action: enter
+  swipeUpAction:
+    symbol: "\r\n"
+  animation:
+  - keyPressScale
+  backgroundStyle:
+  - conditionKey: "$returnKeyType"
+    conditionValue:
+    - 0
+    - 2
+    - 3
+    - 5
+    - 6
+    - 8
+    - 11
+    styleName: enterKeyBackground
+  - conditionKey: "$returnKeyType"
+    conditionValue:
+    - 1
+    - 4
+    - 7
+    - 9
+    - 10
+    styleName: enterAccentKeyBackground
+  foregroundStyle:
+  - conditionKey: "$returnKeyType"
+    conditionValue:
+    - 0
+    - 2
+    - 3
+    - 5
+    - 6
+    - 8
+    - 11
+    styleName: enterButtonLabel
+  - conditionKey: "$returnKeyType"
+    conditionValue:
+    - 1
+    - 4
+    - 7
+    - 9
+    - 10
+    styleName: enterButtonAccentLabel
+  notification:
+  - enterReturnKeyTypeNotification
+enterButtonLabel:
+  buttonStyleType: text
+  text: "$returnKeyType"
+  fontSize: 17
+  fontWeight: medium
+  normalColor: "#462E87"
+  highlightColor: "#301D63"
+enterButtonAccentLabel:
+  buttonStyleType: text
+  text: "$returnKeyType"
+  fontSize: 17
+  fontWeight: semibold
+  normalColor: "#FFFFFF"
+  highlightColor: "#FFFFFF"
+enterReturnKeyTypeNotification:
+  notificationType: returnKeyType
+  returnKeyType:
+  - 1
+  - 4
+  - 7
+  - 9
+  - 10
+  backgroundStyle: enterAccentKeyBackground
+  foregroundStyle: enterButtonAccentLabel
