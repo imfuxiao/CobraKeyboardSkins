@@ -6,26 +6,6 @@ transparentBackgroundStyle:
   buttonStyleType: geometry
   normalColor: "#16192201"
   highlightColor: "#16192201"
-verticalCandidatesBackgroundStyle:
-  buttonStyleType: geometry
-  cornerRadius: 12
-  normalColor: &id001
-  - "#181E2EFA"
-  - "#121622FC"
-  highlightColor: *id001
-  colorLocation:
-  - 0
-  - 1
-  colorStartPoint:
-    x: 0.5
-    "y": 0
-  colorEndPoint:
-    x: 0.5
-    "y": 1
-  colorGradientType: axial
-  borderSize: 0.5
-  normalBorderColor: "#A6C2E838"
-  highlightBorderColor: "#A6C2E838"
 preeditStyle:
   backgroundStyle: transparentBackgroundStyle
   foregroundStyle: preeditForegroundStyle
@@ -96,7 +76,7 @@ candidatesExpandButton:
   size:
     width: 44
   action:
-    shortcut: "#candidatesBarStateToggle"
+    shortcut: "#candidateFilterPanelToggle"
   foregroundStyle: candidatesExpandButtonIcon
 candidatesExpandButtonIcon:
   buttonStyleType: systemImage
@@ -105,97 +85,38 @@ candidatesExpandButtonIcon:
   fontWeight: medium
   normalColor: "#D4E6FFCC"
   highlightColor: "#82C4F5"
-verticalCandidatesStyle:
-  backgroundStyle: verticalCandidatesBackgroundStyle
-  insets:
-    top: 6
-    left: 6
-    bottom: 6
-    right: 6
-verticalCandidatesLayout:
-- HStack:
-    subviews:
-    - Cell: verticalCandidatesCell
-- HStack:
-    style: verticalLastRowStyle
-    subviews:
-    - Cell: verticalPageUpButton
-    - Cell: verticalPageDownButton
-    - Cell: verticalReturnButton
-    - Cell: verticalBackspaceButton
-verticalCandidatesCell:
-  type: verticalCandidates
-  candidateStyle: candidateCellStyle
-  maxRows: 5
-  maxColumns: 6
-  separatorColor: "#FFFFFF24"
-  insets:
-    top: 4
-    left: 4
-    bottom: 4
-    right: 4
-verticalLastRowStyle:
-  size:
-    height: 45
-verticalPageUpButton:
-  action:
-    shortcut: "#verticalCandidatesPageUp"
-  animation:
-  - keyPressScale
-  backgroundStyle: functionalKeyBackground
-  foregroundStyle: verticalPageUpIcon
-verticalPageUpIcon:
-  buttonStyleType: systemImage
-  systemImageName: chevron.up
-  fontSize: 18
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
-verticalPageDownButton:
-  action:
-    shortcut: "#verticalCandidatesPageDown"
-  animation:
-  - keyPressScale
-  backgroundStyle: functionalKeyBackground
-  foregroundStyle: verticalPageDownIcon
-verticalPageDownIcon:
-  buttonStyleType: systemImage
-  systemImageName: chevron.down
-  fontSize: 18
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
-verticalReturnButton:
-  action:
-    shortcut: "#candidatesBarStateToggle"
-  animation:
-  - keyPressScale
-  backgroundStyle: functionalKeyBackground
-  foregroundStyle: verticalReturnIcon
-verticalReturnIcon:
-  buttonStyleType: systemImage
-  systemImageName: return
-  fontSize: 18
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
-verticalBackspaceButton:
-  action: backspace
-  repeatAction: backspace
-  animation:
-  - keyPressScale
-  backgroundStyle: functionalKeyBackground
-  foregroundStyle: verticalBackspaceIcon
-verticalBackspaceIcon:
-  buttonStyleType: systemImage
-  systemImageName: delete.left
-  highlightSystemImageName: delete.left.fill
-  fontSize: 18
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
+candidateFilterPanelStyle:
+  textColor: "#EEF4FFEB"
+  selected:
+    textColor: "#E6F4FF"
+    backgroundColor: "#5CAEEB3D"
+  pressed:
+    textColor: "#E6F4FF"
+    backgroundColor: "#5CAEEB54"
+  stroke:
+    textColor: "#D4E6FFCC"
+    selected:
+      textColor: "#0D1520"
+      backgroundColor: "#5CAEEB"
+    pressed:
+      textColor: "#E6F4FF"
+      backgroundColor: "#5CAEEB54"
+  tool:
+    textColor: "#D4E6FFCC"
+    selected:
+      textColor: "#0D1520"
+      backgroundColor: "#5CAEEB"
+    pressed:
+      textColor: "#82C4F5"
+      backgroundColor: "#5CAEEB3D"
+  heading:
+    textColor: "#9BB4D4B8"
 candidateCellStyle:
   insets:
     top: 3
-    left: 8
+    left: 0
     bottom: 3
-    right: 8
+    right: 0
   backgroundCornerRadius: 8
   textFontSize: 17
   commentFontSize: 12
