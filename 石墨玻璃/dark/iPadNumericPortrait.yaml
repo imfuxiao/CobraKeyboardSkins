@@ -718,8 +718,8 @@ spaceButton:
   - keyPressScale
   backgroundStyle: spaceKeyBackground
   foregroundStyle: spaceButtonLabel
-  notification:
-  - spacePreeditNotification
+  preediting:
+    foregroundStyle: spaceButtonCommitLabel
 spaceButtonLabel:
   buttonStyleType: systemImage
   systemImageName: space
@@ -733,10 +733,6 @@ spaceButtonCommitLabel:
   fontWeight: medium
   normalColor: "#D4E4F8CC"
   highlightColor: "#FFFFFF"
-spacePreeditNotification:
-  notificationType: preeditChanged
-  backgroundStyle: spaceKeyBackground
-  foregroundStyle: spaceButtonCommitLabel
 backspaceButton:
   action: backspace
   repeatAction: backspace
@@ -754,8 +750,9 @@ backspaceIcon:
 periodButton:
   action:
     symbol: .
-  preeditStateAction:
-    character: .
+  preediting:
+    action:
+      character: .
   swipeUpAction:
     character: ","
   animation:

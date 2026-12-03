@@ -114,7 +114,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'qButton',
       params: {
         action: { character: 'q' },
-        uppercasedStateAction: { character: 'Q' },
+        uppercased: { action: { character: 'Q' } },
         swipeUpAction: { character: '1' },
         text: '手',
       },
@@ -123,7 +123,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'wButton',
       params: {
         action: { character: 'w' },
-        uppercasedStateAction: { character: 'W' },
+        uppercased: { action: { character: 'W' } },
         swipeUpAction: { character: '2' },
         text: '田',
       },
@@ -132,7 +132,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'eButton',
       params: {
         action: { character: 'e' },
-        uppercasedStateAction: { character: 'E' },
+        uppercased: { action: { character: 'E' } },
         swipeUpAction: { character: '3' },
         text: '水',
       },
@@ -141,7 +141,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'rButton',
       params: {
         action: { character: 'r' },
-        uppercasedStateAction: { character: 'R' },
+        uppercased: { action: { character: 'R' } },
         swipeUpAction: { character: '4' },
         text: '口',
       },
@@ -150,7 +150,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'tButton',
       params: {
         action: { character: 't' },
-        uppercasedStateAction: { character: 'T' },
+        uppercased: { action: { character: 'T' } },
         swipeUpAction: { character: '5' },
         text: '廿',
       },
@@ -159,7 +159,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'yButton',
       params: {
         action: { character: 'y' },
-        uppercasedStateAction: { character: 'Y' },
+        uppercased: { action: { character: 'Y' } },
         swipeUpAction: { character: '6' },
         text: '卜',
       },
@@ -168,7 +168,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'uButton',
       params: {
         action: { character: 'u' },
-        uppercasedStateAction: { character: 'U' },
+        uppercased: { action: { character: 'U' } },
         swipeUpAction: { character: '7' },
         text: '山',
       },
@@ -177,7 +177,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'iButton',
       params: {
         action: { character: 'i' },
-        uppercasedStateAction: { character: 'I' },
+        uppercased: { action: { character: 'I' } },
         swipeUpAction: { character: '8' },
         text: '戈',
       },
@@ -186,7 +186,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'oButton',
       params: {
         action: { character: 'o' },
-        uppercasedStateAction: { character: 'O' },
+        uppercased: { action: { character: 'O' } },
         swipeUpAction: { character: '9' },
         text: '人',
       },
@@ -195,7 +195,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'pButton',
       params: {
         action: { character: 'p' },
-        uppercasedStateAction: { character: 'P' },
+        uppercased: { action: { character: 'P' } },
         swipeUpAction: { character: '0' },
         text: '心',
       },
@@ -206,7 +206,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'aButton',
       params: {
         action: { character: 'a' },
-        uppercasedStateAction: { character: 'A' },
+        uppercased: { action: { character: 'A' } },
         swipeUpAction: { character: '`' },
         text: '日',
       },
@@ -215,7 +215,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'sButton',
       params: {
         action: { character: 's' },
-        uppercasedStateAction: { character: 'S' },
+        uppercased: { action: { character: 'S' } },
         swipeUpAction: { character: '/' },
         text: '尸',
       },
@@ -224,7 +224,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'dButton',
       params: {
         action: { character: 'd' },
-        uppercasedStateAction: { character: 'D' },
+        uppercased: { action: { character: 'D' } },
         swipeUpAction: { character: ':' },
         text: '木',
       },
@@ -233,7 +233,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'fButton',
       params: {
         action: { character: 'f' },
-        uppercasedStateAction: { character: 'F' },
+        uppercased: { action: { character: 'F' } },
         swipeUpAction: { character: ';' },
         text: '火',
       },
@@ -242,7 +242,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'gButton',
       params: {
         action: { character: 'g' },
-        uppercasedStateAction: { character: 'G' },
+        uppercased: { action: { character: 'G' } },
         swipeUpAction: { character: '(' },
         text: '土',
       },
@@ -251,7 +251,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'hButton',
       params: {
         action: { character: 'h' },
-        uppercasedStateAction: { character: 'H' },
+        uppercased: { action: { character: 'H' } },
         swipeUpAction: { character: ')' },
         text: '竹',
       },
@@ -260,7 +260,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'jButton',
       params: {
         action: { character: 'j' },
-        uppercasedStateAction: { character: 'J' },
+        uppercased: { action: { character: 'J' } },
         swipeUpAction: { character: '~' },
         text: '十',
       },
@@ -269,7 +269,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'kButton',
       params: {
         action: { character: 'k' },
-        uppercasedStateAction: { character: 'K' },
+        uppercased: { action: { character: 'K' } },
         swipeUpAction: { character: '“' },
         text: '大',
       },
@@ -279,7 +279,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'lButton',
       params: {
         action: { character: 'l' },
-        uppercasedStateAction: { character: 'L' },
+        uppercased: { action: { character: 'L' } },
         swipeUpAction: { character: '”' },
         text: '中',
       },
@@ -290,7 +290,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'zButton',
       params: {
         action: { character: 'z' },
-        uppercasedStateAction: { character: 'Z' },
+        uppercased: { action: { character: 'Z' } },
         swipeUpAction: { character: '@' },
         text: '重',
       },
@@ -299,7 +299,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'xButton',
       params: {
         action: { character: 'x' },
-        uppercasedStateAction: { character: 'X' },
+        uppercased: { action: { character: 'X' } },
         swipeUpAction: { character: '.' },
         text: '難',
       },
@@ -308,7 +308,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'cButton',
       params: {
         action: { character: 'c' },
-        uppercasedStateAction: { character: 'C' },
+        uppercased: { action: { character: 'C' } },
         swipeUpAction: { character: '#' },
         text: '金',
       },
@@ -317,7 +317,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'vButton',
       params: {
         action: { character: 'v' },
-        uppercasedStateAction: { character: 'V' },
+        uppercased: { action: { character: 'V' } },
         swipeUpAction: { character: '、' },
         text: '女',
       },
@@ -326,7 +326,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'bButton',
       params: {
         action: { character: 'b' },
-        uppercasedStateAction: { character: 'B' },
+        uppercased: { action: { character: 'B' } },
         swipeUpAction: { character: '?' },
         text: '月',
       },
@@ -335,7 +335,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'nButton',
       params: {
         action: { character: 'n' },
-        uppercasedStateAction: { character: 'N' },
+        uppercased: { action: { character: 'N' } },
         swipeUpAction: { character: '!' },
         text: '弓',
       },
@@ -344,7 +344,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'mButton',
       params: {
         action: { character: 'm' },
-        uppercasedStateAction: { character: 'M' },
+        uppercased: { action: { character: 'M' } },
         swipeUpAction: { character: '…' },
         text: '一',
       },
@@ -430,9 +430,7 @@ local fonts = import 'Fonts.libsonnet';
         // swipeUpAction: { shortcut: '#中英切换' },
         swipeUpAction: { shortcut: '#次选上屏' },
         systemImageName: 'space',
-        notification: [
-          'preeditChangedForSpaceButtonNotification',
-        ],
+        preediting: { foregroundStyle: 'commitCandidateForegroundStyle' },
       },
     },
 
@@ -505,7 +503,6 @@ local fonts = import 'Fonts.libsonnet';
         text: '$returnKeyType',
         notification: [
           'returnKeyTypeChangedNotification',
-          'preeditChangedForEnterButtonNotification',
         ],
       },
     },

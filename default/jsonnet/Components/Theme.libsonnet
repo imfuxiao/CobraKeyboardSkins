@@ -120,23 +120,13 @@ local buttonBackground(insets, normalColor, highlightColor) = Style.geometry({
     }),
 
     // ===== 通知：外部状态变了，按键换一套样式 =====
-    // returnKeyType 变化时回车键换色；预编辑开始 / 结束时回车键与空格键换样式。
+    // returnKeyType 变化时回车键换色；前景中的 $returnKeyType 会在预编辑进出时自动刷新。
     returnKeyTypeChangedNotification: {
       notificationType: 'returnKeyType',
       // 只有「前往 / 搜索 / 发送」这三档会在输入过程中变来变去，另外两档（9 继续、10 路由）不会
       returnKeyType: [1, 4, 7],
       backgroundStyle: blueBackgroundName,
       foregroundStyle: blueForegroundName,
-    },
-    preeditChangedForEnterButtonNotification: {
-      notificationType: 'preeditChanged',
-      backgroundStyle: enterBackgroundStyle,
-      foregroundStyle: enterForegroundStyle,
-    },
-    preeditChangedForSpaceButtonNotification: {
-      notificationType: 'preeditChanged',
-      backgroundStyle: alphabeticBackgroundName,
-      foregroundStyle: commitCandidateForegroundName,
     },
   },
 }

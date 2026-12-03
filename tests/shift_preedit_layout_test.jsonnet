@@ -34,7 +34,6 @@ local skins = [
 ];
 
 local effective(node, split) = node + (if split && std.objectHas(node, 'split') then node.split else {});
-local bounds(node) = if std.objectHas(node, 'bounds') then node.bounds else {};
 local cases = [
   { skin: skin.name, device: device, portrait: portrait, keyboard: skin[device].new(isPortrait=portrait) }
   for skin in skins
@@ -43,30 +42,37 @@ local cases = [
 ];
 local checks = [
   local keyboard = case.keyboard;
-  local button = keyboard[name];
-  local notification = keyboard[notificationName];
-  local original = effective(button, split);
-  local preedit = effective(notification, split);
+  local button = effective(keyboard[name], split);
+  local preedit = effective(button.preediting, split);
+  local notifications = if std.objectHas(button, 'notification') then button.notification else [];
   {
     skin: case.skin,
     device: case.device,
     portrait: case.portrait,
     split: split,
     button: name,
-    matches: bounds(original) == bounds(preedit),
-    backgroundMatches: original.backgroundStyle == preedit.backgroundStyle,
-    text: keyboard[notification.foregroundStyle].text,
+    noLegacyPreeditNotif: std.length([
+      n
+      for n in notifications
+      if std.objectHas(keyboard, n) && keyboard[n].notificationType == 'preeditChanged'
+    ]) == 0,
+    noIgnoredBounds: !std.objectHas(preedit, 'bounds') && !std.objectHas(preedit, 'size'),
+    actionMatches: std.objectHas(preedit, 'action') && preedit.action == { shortcut: '#重输' },
+    text: keyboard[preedit.foregroundStyle].text,
   }
   for case in cases
   for name in std.objectFields(case.keyboard)
   if std.isObject(case.keyboard[name])
      && std.objectHas(case.keyboard[name], 'action')
      && case.keyboard[name].action == 'shift'
-  for notificationName in case.keyboard[name].notification
-  if case.keyboard[notificationName].notificationType == 'preeditChanged'
+     && std.objectHas(case.keyboard[name], 'preediting')
   for split in [false, true]
 ];
-local failures = [c for c in checks if !c.matches || !c.backgroundMatches || c.text != 'Esc'];
+local failures = [
+  c
+  for c in checks
+  if !c.noLegacyPreeditNotif || !c.noIgnoredBounds || !c.actionMatches || c.text != 'Esc'
+];
 assert std.length(checks) > 0;
 assert std.length(failures) == 0 : std.manifestJson(failures);
 { checked: std.length(checks), result: 'PASS' }

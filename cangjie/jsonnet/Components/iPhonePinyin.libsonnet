@@ -262,13 +262,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.oneButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.qButton.name + 'UppercaseForegroundStyle',
         params.keyboard.oneButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.qButton { params: params.keyboard.qButton.params { text: 'Q' } }),
     }
     + asciiModeNotification(params.keyboard.qButton)
@@ -305,13 +305,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.twoButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.wButton.name + 'UppercaseForegroundStyle',
         params.keyboard.twoButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.wButton { params: params.keyboard.wButton.params { text: 'W' } }),
     }
     + asciiModeNotification(params.keyboard.wButton)
@@ -348,13 +348,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.threeButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.eButton.name + 'UppercaseForegroundStyle',
         params.keyboard.threeButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.eButton { params: params.keyboard.eButton.params { text: 'E' } }),
     }
     + asciiModeNotification(params.keyboard.eButton)
@@ -391,13 +391,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.fourButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.rButton.name + 'UppercaseForegroundStyle',
         params.keyboard.fourButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.rButton { params: params.keyboard.rButton.params { text: 'R' } }),
     }
     + asciiModeNotification(params.keyboard.rButton)
@@ -434,13 +434,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.fiveButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.tButton.name + 'UppercaseForegroundStyle',
         params.keyboard.fiveButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.tButton { params: params.keyboard.tButton.params { text: 'T' } }),
     }
     + asciiModeNotification(params.keyboard.tButton)
@@ -477,13 +477,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.sixButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.yButton.name + 'UppercaseForegroundStyle',
         params.keyboard.sixButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.yButton { params: params.keyboard.yButton.params { text: 'Y' } }),
     }
     + asciiModeNotification(params.keyboard.yButton)
@@ -520,13 +520,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.sevenButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.uButton.name + 'UppercaseForegroundStyle',
         params.keyboard.sevenButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.uButton { params: params.keyboard.uButton.params { text: 'U' } }),
     }
     + asciiModeNotification(params.keyboard.uButton)
@@ -563,13 +563,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.eightButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.iButton.name + 'UppercaseForegroundStyle',
         params.keyboard.eightButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.iButton { params: params.keyboard.iButton.params { text: 'I' } }),
     }
     + asciiModeNotification(params.keyboard.iButton)
@@ -606,13 +606,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.nineButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.oButton.name + 'UppercaseForegroundStyle',
         params.keyboard.nineButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.oButton { params: params.keyboard.oButton.params { text: 'O' } }),
     }
     + asciiModeNotification(params.keyboard.oButton)
@@ -649,13 +649,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.zeroButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.pButton.name + 'UppercaseForegroundStyle',
         params.keyboard.zeroButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.pButton { params: params.keyboard.pButton.params { text: 'P' } }),
     }
     + asciiModeNotification(params.keyboard.pButton)
@@ -703,13 +703,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.graveButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.aButton.name + 'UppercaseForegroundStyle',
         params.keyboard.graveButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.aButton { params: params.keyboard.aButton.params { text: 'A' } }),
     }
     + asciiModeNotification(params.keyboard.aButton)
@@ -747,13 +747,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.forwardSlashButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.sButton.name + 'UppercaseForegroundStyle',
         params.keyboard.forwardSlashButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.sButton { params: params.keyboard.sButton.params { text: 'S' } }),
     }
     + asciiModeNotification(params.keyboard.sButton)
@@ -790,13 +790,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.colonButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.dButton.name + 'UppercaseForegroundStyle',
         params.keyboard.colonButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.dButton { params: params.keyboard.dButton.params { text: 'D' } }),
     }
     + asciiModeNotification(params.keyboard.dButton)
@@ -833,13 +833,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.semicolonButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.fButton.name + 'UppercaseForegroundStyle',
         params.keyboard.semicolonButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.fButton { params: params.keyboard.fButton.params { text: 'F' } }),
     }
     + asciiModeNotification(params.keyboard.fButton)
@@ -876,13 +876,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.leftParenthesisButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.gButton.name + 'UppercaseForegroundStyle',
         params.keyboard.leftParenthesisButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.gButton { params: params.keyboard.gButton.params { text: 'G' } }),
     }
     + asciiModeNotification(params.keyboard.gButton)
@@ -919,13 +919,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.rightParenthesisButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.hButton.name + 'UppercaseForegroundStyle',
         params.keyboard.rightParenthesisButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.hButton { params: params.keyboard.hButton.params { text: 'H' } }),
     }
     + asciiModeNotification(params.keyboard.hButton)
@@ -962,13 +962,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.tildeButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.jButton.name + 'UppercaseForegroundStyle',
         params.keyboard.tildeButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.jButton { params: params.keyboard.jButton.params { text: 'J' } }),
     }
     + asciiModeNotification(params.keyboard.jButton)
@@ -1005,13 +1005,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.leftCurlyQuoteButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.kButton.name + 'UppercaseForegroundStyle',
         params.keyboard.leftCurlyQuoteButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.kButton { params: params.keyboard.kButton.params { text: 'K' } }),
     }
     + asciiModeNotification(params.keyboard.kButton)
@@ -1058,13 +1058,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.rightCurlyQuoteButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.lButton.name + 'UppercaseForegroundStyle',
         params.keyboard.rightCurlyQuoteButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.lButton { params: params.keyboard.lButton.params { text: 'L' } }),
     }
     + asciiModeNotification(params.keyboard.lButton)
@@ -1121,10 +1121,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
     }
     + params.keyboard.shiftButton.params
     + {
-      uppercasedStateForegroundStyle: params.keyboard.shiftButton.name + 'UppercasedForegroundStyle',
+      uppercased: { foregroundStyle: params.keyboard.shiftButton.name + 'UppercasedForegroundStyle' },
     }
     + {
-      capsLockedStateForegroundStyle: params.keyboard.shiftButton.name + 'CapsLockedForegroundStyle',
+      capsLocked: { foregroundStyle: params.keyboard.shiftButton.name + 'CapsLockedForegroundStyle' },
     }
   )
   + {
@@ -1154,13 +1154,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.atButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.zButton.name + 'UppercaseForegroundStyle',
         params.keyboard.atButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.zButton { params: params.keyboard.zButton.params { text: 'Z' } }),
     }
     + asciiModeNotification(params.keyboard.zButton)
@@ -1197,13 +1197,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.periodButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.xButton.name + 'UppercaseForegroundStyle',
         params.keyboard.periodButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.xButton { params: params.keyboard.xButton.params { text: 'X' } }),
     }
     + asciiModeNotification(params.keyboard.xButton)
@@ -1241,13 +1241,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.hashButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.cButton.name + 'UppercaseForegroundStyle',
         params.keyboard.hashButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.cButton { params: params.keyboard.cButton.params { text: 'C' } }),
     }
     + asciiModeNotification(params.keyboard.cButton)
@@ -1284,13 +1284,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.ideographicCommaButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.vButton.name + 'UppercaseForegroundStyle',
         params.keyboard.ideographicCommaButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.vButton { params: params.keyboard.vButton.params { text: 'V' } }),
     }
     + asciiModeNotification(params.keyboard.vButton)
@@ -1327,13 +1327,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.questionMarkButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.bButton.name + 'UppercaseForegroundStyle',
         params.keyboard.questionMarkButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.bButton { params: params.keyboard.bButton.params { text: 'B' } }),
     }
     + asciiModeNotification(params.keyboard.bButton)
@@ -1370,13 +1370,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.exclamationMarkButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.nButton.name + 'UppercaseForegroundStyle',
         params.keyboard.exclamationMarkButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.nButton { params: params.keyboard.nButton.params { text: 'N' } }),
     }
     + asciiModeNotification(params.keyboard.nButton)
@@ -1413,13 +1413,13 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
         + createTopBadgeForegroundStyle(isDark, params.keyboard.ellipsisButton),
     }
     + {
-      uppercasedStateForegroundStyleName: [
+      uppercasedForegroundStyleName: [
         params.keyboard.mButton.name + 'UppercaseForegroundStyle',
         params.keyboard.ellipsisButton.name + 'BadgeForegroundStyle',
       ],
     }
     + {
-      uppercasedStateForegroundStyle:
+      uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.mButton { params: params.keyboard.mButton.params { text: 'M' } }),
     }
     + asciiModeNotification(params.keyboard.mButton)
@@ -1529,8 +1529,6 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
     + basicStyle.newCommitCandidateForegroundStyle(isDark, { text: '选定' })
     // Notifications
     + basicStyle.returnKeyboardTypeChangedNotification
-    + basicStyle.preeditChangedForEnterButtonNotification
-    + basicStyle.preeditChangedForSpaceButtonNotification
     + basicStyle.asciiModeIsFalseChangedNotification
     + basicStyle.asciiModeIsTrueChangedNotification,
 }

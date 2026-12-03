@@ -218,7 +218,7 @@ class LongPressTest(unittest.TestCase):
         name = name or character + "Button"
         key = effective(document[name], split)
         self.assertEqual(key["action"], {"character": character})
-        self.assertEqual(key["uppercasedStateAction"], {"character": character.upper()})
+        self.assertEqual(key["uppercased"]["action"], {"character": character.upper()})
         self.assertEqual(key["swipeUpAction"], {"character": SWIPES[character]})
         foregrounds = set(strings(key["foregroundStyle"]))
         self.assertIn(name + "Label", foregrounds)

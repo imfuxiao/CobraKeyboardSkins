@@ -118,8 +118,8 @@ local landscapeKeyboardLayout = [
         + splitOnly(
           Split.widthAnchored(sw.side, sw.sideVisibleFraction, 'left') + Split.enterSplitGesture
         ) + {
-          uppercasedStateForegroundStyle: Theme.shiftUppercasedForegroundName,
-          capsLockedStateForegroundStyle: Theme.shiftCapsLockedForegroundName,
+          uppercased: { foregroundStyle: Theme.shiftUppercasedForegroundName },
+          capsLocked: { foregroundStyle: Theme.shiftCapsLockedForegroundName },
         }),
       Style.merge([
         key(keyName(c), widths.unit + splitOnly(Split.width(sw.unit)))

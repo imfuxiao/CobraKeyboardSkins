@@ -1183,8 +1183,8 @@ local newKeyLayout(isDark=false, isPortrait=true) =
       size:
         { width: { percentage: 0.07 } },
     } + params.keyboard.shiftButton.params {
-      uppercasedStateForegroundStyle: params.keyboard.shiftButton.name + 'UppercasedForegroundStyle',
-      capsLockedStateForegroundStyle: params.keyboard.shiftButton.name + 'CapsLockedForegroundStyle',
+      uppercased: { foregroundStyle: params.keyboard.shiftButton.name + 'UppercasedForegroundStyle' },
+      capsLocked: { foregroundStyle: params.keyboard.shiftButton.name + 'CapsLockedForegroundStyle' },
     }
     + {
       foregroundStyleName: [
@@ -1328,7 +1328,5 @@ local newKeyLayout(isDark=false, isPortrait=true) =
     + basicStyle.newEnterButtonForegroundStyle(isDark, params.keyboard.enterButton.params)
     + basicStyle.newCommitCandidateForegroundStyle(isDark, { text: '选定' })
     // Notifications
-    + basicStyle.returnKeyboardTypeChangedNotification
-    + basicStyle.preeditChangedForEnterButtonNotification
-    + basicStyle.preeditChangedForSpaceButtonNotification,
+    + basicStyle.returnKeyboardTypeChangedNotification,
 }

@@ -13,6 +13,12 @@ local Theme = import 'Theme.libsonnet';
 
 local iconLabel(systemImageName) = { systemImageName: systemImageName };
 local textLabel(text) = { text: text, fontSize: Fonts.keyText };
+local mergeOpts(base, opts) =
+  base + opts + (
+    if std.objectHas(base, 'preediting') && std.objectHas(opts, 'preediting')
+    then { preediting: base.preediting + opts.preediting }
+    else {}
+  );
 
 // 三档角色，对应风扇上的三种面：米白的框、沙色的过渡、棕色的叶片与角垫
 local plainRole = 'function';
@@ -23,28 +29,19 @@ local primaryRole = 'primary';
   // 上档键：常态 shift，大写 shift.fill，大写锁定 capslock.fill；
   // 有预编辑文本时整颗键变成 Esc（重输）——正在拼一个字的时候按它是要重来，
   // 不是要切大小写，所以这一档优先级最高。上下划都发 Tab。
-  shift(name, opts={}):: Button.new(name, {
+  shift(name, opts={}):: Button.new(name, mergeOpts({
     role: accentRole,
     label: iconLabel('shift'),
     uppercasedLabel: iconLabel('shift.fill'),
     capsLockedLabel: iconLabel('capslock.fill'),
     action: 'shift',
-    preeditStateAction: { shortcut: '#重输' },
     swipeUpAction: { sendKeys: 'Tab' },
     swipeDownAction: { sendKeys: 'Tab' },
-    notification: [name + 'PreeditNotification'],
-  } + opts) + {
-    // 通知节点必须把样式写全：引擎在通知生效期间是拿它**当这颗键的样式节点**用的，
-    // 少写一个 backgroundStyle，那颗键的底就会被整个清掉。
-    [name + 'PreeditNotification']: {
-      notificationType: 'preeditChanged',
-      backgroundStyle: Theme.backgroundName(accentRole),
+    preediting: {
       foregroundStyle: name + 'EscLabel',
-      // 通知样式不会继承按键的可视区域，普通态与分体态都需显式带入。
-    } + (if std.objectHas(opts, 'bounds') then { bounds: opts.bounds } else {})
-      + (if std.objectHas(opts, 'split') && std.objectHas(opts.split, 'bounds') then
-           { split: { bounds: opts.split.bounds } }
-         else {}),
+      action: { shortcut: '#重输' },
+    },
+  }, opts)) + {
     [name + 'EscLabel']: Button.paint(textLabel('Esc'), Button.roleTint(accentRole), Fonts.keyText),
   },
 
@@ -71,28 +68,24 @@ local primaryRole = 'primary';
 
   // 空格：键面写的是当前方案名（$rimeSchemaName），有预编辑文本时改成「选定」。
   // 上划次选上屏——中英切换另有一颗专门的键，不必挤在空格上。
-  space(name, opts={}):: Button.new(name, {
+  space(name, opts={}):: Button.new(name, mergeOpts({
     role: 'space',
     label: { text: '$rimeSchemaName' },
     labelFontSize: Fonts.spaceLabel,
     action: 'space',
     swipeUpAction: { shortcut: '#次选上屏' },
-    notification: [name + 'PreeditNotification'],
-  } + opts) + {
-    [name + 'PreeditNotification']: {
-      notificationType: 'preeditChanged',
-      backgroundStyle: Theme.backgroundName('space'),
+    preediting: {
       foregroundStyle: name + 'CommitLabel',
     },
+  }, opts)) + {
     [name + 'CommitLabel']: Button.paint(textLabel('选定'), Button.roleTint('space'), Fonts.spaceLabel),
   },
 
   // 中英切换：图标跟着 RIME 的 ascii_mode 走；有预编辑文本时变成「次」（次选上屏）。
-  asciiMode(name, opts={}):: Button.new(name, {
+  asciiMode(name, opts={}):: Button.new(name, mergeOpts({
     role: plainRole,
     label: { assetImageName: 'chineseState2' },
     action: { shortcut: '#中英切换' },
-    preeditStateAction: { shortcut: '#次选上屏' },
     // 前景直接按 RIME 的 ascii_mode 当场判定：切走再切回键盘时按键会重新创建，
     // 此时不会补发 optionChanged 通知，只有条件样式能还原出正确的中/英图标。
     foregroundStyle: [
@@ -109,11 +102,12 @@ local primaryRole = 'primary';
     ],
     // 只订阅 English 一条：中文态由它把 dynamicStyleName 清空、回落到上面的条件样式即可。
     // 中英两条都订阅会互相覆盖（后到的一条把先到的结果抹成 nil），状态因此不稳定。
-    notification: [
-      name + 'EnglishNotification',
-      name + 'PreeditNotification',
-    ],
-  } + opts) + {
+    notification: [name + 'EnglishNotification'],
+    preediting: {
+      foregroundStyle: name + 'SecondCandidateLabel',
+      action: { shortcut: '#次选上屏' },
+    },
+  }, opts)) + {
     [name + 'EnglishNotification']: {
       notificationType: 'rime',
       rimeNotificationType: 'optionChanged',
@@ -121,11 +115,6 @@ local primaryRole = 'primary';
       rimeOptionValue: true,
       backgroundStyle: Theme.backgroundName(plainRole),
       foregroundStyle: name + 'EnglishLabel',
-    },
-    [name + 'PreeditNotification']: {
-      notificationType: 'preeditChanged',
-      backgroundStyle: Theme.backgroundName(plainRole),
-      foregroundStyle: name + 'SecondCandidateLabel',
     },
     [name + 'ChineseLabel']: Button.paint({ assetImageName: 'chineseState2' }, Button.roleTint(plainRole), Fonts.keyText),
     [name + 'EnglishLabel']: Button.paint({ assetImageName: 'englishState2' }, Button.roleTint(plainRole), Fonts.keyText),

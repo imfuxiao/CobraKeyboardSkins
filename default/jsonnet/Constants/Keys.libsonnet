@@ -12,7 +12,7 @@
 // 一颗普通字母键：点出小写，Shift 态出大写。
 local letter(c) = {
   action: { character: c },
-  uppercasedStateAction: { character: std.asciiUpper(c) },
+  uppercased: { action: { character: std.asciiUpper(c) } },
 };
 
 // 一颗数字键：点出数字，上划出它头顶那个符号。
@@ -74,7 +74,7 @@ local symbol(s, extra={}) = { action: { symbol: s } } + extra;
     action: 'space',
     swipeUpAction: { shortcut: '#次选上屏' },
     systemImageName: 'space',
-    notification: ['preeditChangedForSpaceButtonNotification'],
+    preediting: { foregroundStyle: 'commitCandidateForegroundStyle' },
   },
   tabButton: {
     action: 'tab',
@@ -106,10 +106,7 @@ local symbol(s, extra={}) = { action: { symbol: s } } + extra;
     action: 'enter',
     swipeUpAction: { symbol: '\r\n' },
     text: '$returnKeyType',
-    notification: [
-      'returnKeyTypeChangedNotification',
-      'preeditChangedForEnterButtonNotification',
-    ],
+    notification: ['returnKeyTypeChangedNotification'],
   },
   symbolicButton: { action: { keyboardType: 'symbolic' }, text: '#+=' },
   numericButton: { action: { keyboardType: 'numeric' }, text: '123' },
@@ -144,7 +141,7 @@ local symbol(s, extra={}) = { action: { symbol: s } } + extra;
   chinesePeriodButton: symbol('。', { swipeUpAction: { symbol: '》' } }),
   // 英文句点：预编辑中按下时走 character 通道，好让码表接得住
   periodButton: symbol('.', {
-    preeditStateAction: { character: '.' },
+    preediting: { action: { character: '.' } },
     swipeUpAction: { character: ',' },
   }),
   ideographicCommaButton: symbol('、', { swipeUpAction: { symbol: '|' } }),  // 顿号

@@ -94,7 +94,7 @@ local dualKey(entry, extra={}) =
     label: { text: lower } + lowerLabel,
     secondaryLabel: { text: upper } + upperLabel,
     action: { character: lower },
-    uppercasedStateAction: { character: upper },
+    uppercased: { action: { character: upper } },
     swipeUpAction: { character: upper },
   } + widths.normal + extra);
 
@@ -107,7 +107,7 @@ local letterKey(character, extra={}) =
     uppercasedLabel: { text: upper },
     hint: { label: { text: upper } },
     action: { character: character },
-    uppercasedStateAction: { character: upper },
+    uppercased: { action: { character: upper } },
   } + widths.normal + extra);
 
 local tabName = 'tabButton';
@@ -170,7 +170,7 @@ local repeatedLetterKey(character) =
     uppercasedLabel: { text: std.asciiUpper(character) },
     hint: { label: { text: std.asciiUpper(character) } },
     action: { character: character },
-    uppercasedStateAction: { character: std.asciiUpper(character) },
+    uppercased: { action: { character: std.asciiUpper(character) } },
     size: { width: 0 },
   } + Split.width(sw.unit));
 

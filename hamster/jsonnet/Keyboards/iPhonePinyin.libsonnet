@@ -45,7 +45,7 @@ local createTopBadgeForegroundStyle(isDark, keyDef) = {
 //   角标在最右（p l）   →  P p 0
 local letterLongPress(keyDef, badgeKey, anchor) =
   local lower = keyDef.params.action.character;
-  local upper = keyDef.params.uppercasedStateAction.character;
+  local upper = keyDef.params.uppercased.action.character;
   local badge = badgeKey.params.action.character;
   local badgeIndex = Button.anchorCol(anchor, 3);
   if badgeIndex <= 0 then [badge, lower, upper]
@@ -157,16 +157,7 @@ local landscapeKeyboardLayout = [
       + Button.newEnterButtonForegroundStyle(isDark, Keys.enterButton.params)
       + Button.newCommitCandidateForegroundStyle(isDark, { text: '选定' })
       + Button.returnKeyboardTypeChangedNotification
-      + Button.preeditChangedForEnterButtonNotification
-      + Button.preeditChangedForSpaceButtonNotification
-      + Button.asciiModeIsTrueChangedNotification
-      + Button.secondrayCandidatePreeditChangedNotification
-      + Button.shiftSecondrayCandidatePreeditChangedNotification {
-        // 通知样式不会继承按键的可视区域，普通态与分体态都需显式带入。
-        shiftSecondrayCandidatePreeditChangedNotification+: {
-          bounds: shiftLayout.bounds,
-        } + (if isSplitCapable then { split: { bounds: shiftLayout.split.bounds } } else {}),
-      },
+      + Button.asciiModeIsTrueChangedNotification,
       splitOnly(Split.shared),
       {
         keyboardHeight: Metrics.keyboardHeight.iPhone[orientation],
@@ -200,7 +191,10 @@ local landscapeKeyboardLayout = [
       // 第三行：Shift 上划进分体（横屏专属手势），删除键镜像处理
       Button.newSystemButton('shiftButton', isDark,
                               shiftLayout + Keys.shiftButton.params
-                              + { uppercasedStateForegroundStyle: 'shiftButtonUppercasedForegroundStyle', capsLockedStateForegroundStyle: 'shiftButtonCapsLockedForegroundStyle' }
+                              + {
+                                uppercased: { foregroundStyle: 'shiftButtonUppercasedForegroundStyle' },
+                                capsLocked: { foregroundStyle: 'shiftButtonCapsLockedForegroundStyle' },
+                              }
                               + splitOnly(Split.enterSplitGesture))
       + {
         shiftButtonUppercasedForegroundStyle: Button.newImageSystemButtonForegroundStyle(isDark, Keys.shiftButton.uppercasedParams),

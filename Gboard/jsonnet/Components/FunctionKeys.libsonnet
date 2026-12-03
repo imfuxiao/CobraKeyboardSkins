@@ -8,10 +8,15 @@
 local Fonts = import '../Constants/Fonts.libsonnet';
 local Metrics = import '../Constants/Metrics.libsonnet';
 local Button = import 'Button.libsonnet';
-local Theme = import 'Theme.libsonnet';
 
 local iconLabel(systemImageName) = { systemImageName: systemImageName };
 local textLabel(text) = { text: text, fontSize: Fonts.keyText };
+local mergeOpts(base, opts) =
+  base + opts + (
+    if std.objectHas(base, 'preediting') && std.objectHas(opts, 'preediting')
+    then { preediting: base.preediting + opts.preediting }
+    else {}
+  );
 
 local plainRole = 'function';
 local pillRole = 'pill';
@@ -31,25 +36,18 @@ local primaryRole = 'primary';
   //
   // 有预编辑文本时整颗键变成 Esc（重输）：这一档优先级最高，
   // 正在拼一个字的时候按它是要重来，不是要切大小写。
-  shift(name, opts={}):: Button.new(name, {
+  shift(name, opts={}):: Button.new(name, mergeOpts({
     role: plainRole,
     label: iconLabel('shift'),
     uppercasedLabel: iconLabel('shift.fill'),
     capsLockedLabel: iconLabel('capslock.fill'),
     action: 'shift',
-    preeditStateAction: { shortcut: '#重输' },
     swipeDownAction: { character: "'" },
-    notification: [name + 'PreeditNotification'],
-  } + opts) + {
-    [name + 'PreeditNotification']: {
-      notificationType: 'preeditChanged',
-      backgroundStyle: Theme.backgroundName(plainRole),
+    preediting: {
       foregroundStyle: name + 'EscLabel',
-      // 通知样式不会继承按键的可视区域，普通态与分体态都需显式带入。
-    } + (if std.objectHas(opts, 'bounds') then { bounds: opts.bounds } else {})
-      + (if std.objectHas(opts, 'split') && std.objectHas(opts.split, 'bounds') then
-           { split: { bounds: opts.split.bounds } }
-         else {}),
+      action: { shortcut: '#重输' },
+    },
+  }, opts)) + {
     [name + 'EscLabel']: Button.paint(textLabel('Esc'), Button.roleTint(plainRole), Fonts.keyText),
   },
 
@@ -80,19 +78,16 @@ local primaryRole = 'primary';
   // 上划切中英（`#中英切换` 翻的是 Rime 的 ascii_mode）。拼音、数字、符号三页共用这一档：
   // 中英切换是跨页面的全局状态，切到哪一页都该能翻，手势记一次就够。
   // 九宫格那颗空格在右侧功能列里，另有自己的构造，不走这里。
-  space(name, opts={}):: Button.new(name, {
+  space(name, opts={}):: Button.new(name, mergeOpts({
     role: 'space',
     label: { text: '$rimeSchemaName' },
     labelFontSize: Fonts.spaceLabel,
     action: 'space',
     swipeUpAction: { shortcut: '#中英切换' },
-    notification: [name + 'PreeditNotification'],
-  } + opts) + {
-    [name + 'PreeditNotification']: {
-      notificationType: 'preeditChanged',
-      backgroundStyle: Theme.backgroundName('space'),
+    preediting: {
       foregroundStyle: name + 'CommitLabel',
     },
+  }, opts)) + {
     [name + 'CommitLabel']: Button.paint(textLabel('选定'), Button.roleTint('space'), Fonts.spaceLabel),
   },
 

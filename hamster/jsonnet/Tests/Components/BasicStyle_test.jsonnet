@@ -1,9 +1,9 @@
-local basicStyle = import '../../Components/BasicStyle.libsonnet';
+local basicStyle = import '../../Components/Button.libsonnet';
 
 local newQButton(isDark) = basicStyle.newAlphabeticButton('qButton', isDark, {
   size: { width: 64, height: 64 },
   action: { character: 'q' },
-  uppercasedStateAction: { character: 'Q' },
+  uppercased: { action: { character: 'Q' } },
 });
 
 {

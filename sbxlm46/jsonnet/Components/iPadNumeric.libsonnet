@@ -606,10 +606,10 @@ local newKeyLayout(isDark=false, isPortrait=false) =
     }
     + params.keyboard.shiftButton.params
     + {
-      uppercasedStateForegroundStyle: params.keyboard.shiftButton.name + 'UppercasedForegroundStyle',
+      uppercased: { foregroundStyle: params.keyboard.shiftButton.name + 'UppercasedForegroundStyle' },
     }
     + {
-      capsLockedStateForegroundStyle: params.keyboard.shiftButton.name + 'CapsLockedForegroundStyle',
+      capsLocked: { foregroundStyle: params.keyboard.shiftButton.name + 'CapsLockedForegroundStyle' },
     }
   )
   + {
@@ -710,10 +710,10 @@ local newKeyLayout(isDark=false, isPortrait=false) =
     }
     + params.keyboard.shiftButton.params
     + {
-      uppercasedStateForegroundStyle: params.keyboard.shiftButton.name + 'UppercasedForegroundStyle',
+      uppercased: { foregroundStyle: params.keyboard.shiftButton.name + 'UppercasedForegroundStyle' },
     }
     + {
-      capsLockedStateForegroundStyle: params.keyboard.shiftButton.name + 'CapsLockedForegroundStyle',
+      capsLocked: { foregroundStyle: params.keyboard.shiftButton.name + 'CapsLockedForegroundStyle' },
     }
   )
   + {
@@ -779,7 +779,5 @@ local newKeyLayout(isDark=false, isPortrait=false) =
     + basicStyle.newEnterButtonForegroundStyle(isDark, params.keyboard.enterButton.params)
     + basicStyle.newCommitCandidateForegroundStyle(isDark, { text: '选定' })
     // Notifications
-    + basicStyle.returnKeyboardTypeChangedNotification
-    + basicStyle.preeditChangedForEnterButtonNotification
-    + basicStyle.preeditChangedForSpaceButtonNotification,
+    + basicStyle.returnKeyboardTypeChangedNotification,
 }

@@ -7,36 +7,36 @@ local fonts = import 'Fonts.libsonnet';
   local root = self,
 
   // 第一行字母键 (QWERTY)
-  qButton: { name: 'qButton', params: { action: { character: 'q' }, uppercasedStateAction: { character: 'Q' }, swipeUpAction: { character: '1' } } },
-  wButton: { name: 'wButton', params: { action: { character: 'w' }, uppercasedStateAction: { character: 'W' }, swipeUpAction: { character: '2' } } },
-  eButton: { name: 'eButton', params: { action: { character: 'e' }, uppercasedStateAction: { character: 'E' }, swipeUpAction: { character: '3' } } },
-  rButton: { name: 'rButton', params: { action: { character: 'r' }, uppercasedStateAction: { character: 'R' }, swipeUpAction: { character: '4' } } },
-  tButton: { name: 'tButton', params: { action: { character: 't' }, uppercasedStateAction: { character: 'T' }, swipeUpAction: { character: '5' } } },
-  yButton: { name: 'yButton', params: { action: { character: 'y' }, uppercasedStateAction: { character: 'Y' }, swipeUpAction: { character: '6' } } },
-  uButton: { name: 'uButton', params: { action: { character: 'u' }, uppercasedStateAction: { character: 'U' }, swipeUpAction: { character: '7' } } },
-  iButton: { name: 'iButton', params: { action: { character: 'i' }, uppercasedStateAction: { character: 'I' }, swipeUpAction: { character: '8' } } },
-  oButton: { name: 'oButton', params: { action: { character: 'o' }, uppercasedStateAction: { character: 'O' }, swipeUpAction: { character: '9' } } },
-  pButton: { name: 'pButton', params: { action: { character: 'p' }, uppercasedStateAction: { character: 'P' }, swipeUpAction: { character: '0' } } },
+  qButton: { name: 'qButton', params: { action: { character: 'q' }, uppercased: { action: { character: 'Q' } }, swipeUpAction: { character: '1' } } },
+  wButton: { name: 'wButton', params: { action: { character: 'w' }, uppercased: { action: { character: 'W' } }, swipeUpAction: { character: '2' } } },
+  eButton: { name: 'eButton', params: { action: { character: 'e' }, uppercased: { action: { character: 'E' } }, swipeUpAction: { character: '3' } } },
+  rButton: { name: 'rButton', params: { action: { character: 'r' }, uppercased: { action: { character: 'R' } }, swipeUpAction: { character: '4' } } },
+  tButton: { name: 'tButton', params: { action: { character: 't' }, uppercased: { action: { character: 'T' } }, swipeUpAction: { character: '5' } } },
+  yButton: { name: 'yButton', params: { action: { character: 'y' }, uppercased: { action: { character: 'Y' } }, swipeUpAction: { character: '6' } } },
+  uButton: { name: 'uButton', params: { action: { character: 'u' }, uppercased: { action: { character: 'U' } }, swipeUpAction: { character: '7' } } },
+  iButton: { name: 'iButton', params: { action: { character: 'i' }, uppercased: { action: { character: 'I' } }, swipeUpAction: { character: '8' } } },
+  oButton: { name: 'oButton', params: { action: { character: 'o' }, uppercased: { action: { character: 'O' } }, swipeUpAction: { character: '9' } } },
+  pButton: { name: 'pButton', params: { action: { character: 'p' }, uppercased: { action: { character: 'P' } }, swipeUpAction: { character: '0' } } },
 
   // 第二行字母键 (ASDF)
-  aButton: { name: 'aButton', params: { action: { character: 'a' }, uppercasedStateAction: { character: 'A' }, swipeUpAction: { character: '`' } } },
-  sButton: { name: 'sButton', params: { action: { character: 's' }, uppercasedStateAction: { character: 'S' }, swipeUpAction: { character: '/' } } },
-  dButton: { name: 'dButton', params: { action: { character: 'd' }, uppercasedStateAction: { character: 'D' }, swipeUpAction: { character: ':' } } },
-  fButton: { name: 'fButton', params: { action: { character: 'f' }, uppercasedStateAction: { character: 'F' }, swipeUpAction: { character: ';' } } },
-  gButton: { name: 'gButton', params: { action: { character: 'g' }, uppercasedStateAction: { character: 'G' }, swipeUpAction: { character: '(' } } },
-  hButton: { name: 'hButton', params: { action: { character: 'h' }, uppercasedStateAction: { character: 'H' }, swipeUpAction: { character: ')' } } },
-  jButton: { name: 'jButton', params: { action: { character: 'j' }, uppercasedStateAction: { character: 'J' }, swipeUpAction: { character: '~' } } },
-  kButton: { name: 'kButton', params: { action: { character: 'k' }, uppercasedStateAction: { character: 'K' }, swipeUpAction: { character: '“' } } },
-  lButton: { name: 'lButton', params: { action: { character: 'l' }, uppercasedStateAction: { character: 'L' }, swipeUpAction: { character: '”' } } },
+  aButton: { name: 'aButton', params: { action: { character: 'a' }, uppercased: { action: { character: 'A' } }, swipeUpAction: { character: '`' } } },
+  sButton: { name: 'sButton', params: { action: { character: 's' }, uppercased: { action: { character: 'S' } }, swipeUpAction: { character: '/' } } },
+  dButton: { name: 'dButton', params: { action: { character: 'd' }, uppercased: { action: { character: 'D' } }, swipeUpAction: { character: ':' } } },
+  fButton: { name: 'fButton', params: { action: { character: 'f' }, uppercased: { action: { character: 'F' } }, swipeUpAction: { character: ';' } } },
+  gButton: { name: 'gButton', params: { action: { character: 'g' }, uppercased: { action: { character: 'G' } }, swipeUpAction: { character: '(' } } },
+  hButton: { name: 'hButton', params: { action: { character: 'h' }, uppercased: { action: { character: 'H' } }, swipeUpAction: { character: ')' } } },
+  jButton: { name: 'jButton', params: { action: { character: 'j' }, uppercased: { action: { character: 'J' } }, swipeUpAction: { character: '~' } } },
+  kButton: { name: 'kButton', params: { action: { character: 'k' }, uppercased: { action: { character: 'K' } }, swipeUpAction: { character: '“' } } },
+  lButton: { name: 'lButton', params: { action: { character: 'l' }, uppercased: { action: { character: 'L' } }, swipeUpAction: { character: '”' } } },
 
   // 第三行字母键 (ZXCV)
-  zButton: { name: 'zButton', params: { action: { character: 'z' }, uppercasedStateAction: { character: 'Z' }, swipeUpAction: { character: '@' } } },
-  xButton: { name: 'xButton', params: { action: { character: 'x' }, uppercasedStateAction: { character: 'X' }, swipeUpAction: { character: "'" } } },
-  cButton: { name: 'cButton', params: { action: { character: 'c' }, uppercasedStateAction: { character: 'C' }, swipeUpAction: { character: '#' } } },
-  vButton: { name: 'vButton', params: { action: { character: 'v' }, uppercasedStateAction: { character: 'V' }, swipeUpAction: { character: '、' } } },
-  bButton: { name: 'bButton', params: { action: { character: 'b' }, uppercasedStateAction: { character: 'B' }, swipeUpAction: { character: '?' } } },
-  nButton: { name: 'nButton', params: { action: { character: 'n' }, uppercasedStateAction: { character: 'N' }, swipeUpAction: { character: '!' } } },
-  mButton: { name: 'mButton', params: { action: { character: 'm' }, uppercasedStateAction: { character: 'M' }, swipeUpAction: { character: '…' } } },
+  zButton: { name: 'zButton', params: { action: { character: 'z' }, uppercased: { action: { character: 'Z' } }, swipeUpAction: { character: '@' } } },
+  xButton: { name: 'xButton', params: { action: { character: 'x' }, uppercased: { action: { character: 'X' } }, swipeUpAction: { character: "'" } } },
+  cButton: { name: 'cButton', params: { action: { character: 'c' }, uppercased: { action: { character: 'C' } }, swipeUpAction: { character: '#' } } },
+  vButton: { name: 'vButton', params: { action: { character: 'v' }, uppercased: { action: { character: 'V' } }, swipeUpAction: { character: '、' } } },
+  bButton: { name: 'bButton', params: { action: { character: 'b' }, uppercased: { action: { character: 'B' } }, swipeUpAction: { character: '?' } } },
+  nButton: { name: 'nButton', params: { action: { character: 'n' }, uppercased: { action: { character: 'N' } }, swipeUpAction: { character: '!' } } },
+  mButton: { name: 'mButton', params: { action: { character: 'm' }, uppercased: { action: { character: 'M' } }, swipeUpAction: { character: '…' } } },
 
   // 数字键
   oneButton: { name: 'oneButton', params: { action: { character: '1' }, swipeUpAction: { character: '!' } } },
@@ -57,7 +57,7 @@ local fonts = import 'Fonts.libsonnet';
       action: 'space',
       swipeUpAction: { shortcut: '#次选上屏' },
       systemImageName: 'space',
-      notification: ['preeditChangedForSpaceButtonNotification'],
+      preediting: { foregroundStyle: 'commitCandidateForegroundStyle' },
     },
   },
 
@@ -78,14 +78,16 @@ local fonts = import 'Fonts.libsonnet';
     params: {
       systemImageName: 'shift',
       action: 'shift',
-      preeditStateAction: { shortcut: '#重输' },
       swipeUpAction: { sendKeys: 'Tab' },
       swipeDownAction: { sendKeys: 'Tab' },
       swipeUpStyle: {
         name: 'shiftButtonSwipeUp',
         params: { text: '⇥', badgeFontSize: fonts.badgeTextChineseFontSize, hintFontSize: fonts.hintTextChineseFontSize },
       },
-      notification: ['shiftSecondrayCandidatePreeditChangedNotification'],
+      preediting: {
+        foregroundStyle: 'shiftSecondrayCandidatePreeditChangedForegroundStyle',
+        action: { shortcut: '#重输' },
+      },
     },
     uppercasedParams: { systemImageName: 'shift.fill' },
     capsLockedParams: { systemImageName: 'capslock.fill' },
@@ -95,10 +97,14 @@ local fonts = import 'Fonts.libsonnet';
     name: 'asciiModeButton',
     params: {
       action: { shortcut: '#中英切换' },
-      preeditStateAction: { shortcut: '#次选上屏' },
       // 前景是按 ascii_mode 判定的条件样式（Components/Button.libsonnet 的 asciiModeForegroundStyle），
-      // 由各键盘作为 foregroundStyleName 传入；这里只订阅英文态与预编辑两条通知。
-      notification: ['asciiModeIsTrueChangedNotification', 'secondrayCandidatePreeditChangedNotification'],
+      // 由各键盘作为 foregroundStyleName 传入；这里只订阅英文态常驻通知，预编辑走 preediting 覆盖块。
+      notification: ['asciiModeIsTrueChangedNotification'],
+      preediting: {
+        backgroundStyle: 'alphabeticButtonBackgroundStyle',
+        foregroundStyle: 'secondrayCandidatePreeditChangedForegroundStyle',
+        action: { shortcut: '#次选上屏' },
+      },
     },
   },
 
@@ -110,7 +116,7 @@ local fonts = import 'Fonts.libsonnet';
       action: 'enter',
       swipeUpAction: { symbol: '\r\n' },
       text: '$returnKeyType',
-      notification: ['returnKeyTypeChangedNotification', 'preeditChangedForEnterButtonNotification'],
+      notification: ['returnKeyTypeChangedNotification'],
     },
   },
 

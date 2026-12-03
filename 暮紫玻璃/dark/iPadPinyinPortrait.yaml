@@ -839,8 +839,12 @@ tabLabel:
 qButton:
   action:
     character: q
-  uppercasedStateAction:
-    character: Q
+  uppercased:
+    action:
+      character: Q
+    foregroundStyle:
+    - qUpperLabel
+    - qBadge
   swipeUpAction:
     character: '1'
   animation:
@@ -848,9 +852,6 @@ qButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - qLabel
-  - qBadge
-  uppercasedStateForegroundStyle:
-  - qUpperLabel
   - qBadge
   hintStyle: qHint
   hintSymbolsGridStyle: qGrid
@@ -964,8 +965,12 @@ qGrid:
 wButton:
   action:
     character: w
-  uppercasedStateAction:
-    character: W
+  uppercased:
+    action:
+      character: W
+    foregroundStyle:
+    - wUpperLabel
+    - wBadge
   swipeUpAction:
     character: '2'
   animation:
@@ -973,9 +978,6 @@ wButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - wLabel
-  - wBadge
-  uppercasedStateForegroundStyle:
-  - wUpperLabel
   - wBadge
   hintStyle: wHint
   hintSymbolsGridStyle: wGrid
@@ -1089,8 +1091,12 @@ wGrid:
 eButton:
   action:
     character: e
-  uppercasedStateAction:
-    character: E
+  uppercased:
+    action:
+      character: E
+    foregroundStyle:
+    - eUpperLabel
+    - eBadge
   swipeUpAction:
     character: '3'
   animation:
@@ -1098,9 +1104,6 @@ eButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - eLabel
-  - eBadge
-  uppercasedStateForegroundStyle:
-  - eUpperLabel
   - eBadge
   hintStyle: eHint
   hintSymbolsGridStyle: eGrid
@@ -1214,8 +1217,12 @@ eGrid:
 rButton:
   action:
     character: r
-  uppercasedStateAction:
-    character: R
+  uppercased:
+    action:
+      character: R
+    foregroundStyle:
+    - rUpperLabel
+    - rBadge
   swipeUpAction:
     character: '4'
   animation:
@@ -1223,9 +1230,6 @@ rButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - rLabel
-  - rBadge
-  uppercasedStateForegroundStyle:
-  - rUpperLabel
   - rBadge
   hintStyle: rHint
   hintSymbolsGridStyle: rGrid
@@ -1339,8 +1343,12 @@ rGrid:
 tButton:
   action:
     character: t
-  uppercasedStateAction:
-    character: T
+  uppercased:
+    action:
+      character: T
+    foregroundStyle:
+    - tUpperLabel
+    - tBadge
   swipeUpAction:
     character: '5'
   animation:
@@ -1348,9 +1356,6 @@ tButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - tLabel
-  - tBadge
-  uppercasedStateForegroundStyle:
-  - tUpperLabel
   - tBadge
   hintStyle: tHint
   hintSymbolsGridStyle: tGrid
@@ -1464,8 +1469,12 @@ tGrid:
 yButton:
   action:
     character: "y"
-  uppercasedStateAction:
-    character: "Y"
+  uppercased:
+    action:
+      character: "Y"
+    foregroundStyle:
+    - yUpperLabel
+    - yBadge
   swipeUpAction:
     character: '6'
   animation:
@@ -1473,9 +1482,6 @@ yButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - yLabel
-  - yBadge
-  uppercasedStateForegroundStyle:
-  - yUpperLabel
   - yBadge
   hintStyle: yHint
   hintSymbolsGridStyle: yGrid
@@ -1589,8 +1595,12 @@ yGrid:
 uButton:
   action:
     character: u
-  uppercasedStateAction:
-    character: U
+  uppercased:
+    action:
+      character: U
+    foregroundStyle:
+    - uUpperLabel
+    - uBadge
   swipeUpAction:
     character: '7'
   animation:
@@ -1598,9 +1608,6 @@ uButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - uLabel
-  - uBadge
-  uppercasedStateForegroundStyle:
-  - uUpperLabel
   - uBadge
   hintStyle: uHint
   hintSymbolsGridStyle: uGrid
@@ -1714,8 +1721,12 @@ uGrid:
 iButton:
   action:
     character: i
-  uppercasedStateAction:
-    character: I
+  uppercased:
+    action:
+      character: I
+    foregroundStyle:
+    - iUpperLabel
+    - iBadge
   swipeUpAction:
     character: '8'
   animation:
@@ -1723,9 +1734,6 @@ iButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - iLabel
-  - iBadge
-  uppercasedStateForegroundStyle:
-  - iUpperLabel
   - iBadge
   hintStyle: iHint
   hintSymbolsGridStyle: iGrid
@@ -1839,8 +1847,12 @@ iGrid:
 oButton:
   action:
     character: o
-  uppercasedStateAction:
-    character: O
+  uppercased:
+    action:
+      character: O
+    foregroundStyle:
+    - oUpperLabel
+    - oBadge
   swipeUpAction:
     character: '9'
   animation:
@@ -1848,9 +1860,6 @@ oButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - oLabel
-  - oBadge
-  uppercasedStateForegroundStyle:
-  - oUpperLabel
   - oBadge
   hintStyle: oHint
   hintSymbolsGridStyle: oGrid
@@ -1964,8 +1973,12 @@ oGrid:
 pButton:
   action:
     character: p
-  uppercasedStateAction:
-    character: P
+  uppercased:
+    action:
+      character: P
+    foregroundStyle:
+    - pUpperLabel
+    - pBadge
   swipeUpAction:
     character: '0'
   animation:
@@ -1973,9 +1986,6 @@ pButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - pLabel
-  - pBadge
-  uppercasedStateForegroundStyle:
-  - pUpperLabel
   - pBadge
   hintStyle: pHint
   hintSymbolsGridStyle: pGrid
@@ -2178,8 +2188,6 @@ asciiModeButton:
     width: "116/1000"
   action:
     shortcut: "#中英切换"
-  preeditStateAction:
-    shortcut: "#次选上屏"
   animation:
   - keyPressScale
   backgroundStyle: functionalKeyBackground
@@ -2192,7 +2200,10 @@ asciiModeButton:
     styleName: asciiModeZhLabel
   notification:
   - asciiModeEnNotification
-  - asciiModePreeditNotification
+  preediting:
+    action:
+      shortcut: "#次选上屏"
+    foregroundStyle: asciiModeSecondLabel
 asciiModeZhLabel:
   buttonStyleType: text
   text: 中
@@ -2221,15 +2232,15 @@ asciiModeEnNotification:
   rimeOptionValue: true
   backgroundStyle: functionalKeyBackground
   foregroundStyle: asciiModeEnLabel
-asciiModePreeditNotification:
-  notificationType: preeditChanged
-  backgroundStyle: functionalKeyBackground
-  foregroundStyle: asciiModeSecondLabel
 aButton:
   action:
     character: a
-  uppercasedStateAction:
-    character: A
+  uppercased:
+    action:
+      character: A
+    foregroundStyle:
+    - aUpperLabel
+    - aBadge
   swipeUpAction:
     character: "`"
   animation:
@@ -2237,9 +2248,6 @@ aButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - aLabel
-  - aBadge
-  uppercasedStateForegroundStyle:
-  - aUpperLabel
   - aBadge
   hintStyle: aHint
   hintSymbolsGridStyle: aGrid
@@ -2353,8 +2361,12 @@ aGrid:
 sButton:
   action:
     character: s
-  uppercasedStateAction:
-    character: S
+  uppercased:
+    action:
+      character: S
+    foregroundStyle:
+    - sUpperLabel
+    - sBadge
   swipeUpAction:
     character: "@"
   animation:
@@ -2362,9 +2374,6 @@ sButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - sLabel
-  - sBadge
-  uppercasedStateForegroundStyle:
-  - sUpperLabel
   - sBadge
   hintStyle: sHint
   hintSymbolsGridStyle: sGrid
@@ -2478,8 +2487,12 @@ sGrid:
 dButton:
   action:
     character: d
-  uppercasedStateAction:
-    character: D
+  uppercased:
+    action:
+      character: D
+    foregroundStyle:
+    - dUpperLabel
+    - dBadge
   swipeUpAction:
     character: ":"
   animation:
@@ -2487,9 +2500,6 @@ dButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - dLabel
-  - dBadge
-  uppercasedStateForegroundStyle:
-  - dUpperLabel
   - dBadge
   hintStyle: dHint
   hintSymbolsGridStyle: dGrid
@@ -2603,8 +2613,12 @@ dGrid:
 fButton:
   action:
     character: f
-  uppercasedStateAction:
-    character: F
+  uppercased:
+    action:
+      character: F
+    foregroundStyle:
+    - fUpperLabel
+    - fBadge
   swipeUpAction:
     character: ;
   animation:
@@ -2612,9 +2626,6 @@ fButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - fLabel
-  - fBadge
-  uppercasedStateForegroundStyle:
-  - fUpperLabel
   - fBadge
   hintStyle: fHint
   hintSymbolsGridStyle: fGrid
@@ -2728,8 +2739,12 @@ fGrid:
 gButton:
   action:
     character: g
-  uppercasedStateAction:
-    character: G
+  uppercased:
+    action:
+      character: G
+    foregroundStyle:
+    - gUpperLabel
+    - gBadge
   swipeUpAction:
     character: (
   animation:
@@ -2737,9 +2752,6 @@ gButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - gLabel
-  - gBadge
-  uppercasedStateForegroundStyle:
-  - gUpperLabel
   - gBadge
   hintStyle: gHint
   hintSymbolsGridStyle: gGrid
@@ -2853,8 +2865,12 @@ gGrid:
 hButton:
   action:
     character: h
-  uppercasedStateAction:
-    character: H
+  uppercased:
+    action:
+      character: H
+    foregroundStyle:
+    - hUpperLabel
+    - hBadge
   swipeUpAction:
     character: )
   animation:
@@ -2862,9 +2878,6 @@ hButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - hLabel
-  - hBadge
-  uppercasedStateForegroundStyle:
-  - hUpperLabel
   - hBadge
   hintStyle: hHint
   hintSymbolsGridStyle: hGrid
@@ -2978,8 +2991,12 @@ hGrid:
 jButton:
   action:
     character: j
-  uppercasedStateAction:
-    character: J
+  uppercased:
+    action:
+      character: J
+    foregroundStyle:
+    - jUpperLabel
+    - jBadge
   swipeUpAction:
     character: "~"
   animation:
@@ -2987,9 +3004,6 @@ jButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - jLabel
-  - jBadge
-  uppercasedStateForegroundStyle:
-  - jUpperLabel
   - jBadge
   hintStyle: jHint
   hintSymbolsGridStyle: jGrid
@@ -3103,8 +3117,12 @@ jGrid:
 kButton:
   action:
     character: k
-  uppercasedStateAction:
-    character: K
+  uppercased:
+    action:
+      character: K
+    foregroundStyle:
+    - kUpperLabel
+    - kBadge
   swipeUpAction:
     character: “
   animation:
@@ -3112,9 +3130,6 @@ kButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - kLabel
-  - kBadge
-  uppercasedStateForegroundStyle:
-  - kUpperLabel
   - kBadge
   hintStyle: kHint
   hintSymbolsGridStyle: kGrid
@@ -3228,8 +3243,12 @@ kGrid:
 lButton:
   action:
     character: l
-  uppercasedStateAction:
-    character: L
+  uppercased:
+    action:
+      character: L
+    foregroundStyle:
+    - lUpperLabel
+    - lBadge
   swipeUpAction:
     character: ”
   animation:
@@ -3237,9 +3256,6 @@ lButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - lLabel
-  - lBadge
-  uppercasedStateForegroundStyle:
-  - lUpperLabel
   - lBadge
   hintStyle: lHint
   hintSymbolsGridStyle: lGrid
@@ -3488,8 +3504,10 @@ leftShiftButton:
   - keyPressScale
   backgroundStyle: functionalKeyBackground
   foregroundStyle: shiftIcon
-  uppercasedStateForegroundStyle: shiftUpperIcon
-  capsLockedStateForegroundStyle: shiftCapsIcon
+  uppercased:
+    foregroundStyle: shiftUpperIcon
+  capsLocked:
+    foregroundStyle: shiftCapsIcon
 rightShiftButton:
   size:
     width: "155/1000"
@@ -3498,8 +3516,10 @@ rightShiftButton:
   - keyPressScale
   backgroundStyle: functionalKeyBackground
   foregroundStyle: shiftIcon
-  uppercasedStateForegroundStyle: shiftUpperIcon
-  capsLockedStateForegroundStyle: shiftCapsIcon
+  uppercased:
+    foregroundStyle: shiftUpperIcon
+  capsLocked:
+    foregroundStyle: shiftCapsIcon
 shiftIcon:
   buttonStyleType: systemImage
   systemImageName: shift
@@ -3521,8 +3541,12 @@ shiftCapsIcon:
 zButton:
   action:
     character: z
-  uppercasedStateAction:
-    character: Z
+  uppercased:
+    action:
+      character: Z
+    foregroundStyle:
+    - zUpperLabel
+    - zBadge
   swipeUpAction:
     character: "!"
   animation:
@@ -3530,9 +3554,6 @@ zButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - zLabel
-  - zBadge
-  uppercasedStateForegroundStyle:
-  - zUpperLabel
   - zBadge
   hintStyle: zHint
   hintSymbolsGridStyle: zGrid
@@ -3646,8 +3667,12 @@ zGrid:
 xButton:
   action:
     character: x
-  uppercasedStateAction:
-    character: X
+  uppercased:
+    action:
+      character: X
+    foregroundStyle:
+    - xUpperLabel
+    - xBadge
   swipeUpAction:
     character: "-"
   animation:
@@ -3655,9 +3680,6 @@ xButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - xLabel
-  - xBadge
-  uppercasedStateForegroundStyle:
-  - xUpperLabel
   - xBadge
   hintStyle: xHint
   hintSymbolsGridStyle: xGrid
@@ -3771,8 +3793,12 @@ xGrid:
 cButton:
   action:
     character: c
-  uppercasedStateAction:
-    character: C
+  uppercased:
+    action:
+      character: C
+    foregroundStyle:
+    - cUpperLabel
+    - cBadge
   swipeUpAction:
     character: "#"
   animation:
@@ -3780,9 +3806,6 @@ cButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - cLabel
-  - cBadge
-  uppercasedStateForegroundStyle:
-  - cUpperLabel
   - cBadge
   hintStyle: cHint
   hintSymbolsGridStyle: cGrid
@@ -3896,8 +3919,12 @@ cGrid:
 vButton:
   action:
     character: v
-  uppercasedStateAction:
-    character: V
+  uppercased:
+    action:
+      character: V
+    foregroundStyle:
+    - vUpperLabel
+    - vBadge
   swipeUpAction:
     character: "/"
   animation:
@@ -3905,9 +3932,6 @@ vButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - vLabel
-  - vBadge
-  uppercasedStateForegroundStyle:
-  - vUpperLabel
   - vBadge
   hintStyle: vHint
   hintSymbolsGridStyle: vGrid
@@ -4021,8 +4045,12 @@ vGrid:
 bButton:
   action:
     character: b
-  uppercasedStateAction:
-    character: B
+  uppercased:
+    action:
+      character: B
+    foregroundStyle:
+    - bUpperLabel
+    - bBadge
   swipeUpAction:
     character: "?"
   animation:
@@ -4030,9 +4058,6 @@ bButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - bLabel
-  - bBadge
-  uppercasedStateForegroundStyle:
-  - bUpperLabel
   - bBadge
   hintStyle: bHint
   hintSymbolsGridStyle: bGrid
@@ -4146,8 +4171,12 @@ bGrid:
 nButton:
   action:
     character: "n"
-  uppercasedStateAction:
-    character: "N"
+  uppercased:
+    action:
+      character: "N"
+    foregroundStyle:
+    - nUpperLabel
+    - nBadge
   swipeUpAction:
     character: ！
   animation:
@@ -4155,9 +4184,6 @@ nButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - nLabel
-  - nBadge
-  uppercasedStateForegroundStyle:
-  - nUpperLabel
   - nBadge
   hintStyle: nHint
   hintSymbolsGridStyle: nGrid
@@ -4271,8 +4297,12 @@ nGrid:
 mButton:
   action:
     character: m
-  uppercasedStateAction:
-    character: M
+  uppercased:
+    action:
+      character: M
+    foregroundStyle:
+    - mUpperLabel
+    - mBadge
   swipeUpAction:
     character: …
   animation:
@@ -4280,9 +4310,6 @@ mButton:
   backgroundStyle: letterKeyBackground
   foregroundStyle:
   - mLabel
-  - mBadge
-  uppercasedStateForegroundStyle:
-  - mUpperLabel
   - mBadge
   hintStyle: mHint
   hintSymbolsGridStyle: mGrid
@@ -4527,8 +4554,8 @@ spaceButton:
   - keyPressScale
   backgroundStyle: spaceKeyBackground
   foregroundStyle: spaceButtonLabel
-  notification:
-  - spacePreeditNotification
+  preediting:
+    foregroundStyle: spaceButtonCommitLabel
 spaceButtonLabel:
   buttonStyleType: text
   text: "$rimeSchemaName"
@@ -4543,10 +4570,6 @@ spaceButtonCommitLabel:
   fontWeight: medium
   normalColor: "#E5DCFFCC"
   highlightColor: "#FFFFFF"
-spacePreeditNotification:
-  notificationType: preeditChanged
-  backgroundStyle: spaceKeyBackground
-  foregroundStyle: spaceButtonCommitLabel
 dismissButton:
   size:
     width: "95/1000"

@@ -93,7 +93,7 @@ local letterKey(character, swipe, anchor, upperFirst=true, opts={}) =
     longPress: letterLongPress(character, swipe, Button.anchorCol(anchor, 3), upperFirst),
     longPressAnchor: anchor,
     action: { character: character },
-    uppercasedStateAction: { character: upper },
+    uppercased: { action: { character: upper } },
     swipeUpAction: { character: swipe },
   } + opts);
 

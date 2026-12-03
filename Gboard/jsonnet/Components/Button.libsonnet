@@ -28,13 +28,12 @@ local passthroughKeys = [
   'size',
   'bounds',
   'action',
-  'uppercasedStateAction',
-  'preeditStateAction',
   'repeatAction',
   'swipeUpAction',
   'swipeDownAction',
   'notification',
   'animation',
+  'preediting',
   // 分体（Split）覆盖块：docs/键盘Split状态.md。不在这张表里就会被
   // passthrough() 静默丢掉，split 覆盖等于白写。
   'split',
@@ -207,6 +206,14 @@ local new(name, opts) =
     (if std.objectHas(opts, 'secondaryLabel') then [name + 'SecondaryLabel'] else [])
     + (if std.objectHas(opts, 'badge') then [name + 'Badge'] else []);
   local layers = [name + 'Label'] + extraLayers;
+  local uppercasedBlock =
+    (if std.objectHas(opts, 'uppercasedLabel') then
+       { foregroundStyle: [name + 'LabelUppercased'] + extraLayers } else {})
+    + (if std.objectHas(opts, 'uppercased') then opts.uppercased else {});
+  local capsLockedBlock =
+    (if std.objectHas(opts, 'capsLockedLabel') then
+       { foregroundStyle: [name + 'LabelCapsLocked'] + extraLayers } else {})
+    + (if std.objectHas(opts, 'capsLocked') then opts.capsLocked else {});
 
   {
     [name]: {
@@ -218,11 +225,9 @@ local new(name, opts) =
         else layers,
       animation: [Theme.pressAnimationName],
     } + passthrough(opts) + (
-      if std.objectHas(opts, 'uppercasedLabel') then
-        { uppercasedStateForegroundStyle: [name + 'LabelUppercased'] + extraLayers } else {}
+      if std.length(uppercasedBlock) > 0 then { uppercased: uppercasedBlock } else {}
     ) + (
-      if std.objectHas(opts, 'capsLockedLabel') then
-        { capsLockedStateForegroundStyle: [name + 'LabelCapsLocked'] + extraLayers } else {}
+      if std.length(capsLockedBlock) > 0 then { capsLocked: capsLockedBlock } else {}
     ) + (
       if std.objectHas(opts, 'hint') then { hintStyle: name + 'Hint' } else {}
     ) + (

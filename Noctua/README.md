@@ -295,7 +295,7 @@ height(device, orientation, rows):: self.rowHeight[device][orientation] * rows,
 
 ### 大小写态只换主标签，角标照画
 
-状态样式（`uppercasedStateForegroundStyle` / `capsLockedStateForegroundStyle`）给引擎的是
+状态覆盖块（`uppercased` / `capsLocked`）中的 `foregroundStyle` 给引擎的是
 **整张前景表**，只写一个大写标签的话，一按 Shift 满键盘的角标会跟着消失。
 `Button.new` 因此把副标签与角标一起拼进这两张表。
 

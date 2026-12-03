@@ -25,13 +25,12 @@ local passthroughKeys = [
   'size',
   'bounds',
   'action',
-  'uppercasedStateAction',
-  'preeditStateAction',
   'repeatAction',
   'swipeUpAction',
   'swipeDownAction',
   'notification',
   'animation',
+  'preediting',
   'split',
 ];
 
@@ -151,6 +150,12 @@ local new(name, opts) =
     [name + 'Label']
     + (if std.objectHas(opts, 'secondaryLabel') then [name + 'SecondaryLabel'] else [])
     + (if std.objectHas(opts, 'badge') then [name + 'Badge'] else []);
+  local uppercasedBlock =
+    (if std.objectHas(opts, 'uppercasedLabel') then { foregroundStyle: name + 'LabelUppercased' } else {})
+    + (if std.objectHas(opts, 'uppercased') then opts.uppercased else {});
+  local capsLockedBlock =
+    (if std.objectHas(opts, 'capsLockedLabel') then { foregroundStyle: name + 'LabelCapsLocked' } else {})
+    + (if std.objectHas(opts, 'capsLocked') then opts.capsLocked else {});
 
   {
     [name]: {
@@ -164,11 +169,9 @@ local new(name, opts) =
       // 想让某个键不带动画就传 animation: []。
       animation: [Theme.pressAnimationName],
     } + passthrough(opts) + (
-      if std.objectHas(opts, 'uppercasedLabel') then
-        { uppercasedStateForegroundStyle: name + 'LabelUppercased' } else {}
+      if std.length(uppercasedBlock) > 0 then { uppercased: uppercasedBlock } else {}
     ) + (
-      if std.objectHas(opts, 'capsLockedLabel') then
-        { capsLockedStateForegroundStyle: name + 'LabelCapsLocked' } else {}
+      if std.length(capsLockedBlock) > 0 then { capsLocked: capsLockedBlock } else {}
     ) + (
       if std.objectHas(opts, 'hint') then { hintStyle: name + 'Hint' } else {}
     ) + (

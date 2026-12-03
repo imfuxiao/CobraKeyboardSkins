@@ -93,7 +93,7 @@ local letterKey(character, swipe, anchor, extra={}, name=null) =
     badge: { text: swipe },
     hint: { label: { text: upper }, swipeUp: { text: swipe } },
     action: { character: character },
-    uppercasedStateAction: { character: upper },
+    uppercased: { action: { character: upper } },
     swipeUpAction: { character: swipe },
   } + Button.letterLongPress(character, swipe, anchor) + extra);
 

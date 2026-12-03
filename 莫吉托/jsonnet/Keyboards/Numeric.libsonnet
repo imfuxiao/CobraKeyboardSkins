@@ -61,7 +61,7 @@ local periodKey = Button.new(periodName, {
   label: { text: '.', fontSize: Fonts.numericKeyLabel },
   badge: { text: ',' },
   action: { symbol: '.' },
-  preeditStateAction: { character: '.' },
+  preediting: { action: { character: '.' } },
   swipeUpAction: { character: ',' },
 });
 

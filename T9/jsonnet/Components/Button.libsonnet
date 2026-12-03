@@ -21,17 +21,15 @@ local passthroughKeys = [
   'size',
   'bounds',
   'action',
-  'uppercasedStateAction',
-  'preeditStateAction',
   'repeatAction',
   'swipeUpAction',
   'swipeDownAction',
   'swipeLeftAction',
   'swipeRightAction',
   'notification',
-  'uppercasedStateForegroundStyle',
-  'capsLockedStateForegroundStyle',
-  'preeditStateForegroundStyle',
+  'uppercased',
+  'capsLocked',
+  'preediting',
 ];
 
 local labelOf(params, key='action', isUppercased=false) =
@@ -146,6 +144,11 @@ local alphabetic(name, opts, insets, hint=null, isPortrait=true) =
   local tint = alphabeticTint(opts);
   local hasBadge = std.objectHas(opts, 'badge') && opts.badge != null;
   local hasLongPress = std.objectHas(opts, 'longPress') && std.length(opts.longPress) > 0;
+  local hasUppercasedAction = std.objectHas(opts, 'uppercased') && std.objectHas(opts.uppercased, 'action');
+  local needsUppercasedForeground =
+    hasUppercasedAction
+    && !std.objectHas(opts.uppercased, 'foregroundStyle')
+    && !std.objectHas(opts, 'foregroundStyle');
   {
     [name]: {
       backgroundStyle:
@@ -157,8 +160,8 @@ local alphabetic(name, opts, insets, hint=null, isPortrait=true) =
         else if hasBadge then [name + 'ForegroundStyle', name + 'BadgeForegroundStyle']
         else name + 'ForegroundStyle',
     } + Style.pick(opts, passthroughKeys) + (
-      if std.objectHas(opts, 'uppercasedStateAction')
-      then { uppercasedStateForegroundStyle: name + 'UppercaseForegroundStyle' } else {}
+      if needsUppercasedForeground
+      then { uppercased: { foregroundStyle: name + 'UppercaseForegroundStyle' } + opts.uppercased } else {}
     ) + (
       if hint != null then { hintStyle: name + 'HintStyle' } else {}
     ) + (
@@ -177,11 +180,17 @@ local alphabetic(name, opts, insets, hint=null, isPortrait=true) =
       ),
     } else {}
   ) + (
-    if std.objectHas(opts, 'uppercasedStateAction') then {
-      [name + 'UppercaseForegroundStyle']: Style.text(
-        tint { fontSize: fonts.keyUppercasedLabel } + labelOf(opts, 'uppercasedStateAction')
-      ),
-    } else {}
+    if needsUppercasedForeground then
+      local uppercasedLabel =
+        if std.objectHas(opts.uppercased, 'text') || !std.objectHas(opts, 'text')
+        then labelOf(opts.uppercased, 'action')
+        else { text: opts.text };
+      {
+        [name + 'UppercaseForegroundStyle']: Style.text(
+          tint { fontSize: fonts.keyUppercasedLabel } + uppercasedLabel
+        ),
+      }
+    else {}
   ) + (
     if hint != null then hintFragment(name, opts, hint) else {}
   ) + (

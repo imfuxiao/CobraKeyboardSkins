@@ -112,7 +112,7 @@ local dualKey(entry, role, extra={}) =
     label: { text: lower } + lowerLabel,
     secondaryLabel: { text: upper } + upperLabel,
     action: { character: lower },
-    uppercasedStateAction: { character: upper },
+    uppercased: { action: { character: upper } },
     swipeUpAction: { character: upper },
   } + widths.normal + extra);
 
@@ -126,7 +126,7 @@ local letterKey(character, role, extra={}) =
     uppercasedLabel: { text: upper },
     hint: { label: { text: upper } },
     action: { character: character },
-    uppercasedStateAction: { character: upper },
+    uppercased: { action: { character: upper } },
   } + widths.normal + extra);
 
 local tabName = 'tabButton';
@@ -228,7 +228,7 @@ local letterKeysOf(row, rowIndex, firstSlot, extra={}) = Style.merge([
         uppercasedLabel: { text: 'G' },
         hint: { label: { text: 'G' } },
         action: { character: 'g' },
-        uppercasedStateAction: { character: 'G' },
+        uppercased: { action: { character: 'G' } },
         size: { width: 0 },
       } + Split.width(sw.unit)),
       Button.new(repeatedName('v'), {
@@ -237,7 +237,7 @@ local letterKeysOf(row, rowIndex, firstSlot, extra={}) = Style.merge([
         uppercasedLabel: { text: 'V' },
         hint: { label: { text: 'V' } },
         action: { character: 'v' },
-        uppercasedStateAction: { character: 'V' },
+        uppercased: { action: { character: 'V' } },
         size: { width: 0 },
       } + Split.width(sw.unit)),
       // ===== 行首行尾的功能键 =====

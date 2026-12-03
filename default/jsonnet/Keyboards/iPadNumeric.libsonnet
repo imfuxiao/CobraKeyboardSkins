@@ -92,8 +92,8 @@ local keyboardLayout = [
     local key(name, extra={}) = Button.alphabetic(name, Keys[name] + Widths.iPad.unit + extra, insets, hint={});
 
     local shift(name, splitOverride) = Button.system(name, Keys.shiftButton + Widths.iPad.shift + splitOverride {
-      uppercasedStateForegroundStyle: Theme.shiftUppercasedForegroundName,
-      capsLockedStateForegroundStyle: Theme.shiftCapsLockedForegroundName,
+      uppercased: { foregroundStyle: Theme.shiftUppercasedForegroundName },
+      capsLocked: { foregroundStyle: Theme.shiftCapsLockedForegroundName },
     });
 
     local enterKey(name, size) = Button.system(name, Keys.enterButton + size {

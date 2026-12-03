@@ -136,15 +136,5 @@ local buttonBackground(insets, normalColor, highlightColor) = Style.geometry({
       backgroundStyle: blueBackgroundName,
       foregroundStyle: blueForegroundName,
     },
-    preeditChangedForEnterButtonNotification: {
-      notificationType: 'preeditChanged',
-      backgroundStyle: enterBackgroundStyle,
-      foregroundStyle: enterForegroundStyle,
-    },
-    preeditChangedForSpaceButtonNotification: {
-      notificationType: 'preeditChanged',
-      backgroundStyle: alphabeticBackgroundName,
-      foregroundStyle: commitCandidateForegroundName,
-    },
   },
 }

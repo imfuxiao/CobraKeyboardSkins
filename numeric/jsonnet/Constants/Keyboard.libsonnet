@@ -114,21 +114,21 @@ local fonts = import 'Fonts.libsonnet';
       name: 'qButton',
       params: {
         action: { character: 'q' },
-        uppercasedStateAction: { character: 'Q' },
+        uppercased: { action: { character: 'Q' } },
       },
     },
     wButton: {
       name: 'wButton',
       params: {
         action: { character: 'w' },
-        uppercasedStateAction: { character: 'W' },
+        uppercased: { action: { character: 'W' } },
       },
     },
     eButton: {
       name: 'eButton',
       params: {
         action: { character: 'e' },
-        uppercasedStateAction: { character: 'E' },
+        uppercased: { action: { character: 'E' } },
         swipeUpAction: { keyboardType: 'emojis' },
       },
     },
@@ -136,49 +136,49 @@ local fonts = import 'Fonts.libsonnet';
       name: 'rButton',
       params: {
         action: { character: 'r' },
-        uppercasedStateAction: { character: 'R' },
+        uppercased: { action: { character: 'R' } },
       },
     },
     tButton: {
       name: 'tButton',
       params: {
         action: { character: 't' },
-        uppercasedStateAction: { character: 'T' },
+        uppercased: { action: { character: 'T' } },
       },
     },
     yButton: {
       name: 'yButton',
       params: {
         action: { character: 'y' },
-        uppercasedStateAction: { character: 'Y' },
+        uppercased: { action: { character: 'Y' } },
       },
     },
     uButton: {
       name: 'uButton',
       params: {
         action: { character: 'u' },
-        uppercasedStateAction: { character: 'U' },
+        uppercased: { action: { character: 'U' } },
       },
     },
     iButton: {
       name: 'iButton',
       params: {
         action: { character: 'i' },
-        uppercasedStateAction: { character: 'I' },
+        uppercased: { action: { character: 'I' } },
       },
     },
     oButton: {
       name: 'oButton',
       params: {
         action: { character: 'o' },
-        uppercasedStateAction: { character: 'O' },
+        uppercased: { action: { character: 'O' } },
       },
     },
     pButton: {
       name: 'pButton',
       params: {
         action: { character: 'p' },
-        uppercasedStateAction: { character: 'P' },
+        uppercased: { action: { character: 'P' } },
         swipeUpAction: { shortcut: '#showPasteboardView' },
       },
     },
@@ -188,7 +188,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'aButton',
       params: {
         action: { character: 'a' },
-        uppercasedStateAction: { character: 'A' },
+        uppercased: { action: { character: 'A' } },
         // swipeUpAction: { shortcut: '#selectText' },
         swipeUpAction: { shortcut: '#中英切换' },
       },
@@ -197,7 +197,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'sButton',
       params: {
         action: { character: 's' },
-        uppercasedStateAction: { character: 'S' },
+        uppercased: { action: { character: 'S' } },
         swipeUpAction: { shortcut: '#toggleScriptView' },
       },
     },
@@ -205,7 +205,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'dButton',
       params: {
         action: { character: 'd' },
-        uppercasedStateAction: { character: 'D' },
+        uppercased: { action: { character: 'D' } },
         // swipeUpAction: { shortcut: '#deleteText' },
       },
     },
@@ -213,42 +213,42 @@ local fonts = import 'Fonts.libsonnet';
       name: 'fButton',
       params: {
         action: { character: 'f' },
-        uppercasedStateAction: { character: 'F' },
+        uppercased: { action: { character: 'F' } },
       },
     },
     gButton: {
       name: 'gButton',
       params: {
         action: { character: 'g' },
-        uppercasedStateAction: { character: 'G' },
+        uppercased: { action: { character: 'G' } },
       },
     },
     hButton: {
       name: 'hButton',
       params: {
         action: { character: 'h' },
-        uppercasedStateAction: { character: 'H' },
+        uppercased: { action: { character: 'H' } },
       },
     },
     jButton: {
       name: 'jButton',
       params: {
         action: { character: 'j' },
-        uppercasedStateAction: { character: 'J' },
+        uppercased: { action: { character: 'J' } },
       },
     },
     kButton: {
       name: 'kButton',
       params: {
         action: { character: 'k' },
-        uppercasedStateAction: { character: 'K' },
+        uppercased: { action: { character: 'K' } },
       },
     },
     lButton: {
       name: 'lButton',
       params: {
         action: { character: 'l' },
-        uppercasedStateAction: { character: 'L' },
+        uppercased: { action: { character: 'L' } },
       },
     },
 
@@ -257,7 +257,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'zButton',
       params: {
         action: { character: 'z' },
-        uppercasedStateAction: { character: 'Z' },
+        uppercased: { action: { character: 'Z' } },
         // swipeUpAction: { shortcut: '#undo' },
         // swipeDownAction: { shortcut: '#redo' },
       },
@@ -266,7 +266,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'xButton',
       params: {
         action: { character: 'x' },
-        uppercasedStateAction: { character: 'X' },
+        uppercased: { action: { character: 'X' } },
         // swipeUpAction: { shortcut: '#cut' },
       },
     },
@@ -274,7 +274,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'cButton',
       params: {
         action: { character: 'c' },
-        uppercasedStateAction: { character: 'C' },
+        uppercased: { action: { character: 'C' } },
         // swipeUpAction: { shortcut: '#copy' },
       },
     },
@@ -282,7 +282,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'vButton',
       params: {
         action: { character: 'v' },
-        uppercasedStateAction: { character: 'V' },
+        uppercased: { action: { character: 'V' } },
         // swipeUpAction: { shortcut: '#paste' },
       },
     },
@@ -290,21 +290,21 @@ local fonts = import 'Fonts.libsonnet';
       name: 'bButton',
       params: {
         action: { character: 'b' },
-        uppercasedStateAction: { character: 'B' },
+        uppercased: { action: { character: 'B' } },
       },
     },
     nButton: {
       name: 'nButton',
       params: {
         action: { character: 'n' },
-        uppercasedStateAction: { character: 'N' },
+        uppercased: { action: { character: 'N' } },
       },
     },
     mButton: {
       name: 'mButton',
       params: {
         action: { character: 'm' },
-        uppercasedStateAction: { character: 'M' },
+        uppercased: { action: { character: 'M' } },
       },
     },
 
@@ -387,9 +387,10 @@ local fonts = import 'Fonts.libsonnet';
         action: 'space',
         swipeUpAction: { shortcut: '#次选上屏' },
         systemImageName: 'space',
-        notification: [
-          'preeditChangedForSpaceButtonNotification',
-        ],
+        preediting: {
+          backgroundStyle: 'alphabeticButtonBackgroundStyle',
+          foregroundStyle: 'commitCandidateForegroundStyle',
+        },
       },
     },
 
@@ -448,7 +449,6 @@ local fonts = import 'Fonts.libsonnet';
         text: '$returnKeyType',
         notification: [
           'returnKeyTypeChangedNotification',
-          'preeditChangedForEnterButtonNotification',
         ],
       },
     },
@@ -629,7 +629,7 @@ local fonts = import 'Fonts.libsonnet';
       name: 'periodButton',
       params: {
         action: { symbol: '.' },
-        preeditStateAction: { character: '.' },
+        preediting: { action: { character: '.' } },
         swipeUpAction: { character: ',' },
       },
     },

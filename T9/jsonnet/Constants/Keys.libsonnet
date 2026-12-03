@@ -7,7 +7,7 @@
 // 26 键英文页的字母键：直接通过 symbol 通道输出英文，避免触发 T9 拼写。
 local alphabeticLetter(c, swipeUp) = {
   action: { symbol: c },
-  uppercasedStateAction: { symbol: std.asciiUpper(c) },
+  uppercased: { action: { symbol: std.asciiUpper(c) } },
   swipeUpAction: { symbol: swipeUp },
   badgeText: swipeUp,
 };
@@ -91,7 +91,10 @@ local t9Key(digitText, label, longPress, selectedIndex) = {
     action: 'space',
     swipeUpAction: { shortcut: '#次选上屏' },
     systemImageName: 'space',
-    notification: ['preeditChangedForSpaceButtonNotification'],
+    preediting: {
+      backgroundStyle: 'alphabeticButtonBackgroundStyle',
+      foregroundStyle: 'commitCandidateForegroundStyle',
+    },
   },
   backspaceButton: {
     action: 'backspace',
@@ -107,10 +110,7 @@ local t9Key(digitText, label, longPress, selectedIndex) = {
     action: 'enter',
     swipeUpAction: { symbol: '\r\n' },
     text: '$returnKeyType',
-    notification: [
-      'returnKeyTypeChangedNotification',
-      'preeditChangedForEnterButtonNotification',
-    ],
+    notification: ['returnKeyTypeChangedNotification'],
   },
   symbolicButton: {
     action: { keyboardType: 'symbolic' },
@@ -138,7 +138,7 @@ local t9Key(digitText, label, longPress, selectedIndex) = {
   },
   periodButton: {
     action: { symbol: '.' },
-    preeditStateAction: { character: '.' },
+    preediting: { action: { character: '.' } },
     swipeUpAction: { character: ',' },
   },
   equalButton: {

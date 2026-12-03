@@ -196,6 +196,14 @@ local newImageSystemButtonForegroundStyle(isDark=false, params={}) =
 
 
 local newAlphabeticButton(name, isDark=false, params={}, needHint=true) =
+  local hasUppercasedAction = std.objectHas(params, 'uppercased') && std.objectHas(params.uppercased, 'action');
+  local uppercasedFg =
+    if std.objectHas(params, 'uppercasedForegroundStyleName') then
+      { foregroundStyle: params.uppercasedForegroundStyleName }
+    else if hasUppercasedAction && !std.objectHas(params.uppercased, 'foregroundStyle') then
+      { foregroundStyle: name + 'UppercaseForegroundStyle' }
+    else {};
+  local uppercasedBlock = uppercasedFg + (if std.objectHas(params, 'uppercased') then params.uppercased else {});
   {
     [name]: utils.newBackgroundStyle(style=alphabeticButtonBackgroundStyleName)
             + (
@@ -203,14 +211,6 @@ local newAlphabeticButton(name, isDark=false, params={}, needHint=true) =
                 { foregroundStyle: params.foregroundStyleName }
               else
                 utils.newForegroundStyle(style=name + 'ForegroundStyle')
-            )
-            + (
-              if std.objectHas(params, 'uppercasedStateForegroundStyleName') then
-                { uppercasedStateForegroundStyle: params.uppercasedStateForegroundStyleName }
-              else
-                if std.objectHas(params, 'uppercasedStateAction') then
-                  utils.newForegroundStyle('uppercasedStateForegroundStyle', name + 'UppercaseForegroundStyle')
-                else {}
             )
             + (
               if needHint then
@@ -225,17 +225,18 @@ local newAlphabeticButton(name, isDark=false, params={}, needHint=true) =
                 'size',
                 'bounds',
                 'action',
-                'uppercasedStateAction',
                 'repeatAction',
-                'preeditStateAction',
                 'swipeUpAction',
                 'swipeDownAction',
                 'swipeLeftAction',
                 'swipeRightAction',
-                'capsLockedStateForegroundStyle',
-                'preeditStateForegroundStyle',
+                'capsLocked',
+                'preediting',
                 'notification',
               ]
+            )
+            + (
+              if std.length(uppercasedBlock) > 0 then { uppercased: uppercasedBlock } else {}
             ),
   }
   + (
@@ -245,13 +246,16 @@ local newAlphabeticButton(name, isDark=false, params={}, needHint=true) =
       { [name + 'ForegroundStyle']: newAlphabeticButtonForegroundStyle(isDark, params) }
   )
   + (
-    if std.objectHas(params, 'uppercasedStateForegroundStyle') then
-      params.uppercasedStateForegroundStyle
+    if std.objectHas(params, 'uppercasedForegroundStyle') then
+      params.uppercasedForegroundStyle
     else
-      if std.objectHas(params, 'uppercasedStateAction') then
+      if hasUppercasedAction && !std.objectHas(params, 'uppercasedForegroundStyleName') && !std.objectHas(params.uppercased, 'foregroundStyle') then
+        local uppercasedText =
+          if std.objectHas(params.uppercased, 'text') then { text: params.uppercased.text }
+          else if std.objectHas(params, 'text') then { text: params.text }
+          else getKeyboardActionText(params.uppercased, 'action');
         {
-
-          [name + 'UppercaseForegroundStyle']: newAlphabeticButtonUppercaseForegroundStyle(isDark, params) + getKeyboardActionText(params, 'uppercasedStateAction'),
+          [name + 'UppercaseForegroundStyle']: newAlphabeticButtonUppercaseForegroundStyle(isDark, params) + uppercasedText,
         }
       else {}
   )
@@ -303,16 +307,14 @@ local newSystemButton(name, isDark=false, params={}) =
                 'size',
                 'bounds',
                 'action',
-                'uppercasedStateAction',
                 'repeatAction',
-                'preeditStateAction',
                 'swipeUpAction',
                 'swipeDownAction',
                 'swipeLeftAction',
                 'swipeRightAction',
-                'uppercasedStateForegroundStyle',
-                'capsLockedStateForegroundStyle',
-                'preeditStateForegroundStyle',
+                'uppercased',
+                'capsLocked',
+                'preediting',
                 'notification',
               ]
             ),
@@ -334,14 +336,6 @@ local returnKeyboardTypeChangedNotification = {
     returnKeyType: [1, 4, 7],
     backgroundStyle: blueButtonBackgroundStyleName,
     foregroundStyle: blueButtonForegroundStyleName,
-  },
-};
-
-local preeditChangedForEnterButtonNotification = {
-  preeditChangedForEnterButtonNotification: {
-    notificationType: 'preeditChanged',
-    backgroundStyle: enterButtonBackgroundStyle,
-    foregroundStyle: enterButtonForegroundStyle,
   },
 };
 
@@ -369,13 +363,6 @@ local asciiModeIsFalseChangedNotification = {
 
 
 local commitCandidateForegroundStyleName = 'commitCandidateForegroundStyle';
-local preeditChangedForSpaceButtonNotification = {
-  preeditChangedForSpaceButtonNotification: {
-    notificationType: 'preeditChanged',
-    backgroundStyle: alphabeticButtonBackgroundStyleName,
-    foregroundStyle: commitCandidateForegroundStyleName,
-  },
-};
 
 local newCommitCandidateForegroundStyle(isDark=false, params={}) = {
   [commitCandidateForegroundStyleName]: utils.newTextStyle({
@@ -427,8 +414,6 @@ local newCommitCandidateForegroundStyle(isDark=false, params={}) = {
 
   // notification
   returnKeyboardTypeChangedNotification: returnKeyboardTypeChangedNotification,
-  preeditChangedForEnterButtonNotification: preeditChangedForEnterButtonNotification,
-  preeditChangedForSpaceButtonNotification: preeditChangedForSpaceButtonNotification,
   asciiModeIsTrueChangedNotification: asciiModeIsTrueChangedNotification,
   asciiModeIsFalseChangedNotification: asciiModeIsFalseChangedNotification,
 }

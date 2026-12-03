@@ -68,8 +68,8 @@ local keyboardLayout = [
       Button.system('shiftButton', Keys.shiftButton {
         size: { width: { percentage: 0.15 } },
         bounds: { width: '151/168.75', alignment: 'left' },
-        uppercasedStateForegroundStyle: Theme.shiftUppercasedForegroundName,
-        capsLockedStateForegroundStyle: Theme.shiftCapsLockedForegroundName,
+        uppercased: { foregroundStyle: Theme.shiftUppercasedForegroundName },
+        capsLocked: { foregroundStyle: Theme.shiftCapsLockedForegroundName },
       }),
       Style.merge([letterKey(c) for c in std.stringChars(letterRows[2])]),
       Button.system('backspaceButton', Keys.backspaceButton {

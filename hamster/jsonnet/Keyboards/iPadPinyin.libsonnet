@@ -233,7 +233,10 @@ local newKeyLayout(isDark=false, isPortrait=false) =
   // ===== 第四行：leftShift 保留（分体态收窄）；rightShift 隐藏；标点隐藏；删除挪到 backspaceRight =====
   + Button.newSystemButton('left' + Keys.shiftButton.name, isDark,
                             { size: { width: '2.5/16' } } + Keys.shiftButton.params
-                            + { uppercasedStateForegroundStyle: Keys.shiftButton.name + 'UppercasedForegroundStyle', capsLockedStateForegroundStyle: Keys.shiftButton.name + 'CapsLockedForegroundStyle' }
+                            + {
+                              uppercased: { foregroundStyle: Keys.shiftButton.name + 'UppercasedForegroundStyle' },
+                              capsLocked: { foregroundStyle: Keys.shiftButton.name + 'CapsLockedForegroundStyle' },
+                            }
                             + Split.width(sw.shift))
   + {
     [Keys.shiftButton.name + 'UppercasedForegroundStyle']: Button.newImageSystemButtonForegroundStyle(isDark, Keys.shiftButton.uppercasedParams),
@@ -267,7 +270,10 @@ local newKeyLayout(isDark=false, isPortrait=false) =
                                 } })
   + Button.newSystemButton('right' + Keys.shiftButton.name, isDark,
                             { size: { width: '2.5/16' } } + Keys.shiftButton.params
-                            + { uppercasedStateForegroundStyle: Keys.shiftButton.name + 'UppercasedForegroundStyle', capsLockedStateForegroundStyle: Keys.shiftButton.name + 'CapsLockedForegroundStyle' }
+                            + {
+                              uppercased: { foregroundStyle: Keys.shiftButton.name + 'UppercasedForegroundStyle' },
+                              capsLocked: { foregroundStyle: Keys.shiftButton.name + 'CapsLockedForegroundStyle' },
+                            }
                             + Split.hidden)
 
   // ===== 第五行：数字键在分体态右侧隐藏（重复的「123」，与 default 处理一致）=====
@@ -309,15 +315,8 @@ local newKeyLayout(isDark=false, isPortrait=false) =
     + newKeyLayout(isDark, isPortrait)
     + Button.newEnterButtonForegroundStyle(isDark, Keys.enterButton.params)
     + Button.newCommitCandidateForegroundStyle(isDark, { text: '选定' })
-    // 重构前 iPad 拼音页缺这三条通知定义，但 asciiModeButton / shiftButton 的
-    // params 里已经在引用它们（iPhone 页一直有定义）——补全，修掉「引用不存在样式」
-    // 的错误，让 iPad 上的中英切换 / Esc 反馈跟 iPhone 一致。
     + Button.returnKeyboardTypeChangedNotification
-    + Button.preeditChangedForEnterButtonNotification
-    + Button.preeditChangedForSpaceButtonNotification
     + Button.asciiModeIsTrueChangedNotification
-    + Button.secondrayCandidatePreeditChangedNotification
-    + Button.shiftSecondrayCandidatePreeditChangedNotification
     + { shiftSecondrayCandidatePreeditChangedForegroundStyle: Button.newTextSystemButtonForegroundStyle(isDark, { text: 'Esc', fontSize: 16 }) }
     + { asciiModeIsTrueForegroundStyle: Button.newAlphabeticButtonForegroundStyle(isDark, { assetImageName: 'englishState2' }) }
     + { asciiModeIsFalseForegroundStyle: Button.newAlphabeticButtonForegroundStyle(isDark, { assetImageName: 'chineseState2' }) }

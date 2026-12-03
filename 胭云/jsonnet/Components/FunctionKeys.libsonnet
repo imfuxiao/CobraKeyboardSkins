@@ -17,30 +17,29 @@ local accentReturnKeyTypes = [1, 4, 7, 9, 10];
 
 local iconLabel(systemImageName) = { systemImageName: systemImageName };
 local textLabel(text) = { text: text, fontSize: Fonts.keyText };
+local mergeOpts(base, opts) =
+  base + opts + (
+    if std.objectHas(base, 'preediting') && std.objectHas(opts, 'preediting')
+    then { preediting: base.preediting + opts.preediting }
+    else {}
+  );
 
 {
   // 上档键：常态 shift，大写 shift.fill，大写锁定 capslock.fill；
   // 有预编辑文本时变成 Esc（重输），上下划发 Tab。
-  shift(name, opts={}):: Button.new(name, {
+  shift(name, opts={}):: Button.new(name, mergeOpts({
     role: 'shift',
     label: iconLabel('shift'),
     uppercasedLabel: iconLabel('shift.fill'),
     capsLockedLabel: iconLabel('capslock.fill'),
     action: 'shift',
-    preeditStateAction: { shortcut: '#重输' },
     swipeUpAction: { sendKeys: 'Tab' },
     swipeDownAction: { sendKeys: 'Tab' },
-    notification: [name + 'PreeditNotification'],
-  } + opts) + {
-    [name + 'PreeditNotification']: {
-      notificationType: 'preeditChanged',
-      backgroundStyle: Theme.backgroundName('shift'),
+    preediting: {
       foregroundStyle: name + 'EscLabel',
-      // 通知样式不会继承按键的可视区域，普通态与分体态都需显式带入。
-    } + (if std.objectHas(opts, 'bounds') then { bounds: opts.bounds } else {})
-      + (if std.objectHas(opts, 'split') && std.objectHas(opts.split, 'bounds') then
-           { split: { bounds: opts.split.bounds } }
-         else {}),
+      action: { shortcut: '#重输' },
+    },
+  }, opts)) + {
     [name + 'EscLabel']: Button.paint(textLabel('Esc'), Button.roleTint('shift'), Fonts.keyText),
   },
 
@@ -52,7 +51,7 @@ local textLabel(text) = { text: text, fontSize: Fonts.keyText };
   } + opts),
 
   // 回车键：底色与文案都跟着 returnKeyType 走。
-  // 条件样式负责首次渲染，两个通知负责后续状态变化时重新求值。
+  // 条件样式负责首次渲染，returnKeyType 通知负责切换底色；前景中的 $returnKeyType 会在预编辑进出时自动刷新。
   enter(name, opts={})::
     local backgrounds = [
       Style.when('$returnKeyType', plainReturnKeyTypes, Theme.backgroundName('enter')),
@@ -69,7 +68,7 @@ local textLabel(text) = { text: text, fontSize: Fonts.keyText };
       foregroundStyle: foregrounds,
       action: 'enter',
       swipeUpAction: { symbol: '\r\n' },  // 上划换行
-      notification: [name + 'ReturnKeyTypeNotification', name + 'PreeditNotification'],
+      notification: [name + 'ReturnKeyTypeNotification'],
     } + opts) + {
       [name + 'AccentLabel']: Button.paint(textLabel('$returnKeyType'), Button.roleTint('enterAccent'), Fonts.keyText),
       [name + 'ReturnKeyTypeNotification']: {
@@ -78,35 +77,26 @@ local textLabel(text) = { text: text, fontSize: Fonts.keyText };
         backgroundStyle: Theme.backgroundName('enterAccent'),
         foregroundStyle: name + 'AccentLabel',
       },
-      [name + 'PreeditNotification']: {
-        notificationType: 'preeditChanged',
-        backgroundStyle: backgrounds,
-        foregroundStyle: foregrounds,
-      },
     },
 
   // 空格：有预编辑文本时提示「选定」，上划次选上屏。
-  space(name, opts={}):: Button.new(name, {
+  space(name, opts={}):: Button.new(name, mergeOpts({
     role: 'space',
     label: iconLabel('space'),
     action: 'space',
     swipeUpAction: { shortcut: '#次选上屏' },
-    notification: [name + 'PreeditNotification'],
-  } + opts) + {
-    [name + 'PreeditNotification']: {
-      notificationType: 'preeditChanged',
-      backgroundStyle: Theme.backgroundName('space'),
+    preediting: {
       foregroundStyle: name + 'CommitLabel',
     },
+  }, opts)) + {
     [name + 'CommitLabel']: Button.paint(textLabel('选定'), Button.roleTint('space'), Fonts.keyText),
   },
 
   // 中英切换：图标跟着 RIME 的 ascii_mode 走；有预编辑文本时变成「次」（次选上屏）。
-  asciiMode(name, opts={}):: Button.new(name, {
+  asciiMode(name, opts={}):: Button.new(name, mergeOpts({
     role: 'functional',
     label: { assetImageName: 'chineseState2' },
     action: { shortcut: '#中英切换' },
-    preeditStateAction: { shortcut: '#次选上屏' },
     // 前景直接按 RIME 的 ascii_mode 当场判定：切走再切回键盘时按键会重新创建，
     // 此时不会补发 optionChanged 通知，只有条件样式能还原出正确的中/英图标。
     foregroundStyle: [
@@ -123,11 +113,12 @@ local textLabel(text) = { text: text, fontSize: Fonts.keyText };
     ],
     // 只订阅 English 一条：中文态由它把 dynamicStyleName 清空、回落到上面的条件样式即可。
     // 中英两条都订阅会互相覆盖（后到的一条把先到的结果抹成 nil），状态因此不稳定。
-    notification: [
-      name + 'EnglishNotification',
-      name + 'PreeditNotification',
-    ],
-  } + opts) + {
+    notification: [name + 'EnglishNotification'],
+    preediting: {
+      foregroundStyle: name + 'SecondCandidateLabel',
+      action: { shortcut: '#次选上屏' },
+    },
+  }, opts)) + {
     [name + 'EnglishNotification']: {
       notificationType: 'rime',
       rimeNotificationType: 'optionChanged',
@@ -135,11 +126,6 @@ local textLabel(text) = { text: text, fontSize: Fonts.keyText };
       rimeOptionValue: true,
       backgroundStyle: Theme.backgroundName('functional'),
       foregroundStyle: name + 'EnglishLabel',
-    },
-    [name + 'PreeditNotification']: {
-      notificationType: 'preeditChanged',
-      backgroundStyle: Theme.backgroundName('functional'),
-      foregroundStyle: name + 'SecondCandidateLabel',
     },
     [name + 'ChineseLabel']: Button.paint({ assetImageName: 'chineseState2' }, Button.roleTint('functional'), Fonts.keyText),
     [name + 'EnglishLabel']: Button.paint({ assetImageName: 'englishState2' }, Button.roleTint('functional'), Fonts.keyText),
