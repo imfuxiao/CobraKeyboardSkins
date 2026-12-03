@@ -47,7 +47,7 @@ local candidateCellStyle(insets) = {
   commentFontSize: Fonts.candidateComment,
 };
 
-// split 状态切换键：没有单张固定图，图标跟着 $keyboardSplitState 的条件样式换。
+// split 状态切换键：常态为 OffIcon，分体态通过 split 覆盖块切到 OnIcon。
 // 只给「支持 Split 布局」的键盘用（见 new() 的 supportsSplit 参数）。按钮本体与它引用
 // 的两张图标样式要作为一个整体一起放进 supportsSplit 分支：Style.prune 只按「文档里
 // 是否出现过这个字符串」判断要不要保留一个样式名，按钮定义一旦写出来，它内部引用的
@@ -56,10 +56,10 @@ local candidateCellStyle(insets) = {
 local splitToggleButton(name, size={}) = {
   [name]: {
     action: { shortcut: '#toggleSplitState' },
-    foregroundStyle: [
-      Style.when('$keyboardSplitState', true, name + 'OnIcon'),
-      Style.when('$keyboardSplitState', false, name + 'OffIcon'),
-    ],
+    foregroundStyle: name + 'OffIcon',
+    split: {
+      foregroundStyle: name + 'OnIcon',
+    },
   } + (if size == {} then {} else { size: size }),
   [name + 'OnIcon']: Style.systemImage(iconTint {
     systemImageName: 'rectangle.portrait.arrowtriangle.2.inward',

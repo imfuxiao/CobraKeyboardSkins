@@ -1,7 +1,4 @@
-// 功能键 —— 每个功能键的「外观 + 动作 + 通知」都收在自己的一个函数里。
-//
-// 通知（notification）是引擎的状态回调：某个状态命中时按键改用另一套样式。
-// 它必须和按键成对出现，所以不单独建文件，谁用谁定义。
+// 功能键 —— 每个功能键的「外观 + 动作 + 状态覆盖」都收在自己的一个函数里。
 //
 // 本皮肤的角色不跟位置走（只有米 / 沙 / 棕三档，见 Constants/Colors.libsonnet），
 // 所以角色写死在各函数里，调用方一般只需要传 name 与 size。
@@ -9,7 +6,6 @@
 local Fonts = import '../Constants/Fonts.libsonnet';
 local Metrics = import '../Constants/Metrics.libsonnet';
 local Button = import 'Button.libsonnet';
-local Theme = import 'Theme.libsonnet';
 
 local iconLabel(systemImageName) = { systemImageName: systemImageName };
 local textLabel(text) = { text: text, fontSize: Fonts.keyText };
@@ -54,11 +50,8 @@ local primaryRole = 'primary';
 
   // 回车键：整块键盘上最重的一档——深棕，取自风扇的轮毂与四角减震垫。
   //
-  // 键面写的是 `$returnKeyType`，引擎按当前输入框把它替换成「换行 / 前往 / 搜索 /
-  // 发送 / 完成」。**底色不跟着 returnKeyType 换**，也不接条件样式与通知：
-  // 条件样式（styleName 数组）与通知混用时，通知把状态切回常态那一下条件前景求不回来，
-  // 那颗键会只剩一块空底色。既然深棕在任何场景下都是回车该有的分量，
-  // 换色本来就没必要，索性把这一处的复杂度整个去掉。
+  // 键面写的是 `$returnKeyType`，引擎按当前输入框自动刷新为「换行 / 前往 / 搜索 /
+  // 发送 / 完成」；深棕在任何场景下都是回车该有的分量，底色保持统一。
   enter(name, opts={}):: Button.new(name, {
     role: primaryRole,
     label: textLabel('$returnKeyType'),
@@ -81,42 +74,23 @@ local primaryRole = 'primary';
     [name + 'CommitLabel']: Button.paint(textLabel('选定'), Button.roleTint('space'), Fonts.spaceLabel),
   },
 
-  // 中英切换：图标跟着 RIME 的 ascii_mode 走；有预编辑文本时变成「次」（次选上屏）。
+  // 中英切换：常态为中文图标，RIME ascii_mode 为 true 时通过 states 换英文图标；
+  // 有预编辑文本时变成「次」（次选上屏）。
   asciiMode(name, opts={}):: Button.new(name, mergeOpts({
     role: plainRole,
     label: { assetImageName: 'chineseState2' },
     action: { shortcut: '#中英切换' },
-    // 前景直接按 RIME 的 ascii_mode 当场判定：切走再切回键盘时按键会重新创建，
-    // 此时不会补发 optionChanged 通知，只有条件样式能还原出正确的中/英图标。
-    foregroundStyle: [
+    states: [
       {
-        styleName: name + 'EnglishLabel',
-        conditionKey: 'rime$ascii_mode',
-        conditionValue: true,
-      },
-      {
-        styleName: name + 'ChineseLabel',
-        conditionKey: 'rime$ascii_mode',
-        conditionValue: false,
+        when: { rimeOption: 'ascii_mode' },
+        foregroundStyle: name + 'EnglishLabel',
       },
     ],
-    // 只订阅 English 一条：中文态由它把 dynamicStyleName 清空、回落到上面的条件样式即可。
-    // 中英两条都订阅会互相覆盖（后到的一条把先到的结果抹成 nil），状态因此不稳定。
-    notification: [name + 'EnglishNotification'],
     preediting: {
       foregroundStyle: name + 'SecondCandidateLabel',
       action: { shortcut: '#次选上屏' },
     },
   }, opts)) + {
-    [name + 'EnglishNotification']: {
-      notificationType: 'rime',
-      rimeNotificationType: 'optionChanged',
-      rimeOptionName: 'ascii_mode',
-      rimeOptionValue: true,
-      backgroundStyle: Theme.backgroundName(plainRole),
-      foregroundStyle: name + 'EnglishLabel',
-    },
-    [name + 'ChineseLabel']: Button.paint({ assetImageName: 'chineseState2' }, Button.roleTint(plainRole), Fonts.keyText),
     [name + 'EnglishLabel']: Button.paint({ assetImageName: 'englishState2' }, Button.roleTint(plainRole), Fonts.keyText),
     [name + 'SecondCandidateLabel']: Button.paint(textLabel('次'), Button.roleTint(plainRole), Fonts.keyText),
   },

@@ -205,7 +205,7 @@ local newKeyLayout(isDark=false, isPortrait=false) =
 
   // ===== 第三行：asciiMode 分体态隐藏；字母左右分半；回车分体态隐藏（挪到 enterRight）=====
   + Button.newSystemButton(Keys.asciiModeButton.name, isDark, { size: { width: '3.9/32' } } + Keys.asciiModeButton.params
-                                                              + { foregroundStyleName: Button.asciiModeForegroundStyle } + Split.hidden)
+                                                              + { foregroundStyleName: 'asciiModeIsFalseForegroundStyle' } + Split.hidden)
   + Style.merge([
     Button.newAlphabeticButton(c + 'Button', isDark, normalButtonSize + Keys[c + 'Button'].params + hintStyle + Split.width(sw.unit))
     for c in std.stringChars('asdfghjkl')
@@ -315,8 +315,6 @@ local newKeyLayout(isDark=false, isPortrait=false) =
     + newKeyLayout(isDark, isPortrait)
     + Button.newEnterButtonForegroundStyle(isDark, Keys.enterButton.params)
     + Button.newCommitCandidateForegroundStyle(isDark, { text: '选定' })
-    + Button.returnKeyboardTypeChangedNotification
-    + Button.asciiModeIsTrueChangedNotification
     + { shiftSecondrayCandidatePreeditChangedForegroundStyle: Button.newTextSystemButtonForegroundStyle(isDark, { text: 'Esc', fontSize: 16 }) }
     + { asciiModeIsTrueForegroundStyle: Button.newAlphabeticButtonForegroundStyle(isDark, { assetImageName: 'englishState2' }) }
     + { asciiModeIsFalseForegroundStyle: Button.newAlphabeticButtonForegroundStyle(isDark, { assetImageName: 'chineseState2' }) }

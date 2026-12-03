@@ -76,6 +76,7 @@ local scenes(type) = {
 };
 
 local config = {
+  schemaVersion: 2,
   name: 'Gboard',
   author: 'Morse',
 } + { [type]: scenes(type) for type in std.objectFields(builders) };

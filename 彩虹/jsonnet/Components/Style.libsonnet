@@ -61,14 +61,6 @@ local collectStrings(value) =
   assetImage(params={}):: { buttonStyleType: 'assetImage' } + params,
   fileImage(params={}):: { buttonStyleType: 'fileImage' } + params,
 
-  // 条件样式：命中 conditionKey 的取值时改用 styleName。
-  // 用于回车键随 returnKeyType（前往 / 搜索 / 发送……）换色。
-  when(conditionKey, conditionValue, styleName):: {
-    conditionKey: conditionKey,
-    conditionValue: conditionValue,
-    styleName: styleName,
-  },
-
   // 把若干个「样式名 -> 样式节点」的片段合并成一份扁平配置。
   // 键盘配置文件的根节点就是这样一个大字典。
   merge(fragments):: std.foldl(function(acc, item) acc + item, fragments, {}),

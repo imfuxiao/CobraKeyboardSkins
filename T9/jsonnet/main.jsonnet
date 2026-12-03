@@ -17,6 +17,7 @@ local keyboards = {
 };
 
 local config = {
+  schemaVersion: 2,
   name: '中文九键',
   author: 'Morse',
   pinyin: {

@@ -26,7 +26,7 @@ local passthroughKeys = [
   'swipeDownAction',
   'swipeLeftAction',
   'swipeRightAction',
-  'notification',
+  'states',
   'uppercased',
   'capsLocked',
   'preediting',

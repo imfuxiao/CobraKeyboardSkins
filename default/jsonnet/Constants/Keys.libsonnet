@@ -106,7 +106,13 @@ local symbol(s, extra={}) = { action: { symbol: s } } + extra;
     action: 'enter',
     swipeUpAction: { symbol: '\r\n' },
     text: '$returnKeyType',
-    notification: ['returnKeyTypeChangedNotification'],
+    states: [
+      {
+        when: { returnKeyType: [1, 4, 7, 9, 10] },
+        backgroundStyle: 'blueButtonBackgroundStyle',
+        foregroundStyle: 'blueButtonForegroundStyle',
+      },
+    ],
   },
   symbolicButton: { action: { keyboardType: 'symbolic' }, text: '#+=' },
   numericButton: { action: { keyboardType: 'numeric' }, text: '123' },

@@ -31,7 +31,7 @@ local passthroughKeys = [
   'repeatAction',
   'swipeUpAction',
   'swipeDownAction',
-  'notification',
+  'states',
   'animation',
   'preediting',
   // 分体（Split）覆盖块：docs/键盘Split状态.md。不在这张表里就会被

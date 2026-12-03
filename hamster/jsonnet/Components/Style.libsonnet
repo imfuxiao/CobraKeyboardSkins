@@ -33,13 +33,6 @@ local collectStrings(value) =
   // 键盘配置文件的根节点就是这样一个大字典。
   merge(fragments):: std.foldl(function(acc, item) acc + item, fragments, {}),
 
-  // 条件样式：命中 conditionKey 的取值时改用 styleName。
-  when(conditionKey, conditionValue, styleName):: {
-    conditionKey: conditionKey,
-    conditionValue: conditionValue,
-    styleName: styleName,
-  },
-
   // 丢掉没有任何地方引用的样式节点（split 状态切换键在不支持 Split 的
   // 键盘里不会被 toolbarLayout 引用，靠这个自动从产物里消失）。
   prune(document)::

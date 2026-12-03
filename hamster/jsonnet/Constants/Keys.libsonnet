@@ -97,9 +97,15 @@ local fonts = import 'Fonts.libsonnet';
     name: 'asciiModeButton',
     params: {
       action: { shortcut: '#中英切换' },
-      // 前景是按 ascii_mode 判定的条件样式（Components/Button.libsonnet 的 asciiModeForegroundStyle），
-      // 由各键盘作为 foregroundStyleName 传入；这里只订阅英文态常驻通知，预编辑走 preediting 覆盖块。
-      notification: ['asciiModeIsTrueChangedNotification'],
+      // 常态由各键盘指定中文图标（asciiModeIsFalseForegroundStyle）；
+      // RIME ascii_mode 为 true 时通过 states 切英文图标，预编辑走 preediting 覆盖块。
+      states: [
+        {
+          when: { rimeOption: 'ascii_mode' },
+          backgroundStyle: 'alphabeticButtonBackgroundStyle',
+          foregroundStyle: 'asciiModeIsTrueForegroundStyle',
+        },
+      ],
       preediting: {
         backgroundStyle: 'alphabeticButtonBackgroundStyle',
         foregroundStyle: 'secondrayCandidatePreeditChangedForegroundStyle',
@@ -116,7 +122,13 @@ local fonts = import 'Fonts.libsonnet';
       action: 'enter',
       swipeUpAction: { symbol: '\r\n' },
       text: '$returnKeyType',
-      notification: ['returnKeyTypeChangedNotification'],
+      states: [
+        {
+          when: { returnKeyType: [1, 4, 7, 9, 10] },
+          backgroundStyle: 'blueButtonBackgroundStyle',
+          foregroundStyle: 'blueButtonForegroundStyle',
+        },
+      ],
     },
   },
 

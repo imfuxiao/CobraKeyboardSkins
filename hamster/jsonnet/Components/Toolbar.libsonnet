@@ -58,16 +58,16 @@ local iconButton(isDark, name, systemImageName, action, background=null, size={}
   [name + 'ForegroundStyle']: iconStyle(isDark, systemImageName),
 };
 
-// split 状态切换键：没有单张固定图，图标跟着 $keyboardSplitState 的条件样式换。
+// split 状态切换键：常态为 OffIcon，分体态通过 split 覆盖块切到 OnIcon。
 // 只给「支持 Split 布局」的键盘用（new() 的 supportsSplit），按钮连同两张图标一起
 // 按 supportsSplit 生成，不支持的键盘里这三个节点根本不出现。
 local splitToggleButton(isDark, name, action, size={}) = {
   [name]: {
     action: action,
-    foregroundStyle: [
-      Style.when('$keyboardSplitState', true, name + 'OnIcon'),
-      Style.when('$keyboardSplitState', false, name + 'OffIcon'),
-    ],
+    foregroundStyle: name + 'OffIcon',
+    split: {
+      foregroundStyle: name + 'OnIcon',
+    },
   } + (if size == {} then {} else { size: size }),
   [name + 'OnIcon']: iconStyle(isDark, 'rectangle.portrait.arrowtriangle.2.inward'),
   [name + 'OffIcon']: iconStyle(isDark, 'rectangle.portrait.arrowtriangle.2.outward'),

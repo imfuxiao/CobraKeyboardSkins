@@ -327,8 +327,6 @@ local extraParams = {
     + basicStyle.newAlphabeticHintBackgroundStyle(isDark, { cornerRadius: 10 })
     + newKeyLayout(isDark, isPortrait)
     + basicStyle.newEnterButtonForegroundStyle(isDark, params.keyboard.enterButton.params)
-    + basicStyle.newCommitCandidateForegroundStyle(isDark, { text: '选定' })
-    // Notifications
-    + basicStyle.returnKeyboardTypeChangedNotification,
+    + basicStyle.newCommitCandidateForegroundStyle(isDark, { text: '选定' }),
 
 }

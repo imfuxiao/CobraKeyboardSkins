@@ -32,6 +32,7 @@ local darkKeyboards = {
 };
 
 local config = {
+  schemaVersion: 2,
   name: '仓默认 26 键盘',
   author: 'Morse',
   pinyin: {

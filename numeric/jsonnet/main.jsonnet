@@ -11,6 +11,7 @@ local darkLandscapeNumericFileContent = landscapeNumeric.new(isDark=true, isPort
 
 
 local config = {
+  schemaVersion: 2,
   name: '默认数字键盘',
   author: 'Morse',
   pinyin: {

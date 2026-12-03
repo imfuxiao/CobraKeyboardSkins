@@ -31,7 +31,7 @@ local passthroughKeys = [
   'repeatAction',
   'swipeUpAction',
   'swipeDownAction',
-  'notification',
+  'states',
   'animation',
   'preediting',
   // Split（分体键盘）覆盖块，见 docs/键盘Split状态.md。漏掉这一项会导致所有

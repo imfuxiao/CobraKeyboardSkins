@@ -1,4 +1,4 @@
-// 主题层：全皮肤共享的样式节点、条件样式与通知定义。
+// 主题层：全皮肤共享的样式节点。
 local colors = import '../Constants/Colors.libsonnet';
 local fonts = import '../Constants/Fonts.libsonnet';
 local metrics = import '../Constants/Metrics.libsonnet';
@@ -17,19 +17,9 @@ local commitCandidateForegroundName = 'commitCandidateForegroundStyle';
 local shiftUppercasedForegroundName = 'shiftButtonUppercasedForegroundStyle';
 local shiftCapsLockedForegroundName = 'shiftButtonCapsLockedForegroundStyle';
 
-// 回车键随 returnKeyType 切换样式：两组取值互补，覆盖全部 UIReturnKeyType。
-local plainReturnKeyTypes = [0, 2, 3, 5, 6, 8, 11];
-local blueReturnKeyTypes = [1, 4, 7, 9, 10];
-
-local enterBackgroundStyle = [
-  Style.when('$returnKeyType', plainReturnKeyTypes, systemBackgroundName),
-  Style.when('$returnKeyType', blueReturnKeyTypes, blueBackgroundName),
-];
-
-local enterForegroundStyle = [
-  Style.when('$returnKeyType', plainReturnKeyTypes, enterForegroundName),
-  Style.when('$returnKeyType', blueReturnKeyTypes, blueForegroundName),
-];
+// 回车键常态样式（随 returnKeyType 变色由 Keys.enterButton.states 声明）。
+local enterBackgroundStyle = systemBackgroundName;
+local enterForegroundStyle = enterForegroundName;
 
 local buttonBackground(insets, normalColor, highlightColor) = Style.geometry({
   insets: insets,
@@ -128,13 +118,5 @@ local buttonBackground(insets, normalColor, highlightColor) = Style.geometry({
     halfVStackStyle: { size: { width: { percentage: metrics.stacks.halfWidth } } },
     narrowVStackStyle: { size: { width: { percentage: metrics.stacks.narrowWidth } } },
     wideVStackStyle: { size: { width: { percentage: metrics.stacks.wideWidth } } },
-
-    // 状态通知
-    returnKeyTypeChangedNotification: {
-      notificationType: 'returnKeyType',
-      returnKeyType: [1, 4, 7],
-      backgroundStyle: blueBackgroundName,
-      foregroundStyle: blueForegroundName,
-    },
   },
 }

@@ -145,31 +145,9 @@ local newBlueButtonForegroundStyle(isDark=false, params={}) = {
   } + params, isDark) + getKeyboardActionText(params),
 };
 
-local enterButtonBackgroundStyle = [
-  {
-    styleName: systemButtonBackgroundStyleName,
-    conditionKey: '$returnKeyType',
-    conditionValue: [0, 2, 3, 5, 6, 8, 11],
-  },
-  {
-    styleName: blueButtonBackgroundStyleName,
-    conditionKey: '$returnKeyType',
-    conditionValue: [1, 4, 7, 9, 10],
-  },
-];
+local enterButtonBackgroundStyle = systemButtonBackgroundStyleName;
 
-local enterButtonForegroundStyle = [
-  {
-    styleName: enterButtonForegroundStyleName,
-    conditionKey: '$returnKeyType',
-    conditionValue: [0, 2, 3, 5, 6, 8, 11],
-  },
-  {
-    styleName: blueButtonForegroundStyleName,
-    conditionKey: '$returnKeyType',
-    conditionValue: [1, 4, 7, 9, 10],
-  },
-];
+local enterButtonForegroundStyle = enterButtonForegroundStyleName;
 
 // 文本文字系统功能键按钮前景样式
 local newTextSystemButtonForegroundStyle(isDark=false, params={}) =
@@ -219,7 +197,8 @@ local newAlphabeticButton(name, isDark=false, params={}, needHint=true) =
                 'uppercased',
                 'capsLocked',
                 'preediting',
-                'notification',
+                'states',
+                'split',
               ]
             )
             + (
@@ -293,7 +272,8 @@ local newSystemButton(name, isDark=false, params={}) =
                 'uppercased',
                 'capsLocked',
                 'preediting',
-                'notification',
+                'states',
+                'split',
               ]
             ),
   }
@@ -306,15 +286,6 @@ local newSystemButton(name, isDark=false, params={}) =
     ),
   };
 
-
-local returnKeyboardTypeChangedNotification = {
-  returnKeyTypeChangedNotification: {
-    notificationType: 'returnKeyType',
-    returnKeyType: [1, 4, 7],
-    backgroundStyle: blueButtonBackgroundStyleName,
-    foregroundStyle: blueButtonForegroundStyleName,
-  },
-};
 
 local commitCandidateForegroundStyleName = 'commitCandidateForegroundStyle';
 
@@ -365,7 +336,4 @@ local newCommitCandidateForegroundStyle(isDark=false, params={}) = {
   enterButtonForegroundStyle: enterButtonForegroundStyle,
   newEnterButtonForegroundStyle: newEnterButtonForegroundStyle,
   newCommitCandidateForegroundStyle: newCommitCandidateForegroundStyle,
-
-  // notification
-  returnKeyboardTypeChangedNotification: returnKeyboardTypeChangedNotification,
 }

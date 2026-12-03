@@ -1,18 +1,13 @@
-// 功能键 —— 每个功能键的「外观 + 动作 + 通知」都收在自己的一个函数里。
-//
-// 通知（notification）是引擎的状态回调：某个状态命中时按键改用另一套样式。
-// 它必须和按键成对出现，所以不单独建文件，谁用谁定义。
+// 功能键 —— 每个功能键的「外观 + 动作 + 状态覆盖」都收在自己的一个函数里。
 //
 // 所有函数都接受 name 与 opts：
 //   name  按键名（iPad 左右各有一个 Shift，所以名字由调用方给）
 //   opts  额外写进按键节点的 Key，通常只有 size / bounds
 local Fonts = import '../Constants/Fonts.libsonnet';
 local Button = import 'Button.libsonnet';
-local Style = import 'Style.libsonnet';
 local Theme = import 'Theme.libsonnet';
 
 // 回车键随系统 returnKeyType 换色：普通场景用青柠，「前往 / 下一项 / 发送 / 完成」用深薄荷。
-local plainReturnKeyTypes = [0, 2, 3, 5, 6, 8, 11];
 local accentReturnKeyTypes = [1, 4, 7, 9, 10];
 
 local iconLabel(systemImageName) = { systemImageName: systemImageName };
@@ -51,32 +46,22 @@ local mergeOpts(base, opts) =
   } + opts),
 
   // 回车键：底色与文案都跟着 returnKeyType 走。
-  // 条件样式负责首次渲染，returnKeyType 通知负责切换底色；前景中的 $returnKeyType 会在预编辑进出时自动刷新。
+  // 常态用青柠，命中 accentReturnKeyTypes 时通过 states 切为深薄荷。
   enter(name, opts={})::
-    local backgrounds = [
-      Style.when('$returnKeyType', plainReturnKeyTypes, Theme.backgroundName('enter')),
-      Style.when('$returnKeyType', accentReturnKeyTypes, Theme.backgroundName('enterAccent')),
-    ];
-    local foregrounds = [
-      Style.when('$returnKeyType', plainReturnKeyTypes, name + 'Label'),
-      Style.when('$returnKeyType', accentReturnKeyTypes, name + 'AccentLabel'),
-    ];
     Button.new(name, {
       role: 'enter',
       label: textLabel('$returnKeyType'),
-      backgroundStyle: backgrounds,
-      foregroundStyle: foregrounds,
       action: 'enter',
       swipeUpAction: { symbol: '\r\n' },  // 上划换行
-      notification: [name + 'ReturnKeyTypeNotification'],
+      states: [
+        {
+          when: { returnKeyType: accentReturnKeyTypes },
+          backgroundStyle: Theme.backgroundName('enterAccent'),
+          foregroundStyle: name + 'AccentLabel',
+        },
+      ],
     } + opts) + {
       [name + 'AccentLabel']: Button.paint(textLabel('$returnKeyType'), Button.roleTint('enterAccent'), Fonts.keyText),
-      [name + 'ReturnKeyTypeNotification']: {
-        notificationType: 'returnKeyType',
-        returnKeyType: accentReturnKeyTypes,
-        backgroundStyle: Theme.backgroundName('enterAccent'),
-        foregroundStyle: name + 'AccentLabel',
-      },
     },
 
   // 空格：有预编辑文本时提示「选定」，上划次选上屏。
@@ -92,42 +77,23 @@ local mergeOpts(base, opts) =
     [name + 'CommitLabel']: Button.paint(textLabel('选定'), Button.roleTint('space'), Fonts.keyText),
   },
 
-  // 中英切换：图标跟着 RIME 的 ascii_mode 走；有预编辑文本时变成「次」（次选上屏）。
+  // 中英切换：常态为中文图标，RIME ascii_mode 为 true 时通过 states 换英文图标；
+  // 有预编辑文本时变成「次」（次选上屏）。
   asciiMode(name, opts={}):: Button.new(name, mergeOpts({
     role: 'functional',
     label: { assetImageName: 'chineseState2' },
     action: { shortcut: '#中英切换' },
-    // 前景直接按 RIME 的 ascii_mode 当场判定：切走再切回键盘时按键会重新创建，
-    // 此时不会补发 optionChanged 通知，只有条件样式能还原出正确的中/英图标。
-    foregroundStyle: [
+    states: [
       {
-        styleName: name + 'EnglishLabel',
-        conditionKey: 'rime$ascii_mode',
-        conditionValue: true,
-      },
-      {
-        styleName: name + 'ChineseLabel',
-        conditionKey: 'rime$ascii_mode',
-        conditionValue: false,
+        when: { rimeOption: 'ascii_mode' },
+        foregroundStyle: name + 'EnglishLabel',
       },
     ],
-    // 只订阅 English 一条：中文态由它把 dynamicStyleName 清空、回落到上面的条件样式即可。
-    // 中英两条都订阅会互相覆盖（后到的一条把先到的结果抹成 nil），状态因此不稳定。
-    notification: [name + 'EnglishNotification'],
     preediting: {
       foregroundStyle: name + 'SecondCandidateLabel',
       action: { shortcut: '#次选上屏' },
     },
   }, opts)) + {
-    [name + 'EnglishNotification']: {
-      notificationType: 'rime',
-      rimeNotificationType: 'optionChanged',
-      rimeOptionName: 'ascii_mode',
-      rimeOptionValue: true,
-      backgroundStyle: Theme.backgroundName('functional'),
-      foregroundStyle: name + 'EnglishLabel',
-    },
-    [name + 'ChineseLabel']: Button.paint({ assetImageName: 'chineseState2' }, Button.roleTint('functional'), Fonts.keyText),
     [name + 'EnglishLabel']: Button.paint({ assetImageName: 'englishState2' }, Button.roleTint('functional'), Fonts.keyText),
     [name + 'SecondCandidateLabel']: Button.paint(textLabel('次'), Button.roleTint('functional'), Fonts.keyText),
   },

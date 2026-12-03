@@ -110,7 +110,13 @@ local t9Key(digitText, label, longPress, selectedIndex) = {
     action: 'enter',
     swipeUpAction: { symbol: '\r\n' },
     text: '$returnKeyType',
-    notification: ['returnKeyTypeChangedNotification'],
+    states: [
+      {
+        when: { returnKeyType: [1, 4, 7, 9, 10] },
+        backgroundStyle: 'blueButtonBackgroundStyle',
+        foregroundStyle: 'blueButtonForegroundStyle',
+      },
+    ],
   },
   symbolicButton: {
     action: { keyboardType: 'symbolic' },

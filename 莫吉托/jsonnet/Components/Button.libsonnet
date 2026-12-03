@@ -28,7 +28,7 @@ local passthroughKeys = [
   'repeatAction',
   'swipeUpAction',
   'swipeDownAction',
-  'notification',
+  'states',
   'animation',
   'preediting',
   'split',

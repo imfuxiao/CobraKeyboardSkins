@@ -111,13 +111,6 @@ local collectStrings(value) =
   fileImage(params={}):: { buttonStyleType: 'fileImage' }
                          + pick(params, ['insets', 'contentMode', 'normalImage', 'highlightImage']),
 
-  // 条件样式：命中 conditionKey 的取值时改用 styleName。
-  when(conditionKey, conditionValue, styleName):: {
-    conditionKey: conditionKey,
-    conditionValue: conditionValue,
-    styleName: styleName,
-  },
-
   // 把若干个「样式名 -> 样式节点」的片段合并成一份扁平配置。
   // 键盘配置文件的根节点就是这样一个大字典。
   merge(fragments):: std.foldl(function(acc, item) acc + item, fragments, {}),

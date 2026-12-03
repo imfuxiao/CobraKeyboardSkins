@@ -98,11 +98,5 @@ local collectStrings(value) =
   assetImage(params={}):: { buttonStyleType: 'assetImage' } + pick(params, assetImageKeys),
   fileImage(params={}):: { buttonStyleType: 'fileImage' } + pick(params, fileImageKeys),
 
-  when(conditionKey, conditionValue, styleName):: {
-    conditionKey: conditionKey,
-    conditionValue: conditionValue,
-    styleName: styleName,
-  },
-
   merge(fragments):: std.foldl(function(acc, item) acc + item, fragments, {}),
 }

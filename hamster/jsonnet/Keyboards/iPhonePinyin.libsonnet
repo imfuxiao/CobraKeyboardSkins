@@ -155,9 +155,7 @@ local landscapeKeyboardLayout = [
       + Button.newAlphabeticHintBackgroundStyle(isDark, { cornerRadius: 10 })
       + Button.newHintGridBackgroundStyles(isDark)
       + Button.newEnterButtonForegroundStyle(isDark, Keys.enterButton.params)
-      + Button.newCommitCandidateForegroundStyle(isDark, { text: '选定' })
-      + Button.returnKeyboardTypeChangedNotification
-      + Button.asciiModeIsTrueChangedNotification,
+      + Button.newCommitCandidateForegroundStyle(isDark, { text: '选定' }),
       splitOnly(Split.shared),
       {
         keyboardHeight: Metrics.keyboardHeight.iPhone[orientation],
@@ -219,7 +217,7 @@ local landscapeKeyboardLayout = [
       Button.newAlphabeticButton('spaceButton', isDark, Keys.spaceButton.params + splitOnly(Split.width(iw.space)), needHint=false),
       Button.newAlphabeticButton('asciiModeButton', isDark,
                                   { size: { width: { percentage: 0.1 } } } + Keys.asciiModeButton.params
-                                  + { foregroundStyleName: Button.asciiModeForegroundStyle }
+                                  + { foregroundStyleName: 'asciiModeIsFalseForegroundStyle' }
                                   + splitOnly(Split.width(iw.smallKey)),
                                   needHint=false)
       + { asciiModeIsTrueForegroundStyle: Button.newAlphabeticButtonForegroundStyle(isDark, { assetImageName: 'englishState2' }) }

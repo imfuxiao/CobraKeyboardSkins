@@ -236,15 +236,9 @@ local newBlueButtonForegroundStyle(isDark=false, params={}) = {
   } + params, isDark) + getKeyboardActionText(params),
 };
 
-local enterButtonBackgroundStyle = [
-  { styleName: systemButtonBackgroundStyleName, conditionKey: '$returnKeyType', conditionValue: [0, 2, 3, 5, 6, 8, 11] },
-  { styleName: blueButtonBackgroundStyleName, conditionKey: '$returnKeyType', conditionValue: [1, 4, 7, 9, 10] },
-];
+local enterButtonBackgroundStyle = systemButtonBackgroundStyleName;
 
-local enterButtonForegroundStyle = [
-  { styleName: enterButtonForegroundStyleName, conditionKey: '$returnKeyType', conditionValue: [0, 2, 3, 5, 6, 8, 11] },
-  { styleName: blueButtonForegroundStyleName, conditionKey: '$returnKeyType', conditionValue: [1, 4, 7, 9, 10] },
-];
+local enterButtonForegroundStyle = enterButtonForegroundStyleName;
 
 // 文本文字系统功能键按钮前景样式
 local newTextSystemButtonForegroundStyle(isDark=false, params={}) =
@@ -296,7 +290,7 @@ local newAlphabeticButton(name, isDark=false, params={}, needHint=true) =
                 'uppercased',
                 'capsLocked',
                 'preediting',
-                'notification',
+                'states',
                 'split',
               ]
             )
@@ -375,7 +369,7 @@ local newSystemButton(name, isDark=false, params={}) =
                 'uppercased',
                 'capsLocked',
                 'preediting',
-                'notification',
+                'states',
                 'split',
               ]
             ),
@@ -388,36 +382,6 @@ local newSystemButton(name, isDark=false, params={}) =
         newTextSystemButtonForegroundStyle(isDark, params) + getKeyboardActionText(params)
     ),
   };
-
-local returnKeyboardTypeChangedNotification = {
-  returnKeyTypeChangedNotification: {
-    notificationType: 'returnKeyType',
-    returnKeyType: [1, 4, 7],
-    backgroundStyle: blueButtonBackgroundStyleName,
-    foregroundStyle: blueButtonForegroundStyleName,
-  },
-};
-
-// 中英切换键的前景：按 RIME 的 ascii_mode 当场判定。
-// 切到数字键盘再切回来时按键会重新创建，此时不会补发 optionChanged 通知，
-// 前景若是写死的「中」图标就会与实际状态不符，只有条件样式能还原出正确的中 / 英图标。
-local asciiModeForegroundStyle = [
-  { styleName: 'asciiModeIsTrueForegroundStyle', conditionKey: 'rime$ascii_mode', conditionValue: true },
-  { styleName: 'asciiModeIsFalseForegroundStyle', conditionKey: 'rime$ascii_mode', conditionValue: false },
-];
-
-// 只订阅切到英文这一条：切回中文时由它把动态样式清空、回落到上面的条件样式即可。
-// 中英两条都订阅会互相覆盖（后到的一条把先到的结果抹掉），状态因此不稳定。
-local asciiModeIsTrueChangedNotification = {
-  asciiModeIsTrueChangedNotification: {
-    notificationType: 'rime',
-    rimeNotificationType: 'optionChanged',
-    rimeOptionName: 'ascii_mode',
-    rimeOptionValue: true,
-    backgroundStyle: 'alphabeticButtonBackgroundStyle',
-    foregroundStyle: 'asciiModeIsTrueForegroundStyle',
-  },
-};
 
 local commitCandidateForegroundStyleName = 'commitCandidateForegroundStyle';
 
@@ -467,9 +431,4 @@ local newCommitCandidateForegroundStyle(isDark=false, params={}) = {
   enterButtonForegroundStyle: enterButtonForegroundStyle,
   newEnterButtonForegroundStyle: newEnterButtonForegroundStyle,
   newCommitCandidateForegroundStyle: newCommitCandidateForegroundStyle,
-
-  // notification
-  returnKeyboardTypeChangedNotification: returnKeyboardTypeChangedNotification,
-  asciiModeForegroundStyle: asciiModeForegroundStyle,
-  asciiModeIsTrueChangedNotification: asciiModeIsTrueChangedNotification,
 }
