@@ -73,26 +73,20 @@ local createRightTopBadgeForegroundStyle(isDark, params={}) = {
     basicStyle.newAlphabeticButtonSwipeForegroundStyle(isDark, params.params + rightBadgeLabelUpParams),
 };
 
-local asciiModeNotification(params={}) = {
-  notification: params.name + 'AcciiModeChangeNotification',
-};
-
-local createAsciiModeNotifcation(params={}) = {
-  [params.name + 'AcciiModeChangeNotification']: {
-    notificationType: 'rime',
-    rimeNotificationType: 'optionChanged',
-    rimeOptionName: 'ascii_mode',
-    rimeOptionValue: true,
-    foregroundStyle: params.forgroundStyle,
-    backgroundStyle: 'alphabeticButtonBackgroundStyle',
-    action: params.action,
-  } + (
-    if std.objectHas(params, 'bounds') then
-      {
-        bounds: params.bounds,
-      }
-    else {}
-  ),
+local asciiModeState(letterKey, badgeKey, lowerChar) = {
+  states: [
+    {
+      when: { rimeOption: 'ascii_mode' },
+      foregroundStyle: [
+        letterKey.name + 'UppercaseForegroundStyle',
+        badgeKey.name + 'BadgeForegroundStyle',
+      ],
+      action: { symbol: lowerChar },
+      uppercased: {
+        action: { symbol: std.asciiUpper(lowerChar) },
+      },
+    },
+  ],
 };
 
 
@@ -271,19 +265,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.qButton { params: params.keyboard.qButton.params { text: 'Q' } }),
     }
-    + asciiModeNotification(params.keyboard.qButton)
+    + asciiModeState(params.keyboard.qButton, params.keyboard.oneButton, 'q')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.oneButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.qButton.name,
-    forgroundStyle: [
-      params.keyboard.qButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.oneButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'q' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.wButton.name,
@@ -314,19 +299,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.wButton { params: params.keyboard.wButton.params { text: 'W' } }),
     }
-    + asciiModeNotification(params.keyboard.wButton)
+    + asciiModeState(params.keyboard.wButton, params.keyboard.twoButton, 'w')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.twoButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.wButton.name,
-    forgroundStyle: [
-      params.keyboard.wButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.twoButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'w' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.eButton.name,
@@ -357,19 +333,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.eButton { params: params.keyboard.eButton.params { text: 'E' } }),
     }
-    + asciiModeNotification(params.keyboard.eButton)
+    + asciiModeState(params.keyboard.eButton, params.keyboard.threeButton, 'e')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.threeButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.eButton.name,
-    forgroundStyle: [
-      params.keyboard.eButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.threeButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'e' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.rButton.name,
@@ -400,19 +367,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.rButton { params: params.keyboard.rButton.params { text: 'R' } }),
     }
-    + asciiModeNotification(params.keyboard.rButton)
+    + asciiModeState(params.keyboard.rButton, params.keyboard.fourButton, 'r')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.fourButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.rButton.name,
-    forgroundStyle: [
-      params.keyboard.rButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.fourButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'r' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.tButton.name,
@@ -443,19 +401,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.tButton { params: params.keyboard.tButton.params { text: 'T' } }),
     }
-    + asciiModeNotification(params.keyboard.tButton)
+    + asciiModeState(params.keyboard.tButton, params.keyboard.fiveButton, 't')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.fiveButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.tButton.name,
-    forgroundStyle: [
-      params.keyboard.tButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.fiveButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 't' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.yButton.name,
@@ -486,19 +435,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.yButton { params: params.keyboard.yButton.params { text: 'Y' } }),
     }
-    + asciiModeNotification(params.keyboard.yButton)
+    + asciiModeState(params.keyboard.yButton, params.keyboard.sixButton, 'y')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.sixButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.yButton.name,
-    forgroundStyle: [
-      params.keyboard.yButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.sixButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'y' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.uButton.name,
@@ -529,19 +469,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.uButton { params: params.keyboard.uButton.params { text: 'U' } }),
     }
-    + asciiModeNotification(params.keyboard.uButton)
+    + asciiModeState(params.keyboard.uButton, params.keyboard.sevenButton, 'u')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.sevenButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.uButton.name,
-    forgroundStyle: [
-      params.keyboard.uButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.sevenButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'u' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.iButton.name,
@@ -572,19 +503,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.iButton { params: params.keyboard.iButton.params { text: 'I' } }),
     }
-    + asciiModeNotification(params.keyboard.iButton)
+    + asciiModeState(params.keyboard.iButton, params.keyboard.eightButton, 'i')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.eightButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.iButton.name,
-    forgroundStyle: [
-      params.keyboard.iButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.eightButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'i' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.oButton.name,
@@ -615,19 +537,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.oButton { params: params.keyboard.oButton.params { text: 'O' } }),
     }
-    + asciiModeNotification(params.keyboard.oButton)
+    + asciiModeState(params.keyboard.oButton, params.keyboard.nineButton, 'o')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.nineButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.oButton.name,
-    forgroundStyle: [
-      params.keyboard.oButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.nineButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'o' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.pButton.name,
@@ -658,19 +571,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.pButton { params: params.keyboard.pButton.params { text: 'P' } }),
     }
-    + asciiModeNotification(params.keyboard.pButton)
+    + asciiModeState(params.keyboard.pButton, params.keyboard.zeroButton, 'p')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.zeroButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.pButton.name,
-    forgroundStyle: [
-      params.keyboard.pButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.zeroButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'p' },
-  })
 
   // Second Row
   + basicStyle.newAlphabeticButton(
@@ -712,20 +616,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.aButton { params: params.keyboard.aButton.params { text: 'A' } }),
     }
-    + asciiModeNotification(params.keyboard.aButton)
+    + asciiModeState(params.keyboard.aButton, params.keyboard.graveButton, 'a')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.graveButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.aButton.name,
-    forgroundStyle: [
-      params.keyboard.aButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.graveButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'a' },
-    bounds: { width: '111/168.75', alignment: 'right' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.sButton.name,
@@ -756,19 +650,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.sButton { params: params.keyboard.sButton.params { text: 'S' } }),
     }
-    + asciiModeNotification(params.keyboard.sButton)
+    + asciiModeState(params.keyboard.sButton, params.keyboard.forwardSlashButton, 's')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.forwardSlashButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.sButton.name,
-    forgroundStyle: [
-      params.keyboard.sButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.forwardSlashButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 's' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.dButton.name,
@@ -799,19 +684,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.dButton { params: params.keyboard.dButton.params { text: 'D' } }),
     }
-    + asciiModeNotification(params.keyboard.dButton)
+    + asciiModeState(params.keyboard.dButton, params.keyboard.colonButton, 'd')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.colonButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.dButton.name,
-    forgroundStyle: [
-      params.keyboard.dButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.colonButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'd' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.fButton.name,
@@ -842,19 +718,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.fButton { params: params.keyboard.fButton.params { text: 'F' } }),
     }
-    + asciiModeNotification(params.keyboard.fButton)
+    + asciiModeState(params.keyboard.fButton, params.keyboard.semicolonButton, 'f')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.semicolonButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.fButton.name,
-    forgroundStyle: [
-      params.keyboard.fButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.semicolonButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'f' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.gButton.name,
@@ -885,19 +752,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.gButton { params: params.keyboard.gButton.params { text: 'G' } }),
     }
-    + asciiModeNotification(params.keyboard.gButton)
+    + asciiModeState(params.keyboard.gButton, params.keyboard.leftParenthesisButton, 'g')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.leftParenthesisButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.gButton.name,
-    forgroundStyle: [
-      params.keyboard.gButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.leftParenthesisButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'g' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.hButton.name,
@@ -928,19 +786,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.hButton { params: params.keyboard.hButton.params { text: 'H' } }),
     }
-    + asciiModeNotification(params.keyboard.hButton)
+    + asciiModeState(params.keyboard.hButton, params.keyboard.rightParenthesisButton, 'h')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.rightParenthesisButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.hButton.name,
-    forgroundStyle: [
-      params.keyboard.hButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.rightParenthesisButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'h' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.jButton.name,
@@ -971,19 +820,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.jButton { params: params.keyboard.jButton.params { text: 'J' } }),
     }
-    + asciiModeNotification(params.keyboard.jButton)
+    + asciiModeState(params.keyboard.jButton, params.keyboard.tildeButton, 'j')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.tildeButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.jButton.name,
-    forgroundStyle: [
-      params.keyboard.jButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.tildeButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'j' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.kButton.name,
@@ -1014,19 +854,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.kButton { params: params.keyboard.kButton.params { text: 'K' } }),
     }
-    + asciiModeNotification(params.keyboard.kButton)
+    + asciiModeState(params.keyboard.kButton, params.keyboard.leftCurlyQuoteButton, 'k')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.leftCurlyQuoteButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.kButton.name,
-    forgroundStyle: [
-      params.keyboard.kButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.leftCurlyQuoteButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'k' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.lButton.name,
@@ -1067,20 +898,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.lButton { params: params.keyboard.lButton.params { text: 'L' } }),
     }
-    + asciiModeNotification(params.keyboard.lButton)
+    + asciiModeState(params.keyboard.lButton, params.keyboard.rightCurlyQuoteButton, 'l')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.rightCurlyQuoteButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.lButton.name,
-    forgroundStyle: [
-      params.keyboard.lButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.rightCurlyQuoteButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'l' },
-    bounds: { width: '111/168.75', alignment: 'left' },
-  })
 
   + (
     if addSemicolon == true then
@@ -1103,7 +924,9 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
             createButtonForegroundStyle(isDark, params.keyboard.semicolonButton)
             + createTopBadgeForegroundStyle(isDark, params.keyboard.colonButton),
         }
-      ) + createSwipeUpHintStyle(isDark, params.keyboard.colonButton)
+        ,
+        needHint=false
+      )
     else {}
   )
 
@@ -1163,19 +986,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.zButton { params: params.keyboard.zButton.params { text: 'Z' } }),
     }
-    + asciiModeNotification(params.keyboard.zButton)
+    + asciiModeState(params.keyboard.zButton, params.keyboard.atButton, 'z')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.atButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.zButton.name,
-    forgroundStyle: [
-      params.keyboard.zButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.atButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'z' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.xButton.name,
@@ -1206,19 +1020,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.xButton { params: params.keyboard.xButton.params { text: 'X' } }),
     }
-    + asciiModeNotification(params.keyboard.xButton)
+    + asciiModeState(params.keyboard.xButton, params.keyboard.periodButton, 'x')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.periodButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.xButton.name,
-    forgroundStyle: [
-      params.keyboard.xButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.periodButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'x' },
-  })
 
 
   + basicStyle.newAlphabeticButton(
@@ -1250,19 +1055,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.cButton { params: params.keyboard.cButton.params { text: 'C' } }),
     }
-    + asciiModeNotification(params.keyboard.cButton)
+    + asciiModeState(params.keyboard.cButton, params.keyboard.hashButton, 'c')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.hashButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.cButton.name,
-    forgroundStyle: [
-      params.keyboard.cButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.hashButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'c' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.vButton.name,
@@ -1293,19 +1089,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.vButton { params: params.keyboard.vButton.params { text: 'V' } }),
     }
-    + asciiModeNotification(params.keyboard.vButton)
+    + asciiModeState(params.keyboard.vButton, params.keyboard.ideographicCommaButton, 'v')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.ideographicCommaButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.vButton.name,
-    forgroundStyle: [
-      params.keyboard.vButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.ideographicCommaButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'v' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.bButton.name,
@@ -1336,19 +1123,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.bButton { params: params.keyboard.bButton.params { text: 'B' } }),
     }
-    + asciiModeNotification(params.keyboard.bButton)
+    + asciiModeState(params.keyboard.bButton, params.keyboard.questionMarkButton, 'b')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.questionMarkButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.bButton.name,
-    forgroundStyle: [
-      params.keyboard.bButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.questionMarkButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'b' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.nButton.name,
@@ -1379,19 +1157,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.nButton { params: params.keyboard.nButton.params { text: 'N' } }),
     }
-    + asciiModeNotification(params.keyboard.nButton)
+    + asciiModeState(params.keyboard.nButton, params.keyboard.exclamationMarkButton, 'n')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.exclamationMarkButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.nButton.name,
-    forgroundStyle: [
-      params.keyboard.nButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.exclamationMarkButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'n' },
-  })
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.mButton.name,
@@ -1422,19 +1191,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       uppercasedForegroundStyle:
         createButtonUppercasedForegroundStyle(isDark, params.keyboard.mButton { params: params.keyboard.mButton.params { text: 'M' } }),
     }
-    + asciiModeNotification(params.keyboard.mButton)
+    + asciiModeState(params.keyboard.mButton, params.keyboard.ellipsisButton, 'm')
     ,
     needHint=false
   )
-  + createSwipeUpHintStyle(isDark, params.keyboard.ellipsisButton)
-  + createAsciiModeNotifcation({
-    name: params.keyboard.mButton.name,
-    forgroundStyle: [
-      params.keyboard.mButton.name + 'UppercaseForegroundStyle',
-      params.keyboard.ellipsisButton.name + 'BadgeForegroundStyle',
-    ],
-    action: { symbol: 'm' },
-  })
 
   + basicStyle.newSystemButton(
     params.keyboard.backspaceButton.name,
@@ -1473,7 +1233,7 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
       },
     },
     needHint=false,
-  ) + createSwipeUpHintStyle(isDark, params.keyboard.periodButton)
+  )
 
   + basicStyle.newAlphabeticButton(
     params.keyboard.spaceButton.name,
@@ -1494,7 +1254,6 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
     needHint=false,
   )
   + { asciiModeIsTrueForegroundStyle: basicStyle.newAlphabeticButtonForegroundStyle(isDark, { assetImageName: 'englishState2' }) }
-  + { asciiModeIsFalseForegroundStyle: basicStyle.newAlphabeticButtonForegroundStyle(isDark, { assetImageName: 'chineseState2' }) }
 
 
   + basicStyle.newSystemButton(
@@ -1519,16 +1278,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
     + toolbar.new(isDark)
     + basicStyle.newKeyboardBackgroundStyle(isDark)
     + basicStyle.newAlphabeticButtonBackgroundStyle(isDark, extraParams)
-    + basicStyle.newAlphabeticButtonHintStyle(isDark)
     + basicStyle.newSystemButtonBackgroundStyle(isDark, extraParams)
     + basicStyle.newBlueButtonBackgroundStyle(isDark, extraParams)
     + basicStyle.newBlueButtonForegroundStyle(isDark, params.keyboard.enterButton.params)
-    + basicStyle.newAlphabeticHintBackgroundStyle(isDark, { cornerRadius: 10 })
     + newKeyLayout(isDark, isPortrait, addSemicolon)
     + basicStyle.newEnterButtonForegroundStyle(isDark, params.keyboard.enterButton.params)
-    + basicStyle.newCommitCandidateForegroundStyle(isDark, { text: '选定' })
-    // Notifications
-    + basicStyle.returnKeyboardTypeChangedNotification
-    + basicStyle.asciiModeIsFalseChangedNotification
-    + basicStyle.asciiModeIsTrueChangedNotification,
+    + basicStyle.newCommitCandidateForegroundStyle(isDark, { text: '选定' }),
 }

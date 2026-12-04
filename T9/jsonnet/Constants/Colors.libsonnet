@@ -24,6 +24,7 @@ local systemButtonBackgroundColor = { light: '#C7CBD4', dark: '#4C4C4C' };
 local systemButtonHighlightedBackgroundColor = { light: '#FFFFFF', dark: '#707070' };
 local systemButtonForegroundColor = labelColor.primary;
 local systemButtonHighlightedForegroundColor = systemButtonForegroundColor;
+local disabledButtonForegroundColor = { light: '#3C3C4373', dark: '#EBEBF566' };
 
 // 蓝色强调键（搜索 / 前往 / 发送等状态的回车键）
 local blueButtonBackgroundColor = { light: '#007AFF', dark: '#0A84FF' };
@@ -56,6 +57,7 @@ local standardCalloutBorderColor = { light: '#C6C6C8', dark: '#69686A' };
   systemButtonHighlightedBackgroundColor: systemButtonHighlightedBackgroundColor,
   systemButtonForegroundColor: systemButtonForegroundColor,
   systemButtonHighlightedForegroundColor: systemButtonHighlightedForegroundColor,
+  disabledButtonForegroundColor: disabledButtonForegroundColor,
 
   blueButtonBackgroundColor: blueButtonBackgroundColor,
   blueButtonHighlightedBackgroundColor: blueButtonHighlightedBackgroundColor,

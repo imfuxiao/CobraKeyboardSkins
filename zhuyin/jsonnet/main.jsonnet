@@ -40,6 +40,7 @@ local darkLandscapeNumericFileContent = landscapeNumeric.new(isDark=true, isPort
 
 
 local config = {
+  schemaVersion: 2,
   name: '大千注音',
   author: 'Morse',
   pinyin: {

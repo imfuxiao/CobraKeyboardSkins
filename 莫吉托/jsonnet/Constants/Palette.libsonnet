@@ -21,6 +21,8 @@
   fizz: { light: '#F2F6E6', dark: '#303C27' },  // 汽水白，空格
   frost: { light: '#E7EFDA', dark: '#161E14' },  // 冰砂，键盘底板
   divider: { light: '#D8E3C7', dark: '#232D1F' },  // 分割线 / 浅色键的下边缘
+  disabled: { light: '#DCE5CE', dark: '#252F21' },  // 禁用按键底色：低饱和冰雾灰绿
+  disabledEdge: { light: '#CCD8BA', dark: '#1B2318' },  // 禁用按键下边缘
 
   // ===== 按下态 =====
   // 规则（README 五.4）：不换色相，只动明度——浅色向黑压 ~12%，深色向白提 ~12%。
@@ -45,4 +47,5 @@
   inkMintPressed: { light: '#47713F', dark: '#C3DEAF' },
   inkOlivePressed: { light: '#61803C', dark: '#D3DCB4' },
   inkWhite: { light: '#FFFFFF', dark: '#FFFFFF' },
+  inkDisabled: { light: '#8EA184', dark: '#62735B' },  // 禁用按键上的低对比度文字色
 }

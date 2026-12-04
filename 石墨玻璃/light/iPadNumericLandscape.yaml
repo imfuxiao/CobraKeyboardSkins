@@ -810,46 +810,23 @@ enterButton:
     symbol: "\r\n"
   animation:
   - keyPressScale
-  backgroundStyle:
-  - conditionKey: "$returnKeyType"
-    conditionValue:
-    - 0
-    - 2
-    - 3
-    - 5
-    - 6
-    - 8
-    - 11
-    styleName: enterKeyBackground
-  - conditionKey: "$returnKeyType"
-    conditionValue:
-    - 1
-    - 4
-    - 7
-    - 9
-    - 10
-    styleName: enterAccentKeyBackground
-  foregroundStyle:
-  - conditionKey: "$returnKeyType"
-    conditionValue:
-    - 0
-    - 2
-    - 3
-    - 5
-    - 6
-    - 8
-    - 11
-    styleName: enterButtonLabel
-  - conditionKey: "$returnKeyType"
-    conditionValue:
-    - 1
-    - 4
-    - 7
-    - 9
-    - 10
-    styleName: enterButtonAccentLabel
-  notification:
-  - enterReturnKeyTypeNotification
+  backgroundStyle: enterKeyBackground
+  foregroundStyle: enterButtonLabel
+  states:
+  - when:
+      returnKeyType:
+      - 1
+      - 4
+      - 7
+      - 9
+      - 10
+    backgroundStyle: enterAccentKeyBackground
+    foregroundStyle: enterButtonAccentLabel
+  - when:
+      returnKeyEnabled: false
+    disabled: true
+    backgroundStyle: functionalKeyBackground
+    foregroundStyle: enterButtonDisabledLabel
 enterButtonLabel:
   buttonStyleType: text
   text: "$returnKeyType"
@@ -864,13 +841,10 @@ enterButtonAccentLabel:
   fontWeight: semibold
   normalColor: "#FFFFFF"
   highlightColor: "#FFFFFF"
-enterReturnKeyTypeNotification:
-  notificationType: returnKeyType
-  returnKeyType:
-  - 1
-  - 4
-  - 7
-  - 9
-  - 10
-  backgroundStyle: enterAccentKeyBackground
-  foregroundStyle: enterButtonAccentLabel
+enterButtonDisabledLabel:
+  buttonStyleType: text
+  text: "$returnKeyType"
+  fontSize: 17
+  fontWeight: medium
+  normalColor: "#4A607D78"
+  highlightColor: "#4A607D78"

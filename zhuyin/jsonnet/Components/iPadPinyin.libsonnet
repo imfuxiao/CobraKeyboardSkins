@@ -558,6 +558,7 @@ local newKeyLayout(isDark=false, isPortrait=false) =
         { width: '3.9/32' },
     } + params.keyboard.asciiModeButton.params
   )
+  + { asciiModeIsTrueForegroundStyle: basicStyle.newAlphabeticButtonForegroundStyle(isDark, { assetImageName: 'englishState2' }) }
   + basicStyle.newAlphabeticButton(
     params.keyboard.aButton.name,
     isDark,
@@ -833,13 +834,10 @@ local newKeyLayout(isDark=false, isPortrait=false) =
     + toolbar.new(isDark, candidateInsets)
     + basicStyle.newKeyboardBackgroundStyle(isDark)
     + basicStyle.newAlphabeticButtonBackgroundStyle(isDark, extraParams(isPortrait))
-    + basicStyle.newAlphabeticButtonHintStyle(isDark)
     + basicStyle.newSystemButtonBackgroundStyle(isDark, extraParams(isPortrait))
     + basicStyle.newBlueButtonBackgroundStyle(isDark)
     + basicStyle.newBlueButtonForegroundStyle(isDark, params.keyboard.enterButton.params)
     + basicStyle.newAlphabeticHintBackgroundStyle(isDark, { cornerRadius: 10 })
     + newKeyLayout(isDark, isPortrait)
-    + basicStyle.newEnterButtonForegroundStyle(isDark, params.keyboard.enterButton.params)
-    // Notifications
-    + basicStyle.returnKeyboardTypeChangedNotification,
+    + basicStyle.newEnterButtonForegroundStyle(isDark, params.keyboard.enterButton.params),
 }

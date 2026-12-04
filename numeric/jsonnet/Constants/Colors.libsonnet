@@ -69,6 +69,12 @@ local systemButtonForegroundColor = labelColor.primary;
 
 local systemButtonHighlightedForegroundColor = systemButtonForegroundColor;
 
+// 禁用按键前景颜色（如空框自动禁用时的回车键文字）
+local disabledButtonForegroundColor = {
+  light: '#3C3C4373',
+  dark: '#EBEBF566',
+};
+
 local blueButtonBackgroundColor = {
   light: '#007AFF',
   dark: '#0A84FF',
@@ -148,6 +154,7 @@ local candidateSeparatorColor = separatorColor;
   systemButtonHighlightedBackgroundColor: systemButtonHighlightedBackgroundColor,
   systemButtonForegroundColor: systemButtonForegroundColor,
   systemButtonHighlightedForegroundColor: systemButtonHighlightedForegroundColor,
+  disabledButtonForegroundColor: disabledButtonForegroundColor,
   blueButtonBackgroundColor: blueButtonBackgroundColor,
   blueButtonHighlightedBackgroundColor: blueButtonHighlightedBackgroundColor,
   blueButtonForegroundColor: blueButtonForegroundColor,

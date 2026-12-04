@@ -57,11 +57,20 @@ class HintAlignmentTest(unittest.TestCase):
                 root = ROOT / name
                 with zipfile.ZipFile(root / "build" / f"{name}.cskin") as archive:
                     self.assertIsNone(archive.testzip())
+                    # 从包内索引按相对路径查找，避免受 zip 对中文顶层目录名的编码标志影响
+                    by_rel = {
+                        "/".join(Path(entry).parts[1:]): entry
+                        for entry in archive.namelist()
+                        if len(Path(entry).parts) > 1
+                    }
                     for side in ("light", "dark"):
                         for path in sorted((root / side).glob("*.yaml")):
-                            self.assertEqual(archive.read(f"{name}/{side}/{path.name}"), path.read_bytes())
+                            rel = f"{side}/{path.name}"
+                            self.assertIn(rel, by_rel, f"{name}.cskin 缺少 {rel}")
+                            self.assertEqual(archive.read(by_rel[rel]), path.read_bytes())
                     metrics = "jsonnet/Constants/Metrics.libsonnet"
-                    self.assertEqual(archive.read(f"{name}/{metrics}"), (root / metrics).read_bytes())
+                    self.assertIn(metrics, by_rel, f"{name}.cskin 缺少 {metrics}")
+                    self.assertEqual(archive.read(by_rel[metrics]), (root / metrics).read_bytes())
 
 
 if __name__ == "__main__":

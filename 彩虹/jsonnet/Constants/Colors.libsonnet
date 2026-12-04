@@ -92,6 +92,15 @@ local hueAt(center) = P.order[std.max(0, std.min(hueCount - 1, std.floor(center 
     [roleName(treatment, hue)]: treatments[treatment](P.hues[hue])
     for treatment in std.objectFields(treatments)
     for hue in P.order
+  } + {
+    // 回车禁用态：褪去彩虹饱和度，归于星光中性灰。
+    enterDisabled: {
+      fill: P.disabled,
+      pressed: P.disabled,
+      edge: P.disabledEdge,
+      ink: P.inkDisabled,
+      inkPressed: P.inkDisabled,
+    },
   },
 
   // ===== 区域配色 =====

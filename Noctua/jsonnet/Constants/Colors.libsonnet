@@ -84,6 +84,16 @@ local P = import 'Palette.libsonnet';
       inkSoft: P.labelOnBrown,
     },
 
+    // 回车禁用态：褪去深棕退回沙色功能键底 + 柔暗暖棕字，保持风扇米/沙/棕家族克制感。
+    primaryDisabled: {
+      fill: P.functionFill,
+      pressed: P.functionFill,
+      edge: P.functionEdge,
+      ink: P.labelDisabled,
+      inkPressed: P.labelDisabled,
+      inkSoft: P.labelDisabled,
+    },
+
     // 九宫格左侧的符号栏：一条沙色底，内容由引擎填（App 内「数字键盘符号」设置）。
     // 单独立一个角色是因为它要的是**一整条**，不是一颗键，将来想单独调它不必动功能键。
     symbolStrip: {

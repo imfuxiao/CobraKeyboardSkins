@@ -74,6 +74,16 @@ local P = import 'Palette.libsonnet';
       pill: true,
     },
 
+    // 回车禁用态：保持胶囊形态，褪去 systemBlue 退回冷灰胶囊 + 弱化图标色。
+    primaryDisabled: {
+      fill: P.functionFill,
+      pressed: P.functionFill,
+      ink: P.labelDisabled,
+      inkPressed: P.labelDisabled,
+      inkSoft: P.labelDisabled,
+      pill: true,
+    },
+
     // 九宫格左侧的符号栏：一条灰底，内容由引擎填（App 内「数字键盘符号」设置）。
     // 单独立一个角色是因为它要的是**大圆角的一整条**，不是一颗键。
     symbolStrip: {

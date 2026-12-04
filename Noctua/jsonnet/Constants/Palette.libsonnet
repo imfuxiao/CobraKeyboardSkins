@@ -119,6 +119,8 @@ local edgeOf(c) = mixPair(c, '#5A2C20', BLACK, 0.30, 0.45);
   // 键面字的按下态：比常态再重一点，让「按住不放」时字也跟着实一档
   labelPressed: press(base.label, 0.22, 0.00),
   labelOnBrownPressed: pair(WHITE, WHITE),
+  // 禁用态文字：在沙色功能键上压低对比度，向功能键底色靠拢
+  labelDisabled: mixPair(base.labelMuted, base.functionFill.light, base.functionFill.dark, 0.30, 0.45),
 
   // ===== 立体下边缘 =====
   letterEdge: edgeOf(base.letterFill),

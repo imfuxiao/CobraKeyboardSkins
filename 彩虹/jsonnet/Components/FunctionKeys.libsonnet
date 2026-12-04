@@ -51,7 +51,7 @@ local mergeOpts(base, opts) =
   } + opts),
 
   // 回车键：底色与文案都跟着 returnKeyType 走。
-  // 常态用所在位置的色相，命中 accentReturnKeyTypes 时通过 states 切为主题色。
+  // 常态用所在位置的色相，命中 accentReturnKeyTypes 时切为主题色；空框自动禁用时褪去色相归于中性灰。
   //   role        普通场景的角色（跟着位置走）
   //   accentRole  「前往 / 发送」等场景的角色（点名主题色）
   enter(name, role, accentRole, opts={})::
@@ -66,9 +66,16 @@ local mergeOpts(base, opts) =
           backgroundStyle: Theme.backgroundName(accentRole),
           foregroundStyle: name + 'AccentLabel',
         },
+        {
+          when: { returnKeyEnabled: false },
+          disabled: true,
+          backgroundStyle: Theme.backgroundName('enterDisabled'),
+          foregroundStyle: name + 'DisabledLabel',
+        },
       ],
     } + opts) + {
       [name + 'AccentLabel']: Button.paint(textLabel('$returnKeyType'), Button.roleTint(accentRole), Fonts.keyText),
+      [name + 'DisabledLabel']: Button.paint(textLabel('$returnKeyType'), Button.roleTint('enterDisabled'), Fonts.keyText),
     },
 
   // 空格：有预编辑文本时提示「选定」，上划次选上屏。

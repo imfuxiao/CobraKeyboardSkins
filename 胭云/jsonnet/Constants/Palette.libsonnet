@@ -21,6 +21,8 @@
   paper: { light: '#F8F7F0', dark: '#3A3347' },  // 纸白，空格
   canvas: { light: '#F4ECE4', dark: '#1C1826' },  // 纸底，键盘底板
   divider: { light: '#E7D9CE', dark: '#2C2536' },  // 分割线 / 浅色键的下边缘
+  disabled: { light: '#E9DFD8', dark: '#2E2839' },  // 禁用按键底色：低饱和暖雾灰粉
+  disabledEdge: { light: '#DDD0C7', dark: '#231E2D' },  // 禁用按键下边缘
 
   // ===== 按下态 =====
   // 规则（README 五.4）：不换色相，只动明度——浅色向黑压 ~12%，深色向白提 ~12%。
@@ -45,4 +47,5 @@
   inkCarminePressed: { light: '#B0607A', dark: '#EDB8C4' },
   inkSandPressed: { light: '#C4705F', dark: '#E8C9B3' },
   inkWhite: { light: '#FFFFFF', dark: '#FFFFFF' },
+  inkDisabled: { light: '#B3999E', dark: '#6F637B' },  // 禁用按键上的低对比度文字色
 }

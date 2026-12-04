@@ -81,28 +81,6 @@ local createRightTopBadgeForegroundStyle(isDark, params={}) = {
     basicStyle.newAlphabeticButtonSwipeForegroundStyle(isDark, params.params + rightBadgeLabelUpParams),
 };
 
-local asciiModeNotification(params={}) = {
-  notification: params.name + 'AcciiModeChangeNotification',
-};
-
-local createAsciiModeNotifcation(params={}) = {
-  [params.name + 'AcciiModeChangeNotification']: {
-    notificationType: 'rime',
-    rimeNotificationType: 'optionChanged',
-    rimeOptionName: 'ascii_mode',
-    rimeOptionValue: true,
-    foregroundStyle: params.forgroundStyle,
-    backgroundStyle: 'alphabeticButtonBackgroundStyle',
-    action: params.action,
-  } + (
-    if std.objectHas(params, 'bounds') then
-      {
-        bounds: params.bounds,
-      }
-    else {}
-  ),
-};
-
 
 // 标准26键布局
 local alphabeticKeyboardLayout() = {
@@ -590,11 +568,9 @@ local newKeyLayout(isDark=false, isPortrait=true) =
       size:
         { width: { percentage: 0.1 } },
     }
-    + params.keyboard.commaButton.params {
-      swipeUpForegroundStyle: params.keyboard.periodButton.name + 'SwipeUpHintForegroundStyle',
-    },
+    + params.keyboard.commaButton.params,
     needHint=false,
-  ) + createSwipeUpHintStyle(isDark, params.keyboard.periodButton)
+  )
   + basicStyle.newAlphabeticButton(
     params.keyboard.spaceButton.name,
     isDark,
@@ -633,15 +609,9 @@ local newKeyLayout(isDark=false, isPortrait=true) =
     + toolbar.new(isDark)
     + basicStyle.newKeyboardBackgroundStyle(isDark)
     + basicStyle.newAlphabeticButtonBackgroundStyle(isDark, extraParams)
-    + basicStyle.newAlphabeticButtonHintStyle(isDark)
     + basicStyle.newSystemButtonBackgroundStyle(isDark, extraParams)
     + basicStyle.newBlueButtonBackgroundStyle(isDark, extraParams)
     + basicStyle.newBlueButtonForegroundStyle(isDark, params.keyboard.enterButton.params)
-    + basicStyle.newAlphabeticHintBackgroundStyle(isDark, { cornerRadius: 10 })
     + newKeyLayout(isDark, isPortrait)
-    + basicStyle.newEnterButtonForegroundStyle(isDark, params.keyboard.enterButton.params)
-    // Notifications
-    + basicStyle.returnKeyboardTypeChangedNotification
-    + basicStyle.asciiModeIsFalseChangedNotification
-    + basicStyle.asciiModeIsTrueChangedNotification,
+    + basicStyle.newEnterButtonForegroundStyle(isDark, params.keyboard.enterButton.params),
 }

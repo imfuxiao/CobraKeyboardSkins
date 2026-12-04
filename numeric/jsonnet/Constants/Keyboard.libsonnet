@@ -453,6 +453,12 @@ local fonts = import 'Fonts.libsonnet';
             backgroundStyle: 'blueButtonBackgroundStyle',
             foregroundStyle: 'blueButtonForegroundStyle',
           },
+          {
+            when: { returnKeyEnabled: false },
+            disabled: true,
+            backgroundStyle: 'systemButtonBackgroundStyle',
+            foregroundStyle: 'enterButtonDisabledForegroundStyle',
+          },
         ],
       },
     },

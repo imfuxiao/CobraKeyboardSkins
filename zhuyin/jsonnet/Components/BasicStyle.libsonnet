@@ -122,13 +122,21 @@ local newSystemButtonBackgroundStyle(isDark=false, params={}) = {
 };
 
 local enterButtonForegroundStyleName = 'enterButtonForegroundStyle';
+local enterButtonDisabledForegroundStyleName = 'enterButtonDisabledForegroundStyle';
+local newEnterButtonDisabledForegroundStyle(isDark=false, params={}) = {
+  [enterButtonDisabledForegroundStyleName]: utils.newTextStyle({
+    normalColor: colors.disabledButtonForegroundColor,
+    highlightColor: colors.disabledButtonForegroundColor,
+    fontSize: fonts.systemButtonTextFontSize,
+  } + params, isDark) + getKeyboardActionText(params),
+};
 local newEnterButtonForegroundStyle(isDark=false, params={}) = {
   [enterButtonForegroundStyleName]: utils.newTextStyle({
     normalColor: colors.systemButtonForegroundColor,
     highlightColor: colors.systemButtonHighlightedForegroundColor,
     fontSize: fonts.systemButtonTextFontSize,
   } + params, isDark) + getKeyboardActionText(params),
-};
+} + newEnterButtonDisabledForegroundStyle(isDark, params);
 
 
 // 蓝色功能键按钮背景样式
@@ -153,31 +161,9 @@ local newBlueButtonForegroundStyle(isDark=false, params={}) = {
   } + params, isDark) + getKeyboardActionText(params),
 };
 
-local enterButtonBackgroundStyle = [
-  {
-    styleName: systemButtonBackgroundStyleName,
-    conditionKey: '$returnKeyType',
-    conditionValue: [0, 2, 3, 5, 6, 8, 11],
-  },
-  {
-    styleName: blueButtonBackgroundStyleName,
-    conditionKey: '$returnKeyType',
-    conditionValue: [1, 4, 7, 9, 10],
-  },
-];
+local enterButtonBackgroundStyle = systemButtonBackgroundStyleName;
 
-local enterButtonForegroundStyle = [
-  {
-    styleName: enterButtonForegroundStyleName,
-    conditionKey: '$returnKeyType',
-    conditionValue: [0, 2, 3, 5, 6, 8, 11],
-  },
-  {
-    styleName: blueButtonForegroundStyleName,
-    conditionKey: '$returnKeyType',
-    conditionValue: [1, 4, 7, 9, 10],
-  },
-];
+local enterButtonForegroundStyle = enterButtonForegroundStyleName;
 
 // 文本文字系统功能键按钮前景样式
 local newTextSystemButtonForegroundStyle(isDark=false, params={}) =
@@ -232,7 +218,8 @@ local newAlphabeticButton(name, isDark=false, params={}, needHint=true) =
                 'swipeRightAction',
                 'capsLocked',
                 'preediting',
-                'notification',
+                'states',
+                'split',
               ]
             )
             + (
@@ -276,11 +263,6 @@ local newAlphabeticButton(name, isDark=false, params={}, needHint=true) =
       }
     else
       {}
-  )
-  + (
-    if std.objectHas(params, 'notification') then
-      { notification: params.notification }
-    else {}
   );
 
 local newSystemButton(name, isDark=false, params={}) =
@@ -315,7 +297,8 @@ local newSystemButton(name, isDark=false, params={}) =
                 'uppercased',
                 'capsLocked',
                 'preediting',
-                'notification',
+                'states',
+                'split',
               ]
             ),
   }
@@ -323,43 +306,17 @@ local newSystemButton(name, isDark=false, params={}) =
     [name + 'ForegroundStyle']: (
       if std.objectHas(params, 'systemImageName') then
         newImageSystemButtonForegroundStyle(isDark, params)
+      else if std.objectHas(params, 'assetImageName') then
+        utils.newAssetImageStyle({
+          normalColor: colors.systemButtonForegroundColor,
+          highlightColor: colors.systemButtonHighlightedForegroundColor,
+          fontSize: fonts.systemButtonImageFontSize,
+        } + params, isDark)
       else
         newTextSystemButtonForegroundStyle(isDark, params) + getKeyboardActionText(params)
     ),
   }
 ;
-
-
-local returnKeyboardTypeChangedNotification = {
-  returnKeyTypeChangedNotification: {
-    notificationType: 'returnKeyType',
-    returnKeyType: [1, 4, 7],
-    backgroundStyle: blueButtonBackgroundStyleName,
-    foregroundStyle: blueButtonForegroundStyleName,
-  },
-};
-
-local asciiModeIsTrueChangedNotification = {
-  asciiModeIsTrueChangedNotification: {
-    notificationType: 'rime',
-    rimeNotificationType: 'optionChanged',
-    rimeOptionName: 'ascii_mode',
-    rimeOptionValue: true,
-    backgroundStyle: 'alphabeticButtonBackgroundStyle',
-    foregroundStyle: 'asciiModeIsTrueForegroundStyle',
-  },
-};
-
-local asciiModeIsFalseChangedNotification = {
-  asciiModeIsFalseChangedNotification: {
-    notificationType: 'rime',
-    rimeNotificationType: 'optionChanged',
-    rimeOptionName: 'ascii_mode',
-    rimeOptionValue: false,
-    backgroundStyle: 'alphabeticButtonBackgroundStyle',
-    foregroundStyle: 'asciiModeIsFalseForegroundStyle',
-  },
-};
 
 
 local commitCandidateForegroundStyleName = 'commitCandidateForegroundStyle';
@@ -409,11 +366,8 @@ local newCommitCandidateForegroundStyle(isDark=false, params={}) = {
 
   enterButtonBackgroundStyle: enterButtonBackgroundStyle,
   enterButtonForegroundStyle: enterButtonForegroundStyle,
+  enterButtonDisabledForegroundStyleName: enterButtonDisabledForegroundStyleName,
   newEnterButtonForegroundStyle: newEnterButtonForegroundStyle,
+  newEnterButtonDisabledForegroundStyle: newEnterButtonDisabledForegroundStyle,
   newCommitCandidateForegroundStyle: newCommitCandidateForegroundStyle,
-
-  // notification
-  returnKeyboardTypeChangedNotification: returnKeyboardTypeChangedNotification,
-  asciiModeIsTrueChangedNotification: asciiModeIsTrueChangedNotification,
-  asciiModeIsFalseChangedNotification: asciiModeIsFalseChangedNotification,
 }

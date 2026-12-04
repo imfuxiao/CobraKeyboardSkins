@@ -46,7 +46,7 @@ local mergeOpts(base, opts) =
   } + opts),
 
   // 回车键：底色与文案都跟着 returnKeyType 走。
-  // 常态用珊瑚，命中 accentReturnKeyTypes 时通过 states 切为深胭脂。
+  // 常态用珊瑚，命中 accentReturnKeyTypes 时切为深胭脂；空框自动禁用时退回暖雾灰粉。
   enter(name, opts={})::
     Button.new(name, {
       role: 'enter',
@@ -59,9 +59,16 @@ local mergeOpts(base, opts) =
           backgroundStyle: Theme.backgroundName('enterAccent'),
           foregroundStyle: name + 'AccentLabel',
         },
+        {
+          when: { returnKeyEnabled: false },
+          disabled: true,
+          backgroundStyle: Theme.backgroundName('enterDisabled'),
+          foregroundStyle: name + 'DisabledLabel',
+        },
       ],
     } + opts) + {
       [name + 'AccentLabel']: Button.paint(textLabel('$returnKeyType'), Button.roleTint('enterAccent'), Fonts.keyText),
+      [name + 'DisabledLabel']: Button.paint(textLabel('$returnKeyType'), Button.roleTint('enterDisabled'), Fonts.keyText),
     },
 
   // 空格：有预编辑文本时提示「选定」，上划次选上屏。

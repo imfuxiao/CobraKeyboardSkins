@@ -121,6 +121,11 @@ local keyAlpha = { letter: 204, 'function': 179 };  // 0xCC = 80%，0xB3 = 70%�
 
   // 键面字的按下态：比常态再重一点，让「按住不放」时字也跟着实一档
   labelPressed: press(base.label, 0.20),
+  // 禁用态图标/文字：在灰胶囊上压低对比度，向功能键底色靠拢
+  labelDisabled: pair(
+    mix(base.labelMuted.light, base.functionFill.light, 0.25),
+    mix(base.labelMuted.dark, base.functionFill.dark, 0.45)
+  ),
 
   // 分割线 / 符号列表里的横线：底板向主字色掺一成半，浅深两色都比底板重一点点
   divider: mixPair(base.background, base.label.light, base.label.dark, 0.15),

@@ -6,6 +6,7 @@
 local Fonts = import '../Constants/Fonts.libsonnet';
 local Metrics = import '../Constants/Metrics.libsonnet';
 local Button = import 'Button.libsonnet';
+local Theme = import 'Theme.libsonnet';
 
 local iconLabel(systemImageName) = { systemImageName: systemImageName };
 local textLabel(text) = { text: text, fontSize: Fonts.keyText };
@@ -20,6 +21,7 @@ local mergeOpts(base, opts) =
 local plainRole = 'function';
 local accentRole = 'accent';
 local primaryRole = 'primary';
+local primaryDisabledRole = 'primaryDisabled';
 
 {
   // 上档键：常态 shift，大写 shift.fill，大写锁定 capslock.fill；
@@ -52,12 +54,23 @@ local primaryRole = 'primary';
   //
   // 键面写的是 `$returnKeyType`，引擎按当前输入框自动刷新为「换行 / 前往 / 搜索 /
   // 发送 / 完成」；深棕在任何场景下都是回车该有的分量，底色保持统一。
+  // 空框自动禁用时褪回沙色功能键底并禁用交互。
   enter(name, opts={}):: Button.new(name, {
     role: primaryRole,
     label: textLabel('$returnKeyType'),
     action: 'enter',
     swipeUpAction: { symbol: '\r\n' },  // 上划换行
-  } + opts),
+    states: [
+      {
+        when: { returnKeyEnabled: false },
+        disabled: true,
+        backgroundStyle: Theme.backgroundName(primaryDisabledRole),
+        foregroundStyle: name + 'DisabledLabel',
+      },
+    ],
+  } + opts) + {
+    [name + 'DisabledLabel']: Button.paint(textLabel('$returnKeyType'), Button.roleTint(primaryDisabledRole), Fonts.keyText),
+  },
 
   // 空格：键面写的是当前方案名（$rimeSchemaName），有预编辑文本时改成「选定」。
   // 上划次选上屏——中英切换另有一颗专门的键，不必挤在空格上。

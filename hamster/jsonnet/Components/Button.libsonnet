@@ -206,13 +206,21 @@ local newSystemButtonBackgroundStyle(isDark=false, params={}) = {
 };
 
 local enterButtonForegroundStyleName = 'enterButtonForegroundStyle';
+local enterButtonDisabledForegroundStyleName = 'enterButtonDisabledForegroundStyle';
+local newEnterButtonDisabledForegroundStyle(isDark=false, params={}) = {
+  [enterButtonDisabledForegroundStyleName]: utils.newTextStyle({
+    normalColor: colors.disabledButtonForegroundColor,
+    highlightColor: colors.disabledButtonForegroundColor,
+    fontSize: fonts.systemButtonTextFontSize,
+  } + params, isDark) + getKeyboardActionText(params),
+};
 local newEnterButtonForegroundStyle(isDark=false, params={}) = {
   [enterButtonForegroundStyleName]: utils.newTextStyle({
     normalColor: colors.systemButtonForegroundColor,
     highlightColor: colors.systemButtonHighlightedForegroundColor,
     fontSize: fonts.systemButtonTextFontSize,
   } + params, isDark) + getKeyboardActionText(params),
-};
+} + newEnterButtonDisabledForegroundStyle(isDark, params);
 
 // 蓝色功能键按钮背景样式（回车键在 send/go/done 这类 returnKeyType 下换的底色）
 local blueButtonBackgroundStyleName = 'blueButtonBackgroundStyle';
@@ -427,8 +435,10 @@ local newCommitCandidateForegroundStyle(isDark=false, params={}) = {
   newSystemButton: newSystemButton,
 
   enterButtonForegroundStyleName: enterButtonForegroundStyleName,
+  enterButtonDisabledForegroundStyleName: enterButtonDisabledForegroundStyleName,
   enterButtonBackgroundStyle: enterButtonBackgroundStyle,
   enterButtonForegroundStyle: enterButtonForegroundStyle,
   newEnterButtonForegroundStyle: newEnterButtonForegroundStyle,
+  newEnterButtonDisabledForegroundStyle: newEnterButtonDisabledForegroundStyle,
   newCommitCandidateForegroundStyle: newCommitCandidateForegroundStyle,
 }

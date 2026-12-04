@@ -112,6 +112,12 @@ local symbol(s, extra={}) = { action: { symbol: s } } + extra;
         backgroundStyle: 'blueButtonBackgroundStyle',
         foregroundStyle: 'blueButtonForegroundStyle',
       },
+      {
+        when: { returnKeyEnabled: false },
+        disabled: true,
+        backgroundStyle: 'systemButtonBackgroundStyle',
+        foregroundStyle: 'enterButtonDisabledForegroundStyle',
+      },
     ],
   },
   symbolicButton: { action: { keyboardType: 'symbolic' }, text: '#+=' },

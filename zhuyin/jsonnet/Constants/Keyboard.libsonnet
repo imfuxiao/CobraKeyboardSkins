@@ -1118,9 +1118,11 @@ local fonts = import 'Fonts.libsonnet';
       params: {
         action: { shortcut: '#中英切换' },
         assetImageName: 'chineseState2',
-        notification: [
-          'asciiModeIsFalseChangedNotification',
-          'asciiModeIsTrueChangedNotification',
+        states: [
+          {
+            when: { rimeOption: 'ascii_mode' },
+            foregroundStyle: 'asciiModeIsTrueForegroundStyle',
+          },
         ],
       },
     },
@@ -1138,8 +1140,18 @@ local fonts = import 'Fonts.libsonnet';
       params: {
         action: 'enter',
         text: '$returnKeyType',
-        notification: [
-          'returnKeyTypeChangedNotification',
+        states: [
+          {
+            when: { returnKeyType: [1, 4, 7, 9, 10] },
+            backgroundStyle: 'blueButtonBackgroundStyle',
+            foregroundStyle: 'blueButtonForegroundStyle',
+          },
+          {
+            when: { returnKeyEnabled: false },
+            disabled: true,
+            backgroundStyle: 'systemButtonBackgroundStyle',
+            foregroundStyle: 'enterButtonDisabledForegroundStyle',
+          },
         ],
       },
     },

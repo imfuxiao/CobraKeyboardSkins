@@ -114,13 +114,21 @@ local newSystemButtonBackgroundStyle(isDark=false, params={}) = {
 };
 
 local enterButtonForegroundStyleName = 'enterButtonForegroundStyle';
+local enterButtonDisabledForegroundStyleName = 'enterButtonDisabledForegroundStyle';
+local newEnterButtonDisabledForegroundStyle(isDark=false, params={}) = {
+  [enterButtonDisabledForegroundStyleName]: utils.newTextStyle({
+    normalColor: colors.disabledButtonForegroundColor,
+    highlightColor: colors.disabledButtonForegroundColor,
+    fontSize: fonts.systemButtonTextFontSize,
+  } + params, isDark) + getKeyboardActionText(params),
+};
 local newEnterButtonForegroundStyle(isDark=false, params={}) = {
   [enterButtonForegroundStyleName]: utils.newTextStyle({
     normalColor: colors.systemButtonForegroundColor,
     highlightColor: colors.systemButtonHighlightedForegroundColor,
     fontSize: fonts.systemButtonTextFontSize,
   } + params, isDark) + getKeyboardActionText(params),
-};
+} + newEnterButtonDisabledForegroundStyle(isDark, params);
 
 
 // 蓝色功能键按钮背景样式
@@ -334,6 +342,8 @@ local newCommitCandidateForegroundStyle(isDark=false, params={}) = {
 
   enterButtonBackgroundStyle: enterButtonBackgroundStyle,
   enterButtonForegroundStyle: enterButtonForegroundStyle,
+  enterButtonDisabledForegroundStyleName: enterButtonDisabledForegroundStyleName,
   newEnterButtonForegroundStyle: newEnterButtonForegroundStyle,
+  newEnterButtonDisabledForegroundStyle: newEnterButtonDisabledForegroundStyle,
   newCommitCandidateForegroundStyle: newCommitCandidateForegroundStyle,
 }

@@ -1150,11 +1150,25 @@ local newKeyLayout(isDark=false, isPortrait=true) =
       foregroundStyle:
         createButtonForegroundStyle(isDark, params.keyboard.forwardSlashButton)
         + createLeftTopBadgeForegroundStyle(isDark, params.keyboard.questionMarkButton)
-        + createRightTopBadgeForegroundStyle(isDark, params.keyboard.forwardSlashButton.params.swipeDownStyle) + { fontSize: params.keyboard.forwardSlashButton.params.swipeDownStyle.params.badgeFontSize },
+        + (
+          createRightTopBadgeForegroundStyle(isDark, params.keyboard.forwardSlashButton.params.swipeDownStyle)
+          + {
+            [params.keyboard.forwardSlashButton.params.swipeDownStyle.name + 'ForegroundStyle']+: {
+              fontSize: params.keyboard.forwardSlashButton.params.swipeDownStyle.params.badgeFontSize,
+            },
+          }
+        ),
     }
   )
   + createSwipeUpHintStyle(isDark, params.keyboard.questionMarkButton)
-  + createSwipeDownHintStyle(isDark, params.keyboard.forwardSlashButton.params.swipeDownStyle) + { fontSize: params.keyboard.forwardSlashButton.params.swipeDownStyle.params.hintFontSize }
+  + (
+    createSwipeDownHintStyle(isDark, params.keyboard.forwardSlashButton.params.swipeDownStyle)
+    + {
+      [params.keyboard.forwardSlashButton.params.swipeDownStyle.name + 'SwipeDownHintForegroundStyle']+: {
+        fontSize: params.keyboard.forwardSlashButton.params.swipeDownStyle.params.hintFontSize,
+      },
+    }
+  )
 
   // Fourth Row
 
@@ -1319,14 +1333,11 @@ local newKeyLayout(isDark=false, isPortrait=true) =
     + toolbar.new(isDark)
     + basicStyle.newKeyboardBackgroundStyle(isDark)
     + basicStyle.newAlphabeticButtonBackgroundStyle(isDark, extraParams)
-    + basicStyle.newAlphabeticButtonHintStyle(isDark)
     + basicStyle.newSystemButtonBackgroundStyle(isDark, extraParams)
     + basicStyle.newBlueButtonBackgroundStyle(isDark, extraParams)
     + basicStyle.newBlueButtonForegroundStyle(isDark, params.keyboard.enterButton.params)
     + basicStyle.newAlphabeticHintBackgroundStyle(isDark, { cornerRadius: 10 })
     + newKeyLayout(isDark, isPortrait)
     + basicStyle.newEnterButtonForegroundStyle(isDark, params.keyboard.enterButton.params)
-    + basicStyle.newCommitCandidateForegroundStyle(isDark, { text: '选定' })
-    // Notifications
-    + basicStyle.returnKeyboardTypeChangedNotification,
+    + basicStyle.newCommitCandidateForegroundStyle(isDark, { text: '选定' }),
 }

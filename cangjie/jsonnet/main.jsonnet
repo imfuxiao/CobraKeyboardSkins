@@ -20,6 +20,7 @@ local lightIpadPinyinLandscapeContent = iPadPinyin.new(isDark=false, isPortrait=
 local darkIpadPinyinLandscapeContent = iPadPinyin.new(isDark=true, isPortrait=false);
 
 local config = {
+  schemaVersion: 2,
   name: '仓颉',
   author: 'Morse',
   pinyin: {

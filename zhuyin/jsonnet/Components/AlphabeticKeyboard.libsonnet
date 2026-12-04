@@ -912,13 +912,10 @@ local newKeyLayout(isDark=false, isPortrait=true, addSemicolon=true) =
     + toolbar.new(isDark)
     + basicStyle.newKeyboardBackgroundStyle(isDark)
     + basicStyle.newAlphabeticButtonBackgroundStyle(isDark, extraParams)
-    + basicStyle.newAlphabeticButtonHintStyle(isDark)
     + basicStyle.newSystemButtonBackgroundStyle(isDark, extraParams)
     + basicStyle.newBlueButtonBackgroundStyle(isDark, extraParams)
     + basicStyle.newBlueButtonForegroundStyle(isDark, params.keyboard.enterButton.params)
     + basicStyle.newAlphabeticHintBackgroundStyle(isDark, { cornerRadius: 10 })
     + newKeyLayout(isDark, isPortrait, addSemicolon)
-    + basicStyle.newEnterButtonForegroundStyle(isDark, params.keyboard.enterButton.params)
-    // Notifications
-    + basicStyle.returnKeyboardTypeChangedNotification,
+    + basicStyle.newEnterButtonForegroundStyle(isDark, params.keyboard.enterButton.params),
 }

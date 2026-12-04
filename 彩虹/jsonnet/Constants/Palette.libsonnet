@@ -122,6 +122,8 @@ local hues = {
   paper: paper,  // 空格
   graphite: graphite,  // 墨色功能键
   divider: pair('#DDD9E7', '#211E2A'),  // 分割线 / 白键的默认下边缘
+  disabled: pair('#DFDCE8', '#23202B'),  // 禁用按键底色：褪去彩虹饱和度的星光中性灰
+  disabledEdge: pair('#CFCAD9', '#1A1822'),  // 禁用按键下边缘
 
   // ===== 文字色 =====
   // 预编辑区与候选栏是整片彩虹里唯一一段长文本，按「候选字 > 注释 > 序号」
@@ -136,4 +138,5 @@ local hues = {
   inkOnColorQuiet: pair('#FFFFFFCC', '#F6F2FBCC'),
   inkOnColorFaint: pair('#FFFFFFA6', '#F6F2FBA6'),
   inkWhite: pair('#FFFFFF', '#FFFFFF'),  // 按下时的字，一律提到纯白
+  inkDisabled: pair('#9790A8', '#6A647B'),  // 禁用按键上的低对比度文字色
 }

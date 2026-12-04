@@ -116,6 +116,12 @@ local t9Key(digitText, label, longPress, selectedIndex) = {
         backgroundStyle: 'blueButtonBackgroundStyle',
         foregroundStyle: 'blueButtonForegroundStyle',
       },
+      {
+        when: { returnKeyEnabled: false },
+        disabled: true,
+        backgroundStyle: 'systemButtonBackgroundStyle',
+        foregroundStyle: 'enterButtonDisabledForegroundStyle',
+      },
     ],
   },
   symbolicButton: {

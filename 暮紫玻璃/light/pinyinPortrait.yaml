@@ -3900,15 +3900,11 @@ asciiModeButton:
   animation:
   - keyPressScale
   backgroundStyle: functionalKeyBackground
-  foregroundStyle:
-  - conditionKey: rime$ascii_mode
-    conditionValue: true
-    styleName: asciiModeEnLabel
-  - conditionKey: rime$ascii_mode
-    conditionValue: false
-    styleName: asciiModeZhLabel
-  notification:
-  - asciiModeEnNotification
+  foregroundStyle: asciiModeZhLabel
+  states:
+  - when:
+      rimeOption: ascii_mode
+    foregroundStyle: asciiModeEnLabel
   preediting:
     action:
       shortcut: "#次选上屏"
@@ -3934,59 +3930,29 @@ asciiModeSecondLabel:
   fontWeight: medium
   normalColor: "#3B2E5E"
   highlightColor: "#21173B"
-asciiModeEnNotification:
-  notificationType: rime
-  rimeNotificationType: optionChanged
-  rimeOptionName: ascii_mode
-  rimeOptionValue: true
-  backgroundStyle: functionalKeyBackground
-  foregroundStyle: asciiModeEnLabel
 enterButton:
   action: enter
   swipeUpAction:
     symbol: "\r\n"
   animation:
   - keyPressScale
-  backgroundStyle:
-  - conditionKey: "$returnKeyType"
-    conditionValue:
-    - 0
-    - 2
-    - 3
-    - 5
-    - 6
-    - 8
-    - 11
-    styleName: enterKeyBackground
-  - conditionKey: "$returnKeyType"
-    conditionValue:
-    - 1
-    - 4
-    - 7
-    - 9
-    - 10
-    styleName: enterAccentKeyBackground
-  foregroundStyle:
-  - conditionKey: "$returnKeyType"
-    conditionValue:
-    - 0
-    - 2
-    - 3
-    - 5
-    - 6
-    - 8
-    - 11
-    styleName: enterButtonLabel
-  - conditionKey: "$returnKeyType"
-    conditionValue:
-    - 1
-    - 4
-    - 7
-    - 9
-    - 10
-    styleName: enterButtonAccentLabel
-  notification:
-  - enterReturnKeyTypeNotification
+  backgroundStyle: enterKeyBackground
+  foregroundStyle: enterButtonLabel
+  states:
+  - when:
+      returnKeyType:
+      - 1
+      - 4
+      - 7
+      - 9
+      - 10
+    backgroundStyle: enterAccentKeyBackground
+    foregroundStyle: enterButtonAccentLabel
+  - when:
+      returnKeyEnabled: false
+    disabled: true
+    backgroundStyle: functionalKeyBackground
+    foregroundStyle: enterButtonDisabledLabel
   size:
     width: "225/1125"
 enterButtonLabel:
@@ -4003,13 +3969,10 @@ enterButtonAccentLabel:
   fontWeight: semibold
   normalColor: "#FFFFFF"
   highlightColor: "#FFFFFF"
-enterReturnKeyTypeNotification:
-  notificationType: returnKeyType
-  returnKeyType:
-  - 1
-  - 4
-  - 7
-  - 9
-  - 10
-  backgroundStyle: enterAccentKeyBackground
-  foregroundStyle: enterButtonAccentLabel
+enterButtonDisabledLabel:
+  buttonStyleType: text
+  text: "$returnKeyType"
+  fontSize: 15.5
+  fontWeight: medium
+  normalColor: "#5C4E7878"
+  highlightColor: "#5C4E7878"

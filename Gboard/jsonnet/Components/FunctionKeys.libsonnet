@@ -5,6 +5,7 @@
 local Fonts = import '../Constants/Fonts.libsonnet';
 local Metrics = import '../Constants/Metrics.libsonnet';
 local Button = import 'Button.libsonnet';
+local Theme = import 'Theme.libsonnet';
 
 local iconLabel(systemImageName) = { systemImageName: systemImageName };
 local textLabel(text) = { text: text, fontSize: Fonts.keyText };
@@ -18,6 +19,7 @@ local mergeOpts(base, opts) =
 local plainRole = 'function';
 local pillRole = 'pill';
 local primaryRole = 'primary';
+local primaryDisabledRole = 'primaryDisabled';
 
 {
   // 上档键（z 键左边那颗）。
@@ -56,13 +58,23 @@ local primaryRole = 'primary';
   } + opts),
 
   // 回车键：iOS systemBlue 的胶囊 + ⏎ 图标，按下换深一档的蓝。整块键盘上唯一的彩色键面。
-  // 底色与图标在所有输入框类型下保持统一。
+  // 底色与图标在所有输入框类型下保持统一；空框自动禁用时褪回灰胶囊并禁用交互。
   enter(name, opts={}):: Button.new(name, {
     role: primaryRole,
     label: iconLabel('return'),
     action: 'enter',
     swipeUpAction: { symbol: '\r\n' },  // 上划换行
-  } + opts),
+    states: [
+      {
+        when: { returnKeyEnabled: false },
+        disabled: true,
+        backgroundStyle: Theme.backgroundName(primaryDisabledRole),
+        foregroundStyle: name + 'DisabledLabel',
+      },
+    ],
+  } + opts) + {
+    [name + 'DisabledLabel']: Button.paint(iconLabel('return'), Button.roleTint(primaryDisabledRole), Fonts.keyIcon),
+  },
 
   // 空格：键面写的是当前方案名（Gboard 上写「拼音」的就是这一处），
   // 有预编辑文本时改成「选定」。

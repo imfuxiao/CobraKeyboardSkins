@@ -27,6 +27,8 @@ local P = import 'Palette.libsonnet';
     enter: { fill: P.coral, pressed: P.coralPressed, edge: P.coralPressed, ink: P.inkCloud, inkPressed: P.inkWhite },
     // 回车键在「前往 / 搜索 / 发送」等场景下换成深胭脂，用色板里最重的一档作强调。
     enterAccent: { fill: P.carmineDeep, pressed: P.carmineDeepPressed, edge: P.carmineDeepPressed, ink: P.inkCloud, inkPressed: P.inkWhite },
+    // 回车键空框自动禁用时褪去珊瑚/深胭脂，退回暖雾灰粉底 + 柔暗字色。
+    enterDisabled: { fill: P.disabled, pressed: P.disabled, edge: P.disabledEdge, ink: P.inkDisabled, inkPressed: P.inkDisabled },
     symbol: { fill: P.sand, pressed: P.sandPressed, edge: P.sandPressed, ink: P.inkSand, inkPressed: P.inkSandPressed },
     // 数字键盘上的运算符（=、+ 之类），用色板里最重的一档把它从数字堆里拎出来
     operator: { fill: P.carmineDeep, pressed: P.carmineDeepPressed, edge: P.carmineDeepPressed, ink: P.inkCloud, inkPressed: P.inkWhite },

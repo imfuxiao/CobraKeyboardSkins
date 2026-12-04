@@ -10,6 +10,7 @@ local systemBackgroundName = 'systemButtonBackgroundStyle';
 local blueBackgroundName = 'blueButtonBackgroundStyle';
 local blueForegroundName = 'blueButtonForegroundStyle';
 local enterForegroundName = 'enterButtonForegroundStyle';
+local enterDisabledForegroundName = 'enterButtonDisabledForegroundStyle';
 local hintBackgroundName = 'alphabeticHintBackgroundStyle';
 local hintGridBackgroundName = 'hintGridBackgroundStyle';
 local hintGridSelectedBackgroundName = 'hintGridSelectedBackgroundStyle';
@@ -37,6 +38,7 @@ local buttonBackground(insets, normalColor, highlightColor) = Style.geometry({
   blueBackgroundName: blueBackgroundName,
   blueForegroundName: blueForegroundName,
   enterForegroundName: enterForegroundName,
+  enterDisabledForegroundName: enterDisabledForegroundName,
   hintBackgroundName: hintBackgroundName,
   hintGridBackgroundName: hintGridBackgroundName,
   hintGridSelectedBackgroundName: hintGridSelectedBackgroundName,
@@ -71,6 +73,12 @@ local buttonBackground(insets, normalColor, highlightColor) = Style.geometry({
     [enterForegroundName]: Style.text({
       normalColor: colors.systemButtonForegroundColor,
       highlightColor: colors.systemButtonHighlightedForegroundColor,
+      fontSize: fonts.systemKeyText,
+      text: '$returnKeyType',
+    }),
+    [enterDisabledForegroundName]: Style.text({
+      normalColor: colors.disabledButtonForegroundColor,
+      highlightColor: colors.disabledButtonForegroundColor,
       fontSize: fonts.systemKeyText,
       text: '$returnKeyType',
     }),
