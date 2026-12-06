@@ -16,6 +16,9 @@ build/
 *.json
 build-solid/
 
+# 复古相关皮肤不进入 git
+*复古*/
+
 # 全 yaml 键盘
 !石墨玻璃/dark/
 !石墨玻璃/light/
