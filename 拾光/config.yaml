@@ -1,0 +1,36 @@
+schemaVersion: 2
+name: 拾光
+author: Morse
+keySound:
+  input: type.caf
+  delete: delete.caf
+  system: system.caf
+  actions:
+    - action: space
+      url: space.caf
+    - action: enter
+      url: enter.caf
+pinyin:
+  phone:
+    portrait: pinyinPortrait
+    landscape: pinyinLandscape
+  pad:
+    portrait: iPadPinyinPortrait
+    landscape: iPadPinyinLandscape
+    floating: pinyinPortrait
+numeric:
+  phone:
+    portrait: numericPortrait
+    landscape: numericLandscape
+  pad:
+    portrait: iPadNumericPortrait
+    landscape: iPadNumericLandscape
+    floating: numericPortrait
+symbolic:
+  phone:
+    portrait: symbolicPortrait
+    landscape: symbolicLandscape
+  pad:
+    portrait: iPadSymbolicPortrait
+    landscape: iPadSymbolicLandscape
+    floating: symbolicPortrait

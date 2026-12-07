@@ -1,0 +1,9040 @@
+preeditHeight: 28
+toolbarHeight: 44
+keyboardHeight: 322
+transparentBackgroundStyle:
+  buttonStyleType: geometry
+  normalColor: '#24262A01'
+  highlightColor: '#24262A01'
+preeditStyle:
+  backgroundStyle: transparentBackgroundStyle
+  foregroundStyle: preeditForegroundStyle
+  insets:
+    top: 2
+    left: 10
+    bottom: 1
+    right: 10
+preeditForegroundStyle:
+  buttonStyleType: text
+  fontSize: 15
+  fontWeight: medium
+  textColor: '#F0EFEA'
+toolbarStyle:
+  backgroundStyle: transparentBackgroundStyle
+  insets:
+    left: 6
+    right: 6
+toolbarLayout:
+- HStack:
+    subviews:
+    - Cell: toolbarMenuButton
+    - Cell: toolbarSpacer
+    - Cell: toolbarDismissButton
+toolbarMenuButton:
+  size:
+    width: 44
+  action:
+    shortcut: '#keyboardMenu'
+  foregroundStyle: toolbarMenuIcon
+toolbarMenuIcon:
+  buttonStyleType: systemImage
+  systemImageName:
+    ios: square.grid.2x2
+    android: apps
+  fontSize: 17
+  fontWeight: regular
+  normalColor: '#C8CAC6'
+  highlightColor: '#F08A7E'
+toolbarSpacer: {}
+toolbarDismissButton:
+  size:
+    width: 44
+  action: dismissKeyboard
+  foregroundStyle: toolbarDismissIcon
+toolbarDismissIcon:
+  buttonStyleType: systemImage
+  systemImageName:
+    ios: keyboard.chevron.compact.down
+    android: keyboard_hide
+  fontSize: 18
+  fontWeight: regular
+  normalColor: '#C8CAC6'
+  highlightColor: '#F08A7E'
+horizontalCandidatesStyle:
+  backgroundStyle: transparentBackgroundStyle
+  insets:
+    top: 2
+    left: 6
+    bottom: 2
+    right: 6
+horizontalCandidatesLayout:
+- HStack:
+    subviews:
+    - Cell: horizontalCandidatesCell
+    - Cell: candidatesExpandButton
+horizontalCandidatesCell:
+  type: horizontalCandidates
+  maxColumns: 7
+  interCellSpacing: 6
+  candidateStyle: candidateCellStyle
+candidatesExpandButton:
+  size:
+    width: 42
+  action:
+    shortcut: '#candidateFilterPanelToggle'
+  foregroundStyle: candidatesExpandIcon
+candidatesExpandIcon:
+  buttonStyleType: systemImage
+  systemImageName:
+    ios: chevron.down
+    android: expand_more
+  fontSize: 15
+  fontWeight: medium
+  normalColor: '#C8CAC6'
+  highlightColor: '#F08A7E'
+candidateCellStyle:
+  insets:
+    top: 3
+    left: 0
+    bottom: 3
+    right: 0
+  backgroundCornerRadius: 8
+  textFontSize: 17
+  commentFontSize: 12
+  indexFontSize: 11
+  textColor: '#F0EFEA'
+  commentColor: '#9A9D9A'
+  indexColor: '#9A9D9A'
+  preferredBackgroundColor: '#FFFFFF1C'
+  preferredTextColor: '#FFFFFF'
+  preferredCommentColor: '#9A9D9A'
+  preferredIndexColor: '#9A9D9A'
+  highlightBackgroundColor: '#F08A7E2A'
+candidateFilterPanelStyle:
+  textColor: '#F0EFEA'
+  selected:
+    textColor: '#FFFFFF'
+    backgroundColor: '#FFFFFF1C'
+  pressed:
+    textColor: '#FFFFFF'
+    backgroundColor: '#F08A7E2A'
+  stroke:
+    textColor: '#C8CAC6'
+    selected:
+      textColor: '#FFFFFF'
+      backgroundColor: '#CF362B'
+    pressed:
+      textColor: '#FFFFFF'
+      backgroundColor: '#FFFFFF1C'
+  tool:
+    textColor: '#C8CAC6'
+    selected:
+      textColor: '#FFFFFF'
+      backgroundColor: '#CF362B'
+    pressed:
+      textColor: '#FFFFFF'
+      backgroundColor: '#FFFFFF1C'
+  heading:
+    textColor: '#9A9D9A'
+candidateContextMenu:
+- name: 复制
+  action:
+    shortcut: '#copy'
+topDeckShadowCurtain:
+  buttonStyleType: geometry
+  zPosition: -38
+  insets:
+    left: 2
+    right: 2
+  size:
+    height: 21.28
+  center:
+    x: 0.5
+    y: 0.0331
+  cornerRadius: 5.6
+  cornerCurve: continuous
+  normalColor:
+  - '#0000006E'
+  - '#00000024'
+  - '#00000000'
+  highlightColor:
+  - '#0000006E'
+  - '#00000024'
+  - '#00000000'
+  colorLocation:
+  - 0.0
+  - 0.45
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+topEscapementLedge:
+  buttonStyleType: geometry
+  zPosition: -37
+  insets:
+    left: 2
+    right: 2
+  size:
+    height: 2.0
+  center:
+    x: 0.5
+    y: 0.0037
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#000000B0'
+  - '#E8EBF034'
+  highlightColor:
+  - '#000000B0'
+  - '#E8EBF034'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combBridgeBed:
+  buttonStyleType: geometry
+  zPosition: -34
+  size:
+    width: 560/1000
+    height: 31.0
+  center:
+    x: 0.5
+    y: 0.0684
+  cornerRadius: 9.52
+  cornerCurve: continuous
+  normalColor:
+  - '#111419'
+  - '#1B2028'
+  - '#252B35'
+  highlightColor:
+  - '#111419'
+  - '#1B2028'
+  - '#252B35'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.85
+  normalBorderColor: '#000000A8'
+  highlightBorderColor: '#000000A8'
+  normalLowerEdgeColor: '#E2E8F23C'
+  highlightLowerEdgeColor: '#E2E8F23C'
+  lowerEdgeHeight: 1.2
+  shadowPathMode: bounds
+  normalShadowColor: '#0000007C'
+  highlightShadowColor: '#0000007C'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 0.0
+    y: 2.24
+universalBarShadow:
+  buttonStyleType: geometry
+  zPosition: -32
+  size:
+    width: 534/1000
+    height: 4.2
+  center:
+    x: 0.5
+    y: 0.0978
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000A0'
+  highlightShadowColor: '#000000A0'
+  shadowOpacity: 0.88
+  shadowRadius: 2.69
+  shadowOffset:
+    x: 0.0
+    y: 2.24
+universalBar:
+  buttonStyleType: geometry
+  zPosition: -31
+  size:
+    width: 534/1000
+    height: 4.4
+  center:
+    x: 0.5
+    y: 0.0978
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#181C22'
+  - '#D5DCE6'
+  - '#464D5A'
+  - '#9CA4B2'
+  - '#101318'
+  highlightColor:
+  - '#181C22'
+  - '#D5DCE6'
+  - '#464D5A'
+  - '#9CA4B2'
+  - '#101318'
+  colorLocation:
+  - 0.0
+  - 0.28
+  - 0.56
+  - 0.82
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+gunmetalRailRow0:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 896/1000
+    height: 3.8
+  center:
+    x: 0.5
+    y: 0.3484
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#151920'
+  - '#7A8598'
+  - '#464F5E'
+  - '#101319'
+  highlightColor:
+  - '#151920'
+  - '#7A8598'
+  - '#464F5E'
+  - '#101319'
+  colorLocation:
+  - 0.0
+  - 0.28
+  - 0.65
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.45
+  normalBorderColor: '#DCE4F252'
+  highlightBorderColor: '#DCE4F252'
+  shadowPathMode: bounds
+  normalShadowColor: '#0000009A'
+  highlightShadowColor: '#0000009A'
+  shadowOpacity: 0.86
+  shadowRadius: 2.24
+  shadowOffset:
+    x: 0.0
+    y: 2.02
+gunmetalRailRow1:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 826/1000
+    height: 3.8
+  center:
+    x: 0.5
+    y: 0.5394
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#151920'
+  - '#7A8598'
+  - '#464F5E'
+  - '#101319'
+  highlightColor:
+  - '#151920'
+  - '#7A8598'
+  - '#464F5E'
+  - '#101319'
+  colorLocation:
+  - 0.0
+  - 0.28
+  - 0.65
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.45
+  normalBorderColor: '#DCE4F252'
+  highlightBorderColor: '#DCE4F252'
+  shadowPathMode: bounds
+  normalShadowColor: '#0000009A'
+  highlightShadowColor: '#0000009A'
+  shadowOpacity: 0.86
+  shadowRadius: 2.24
+  shadowOffset:
+    x: 0.0
+    y: 2.02
+gunmetalRailRow2:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 882/1000
+    height: 3.8
+  center:
+    x: 0.5
+    y: 0.7304
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#151920'
+  - '#7A8598'
+  - '#464F5E'
+  - '#101319'
+  highlightColor:
+  - '#151920'
+  - '#7A8598'
+  - '#464F5E'
+  - '#101319'
+  colorLocation:
+  - 0.0
+  - 0.28
+  - 0.65
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.45
+  normalBorderColor: '#DCE4F252'
+  highlightBorderColor: '#DCE4F252'
+  shadowPathMode: bounds
+  normalShadowColor: '#0000009A'
+  highlightShadowColor: '#0000009A'
+  shadowOpacity: 0.86
+  shadowRadius: 2.24
+  shadowOffset:
+    x: 0.0
+    y: 2.02
+gunmetalRailRow3:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 876/1000
+    height: 3.8
+  center:
+    x: 0.5
+    y: 0.9214
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#151920'
+  - '#7A8598'
+  - '#464F5E'
+  - '#101319'
+  highlightColor:
+  - '#151920'
+  - '#7A8598'
+  - '#464F5E'
+  - '#101319'
+  colorLocation:
+  - 0.0
+  - 0.28
+  - 0.65
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.45
+  normalBorderColor: '#DCE4F252'
+  highlightBorderColor: '#DCE4F252'
+  shadowPathMode: bounds
+  normalShadowColor: '#0000009A'
+  highlightShadowColor: '#0000009A'
+  shadowOpacity: 0.86
+  shadowRadius: 2.24
+  shadowOffset:
+    x: 0.0
+    y: 2.02
+combSlot1:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.24
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin1:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.24
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow1:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.2432
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever1:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.24
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot2:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.2771
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin2:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.2771
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow2:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.2803
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever2:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.2771
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot3:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.3143
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin3:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.3143
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow3:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.3175
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever3:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.3143
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot4:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.3514
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin4:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.3514
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow4:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.3546
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever4:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.3514
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot5:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.3886
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin5:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.3886
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow5:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.3918
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever5:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.3886
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot6:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.4257
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin6:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.4257
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow6:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.4289
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever6:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.4257
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot7:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.4629
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin7:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.4629
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow7:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.4661
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever7:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.4629
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot8:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.5
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin8:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.5
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow8:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.5032
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever8:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.5
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot9:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.5371
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin9:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.5371
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow9:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.5403
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever9:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.5371
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot10:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.5743
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin10:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.5743
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow10:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.5775
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever10:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.5743
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot11:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.6114
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin11:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.6114
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow11:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.6146
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever11:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.6114
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot12:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.6486
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin12:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.6486
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow12:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.6518
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever12:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.6486
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot13:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.6857
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin13:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.6857
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow13:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.6889
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever13:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.6857
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot14:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.7229
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin14:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.7229
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow14:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.7261
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever14:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.7229
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+combSlot15:
+  buttonStyleType: geometry
+  zPosition: -30
+  size:
+    width: 9.2
+    height: 26.0
+  center:
+    x: 0.76
+    y: 0.0667
+  cornerRadius: 4.48
+  cornerCurve: continuous
+  normalColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  highlightColor:
+  - '#020304'
+  - '#080A0F'
+  - '#151921'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#DCE2EC54'
+  highlightBorderColor: '#DCE2EC54'
+  normalLowerEdgeColor: '#E2E8F260'
+  highlightLowerEdgeColor: '#E2E8F260'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: bounds
+  normalShadowColor: '#00000088'
+  highlightShadowColor: '#00000088'
+  shadowOpacity: 0.78
+  shadowRadius: 1.68
+  shadowOffset:
+    x: 0.0
+    y: 1.01
+combPin15:
+  buttonStyleType: geometry
+  zPosition: -26
+  size:
+    width: 8.2
+    height: 3.6
+  center:
+    x: 0.76
+    y: 0.0823
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  highlightColor:
+  - '#F4F7FC'
+  - '#68707E'
+  - '#C4CCD8'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+combShadow15:
+  buttonStyleType: geometry
+  zPosition: -22
+  size:
+    width: 7.0
+    height: 32.0
+  center:
+    x: 0.7632
+    y: 0.1028
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000DC'
+  shadowOpacity: 0.9
+  shadowRadius: 4.03
+  shadowOffset:
+    x: 2.69
+    y: 4.03
+combLever15:
+  buttonStyleType: fileImage
+  zPosition: -18
+  contentMode: scaleAspectFit
+  size:
+    width: 8.4
+    height: 35.0
+  center:
+    x: 0.76
+    y: 0.101
+  normalImage:
+    file: parts
+    image: comb_lever
+  highlightImage:
+    file: parts
+    image: comb_lever
+sideLugLeftTop:
+  buttonStyleType: fileImage
+  zPosition: -14
+  contentMode: scaleAspectFit
+  size:
+    width: 12.1
+    height: 12.1
+  center:
+    x: 0.19
+    y: 0.0684
+  normalImage:
+    file: parts
+    image: side_pivot_lug
+  highlightImage:
+    file: parts
+    image: side_pivot_lug
+sideLugLeftBot:
+  buttonStyleType: fileImage
+  zPosition: -14
+  contentMode: scaleAspectFit
+  size:
+    width: 12.1
+    height: 12.1
+  center:
+    x: 0.015
+    y: 0.4362
+  normalImage:
+    file: parts
+    image: side_pivot_lug
+  highlightImage:
+    file: parts
+    image: side_pivot_lug
+sideLugRightTop:
+  buttonStyleType: fileImage
+  zPosition: -14
+  contentMode: scaleAspectFit
+  size:
+    width: 12.1
+    height: 12.1
+  center:
+    x: 0.81
+    y: 0.0684
+  normalImage:
+    file: parts
+    image: side_pivot_lug
+  highlightImage:
+    file: parts
+    image: side_pivot_lug
+sideLugRightBot:
+  buttonStyleType: fileImage
+  zPosition: -14
+  contentMode: scaleAspectFit
+  size:
+    width: 12.1
+    height: 12.1
+  center:
+    x: 0.985
+    y: 0.4362
+  normalImage:
+    file: parts
+    image: side_pivot_lug
+  highlightImage:
+    file: parts
+    image: side_pivot_lug
+keyboardStyle:
+  backgroundStyle: transparentBackgroundStyle
+  insets:
+    top: 53
+    bottom: 23
+    left: 18
+    right: 18
+  decorations:
+  - topDeckShadowCurtain
+  - topEscapementLedge
+  - combBridgeBed
+  - universalBarShadow
+  - universalBar
+  - gunmetalRailRow0
+  - gunmetalRailRow1
+  - gunmetalRailRow2
+  - gunmetalRailRow3
+  - combSlot1
+  - combPin1
+  - combShadow1
+  - combLever1
+  - combSlot2
+  - combPin2
+  - combShadow2
+  - combLever2
+  - combSlot3
+  - combPin3
+  - combShadow3
+  - combLever3
+  - combSlot4
+  - combPin4
+  - combShadow4
+  - combLever4
+  - combSlot5
+  - combPin5
+  - combShadow5
+  - combLever5
+  - combSlot6
+  - combPin6
+  - combShadow6
+  - combLever6
+  - combSlot7
+  - combPin7
+  - combShadow7
+  - combLever7
+  - combSlot8
+  - combPin8
+  - combShadow8
+  - combLever8
+  - combSlot9
+  - combPin9
+  - combShadow9
+  - combLever9
+  - combSlot10
+  - combPin10
+  - combShadow10
+  - combLever10
+  - combSlot11
+  - combPin11
+  - combShadow11
+  - combLever11
+  - combSlot12
+  - combPin12
+  - combShadow12
+  - combLever12
+  - combSlot13
+  - combPin13
+  - combShadow13
+  - combLever13
+  - combSlot14
+  - combPin14
+  - combShadow14
+  - combLever14
+  - combSlot15
+  - combPin15
+  - combShadow15
+  - combLever15
+  - sideLugLeftTop
+  - sideLugLeftBot
+  - sideLugRightTop
+  - sideLugRightBot
+roundAmbientShadowRow0:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -7
+  insets:
+    top: 5.02
+    bottom: 10.22
+    left: 4.96
+    right: 4.2
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000B0'
+  shadowOpacity: 0.96
+  highlightShadowOpacity: 0.85
+  shadowRadius: 14.0
+  highlightShadowRadius: 4.38
+  shadowOffset:
+    x: 3.25
+    y: 13.75
+  highlightShadowOffset:
+    x: 1.0
+    y: 3.5
+roundCastShadowRow0:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -6
+  insets:
+    top: 5.02
+    bottom: 10.22
+    left: 4.96
+    right: 4.2
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000F2'
+  highlightShadowColor: '#000000FA'
+  shadowOpacity: 0.98
+  highlightShadowOpacity: 0.99
+  shadowRadius: 4.75
+  highlightShadowRadius: 2.12
+  shadowOffset:
+    x: 1.62
+    y: 5.88
+  highlightShadowOffset:
+    x: 0.5
+    y: 1.62
+roundOuterCupRow0:
+  buttonStyleType: geometry
+  insets:
+    top: 5.02
+    bottom: 10.22
+    left: 4.96
+    right: 4.2
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#8F7748'
+  - '#544323'
+  - '#2B2110'
+  - '#140F06'
+  highlightColor:
+  - '#6E5A34'
+  - '#3E3118'
+  - '#1F170A'
+  - '#0D0903'
+  colorLocation:
+  - 0.0
+  - 0.28
+  - 0.65
+  - 1.0
+  colorStartPoint:
+    x: 0.08
+    y: 0.18
+  colorEndPoint:
+    x: 0.92
+    y: 0.88
+  colorGradientType: axial
+  borderSize: 0.75
+  normalBorderColor: '#080502EE'
+  highlightBorderColor: '#040201F5'
+  normalLowerEdgeColor: '#070502'
+  highlightLowerEdgeColor: '#030201'
+  lowerEdgeHeight: 1.19
+  shadowPathMode: bounds
+  normalShadowColor: '#00000070'
+  highlightShadowColor: '#0000008C'
+  shadowOpacity: 0.78
+  highlightShadowOpacity: 0.65
+  shadowRadius: 1.5
+  highlightShadowRadius: 0.75
+  shadowOffset:
+    x: 0.31
+    y: 1.38
+  highlightShadowOffset:
+    x: 0.12
+    y: 0.5
+roundRimCrestRow0:
+  buttonStyleType: geometry
+  insets:
+    top: 2.77
+    bottom: 12.47
+    left: 4.58
+    right: 4.58
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FFF9DF'
+  - '#D6BA7C'
+  - '#9E7E40'
+  - '#4A3716'
+  highlightColor:
+  - '#D8D0B6'
+  - '#B59B64'
+  - '#826732'
+  - '#3B2B10'
+  colorLocation:
+  - 0.0
+  - 0.26
+  - 0.62
+  - 1.0
+  colorStartPoint:
+    x: 0.24
+    y: 0.02
+  colorEndPoint:
+    x: 0.76
+    y: 0.98
+  colorGradientType: axial
+  borderSize: 0.6
+  normalBorderColor: '#FFEFC440'
+  highlightBorderColor: '#FFEFC428'
+roundBezelGrooveRow0:
+  buttonStyleType: geometry
+  insets:
+    top: 4.32
+    bottom: 14.02
+    left: 6.13
+    right: 6.13
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#0A0804'
+  - '#4A391B'
+  - '#C9AD6E'
+  - '#FFF6D8'
+  highlightColor:
+  - '#060402'
+  - '#32250F'
+  - '#9E844E'
+  - '#D8C58F'
+  colorLocation:
+  - 0.0
+  - 0.38
+  - 0.76
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.08
+  colorEndPoint:
+    x: 0.84
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: '#FFF2C855'
+  highlightBorderColor: '#FFE8A638'
+roundDishFaceRow0:
+  buttonStyleType: geometry
+  insets:
+    top: 6.07
+    bottom: 15.77
+    left: 7.88
+    right: 7.88
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#181B21'
+  - '#22262E'
+  - '#2B303A'
+  highlightColor:
+  - '#0E1014'
+  - '#16191F'
+  - '#1E222A'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.2
+    y: 0.1
+  colorEndPoint:
+    x: 0.8
+    y: 0.9
+  colorGradientType: axial
+roundInsetShadeRow0:
+  buttonStyleType: geometry
+  insets:
+    top: 6.07
+    bottom: 15.77
+    left: 7.88
+    right: 7.88
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#0000008C'
+  - '#00000028'
+  - '#00000000'
+  - '#FFF2D01A'
+  highlightColor:
+  - '#000000C0'
+  - '#00000044'
+  - '#00000000'
+  - '#FFF2D00C'
+  colorLocation:
+  - 0.0
+  - 0.22
+  - 0.55
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.08
+  colorEndPoint:
+    x: 0.84
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.55
+  normalBorderColor: '#00000038'
+  highlightBorderColor: '#00000060'
+roundGlassGlintRow0:
+  buttonStyleType: geometry
+  insets:
+    top: 6.43
+    bottom: 16.13
+    left: 8.24
+    right: 8.24
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FFFFFF4E'
+  - '#FFFFFF16'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D01C'
+  highlightColor:
+  - '#FFFFFF26'
+  - '#FFFFFF0A'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D00D'
+  colorLocation:
+  - 0.0
+  - 0.16
+  - 0.34
+  - 0.8
+  - 1.0
+  colorStartPoint:
+    x: 0.36
+    y: 0.02
+  colorEndPoint:
+    x: 0.64
+    y: 0.98
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: '#FFF8E836'
+  highlightBorderColor: '#FFF8E812'
+roundAmbientShadowRow1:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -7
+  insets:
+    top: 5.08
+    bottom: 9.66
+    left: 4.71
+    right: 3.95
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000B0'
+  shadowOpacity: 0.96
+  highlightShadowOpacity: 0.85
+  shadowRadius: 13.25
+  highlightShadowRadius: 4.38
+  shadowOffset:
+    x: 3.25
+    y: 13.0
+  highlightShadowOffset:
+    x: 1.0
+    y: 3.5
+roundCastShadowRow1:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -6
+  insets:
+    top: 5.08
+    bottom: 9.66
+    left: 4.71
+    right: 3.95
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000F2'
+  highlightShadowColor: '#000000FA'
+  shadowOpacity: 0.98
+  highlightShadowOpacity: 0.99
+  shadowRadius: 4.5
+  highlightShadowRadius: 2.12
+  shadowOffset:
+    x: 1.62
+    y: 5.5
+  highlightShadowOffset:
+    x: 0.5
+    y: 1.62
+roundOuterCupRow1:
+  buttonStyleType: geometry
+  insets:
+    top: 5.08
+    bottom: 9.66
+    left: 4.71
+    right: 3.95
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#8F7748'
+  - '#544323'
+  - '#2B2110'
+  - '#140F06'
+  highlightColor:
+  - '#6E5A34'
+  - '#3E3118'
+  - '#1F170A'
+  - '#0D0903'
+  colorLocation:
+  - 0.0
+  - 0.28
+  - 0.65
+  - 1.0
+  colorStartPoint:
+    x: 0.08
+    y: 0.18
+  colorEndPoint:
+    x: 0.92
+    y: 0.88
+  colorGradientType: axial
+  borderSize: 0.75
+  normalBorderColor: '#080502EE'
+  highlightBorderColor: '#040201F5'
+  normalLowerEdgeColor: '#070502'
+  highlightLowerEdgeColor: '#030201'
+  lowerEdgeHeight: 1.19
+  shadowPathMode: bounds
+  normalShadowColor: '#00000070'
+  highlightShadowColor: '#0000008C'
+  shadowOpacity: 0.78
+  highlightShadowOpacity: 0.65
+  shadowRadius: 1.5
+  highlightShadowRadius: 0.75
+  shadowOffset:
+    x: 0.31
+    y: 1.38
+  highlightShadowOffset:
+    x: 0.12
+    y: 0.5
+roundRimCrestRow1:
+  buttonStyleType: geometry
+  insets:
+    top: 2.52
+    bottom: 12.22
+    left: 4.33
+    right: 4.33
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FCF3D4'
+  - '#CEB173'
+  - '#96773B'
+  - '#443213'
+  highlightColor:
+  - '#D3C9AC'
+  - '#AD945C'
+  - '#7C612E'
+  - '#35260D'
+  colorLocation:
+  - 0.0
+  - 0.26
+  - 0.62
+  - 1.0
+  colorStartPoint:
+    x: 0.2
+    y: 0.04
+  colorEndPoint:
+    x: 0.8
+    y: 0.96
+  colorGradientType: axial
+  borderSize: 0.6
+  normalBorderColor: '#FFEFC440'
+  highlightBorderColor: '#FFEFC428'
+roundBezelGrooveRow1:
+  buttonStyleType: geometry
+  insets:
+    top: 4.07
+    bottom: 13.77
+    left: 5.88
+    right: 5.88
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#090704'
+  - '#473619'
+  - '#C3A768'
+  - '#FBF0CA'
+  highlightColor:
+  - '#060402'
+  - '#32250F'
+  - '#9E844E'
+  - '#D8C58F'
+  colorLocation:
+  - 0.0
+  - 0.38
+  - 0.76
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.08
+  colorEndPoint:
+    x: 0.84
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: '#FFF2C855'
+  highlightBorderColor: '#FFE8A638'
+roundDishFaceRow1:
+  buttonStyleType: geometry
+  insets:
+    top: 5.82
+    bottom: 15.52
+    left: 7.63
+    right: 7.63
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#15181E'
+  - '#1E2229'
+  - '#272B34'
+  highlightColor:
+  - '#0C0E11'
+  - '#13161B'
+  - '#1B1E25'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.2
+    y: 0.1
+  colorEndPoint:
+    x: 0.8
+    y: 0.9
+  colorGradientType: axial
+roundInsetShadeRow1:
+  buttonStyleType: geometry
+  insets:
+    top: 5.82
+    bottom: 15.52
+    left: 7.63
+    right: 7.63
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#00000094'
+  - '#0000002C'
+  - '#00000000'
+  - '#FFF2D018'
+  highlightColor:
+  - '#000000C0'
+  - '#00000044'
+  - '#00000000'
+  - '#FFF2D00C'
+  colorLocation:
+  - 0.0
+  - 0.22
+  - 0.55
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.08
+  colorEndPoint:
+    x: 0.84
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.55
+  normalBorderColor: '#00000038'
+  highlightBorderColor: '#00000060'
+roundGlassGlintRow1:
+  buttonStyleType: geometry
+  insets:
+    top: 6.18
+    bottom: 15.88
+    left: 7.99
+    right: 7.99
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FFFFFF40'
+  - '#FFFFFF12'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D018'
+  highlightColor:
+  - '#FFFFFF20'
+  - '#FFFFFF08'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D00B'
+  colorLocation:
+  - 0.0
+  - 0.15
+  - 0.32
+  - 0.81
+  - 1.0
+  colorStartPoint:
+    x: 0.32
+    y: 0.04
+  colorEndPoint:
+    x: 0.68
+    y: 0.96
+  colorGradientType: axial
+  borderSize: 0.45
+  normalBorderColor: '#FFF8E82C'
+  highlightBorderColor: '#FFF8E812'
+roundAmbientShadowRow2:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -7
+  insets:
+    top: 5.15
+    bottom: 9.09
+    left: 4.46
+    right: 3.7
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000B0'
+  shadowOpacity: 0.96
+  highlightShadowOpacity: 0.85
+  shadowRadius: 12.5
+  highlightShadowRadius: 4.38
+  shadowOffset:
+    x: 3.25
+    y: 12.25
+  highlightShadowOffset:
+    x: 1.0
+    y: 3.5
+roundCastShadowRow2:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -6
+  insets:
+    top: 5.15
+    bottom: 9.09
+    left: 4.46
+    right: 3.7
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000F2'
+  highlightShadowColor: '#000000FA'
+  shadowOpacity: 0.98
+  highlightShadowOpacity: 0.99
+  shadowRadius: 4.25
+  highlightShadowRadius: 2.12
+  shadowOffset:
+    x: 1.62
+    y: 5.12
+  highlightShadowOffset:
+    x: 0.5
+    y: 1.62
+roundOuterCupRow2:
+  buttonStyleType: geometry
+  insets:
+    top: 5.15
+    bottom: 9.09
+    left: 4.46
+    right: 3.7
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#8F7748'
+  - '#544323'
+  - '#2B2110'
+  - '#140F06'
+  highlightColor:
+  - '#6E5A34'
+  - '#3E3118'
+  - '#1F170A'
+  - '#0D0903'
+  colorLocation:
+  - 0.0
+  - 0.28
+  - 0.65
+  - 1.0
+  colorStartPoint:
+    x: 0.08
+    y: 0.18
+  colorEndPoint:
+    x: 0.92
+    y: 0.88
+  colorGradientType: axial
+  borderSize: 0.75
+  normalBorderColor: '#080502EE'
+  highlightBorderColor: '#040201F5'
+  normalLowerEdgeColor: '#070502'
+  highlightLowerEdgeColor: '#030201'
+  lowerEdgeHeight: 1.19
+  shadowPathMode: bounds
+  normalShadowColor: '#00000070'
+  highlightShadowColor: '#0000008C'
+  shadowOpacity: 0.78
+  highlightShadowOpacity: 0.65
+  shadowRadius: 1.5
+  highlightShadowRadius: 0.75
+  shadowOffset:
+    x: 0.31
+    y: 1.38
+  highlightShadowOffset:
+    x: 0.12
+    y: 0.5
+roundRimCrestRow2:
+  buttonStyleType: geometry
+  insets:
+    top: 2.27
+    bottom: 11.97
+    left: 4.08
+    right: 4.08
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FAECCA'
+  - '#C6A86B'
+  - '#8E7035'
+  - '#3E2D11'
+  highlightColor:
+  - '#CEC2A2'
+  - '#A68C55'
+  - '#745A29'
+  - '#30220B'
+  colorLocation:
+  - 0.0
+  - 0.26
+  - 0.62
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.06
+  colorEndPoint:
+    x: 0.84
+    y: 0.94
+  colorGradientType: axial
+  borderSize: 0.6
+  normalBorderColor: '#FFEFC440'
+  highlightBorderColor: '#FFEFC428'
+roundBezelGrooveRow2:
+  buttonStyleType: geometry
+  insets:
+    top: 3.82
+    bottom: 13.52
+    left: 5.63
+    right: 5.63
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#090703'
+  - '#433317'
+  - '#BE9F63'
+  - '#F8E9BB'
+  highlightColor:
+  - '#060402'
+  - '#32250F'
+  - '#9E844E'
+  - '#D8C58F'
+  colorLocation:
+  - 0.0
+  - 0.38
+  - 0.76
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.08
+  colorEndPoint:
+    x: 0.84
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: '#FFF2C855'
+  highlightBorderColor: '#FFE8A638'
+roundDishFaceRow2:
+  buttonStyleType: geometry
+  insets:
+    top: 5.57
+    bottom: 15.27
+    left: 7.38
+    right: 7.38
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#13151B'
+  - '#1B1E25'
+  - '#22272F'
+  highlightColor:
+  - '#0A0B0F'
+  - '#111318'
+  - '#181B21'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.2
+    y: 0.1
+  colorEndPoint:
+    x: 0.8
+    y: 0.9
+  colorGradientType: axial
+roundInsetShadeRow2:
+  buttonStyleType: geometry
+  insets:
+    top: 5.57
+    bottom: 15.27
+    left: 7.38
+    right: 7.38
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#0000009C'
+  - '#00000030'
+  - '#00000000'
+  - '#FFF2D016'
+  highlightColor:
+  - '#000000C0'
+  - '#00000044'
+  - '#00000000'
+  - '#FFF2D00C'
+  colorLocation:
+  - 0.0
+  - 0.22
+  - 0.55
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.08
+  colorEndPoint:
+    x: 0.84
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.55
+  normalBorderColor: '#00000038'
+  highlightBorderColor: '#00000060'
+roundGlassGlintRow2:
+  buttonStyleType: geometry
+  insets:
+    top: 5.93
+    bottom: 15.63
+    left: 7.74
+    right: 7.74
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FFFFFF34'
+  - '#FFFFFF0E'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D015'
+  highlightColor:
+  - '#FFFFFF1A'
+  - '#FFFFFF06'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D009'
+  colorLocation:
+  - 0.0
+  - 0.14
+  - 0.3
+  - 0.82
+  - 1.0
+  colorStartPoint:
+    x: 0.28
+    y: 0.06
+  colorEndPoint:
+    x: 0.72
+    y: 0.94
+  colorGradientType: axial
+  borderSize: 0.42
+  normalBorderColor: '#FFF8E824'
+  highlightBorderColor: '#FFF8E812'
+roundAmbientShadowRow3:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -7
+  insets:
+    top: 5.21
+    bottom: 8.53
+    left: 4.21
+    right: 3.45
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000B0'
+  shadowOpacity: 0.96
+  highlightShadowOpacity: 0.85
+  shadowRadius: 11.75
+  highlightShadowRadius: 4.38
+  shadowOffset:
+    x: 3.25
+    y: 11.5
+  highlightShadowOffset:
+    x: 1.0
+    y: 3.5
+roundCastShadowRow3:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -6
+  insets:
+    top: 5.21
+    bottom: 8.53
+    left: 4.21
+    right: 3.45
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000F2'
+  highlightShadowColor: '#000000FA'
+  shadowOpacity: 0.98
+  highlightShadowOpacity: 0.99
+  shadowRadius: 4.0
+  highlightShadowRadius: 2.12
+  shadowOffset:
+    x: 1.62
+    y: 4.75
+  highlightShadowOffset:
+    x: 0.5
+    y: 1.62
+roundOuterCupRow3:
+  buttonStyleType: geometry
+  insets:
+    top: 5.21
+    bottom: 8.53
+    left: 4.21
+    right: 3.45
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#8F7748'
+  - '#544323'
+  - '#2B2110'
+  - '#140F06'
+  highlightColor:
+  - '#6E5A34'
+  - '#3E3118'
+  - '#1F170A'
+  - '#0D0903'
+  colorLocation:
+  - 0.0
+  - 0.28
+  - 0.65
+  - 1.0
+  colorStartPoint:
+    x: 0.08
+    y: 0.18
+  colorEndPoint:
+    x: 0.92
+    y: 0.88
+  colorGradientType: axial
+  borderSize: 0.75
+  normalBorderColor: '#080502EE'
+  highlightBorderColor: '#040201F5'
+  normalLowerEdgeColor: '#070502'
+  highlightLowerEdgeColor: '#030201'
+  lowerEdgeHeight: 1.19
+  shadowPathMode: bounds
+  normalShadowColor: '#00000070'
+  highlightShadowColor: '#0000008C'
+  shadowOpacity: 0.78
+  highlightShadowOpacity: 0.65
+  shadowRadius: 1.5
+  highlightShadowRadius: 0.75
+  shadowOffset:
+    x: 0.31
+    y: 1.38
+  highlightShadowOffset:
+    x: 0.12
+    y: 0.5
+roundRimCrestRow3:
+  buttonStyleType: geometry
+  insets:
+    top: 2.02
+    bottom: 11.72
+    left: 3.83
+    right: 3.83
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F7E6C0'
+  - '#BD9F62'
+  - '#866830'
+  - '#38280E'
+  highlightColor:
+  - '#C8BC99'
+  - '#9E844E'
+  - '#6D5324'
+  - '#2B1E09'
+  colorLocation:
+  - 0.0
+  - 0.26
+  - 0.62
+  - 1.0
+  colorStartPoint:
+    x: 0.12
+    y: 0.08
+  colorEndPoint:
+    x: 0.88
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.6
+  normalBorderColor: '#FFEFC440'
+  highlightBorderColor: '#FFEFC428'
+roundBezelGrooveRow3:
+  buttonStyleType: geometry
+  insets:
+    top: 3.57
+    bottom: 13.27
+    left: 5.38
+    right: 5.38
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#080603'
+  - '#403015'
+  - '#B89B5E'
+  - '#F5E2AC'
+  highlightColor:
+  - '#060402'
+  - '#32250F'
+  - '#9E844E'
+  - '#D8C58F'
+  colorLocation:
+  - 0.0
+  - 0.38
+  - 0.76
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.08
+  colorEndPoint:
+    x: 0.84
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: '#FFF2C855'
+  highlightBorderColor: '#FFE8A638'
+roundDishFaceRow3:
+  buttonStyleType: geometry
+  insets:
+    top: 5.32
+    bottom: 15.02
+    left: 7.13
+    right: 7.13
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#101217'
+  - '#171A20'
+  - '#1E2229'
+  highlightColor:
+  - '#08090C'
+  - '#0E1014'
+  - '#14171D'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.2
+    y: 0.1
+  colorEndPoint:
+    x: 0.8
+    y: 0.9
+  colorGradientType: axial
+roundInsetShadeRow3:
+  buttonStyleType: geometry
+  insets:
+    top: 5.32
+    bottom: 15.02
+    left: 7.13
+    right: 7.13
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#000000A4'
+  - '#00000034'
+  - '#00000000'
+  - '#FFF2D014'
+  highlightColor:
+  - '#000000C0'
+  - '#00000044'
+  - '#00000000'
+  - '#FFF2D00C'
+  colorLocation:
+  - 0.0
+  - 0.22
+  - 0.55
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.08
+  colorEndPoint:
+    x: 0.84
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.55
+  normalBorderColor: '#00000038'
+  highlightBorderColor: '#00000060'
+roundGlassGlintRow3:
+  buttonStyleType: geometry
+  insets:
+    top: 5.68
+    bottom: 15.38
+    left: 7.49
+    right: 7.49
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FFFFFF2A'
+  - '#FFFFFF0A'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D012'
+  highlightColor:
+  - '#FFFFFF14'
+  - '#FFFFFF05'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D008'
+  colorLocation:
+  - 0.0
+  - 0.13
+  - 0.28
+  - 0.82
+  - 1.0
+  colorStartPoint:
+    x: 0.24
+    y: 0.08
+  colorEndPoint:
+    x: 0.76
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.4
+  normalBorderColor: '#FFF8E81D'
+  highlightBorderColor: '#FFF8E812'
+capsuleAmbientShadowRow2:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -7
+  insets:
+    top: 5.15
+    bottom: 9.09
+    left: 4.46
+    right: 3.7
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000B0'
+  shadowOpacity: 0.96
+  highlightShadowOpacity: 0.85
+  shadowRadius: 12.5
+  highlightShadowRadius: 4.38
+  shadowOffset:
+    x: 3.25
+    y: 12.25
+  highlightShadowOffset:
+    x: 1.0
+    y: 3.5
+capsuleCastShadowRow2:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -6
+  insets:
+    top: 5.15
+    bottom: 9.09
+    left: 4.46
+    right: 3.7
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000F2'
+  highlightShadowColor: '#000000FA'
+  shadowOpacity: 0.98
+  highlightShadowOpacity: 0.99
+  shadowRadius: 4.25
+  highlightShadowRadius: 2.12
+  shadowOffset:
+    x: 1.62
+    y: 5.12
+  highlightShadowOffset:
+    x: 0.5
+    y: 1.62
+capsuleOuterCupRow2:
+  buttonStyleType: geometry
+  insets:
+    top: 5.15
+    bottom: 9.09
+    left: 4.46
+    right: 3.7
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#8F7748'
+  - '#544323'
+  - '#2B2110'
+  - '#140F06'
+  highlightColor:
+  - '#6E5A34'
+  - '#3E3118'
+  - '#1F170A'
+  - '#0D0903'
+  colorLocation:
+  - 0.0
+  - 0.28
+  - 0.65
+  - 1.0
+  colorStartPoint:
+    x: 0.08
+    y: 0.18
+  colorEndPoint:
+    x: 0.92
+    y: 0.88
+  colorGradientType: axial
+  borderSize: 0.75
+  normalBorderColor: '#080502EE'
+  highlightBorderColor: '#040201F5'
+  normalLowerEdgeColor: '#070502'
+  highlightLowerEdgeColor: '#030201'
+  lowerEdgeHeight: 1.19
+  shadowPathMode: bounds
+  normalShadowColor: '#00000070'
+  highlightShadowColor: '#0000008C'
+  shadowOpacity: 0.78
+  highlightShadowOpacity: 0.65
+  shadowRadius: 1.5
+  highlightShadowRadius: 0.75
+  shadowOffset:
+    x: 0.31
+    y: 1.38
+  highlightShadowOffset:
+    x: 0.12
+    y: 0.5
+capsuleRimCrestRow2:
+  buttonStyleType: geometry
+  insets:
+    top: 2.27
+    bottom: 11.97
+    left: 4.08
+    right: 4.08
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FAECCA'
+  - '#C6A86B'
+  - '#8E7035'
+  - '#3E2D11'
+  highlightColor:
+  - '#CEC2A2'
+  - '#A68C55'
+  - '#745A29'
+  - '#30220B'
+  colorLocation:
+  - 0.0
+  - 0.26
+  - 0.62
+  - 1.0
+  colorStartPoint:
+    x: 0.14
+    y: 0.04
+  colorEndPoint:
+    x: 0.86
+    y: 0.96
+  colorGradientType: axial
+  borderSize: 0.6
+  normalBorderColor: '#FFEFC440'
+  highlightBorderColor: '#FFEFC428'
+capsuleBezelGrooveRow2:
+  buttonStyleType: geometry
+  insets:
+    top: 3.82
+    bottom: 13.52
+    left: 5.63
+    right: 5.63
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#090703'
+  - '#433317'
+  - '#BE9F63'
+  - '#F8E9BB'
+  highlightColor:
+  - '#060402'
+  - '#32250F'
+  - '#9E844E'
+  - '#D8C58F'
+  colorLocation:
+  - 0.0
+  - 0.38
+  - 0.76
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.08
+  colorEndPoint:
+    x: 0.84
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: '#FFF2C855'
+  highlightBorderColor: '#FFE8A638'
+capsuleDishFaceRow2:
+  buttonStyleType: geometry
+  insets:
+    top: 5.57
+    bottom: 15.27
+    left: 7.38
+    right: 7.38
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#13151B'
+  - '#1B1E25'
+  - '#22272F'
+  highlightColor:
+  - '#0A0B0F'
+  - '#111318'
+  - '#181B21'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.2
+    y: 0.1
+  colorEndPoint:
+    x: 0.8
+    y: 0.9
+  colorGradientType: axial
+capsuleInsetShadeRow2:
+  buttonStyleType: geometry
+  insets:
+    top: 5.57
+    bottom: 15.27
+    left: 7.38
+    right: 7.38
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#0000009C'
+  - '#00000030'
+  - '#00000000'
+  - '#FFF2D016'
+  highlightColor:
+  - '#000000C0'
+  - '#00000044'
+  - '#00000000'
+  - '#FFF2D00C'
+  colorLocation:
+  - 0.0
+  - 0.22
+  - 0.55
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.08
+  colorEndPoint:
+    x: 0.84
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.55
+  normalBorderColor: '#00000038'
+  highlightBorderColor: '#00000060'
+capsuleGlassGlintRow2:
+  buttonStyleType: geometry
+  insets:
+    top: 5.93
+    bottom: 15.63
+    left: 7.74
+    right: 7.74
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FFFFFF34'
+  - '#FFFFFF0E'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D015'
+  highlightColor:
+  - '#FFFFFF1A'
+  - '#FFFFFF06'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D009'
+  colorLocation:
+  - 0.0
+  - 0.14
+  - 0.3
+  - 0.82
+  - 1.0
+  colorStartPoint:
+    x: 0.28
+    y: 0.06
+  colorEndPoint:
+    x: 0.72
+    y: 0.94
+  colorGradientType: axial
+  borderSize: 0.42
+  normalBorderColor: '#FFF8E824'
+  highlightBorderColor: '#FFF8E812'
+capsuleAmbientShadowRow3:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -7
+  insets:
+    top: 5.21
+    bottom: 8.53
+    left: 4.21
+    right: 3.45
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000DC'
+  highlightShadowColor: '#000000B0'
+  shadowOpacity: 0.96
+  highlightShadowOpacity: 0.85
+  shadowRadius: 11.75
+  highlightShadowRadius: 4.38
+  shadowOffset:
+    x: 3.25
+    y: 11.5
+  highlightShadowOffset:
+    x: 1.0
+    y: 3.5
+capsuleCastShadowRow3:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -6
+  insets:
+    top: 5.21
+    bottom: 8.53
+    left: 4.21
+    right: 3.45
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#000000F2'
+  highlightShadowColor: '#000000FA'
+  shadowOpacity: 0.98
+  highlightShadowOpacity: 0.99
+  shadowRadius: 4.0
+  highlightShadowRadius: 2.12
+  shadowOffset:
+    x: 1.62
+    y: 4.75
+  highlightShadowOffset:
+    x: 0.5
+    y: 1.62
+capsuleOuterCupRow3:
+  buttonStyleType: geometry
+  insets:
+    top: 5.21
+    bottom: 8.53
+    left: 4.21
+    right: 3.45
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#8F7748'
+  - '#544323'
+  - '#2B2110'
+  - '#140F06'
+  highlightColor:
+  - '#6E5A34'
+  - '#3E3118'
+  - '#1F170A'
+  - '#0D0903'
+  colorLocation:
+  - 0.0
+  - 0.28
+  - 0.65
+  - 1.0
+  colorStartPoint:
+    x: 0.08
+    y: 0.18
+  colorEndPoint:
+    x: 0.92
+    y: 0.88
+  colorGradientType: axial
+  borderSize: 0.75
+  normalBorderColor: '#080502EE'
+  highlightBorderColor: '#040201F5'
+  normalLowerEdgeColor: '#070502'
+  highlightLowerEdgeColor: '#030201'
+  lowerEdgeHeight: 1.19
+  shadowPathMode: bounds
+  normalShadowColor: '#00000070'
+  highlightShadowColor: '#0000008C'
+  shadowOpacity: 0.78
+  highlightShadowOpacity: 0.65
+  shadowRadius: 1.5
+  highlightShadowRadius: 0.75
+  shadowOffset:
+    x: 0.31
+    y: 1.38
+  highlightShadowOffset:
+    x: 0.12
+    y: 0.5
+capsuleRimCrestRow3:
+  buttonStyleType: geometry
+  insets:
+    top: 2.02
+    bottom: 11.72
+    left: 3.83
+    right: 3.83
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#F7E6C0'
+  - '#BD9F62'
+  - '#866830'
+  - '#38280E'
+  highlightColor:
+  - '#C8BC99'
+  - '#9E844E'
+  - '#6D5324'
+  - '#2B1E09'
+  colorLocation:
+  - 0.0
+  - 0.26
+  - 0.62
+  - 1.0
+  colorStartPoint:
+    x: 0.1
+    y: 0.06
+  colorEndPoint:
+    x: 0.9
+    y: 0.94
+  colorGradientType: axial
+  borderSize: 0.6
+  normalBorderColor: '#FFEFC440'
+  highlightBorderColor: '#FFEFC428'
+capsuleBezelGrooveRow3:
+  buttonStyleType: geometry
+  insets:
+    top: 3.57
+    bottom: 13.27
+    left: 5.38
+    right: 5.38
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#080603'
+  - '#403015'
+  - '#B89B5E'
+  - '#F5E2AC'
+  highlightColor:
+  - '#060402'
+  - '#32250F'
+  - '#9E844E'
+  - '#D8C58F'
+  colorLocation:
+  - 0.0
+  - 0.38
+  - 0.76
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.08
+  colorEndPoint:
+    x: 0.84
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: '#FFF2C855'
+  highlightBorderColor: '#FFE8A638'
+capsuleDishFaceRow3:
+  buttonStyleType: geometry
+  insets:
+    top: 5.32
+    bottom: 15.02
+    left: 7.13
+    right: 7.13
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#101217'
+  - '#171A20'
+  - '#1E2229'
+  highlightColor:
+  - '#08090C'
+  - '#0E1014'
+  - '#14171D'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.2
+    y: 0.1
+  colorEndPoint:
+    x: 0.8
+    y: 0.9
+  colorGradientType: axial
+capsuleInsetShadeRow3:
+  buttonStyleType: geometry
+  insets:
+    top: 5.32
+    bottom: 15.02
+    left: 7.13
+    right: 7.13
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#000000A4'
+  - '#00000034'
+  - '#00000000'
+  - '#FFF2D014'
+  highlightColor:
+  - '#000000C0'
+  - '#00000044'
+  - '#00000000'
+  - '#FFF2D00C'
+  colorLocation:
+  - 0.0
+  - 0.22
+  - 0.55
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.08
+  colorEndPoint:
+    x: 0.84
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.55
+  normalBorderColor: '#00000038'
+  highlightBorderColor: '#00000060'
+capsuleGlassGlintRow3:
+  buttonStyleType: geometry
+  insets:
+    top: 5.68
+    bottom: 15.38
+    left: 7.49
+    right: 7.49
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FFFFFF2A'
+  - '#FFFFFF0A'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D012'
+  highlightColor:
+  - '#FFFFFF14'
+  - '#FFFFFF05'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D008'
+  colorLocation:
+  - 0.0
+  - 0.13
+  - 0.28
+  - 0.82
+  - 1.0
+  colorStartPoint:
+    x: 0.24
+    y: 0.08
+  colorEndPoint:
+    x: 0.76
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.4
+  normalBorderColor: '#FFF8E81D'
+  highlightBorderColor: '#FFF8E812'
+capsuleDisabledShadow:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -6
+  insets:
+    top: 2.02
+    bottom: 11.72
+    left: 3.83
+    right: 3.83
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor: '#00000001'
+  highlightColor: '#00000001'
+  shadowPathMode: bounds
+  normalShadowColor: '#00000024'
+  highlightShadowColor: '#00000024'
+  shadowOpacity: 0.42
+  shadowRadius: 1.6
+  shadowOffset:
+    x: 0.0
+    y: 1.0
+capsuleDisabledCup:
+  buttonStyleType: geometry
+  insets:
+    top: 2.02
+    bottom: 11.72
+    left: 3.83
+    right: 3.83
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#6B6150'
+  - '#4A4337'
+  - '#5C5344'
+  - '#302B23'
+  highlightColor:
+  - '#6B6150'
+  - '#4A4337'
+  - '#5C5344'
+  - '#302B23'
+  colorLocation:
+  - 0.0
+  - 0.34
+  - 0.66
+  - 1.0
+  colorStartPoint:
+    x: 0.1
+    y: 0.0
+  colorEndPoint:
+    x: 0.9
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.6
+  normalBorderColor: '#120E08A8'
+  highlightBorderColor: '#120E08A8'
+  normalLowerEdgeColor: '#1F1B15'
+  highlightLowerEdgeColor: '#1F1B15'
+  lowerEdgeHeight: 1.25
+spaceDishFace:
+  buttonStyleType: geometry
+  insets:
+    top: 5.32
+    bottom: 15.02
+    left: 7.13
+    right: 7.13
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#101217'
+  - '#171A20'
+  - '#1E2229'
+  highlightColor:
+  - '#08090C'
+  - '#0E1014'
+  - '#14171D'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.2
+    y: 0.1
+  colorEndPoint:
+    x: 0.8
+    y: 0.9
+  colorGradientType: axial
+backspaceCrimsonFace:
+  buttonStyleType: geometry
+  insets:
+    top: 5.57
+    bottom: 15.27
+    left: 7.38
+    right: 7.38
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#AE1920'
+  - '#CE232B'
+  - '#E3333B'
+  highlightColor:
+  - '#820E14'
+  - '#9F171E'
+  - '#B82229'
+  colorLocation:
+  - 0.0
+  - 0.48
+  - 1.0
+  colorStartPoint:
+    x: 0.2
+    y: 0.1
+  colorEndPoint:
+    x: 0.8
+    y: 0.9
+  colorGradientType: axial
+enterAccentFace:
+  buttonStyleType: geometry
+  insets:
+    top: 5.32
+    bottom: 15.02
+    left: 7.13
+    right: 7.13
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#215182'
+  - '#2F6BA8'
+  - '#3F82C4'
+  highlightColor:
+  - '#173B60'
+  - '#224F7E'
+  - '#2F669E'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.28
+    y: 0.0
+  colorEndPoint:
+    x: 0.72
+    y: 1.0
+  colorGradientType: axial
+enterDisabledFace:
+  buttonStyleType: geometry
+  insets:
+    top: 5.32
+    bottom: 15.02
+    left: 7.13
+    right: 7.13
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#17181B'
+  - '#1E1F23'
+  - '#24252A'
+  highlightColor:
+  - '#17181B'
+  - '#1E1F23'
+  - '#24252A'
+  colorLocation:
+  - 0.0
+  - 0.52
+  - 1.0
+  colorStartPoint:
+    x: 0.28
+    y: 0.0
+  colorEndPoint:
+    x: 0.72
+    y: 1.0
+  colorGradientType: axial
+backspaceInsetShade:
+  buttonStyleType: geometry
+  insets:
+    top: 5.57
+    bottom: 15.27
+    left: 7.38
+    right: 7.38
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#2800026A'
+  - '#28000222'
+  - '#00000000'
+  - '#FF9A9E24'
+  highlightColor:
+  - '#1E00018E'
+  - '#1E000134'
+  - '#00000000'
+  - '#FF9A9E14'
+  colorLocation:
+  - 0.0
+  - 0.22
+  - 0.55
+  - 1.0
+  colorStartPoint:
+    x: 0.16
+    y: 0.08
+  colorEndPoint:
+    x: 0.84
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.55
+  normalBorderColor: '#3A040622'
+  highlightBorderColor: '#2D020448'
+redGlassGlint:
+  buttonStyleType: geometry
+  insets:
+    top: 5.93
+    bottom: 15.63
+    left: 7.74
+    right: 7.74
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FFFFFF52'
+  - '#FFFFFF12'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFFFFF16'
+  highlightColor:
+  - '#FFFFFF28'
+  - '#FFFFFF08'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFFFFF0A'
+  colorLocation:
+  - 0.0
+  - 0.16
+  - 0.35
+  - 0.85
+  - 1.0
+  colorStartPoint:
+    x: 0.42
+    y: 0.0
+  colorEndPoint:
+    x: 0.58
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: '#FFFFFF3A'
+  highlightBorderColor: '#FFFFFF18'
+enterGlassGlint:
+  buttonStyleType: geometry
+  insets:
+    top: 5.68
+    bottom: 15.38
+    left: 7.49
+    right: 7.49
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FFFFFF2A'
+  - '#FFFFFF0A'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D012'
+  highlightColor:
+  - '#FFFFFF14'
+  - '#FFFFFF05'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D008'
+  colorLocation:
+  - 0.0
+  - 0.13
+  - 0.28
+  - 0.82
+  - 1.0
+  colorStartPoint:
+    x: 0.24
+    y: 0.08
+  colorEndPoint:
+    x: 0.76
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.4
+  normalBorderColor: '#FFF8E81D'
+  highlightBorderColor: '#FFF8E812'
+enterAccentGlint:
+  buttonStyleType: geometry
+  insets:
+    top: 5.68
+    bottom: 15.38
+    left: 7.49
+    right: 7.49
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FFFFFF52'
+  - '#FFFFFF12'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFFFFF16'
+  highlightColor:
+  - '#FFFFFF28'
+  - '#FFFFFF08'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFFFFF0A'
+  colorLocation:
+  - 0.0
+  - 0.13
+  - 0.3
+  - 0.84
+  - 1.0
+  colorStartPoint:
+    x: 0.35
+    y: 0.0
+  colorEndPoint:
+    x: 0.65
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.5
+  normalBorderColor: '#FFFFFF3A'
+  highlightBorderColor: '#FFFFFF18'
+spaceGlassGlint:
+  buttonStyleType: geometry
+  insets:
+    top: 5.68
+    bottom: 15.38
+    left: 7.49
+    right: 7.49
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#FFFFFF2A'
+  - '#FFFFFF0A'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D012'
+  highlightColor:
+  - '#FFFFFF14'
+  - '#FFFFFF05'
+  - '#FFFFFF00'
+  - '#FFFFFF00'
+  - '#FFF2D008'
+  colorLocation:
+  - 0.0
+  - 0.13
+  - 0.28
+  - 0.82
+  - 1.0
+  colorStartPoint:
+    x: 0.24
+    y: 0.08
+  colorEndPoint:
+    x: 0.76
+    y: 0.92
+  colorGradientType: axial
+  borderSize: 0.4
+  normalBorderColor: '#FFF8E81D'
+  highlightBorderColor: '#FFF8E812'
+bellcrankLeft:
+  buttonStyleType: fileImage
+  placement: underlay
+  zPosition: -10
+  contentMode: scaleAspectFit
+  size:
+    width: 19.0
+    height: 23.8
+  center:
+    x: 0.54
+    y: 0.8439
+  normalImage:
+    file: parts
+    image: bellcrank_left
+  highlightImage:
+    file: parts
+    image: bellcrank_left
+bellcrankRight:
+  buttonStyleType: fileImage
+  placement: underlay
+  zPosition: -10
+  contentMode: scaleAspectFit
+  size:
+    width: 19.0
+    height: 23.8
+  center:
+    x: 0.46
+    y: 0.8439
+  normalImage:
+    file: parts
+    image: bellcrank_right
+  highlightImage:
+    file: parts
+    image: bellcrank_right
+bellcrankCapLeft:
+  buttonStyleType: fileImage
+  placement: underlay
+  zPosition: -10
+  contentMode: scaleAspectFit
+  size:
+    width: 19.0
+    height: 23.8
+  center:
+    x: 0.53
+    y: 0.8439
+  normalImage:
+    file: parts
+    image: bellcrank_left
+  highlightImage:
+    file: parts
+    image: bellcrank_left
+bellcrankCapRight:
+  buttonStyleType: fileImage
+  placement: underlay
+  zPosition: -10
+  contentMode: scaleAspectFit
+  size:
+    width: 19.0
+    height: 23.8
+  center:
+    x: 0.47
+    y: 0.8439
+  normalImage:
+    file: parts
+    image: bellcrank_right
+  highlightImage:
+    file: parts
+    image: bellcrank_right
+spaceYoke:
+  buttonStyleType: fileImage
+  placement: underlay
+  zPosition: -10
+  contentMode: scaleAspectFit
+  size:
+    width: 56/100
+    height: 21.0
+  center:
+    x: 0.5
+    y: 0.9545
+  normalImage:
+    file: parts
+    image: space_yoke
+  highlightImage:
+    file: parts
+    image: space_yoke
+roundShadowStrikeAnimRow0:
+  animationType: transform
+  target:
+  - roundAmbientShadowRow0
+  - roundCastShadowRow0
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 5.38
+  endScale: 0.94
+roundCupSkirtStrikeAnimRow0:
+  animationType: transform
+  target:
+  - roundOuterCupRow0
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.31
+    y: 3.0
+  endScale: 0.96
+roundGlintTiltAnimRow0:
+  animationType: transform
+  target:
+  - roundGlassGlintRow0
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 4.86
+  endScale: 0.925
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+roundShadowStrikeAnimRow1:
+  animationType: transform
+  target:
+  - roundAmbientShadowRow1
+  - roundCastShadowRow1
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 5.0
+  endScale: 0.94
+roundCupSkirtStrikeAnimRow1:
+  animationType: transform
+  target:
+  - roundOuterCupRow1
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.31
+    y: 3.0
+  endScale: 0.96
+roundGlintTiltAnimRow1:
+  animationType: transform
+  target:
+  - roundGlassGlintRow1
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 4.86
+  endScale: 0.925
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+roundShadowStrikeAnimRow2:
+  animationType: transform
+  target:
+  - roundAmbientShadowRow2
+  - roundCastShadowRow2
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 4.75
+  endScale: 0.94
+roundCupSkirtStrikeAnimRow2:
+  animationType: transform
+  target:
+  - roundOuterCupRow2
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.31
+    y: 3.0
+  endScale: 0.96
+roundGlintTiltAnimRow2:
+  animationType: transform
+  target:
+  - roundGlassGlintRow2
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 4.86
+  endScale: 0.925
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+roundShadowStrikeAnimRow3:
+  animationType: transform
+  target:
+  - roundAmbientShadowRow3
+  - roundCastShadowRow3
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 4.5
+  endScale: 0.94
+roundCupSkirtStrikeAnimRow3:
+  animationType: transform
+  target:
+  - roundOuterCupRow3
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.31
+    y: 3.0
+  endScale: 0.96
+roundGlintTiltAnimRow3:
+  animationType: transform
+  target:
+  - roundGlassGlintRow3
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 4.86
+  endScale: 0.925
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+capsuleShadowStrikeAnimRow2:
+  animationType: transform
+  target:
+  - capsuleAmbientShadowRow2
+  - capsuleCastShadowRow2
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 114
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 5.0
+  endScale: 0.94
+capsuleCupSkirtStrikeAnimRow2:
+  animationType: transform
+  target:
+  - capsuleOuterCupRow2
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 114
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.25
+    y: 3.0
+  endScale: 0.96
+capsuleShadowStrikeAnimRow3:
+  animationType: transform
+  target:
+  - capsuleAmbientShadowRow3
+  - capsuleCastShadowRow3
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 114
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 4.62
+  endScale: 0.94
+capsuleCupSkirtStrikeAnimRow3:
+  animationType: transform
+  target:
+  - capsuleOuterCupRow3
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 114
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.25
+    y: 3.0
+  endScale: 0.96
+capsuleGlintTiltAnimRow2:
+  animationType: transform
+  target:
+  - capsuleGlassGlintRow2
+  - redGlassGlint
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 114
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 5.18
+  endScale:
+    x: 0.925
+    y: 0.9
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+capsuleGlintTiltAnimRow3:
+  animationType: transform
+  target:
+  - capsuleGlassGlintRow3
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 114
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 5.18
+  endScale:
+    x: 0.925
+    y: 0.9
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+spaceShadowStrikeAnim:
+  animationType: transform
+  target:
+  - capsuleAmbientShadowRow3
+  - capsuleCastShadowRow3
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 118
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 6.05
+  endScale:
+    x: 0.96
+    y: 0.92
+enterGlintTiltAnim:
+  animationType: transform
+  target:
+  - enterGlassGlint
+  - enterAccentGlint
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 114
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -0.76
+    y: 4.64
+  endScale:
+    x: 0.94
+    y: 0.91
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+spaceGlintTiltAnim:
+  animationType: transform
+  target:
+  - spaceGlassGlint
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 118
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 6.59
+  endScale:
+    x: 0.955
+    y: 0.91
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.46
+bellcrankLeftSwingAnim:
+  animationType: transform
+  target:
+  - bellcrankLeft
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 116
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  anchorPoint:
+    x: 0.68
+    y: 0.81
+  useRotation: true
+  startAngle: 0.0
+  endAngle: -13.0
+  endPosition:
+    x: 0.43
+    y: 1.73
+  endScale: 1.0
+bellcrankRightSwingAnim:
+  animationType: transform
+  target:
+  - bellcrankRight
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 116
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  anchorPoint:
+    x: 0.32
+    y: 0.81
+  useRotation: true
+  startAngle: 0.0
+  endAngle: 13.0
+  endPosition:
+    x: -0.43
+    y: 1.73
+  endScale: 1.0
+bellcrankCapLeftSwingAnim:
+  animationType: transform
+  target:
+  - bellcrankCapLeft
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 116
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  anchorPoint:
+    x: 0.68
+    y: 0.81
+  useRotation: true
+  startAngle: 0.0
+  endAngle: -13.0
+  endPosition:
+    x: 0.43
+    y: 1.73
+  endScale: 1.0
+bellcrankCapRightSwingAnim:
+  animationType: transform
+  target:
+  - bellcrankCapRight
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 116
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  anchorPoint:
+    x: 0.32
+    y: 0.81
+  useRotation: true
+  startAngle: 0.0
+  endAngle: 13.0
+  endPosition:
+    x: -0.43
+    y: 1.73
+  endScale: 1.0
+spaceYokeStrikeAnim:
+  animationType: transform
+  target:
+  - spaceYoke
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 120
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 3.67
+  endScale:
+    x: 1.0
+    y: 0.94
+universalBarPulseAnim:
+  animationType: transform
+  target:
+  - universalBar
+  - universalBarShadow
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 44
+  releaseDuration: 114
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.48
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: -2.02
+  endScale:
+    x: 0.997
+    y: 1.06
+lugLeftAnim:
+  animationType: transform
+  target:
+  - sideLugLeftTop
+  - sideLugLeftBot
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 52
+  releaseDuration: 124
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  useRotation: true
+  startAngle: 0.0
+  endAngle: 22.0
+lugRightAnim:
+  animationType: transform
+  target:
+  - sideLugRightTop
+  - sideLugRightBot
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 52
+  releaseDuration: 124
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  useRotation: true
+  startAngle: 0.0
+  endAngle: -22.0
+hintGridBackgroundStyle:
+  buttonStyleType: geometry
+  cornerRadius: 11
+  cornerCurve: continuous
+  normalColor:
+  - '#202125FA'
+  - '#131417F8'
+  highlightColor:
+  - '#202125FA'
+  - '#131417F8'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 1.0
+  normalBorderColor: '#D4AE5C96'
+  highlightBorderColor: '#D4AE5C96'
+  normalLowerEdgeColor: '#080602CC'
+  highlightLowerEdgeColor: '#080602CC'
+  lowerEdgeHeight: 1.2
+  shadowPathMode: bounds
+  normalShadowColor: '#000000CC'
+  highlightShadowColor: '#000000CC'
+  shadowOpacity: 0.85
+  shadowRadius: 6.5
+  shadowOffset:
+    x: 0
+    y: 3
+hintGridSelectedBackgroundStyle:
+  buttonStyleType: geometry
+  cornerRadius: 7
+  cornerCurve: continuous
+  normalColor:
+  - '#C83428'
+  - '#A31D14'
+  highlightColor:
+  - '#C83428'
+  - '#A31D14'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.6
+  normalBorderColor: '#FFE6B366'
+  highlightBorderColor: '#FFE6B366'
+d1Glyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 11.16
+    height: 20.92
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: num_1_n
+  highlightImage:
+    file: glyphs
+    image: num_1_p
+d1StrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - d1Glyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 1.13
+    y: 4.97
+  endScale: 0.946
+lever15StrikeAnim:
+  animationType: transform
+  target: combLever15
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever15ShadowAnim:
+  animationType: transform
+  target: combShadow15
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+d1Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  backgroundStyle: roundOuterCupRow0
+  foregroundStyle:
+  - roundAmbientShadowRow0
+  - roundCastShadowRow0
+  - bellcrankLeft
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - roundGlassGlintRow0
+  - d1Glyph
+  action:
+    symbol: '1'
+  animation:
+  - d1StrikeAnim
+  - roundCupSkirtStrikeAnimRow0
+  - roundShadowStrikeAnimRow0
+  - roundGlintTiltAnimRow0
+  - bellcrankLeftSwingAnim
+  - lever15StrikeAnim
+  - lever15ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+d2Glyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 15.34
+    height: 20.92
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: num_2_n
+  highlightImage:
+    file: glyphs
+    image: num_2_p
+d2StrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - d2Glyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.89
+    y: 4.97
+  endScale: 0.946
+lever13StrikeAnim:
+  animationType: transform
+  target: combLever13
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever13ShadowAnim:
+  animationType: transform
+  target: combShadow13
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+d2Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  backgroundStyle: roundOuterCupRow0
+  foregroundStyle:
+  - roundAmbientShadowRow0
+  - roundCastShadowRow0
+  - bellcrankLeft
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - roundGlassGlintRow0
+  - d2Glyph
+  action:
+    symbol: '2'
+  animation:
+  - d2StrikeAnim
+  - roundCupSkirtStrikeAnimRow0
+  - roundShadowStrikeAnimRow0
+  - roundGlintTiltAnimRow0
+  - bellcrankLeftSwingAnim
+  - lever13StrikeAnim
+  - lever13ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+d3Glyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 15.81
+    height: 20.92
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: num_3_n
+  highlightImage:
+    file: glyphs
+    image: num_3_p
+d3StrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - d3Glyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.63
+    y: 4.97
+  endScale: 0.946
+lever12StrikeAnim:
+  animationType: transform
+  target: combLever12
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever12ShadowAnim:
+  animationType: transform
+  target: combShadow12
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+d3Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  backgroundStyle: roundOuterCupRow0
+  foregroundStyle:
+  - roundAmbientShadowRow0
+  - roundCastShadowRow0
+  - bellcrankLeft
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - roundGlassGlintRow0
+  - d3Glyph
+  action:
+    symbol: '3'
+  animation:
+  - d3StrikeAnim
+  - roundCupSkirtStrikeAnimRow0
+  - roundShadowStrikeAnimRow0
+  - roundGlintTiltAnimRow0
+  - bellcrankLeftSwingAnim
+  - lever12StrikeAnim
+  - lever12ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+d4Glyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 17.2
+    height: 20.92
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: num_4_n
+  highlightImage:
+    file: glyphs
+    image: num_4_p
+d4StrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - d4Glyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.38
+    y: 4.97
+  endScale: 0.946
+lever9StrikeAnim:
+  animationType: transform
+  target: combLever9
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever9ShadowAnim:
+  animationType: transform
+  target: combShadow9
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+d4Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  backgroundStyle: roundOuterCupRow0
+  foregroundStyle:
+  - roundAmbientShadowRow0
+  - roundCastShadowRow0
+  - bellcrankLeft
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - roundGlassGlintRow0
+  - d4Glyph
+  action:
+    symbol: '4'
+  animation:
+  - d4StrikeAnim
+  - roundCupSkirtStrikeAnimRow0
+  - roundShadowStrikeAnimRow0
+  - roundGlintTiltAnimRow0
+  - bellcrankLeftSwingAnim
+  - lever9StrikeAnim
+  - lever9ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+d5Glyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 15.81
+    height: 20.92
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: num_5_n
+  highlightImage:
+    file: glyphs
+    image: num_5_p
+d5StrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - d5Glyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.13
+    y: 4.97
+  endScale: 0.946
+lever7StrikeAnim:
+  animationType: transform
+  target: combLever7
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever7ShadowAnim:
+  animationType: transform
+  target: combShadow7
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+d5Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  backgroundStyle: roundOuterCupRow0
+  foregroundStyle:
+  - roundAmbientShadowRow0
+  - roundCastShadowRow0
+  - bellcrankLeft
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - roundGlassGlintRow0
+  - d5Glyph
+  action:
+    symbol: '5'
+  animation:
+  - d5StrikeAnim
+  - roundCupSkirtStrikeAnimRow0
+  - roundShadowStrikeAnimRow0
+  - roundGlintTiltAnimRow0
+  - bellcrankLeftSwingAnim
+  - lever7StrikeAnim
+  - lever7ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+d6Glyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 16.74
+    height: 20.92
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: num_6_n
+  highlightImage:
+    file: glyphs
+    image: num_6_p
+d6StrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - d6Glyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -0.13
+    y: 4.97
+  endScale: 0.946
+lever6StrikeAnim:
+  animationType: transform
+  target: combLever6
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever6ShadowAnim:
+  animationType: transform
+  target: combShadow6
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+d6Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  backgroundStyle: roundOuterCupRow0
+  foregroundStyle:
+  - roundAmbientShadowRow0
+  - roundCastShadowRow0
+  - bellcrankRight
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - roundGlassGlintRow0
+  - d6Glyph
+  action:
+    symbol: '6'
+  animation:
+  - d6StrikeAnim
+  - roundCupSkirtStrikeAnimRow0
+  - roundShadowStrikeAnimRow0
+  - roundGlintTiltAnimRow0
+  - bellcrankRightSwingAnim
+  - lever6StrikeAnim
+  - lever6ShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+d7Glyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 15.34
+    height: 20.92
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: num_7_n
+  highlightImage:
+    file: glyphs
+    image: num_7_p
+d7StrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - d7Glyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -0.38
+    y: 4.97
+  endScale: 0.946
+lever5StrikeAnim:
+  animationType: transform
+  target: combLever5
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever5ShadowAnim:
+  animationType: transform
+  target: combShadow5
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+d7Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  backgroundStyle: roundOuterCupRow0
+  foregroundStyle:
+  - roundAmbientShadowRow0
+  - roundCastShadowRow0
+  - bellcrankRight
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - roundGlassGlintRow0
+  - d7Glyph
+  action:
+    symbol: '7'
+  animation:
+  - d7StrikeAnim
+  - roundCupSkirtStrikeAnimRow0
+  - roundShadowStrikeAnimRow0
+  - roundGlintTiltAnimRow0
+  - bellcrankRightSwingAnim
+  - lever5StrikeAnim
+  - lever5ShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+d8Glyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 16.74
+    height: 20.92
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: num_8_n
+  highlightImage:
+    file: glyphs
+    image: num_8_p
+d8StrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - d8Glyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -0.63
+    y: 4.97
+  endScale: 0.946
+lever3StrikeAnim:
+  animationType: transform
+  target: combLever3
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever3ShadowAnim:
+  animationType: transform
+  target: combShadow3
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+d8Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  backgroundStyle: roundOuterCupRow0
+  foregroundStyle:
+  - roundAmbientShadowRow0
+  - roundCastShadowRow0
+  - bellcrankRight
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - roundGlassGlintRow0
+  - d8Glyph
+  action:
+    symbol: '8'
+  animation:
+  - d8StrikeAnim
+  - roundCupSkirtStrikeAnimRow0
+  - roundShadowStrikeAnimRow0
+  - roundGlintTiltAnimRow0
+  - bellcrankRightSwingAnim
+  - lever3StrikeAnim
+  - lever3ShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+d9Glyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 16.27
+    height: 20.92
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: num_9_n
+  highlightImage:
+    file: glyphs
+    image: num_9_p
+d9StrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - d9Glyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -0.89
+    y: 4.97
+  endScale: 0.946
+lever1StrikeAnim:
+  animationType: transform
+  target: combLever1
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever1ShadowAnim:
+  animationType: transform
+  target: combShadow1
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+d9Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  backgroundStyle: roundOuterCupRow0
+  foregroundStyle:
+  - roundAmbientShadowRow0
+  - roundCastShadowRow0
+  - bellcrankRight
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - roundGlassGlintRow0
+  - d9Glyph
+  action:
+    symbol: '9'
+  animation:
+  - d9StrikeAnim
+  - roundCupSkirtStrikeAnimRow0
+  - roundShadowStrikeAnimRow0
+  - roundGlintTiltAnimRow0
+  - bellcrankRightSwingAnim
+  - lever1StrikeAnim
+  - lever1ShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+d0Glyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 16.74
+    height: 20.92
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: num_0_n
+  highlightImage:
+    file: glyphs
+    image: num_0_p
+d0StrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - d0Glyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -1.13
+    y: 4.97
+  endScale: 0.946
+lever2StrikeAnim:
+  animationType: transform
+  target: combLever2
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever2ShadowAnim:
+  animationType: transform
+  target: combShadow2
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+d0Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  backgroundStyle: roundOuterCupRow0
+  foregroundStyle:
+  - roundAmbientShadowRow0
+  - roundCastShadowRow0
+  - bellcrankRight
+  - roundRimCrestRow0
+  - roundBezelGrooveRow0
+  - roundDishFaceRow0
+  - roundInsetShadeRow0
+  - roundGlassGlintRow0
+  - d0Glyph
+  action:
+    symbol: '0'
+  animation:
+  - d0StrikeAnim
+  - roundCupSkirtStrikeAnimRow0
+  - roundShadowStrikeAnimRow0
+  - roundGlintTiltAnimRow0
+  - bellcrankRightSwingAnim
+  - lever2StrikeAnim
+  - lever2ShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+dashGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 11.16
+    height: 5.58
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_dash_n
+  highlightImage:
+    file: glyphs
+    image: sym_dash_p
+dashStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - dashGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 1.13
+    y: 5.4
+  endScale: 0.94
+lever14StrikeAnim:
+  animationType: transform
+  target: combLever14
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever14ShadowAnim:
+  animationType: transform
+  target: combShadow14
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+dashButton:
+  size:
+    width: 168.75/1125
+  zPosition: 2
+  backgroundStyle: roundOuterCupRow1
+  foregroundStyle:
+  - roundAmbientShadowRow1
+  - roundCastShadowRow1
+  - bellcrankLeft
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - roundGlassGlintRow1
+  - dashGlyph
+  action:
+    symbol: '-'
+  animation:
+  - dashStrikeAnim
+  - roundCupSkirtStrikeAnimRow1
+  - roundShadowStrikeAnimRow1
+  - roundGlintTiltAnimRow1
+  - bellcrankLeftSwingAnim
+  - lever14StrikeAnim
+  - lever14ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+  bounds:
+    width: 112.5/168.75
+    alignment: right
+slashGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 11.16
+    height: 24.64
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_slash_n
+  highlightImage:
+    file: glyphs
+    image: sym_slash_p
+slashStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - slashGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.84
+    y: 5.4
+  endScale: 0.94
+slashButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  backgroundStyle: roundOuterCupRow1
+  foregroundStyle:
+  - roundAmbientShadowRow1
+  - roundCastShadowRow1
+  - bellcrankLeft
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - roundGlassGlintRow1
+  - slashGlyph
+  action:
+    symbol: /
+  animation:
+  - slashStrikeAnim
+  - roundCupSkirtStrikeAnimRow1
+  - roundShadowStrikeAnimRow1
+  - roundGlintTiltAnimRow1
+  - bellcrankLeftSwingAnim
+  - lever12StrikeAnim
+  - lever12ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+colonGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 6.51
+    height: 15.34
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_colon_n
+  highlightImage:
+    file: glyphs
+    image: sym_colon_p
+colonStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - colonGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.56
+    y: 5.4
+  endScale: 0.94
+lever11StrikeAnim:
+  animationType: transform
+  target: combLever11
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever11ShadowAnim:
+  animationType: transform
+  target: combShadow11
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+colonButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  backgroundStyle: roundOuterCupRow1
+  foregroundStyle:
+  - roundAmbientShadowRow1
+  - roundCastShadowRow1
+  - bellcrankLeft
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - roundGlassGlintRow1
+  - colonGlyph
+  action:
+    symbol: ':'
+  animation:
+  - colonStrikeAnim
+  - roundCupSkirtStrikeAnimRow1
+  - roundShadowStrikeAnimRow1
+  - roundGlintTiltAnimRow1
+  - bellcrankLeftSwingAnim
+  - lever11StrikeAnim
+  - lever11ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+semiGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 7.44
+    height: 18.13
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_semi_n
+  highlightImage:
+    file: glyphs
+    image: sym_semi_p
+semiStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - semiGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.28
+    y: 5.4
+  endScale: 0.94
+semiButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  backgroundStyle: roundOuterCupRow1
+  foregroundStyle:
+  - roundAmbientShadowRow1
+  - roundCastShadowRow1
+  - bellcrankLeft
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - roundGlassGlintRow1
+  - semiGlyph
+  action:
+    symbol: ;
+  animation:
+  - semiStrikeAnim
+  - roundCupSkirtStrikeAnimRow1
+  - roundShadowStrikeAnimRow1
+  - roundGlintTiltAnimRow1
+  - bellcrankLeftSwingAnim
+  - lever9StrikeAnim
+  - lever9ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+lparenGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 8.37
+    height: 24.17
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_lparen_n
+  highlightImage:
+    file: glyphs
+    image: sym_lparen_p
+lparenStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - lparenGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 5.4
+  endScale: 0.94
+lever8StrikeAnim:
+  animationType: transform
+  target: combLever8
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever8ShadowAnim:
+  animationType: transform
+  target: combShadow8
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+lparenButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  backgroundStyle: roundOuterCupRow1
+  foregroundStyle:
+  - roundAmbientShadowRow1
+  - roundCastShadowRow1
+  - bellcrankLeft
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - roundGlassGlintRow1
+  - lparenGlyph
+  action:
+    symbol: (
+  animation:
+  - lparenStrikeAnim
+  - roundCupSkirtStrikeAnimRow1
+  - roundShadowStrikeAnimRow1
+  - roundGlintTiltAnimRow1
+  - bellcrankLeftSwingAnim
+  - lever8StrikeAnim
+  - lever8ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+  - lugRightAnim
+rparenGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 8.83
+    height: 24.17
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_rparen_n
+  highlightImage:
+    file: glyphs
+    image: sym_rparen_p
+rparenStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - rparenGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -0.28
+    y: 5.4
+  endScale: 0.94
+rparenButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  backgroundStyle: roundOuterCupRow1
+  foregroundStyle:
+  - roundAmbientShadowRow1
+  - roundCastShadowRow1
+  - bellcrankRight
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - roundGlassGlintRow1
+  - rparenGlyph
+  action:
+    symbol: )
+  animation:
+  - rparenStrikeAnim
+  - roundCupSkirtStrikeAnimRow1
+  - roundShadowStrikeAnimRow1
+  - roundGlintTiltAnimRow1
+  - bellcrankRightSwingAnim
+  - lever6StrikeAnim
+  - lever6ShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+dollarGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 15.34
+    height: 24.17
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_dollar_n
+  highlightImage:
+    file: glyphs
+    image: sym_dollar_p
+dollarStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - dollarGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -0.56
+    y: 5.4
+  endScale: 0.94
+dollarButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  backgroundStyle: roundOuterCupRow1
+  foregroundStyle:
+  - roundAmbientShadowRow1
+  - roundCastShadowRow1
+  - bellcrankRight
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - roundGlassGlintRow1
+  - dollarGlyph
+  action:
+    symbol: $
+  animation:
+  - dollarStrikeAnim
+  - roundCupSkirtStrikeAnimRow1
+  - roundShadowStrikeAnimRow1
+  - roundGlintTiltAnimRow1
+  - bellcrankRightSwingAnim
+  - lever5StrikeAnim
+  - lever5ShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+atGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 19.99
+    height: 19.99
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_at_n
+  highlightImage:
+    file: glyphs
+    image: sym_at_p
+atStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - atGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -0.84
+    y: 5.4
+  endScale: 0.94
+atButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  backgroundStyle: roundOuterCupRow1
+  foregroundStyle:
+  - roundAmbientShadowRow1
+  - roundCastShadowRow1
+  - bellcrankRight
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - roundGlassGlintRow1
+  - atGlyph
+  action:
+    symbol: '@'
+  animation:
+  - atStrikeAnim
+  - roundCupSkirtStrikeAnimRow1
+  - roundShadowStrikeAnimRow1
+  - roundGlintTiltAnimRow1
+  - bellcrankRightSwingAnim
+  - lever3StrikeAnim
+  - lever3ShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+dquoteGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 10.7
+    height: 9.77
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_dquote_n
+  highlightImage:
+    file: glyphs
+    image: sym_dquote_p
+dquoteStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - dquoteGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -1.13
+    y: 5.4
+  endScale: 0.94
+dquoteButton:
+  size:
+    width: 168.75/1125
+  zPosition: 2
+  backgroundStyle: roundOuterCupRow1
+  foregroundStyle:
+  - roundAmbientShadowRow1
+  - roundCastShadowRow1
+  - bellcrankRight
+  - roundRimCrestRow1
+  - roundBezelGrooveRow1
+  - roundDishFaceRow1
+  - roundInsetShadeRow1
+  - roundGlassGlintRow1
+  - dquoteGlyph
+  action:
+    symbol: '"'
+  animation:
+  - dquoteStrikeAnim
+  - roundCupSkirtStrikeAnimRow1
+  - roundShadowStrikeAnimRow1
+  - roundGlintTiltAnimRow1
+  - bellcrankRightSwingAnim
+  - lever1StrikeAnim
+  - lever1ShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+  bounds:
+    width: 112.5/168.75
+    alignment: left
+leftRow3Glyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 38.37
+    height: 16.58
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: lbl_sym_n
+  highlightImage:
+    file: glyphs
+    image: lbl_sym_p
+leftRow3StrikeAnim:
+  animationType: transform
+  target:
+  - capsuleRimCrestRow2
+  - capsuleBezelGrooveRow2
+  - capsuleDishFaceRow2
+  - capsuleInsetShadeRow2
+  - leftRow3Glyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 114
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 1.08
+    y: 5.62
+  endScale: 0.932
+lever15HeavyStrikeAnim:
+  animationType: transform
+  target: combLever15
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 134
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.12
+    y: -6.61
+  endScale:
+    x: 1.19
+    y: 1.07
+lever15HeavyShadowAnim:
+  animationType: transform
+  target: combShadow15
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 134
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.6
+    y: 5.38
+  endScale:
+    x: 1.29
+    y: 1.09
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.46
+lever14CascadeStrikeAnim:
+  animationType: transform
+  target: combLever14
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 44
+  releaseDuration: 122
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -0.67
+    y: -4.03
+  endScale:
+    x: 1.12
+    y: 1.04
+  delay: 16
+lever14CascadeShadowAnim:
+  animationType: transform
+  target: combShadow14
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 44
+  releaseDuration: 122
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 3.81
+    y: 3.58
+  endScale:
+    x: 1.18
+    y: 1.05
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.56
+  delay: 16
+leftRow3Button:
+  size:
+    width: 168.75/1125
+  zPosition: 1
+  backgroundStyle: capsuleOuterCupRow2
+  foregroundStyle:
+  - capsuleAmbientShadowRow2
+  - capsuleCastShadowRow2
+  - bellcrankCapLeft
+  - capsuleRimCrestRow2
+  - capsuleBezelGrooveRow2
+  - capsuleDishFaceRow2
+  - capsuleInsetShadeRow2
+  - capsuleGlassGlintRow2
+  - leftRow3Glyph
+  action:
+    keyboardType: symbolic
+  animation:
+  - leftRow3StrikeAnim
+  - capsuleCupSkirtStrikeAnimRow2
+  - capsuleShadowStrikeAnimRow2
+  - capsuleGlintTiltAnimRow2
+  - bellcrankCapLeftSwingAnim
+  - lever15HeavyStrikeAnim
+  - lever15HeavyShadowAnim
+  - lever14CascadeStrikeAnim
+  - lever14CascadeShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+dotGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 6.51
+    height: 6.51
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_dot_n
+  highlightImage:
+    file: glyphs
+    image: sym_dot_p
+dotStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - dotGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 1.13
+    y: 5.83
+  endScale: 0.935
+dotButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  backgroundStyle: roundOuterCupRow2
+  foregroundStyle:
+  - roundAmbientShadowRow2
+  - roundCastShadowRow2
+  - bellcrankLeft
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - roundGlassGlintRow2
+  - dotGlyph
+  action:
+    symbol: .
+  animation:
+  - dotStrikeAnim
+  - roundCupSkirtStrikeAnimRow2
+  - roundShadowStrikeAnimRow2
+  - roundGlintTiltAnimRow2
+  - bellcrankLeftSwingAnim
+  - lever13StrikeAnim
+  - lever13ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+commaGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 7.44
+    height: 10.69
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_comma_n
+  highlightImage:
+    file: glyphs
+    image: sym_comma_p
+commaStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - commaGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.76
+    y: 5.83
+  endScale: 0.935
+commaButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  backgroundStyle: roundOuterCupRow2
+  foregroundStyle:
+  - roundAmbientShadowRow2
+  - roundCastShadowRow2
+  - bellcrankLeft
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - roundGlassGlintRow2
+  - commaGlyph
+  action:
+    symbol: ','
+  animation:
+  - commaStrikeAnim
+  - roundCupSkirtStrikeAnimRow2
+  - roundShadowStrikeAnimRow2
+  - roundGlintTiltAnimRow2
+  - bellcrankLeftSwingAnim
+  - lever11StrikeAnim
+  - lever11ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+ampGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 17.67
+    height: 20.92
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_amp_n
+  highlightImage:
+    file: glyphs
+    image: sym_amp_p
+ampStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - ampGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.38
+    y: 5.83
+  endScale: 0.935
+ampButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  backgroundStyle: roundOuterCupRow2
+  foregroundStyle:
+  - roundAmbientShadowRow2
+  - roundCastShadowRow2
+  - bellcrankLeft
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - roundGlassGlintRow2
+  - ampGlyph
+  action:
+    symbol: '&'
+  animation:
+  - ampStrikeAnim
+  - roundCupSkirtStrikeAnimRow2
+  - roundShadowStrikeAnimRow2
+  - roundGlintTiltAnimRow2
+  - bellcrankLeftSwingAnim
+  - lever9StrikeAnim
+  - lever9ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+qmarkGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 13.95
+    height: 20.45
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_qmark_n
+  highlightImage:
+    file: glyphs
+    image: sym_qmark_p
+qmarkStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - qmarkGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 5.83
+  endScale: 0.935
+qmarkButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  backgroundStyle: roundOuterCupRow2
+  foregroundStyle:
+  - roundAmbientShadowRow2
+  - roundCastShadowRow2
+  - bellcrankRight
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - roundGlassGlintRow2
+  - qmarkGlyph
+  action:
+    symbol: '?'
+  animation:
+  - qmarkStrikeAnim
+  - roundCupSkirtStrikeAnimRow2
+  - roundShadowStrikeAnimRow2
+  - roundGlintTiltAnimRow2
+  - bellcrankRightSwingAnim
+  - lever8StrikeAnim
+  - lever8ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+  - lugRightAnim
+bangGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 6.51
+    height: 20.45
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_bang_n
+  highlightImage:
+    file: glyphs
+    image: sym_bang_p
+bangStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - bangGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -0.38
+    y: 5.83
+  endScale: 0.935
+bangButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  backgroundStyle: roundOuterCupRow2
+  foregroundStyle:
+  - roundAmbientShadowRow2
+  - roundCastShadowRow2
+  - bellcrankRight
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - roundGlassGlintRow2
+  - bangGlyph
+  action:
+    symbol: '!'
+  animation:
+  - bangStrikeAnim
+  - roundCupSkirtStrikeAnimRow2
+  - roundShadowStrikeAnimRow2
+  - roundGlintTiltAnimRow2
+  - bellcrankRightSwingAnim
+  - lever7StrikeAnim
+  - lever7ShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+graveGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 6.97
+    height: 7.44
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_grave_n
+  highlightImage:
+    file: glyphs
+    image: sym_grave_p
+graveStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - graveGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -0.76
+    y: 5.83
+  endScale: 0.935
+graveButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  backgroundStyle: roundOuterCupRow2
+  foregroundStyle:
+  - roundAmbientShadowRow2
+  - roundCastShadowRow2
+  - bellcrankRight
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - roundGlassGlintRow2
+  - graveGlyph
+  action:
+    symbol: '`'
+  animation:
+  - graveStrikeAnim
+  - roundCupSkirtStrikeAnimRow2
+  - roundShadowStrikeAnimRow2
+  - roundGlintTiltAnimRow2
+  - bellcrankRightSwingAnim
+  - lever5StrikeAnim
+  - lever5ShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+squoteGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 5.58
+    height: 9.77
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: sym_squote_n
+  highlightImage:
+    file: glyphs
+    image: sym_squote_p
+squoteStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - squoteGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -1.13
+    y: 5.83
+  endScale: 0.935
+lever4StrikeAnim:
+  animationType: transform
+  target: combLever4
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever4ShadowAnim:
+  animationType: transform
+  target: combShadow4
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+squoteButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  backgroundStyle: roundOuterCupRow2
+  foregroundStyle:
+  - roundAmbientShadowRow2
+  - roundCastShadowRow2
+  - bellcrankRight
+  - roundRimCrestRow2
+  - roundBezelGrooveRow2
+  - roundDishFaceRow2
+  - roundInsetShadeRow2
+  - roundGlassGlintRow2
+  - squoteGlyph
+  action:
+    symbol: ''''
+  animation:
+  - squoteStrikeAnim
+  - roundCupSkirtStrikeAnimRow2
+  - roundShadowStrikeAnimRow2
+  - roundGlintTiltAnimRow2
+  - bellcrankRightSwingAnim
+  - lever4StrikeAnim
+  - lever4ShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+backspaceGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 26.19
+    height: 18.41
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: icon_backspace_n
+  highlightImage:
+    file: glyphs
+    image: icon_backspace_p
+backspaceStrikeAnim:
+  animationType: transform
+  target:
+  - capsuleRimCrestRow2
+  - capsuleBezelGrooveRow2
+  - backspaceCrimsonFace
+  - backspaceInsetShade
+  - backspaceGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 114
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -1.08
+    y: 5.62
+  endScale: 0.932
+lever2HeavyStrikeAnim:
+  animationType: transform
+  target: combLever2
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 134
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.12
+    y: -6.61
+  endScale:
+    x: 1.19
+    y: 1.07
+lever2HeavyShadowAnim:
+  animationType: transform
+  target: combShadow2
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 134
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.6
+    y: 5.38
+  endScale:
+    x: 1.29
+    y: 1.09
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.46
+lever1CascadeStrikeAnim:
+  animationType: transform
+  target: combLever1
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 44
+  releaseDuration: 122
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -0.67
+    y: -4.03
+  endScale:
+    x: 1.12
+    y: 1.04
+  delay: 16
+lever1CascadeShadowAnim:
+  animationType: transform
+  target: combShadow1
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 44
+  releaseDuration: 122
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 3.81
+    y: 3.58
+  endScale:
+    x: 1.18
+    y: 1.05
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.56
+  delay: 16
+backspaceButton:
+  size:
+    width: 168.75/1125
+  zPosition: 1
+  backgroundStyle: capsuleOuterCupRow2
+  foregroundStyle:
+  - capsuleAmbientShadowRow2
+  - capsuleCastShadowRow2
+  - bellcrankCapRight
+  - capsuleRimCrestRow2
+  - capsuleBezelGrooveRow2
+  - backspaceCrimsonFace
+  - backspaceInsetShade
+  - redGlassGlint
+  - backspaceGlyph
+  action: backspace
+  repeatAction: backspace
+  swipeUpAction:
+    shortcut: '#deleteTextBeforeCursor'
+  swipeDownAction:
+    shortcut: '#undo'
+  animation:
+  - backspaceStrikeAnim
+  - capsuleCupSkirtStrikeAnimRow2
+  - capsuleShadowStrikeAnimRow2
+  - capsuleGlintTiltAnimRow2
+  - bellcrankCapRightSwingAnim
+  - lever2HeavyStrikeAnim
+  - lever2HeavyShadowAnim
+  - lever1CascadeStrikeAnim
+  - lever1CascadeShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+switchModeGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 40.26
+    height: 16.58
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: lbl_abc_n
+  highlightImage:
+    file: glyphs
+    image: lbl_abc_p
+switchModeStrikeAnim:
+  animationType: transform
+  target:
+  - capsuleRimCrestRow3
+  - capsuleBezelGrooveRow3
+  - capsuleDishFaceRow3
+  - capsuleInsetShadeRow3
+  - switchModeGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 114
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 1.3
+    y: 5.62
+  endScale: 0.928
+switchModeButton:
+  size:
+    width: 150/1125
+  zPosition: 0
+  backgroundStyle: capsuleOuterCupRow3
+  foregroundStyle:
+  - capsuleAmbientShadowRow3
+  - capsuleCastShadowRow3
+  - bellcrankCapLeft
+  - capsuleRimCrestRow3
+  - capsuleBezelGrooveRow3
+  - capsuleDishFaceRow3
+  - capsuleInsetShadeRow3
+  - capsuleGlassGlintRow3
+  - switchModeGlyph
+  action: returnPrimaryKeyboard
+  animation:
+  - switchModeStrikeAnim
+  - capsuleCupSkirtStrikeAnimRow3
+  - capsuleShadowStrikeAnimRow3
+  - capsuleGlintTiltAnimRow3
+  - bellcrankCapLeftSwingAnim
+  - lever15StrikeAnim
+  - lever15ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+emojiGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 19.84
+    height: 19.84
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: icon_emoji_n
+  highlightImage:
+    file: glyphs
+    image: icon_emoji_p
+emojiStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow3
+  - roundBezelGrooveRow3
+  - roundDishFaceRow3
+  - roundInsetShadeRow3
+  - emojiGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.86
+    y: 5.4
+  endScale: 0.938
+emojiButton:
+  size:
+    width: 112.5/1125
+  zPosition: 0
+  backgroundStyle: roundOuterCupRow3
+  foregroundStyle:
+  - roundAmbientShadowRow3
+  - roundCastShadowRow3
+  - bellcrankLeft
+  - roundRimCrestRow3
+  - roundBezelGrooveRow3
+  - roundDishFaceRow3
+  - roundInsetShadeRow3
+  - roundGlassGlintRow3
+  - emojiGlyph
+  action:
+    keyboardType: emojis
+  animation:
+  - emojiStrikeAnim
+  - roundCupSkirtStrikeAnimRow3
+  - roundShadowStrikeAnimRow3
+  - roundGlintTiltAnimRow3
+  - bellcrankLeftSwingAnim
+  - lever13StrikeAnim
+  - lever13ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+cnCommaGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 10.25
+    height: 22.87
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: icon_cn_comma_n
+  highlightImage:
+    file: glyphs
+    image: icon_cn_comma_p
+cnCommaStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow3
+  - roundBezelGrooveRow3
+  - roundDishFaceRow3
+  - roundInsetShadeRow3
+  - cnCommaGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.49
+    y: 5.4
+  endScale: 0.938
+cnCommaButtonGridCell0:
+  action:
+    character: ，
+  foregroundStyle: cnCommaButtonGridCell0Label
+cnCommaButtonGridCell0Label:
+  buttonStyleType: text
+  text: ，
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F3F2EE'
+  highlightColor: '#FFFDF8'
+cnCommaButtonGridCell1:
+  action:
+    character: 、
+  foregroundStyle: cnCommaButtonGridCell1Label
+cnCommaButtonGridCell1Label:
+  buttonStyleType: text
+  text: 、
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F3F2EE'
+  highlightColor: '#FFFDF8'
+cnCommaButtonGridCell2:
+  action:
+    character: ；
+  foregroundStyle: cnCommaButtonGridCell2Label
+cnCommaButtonGridCell2Label:
+  buttonStyleType: text
+  text: ；
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F3F2EE'
+  highlightColor: '#FFFDF8'
+cnCommaButtonGridCell3:
+  action:
+    character: 。
+  foregroundStyle: cnCommaButtonGridCell3Label
+cnCommaButtonGridCell3Label:
+  buttonStyleType: text
+  text: 。
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F3F2EE'
+  highlightColor: '#FFFDF8'
+cnCommaButtonGridCell4:
+  action:
+    character: ：
+  foregroundStyle: cnCommaButtonGridCell4Label
+cnCommaButtonGridCell4Label:
+  buttonStyleType: text
+  text: ：
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F3F2EE'
+  highlightColor: '#FFFDF8'
+cnCommaButtonGridCell5:
+  action:
+    character: “
+  foregroundStyle: cnCommaButtonGridCell5Label
+cnCommaButtonGridCell5Label:
+  buttonStyleType: text
+  text: “
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F3F2EE'
+  highlightColor: '#FFFDF8'
+cnCommaButtonGridCell6:
+  action:
+    character: ”
+  foregroundStyle: cnCommaButtonGridCell6Label
+cnCommaButtonGridCell6Label:
+  buttonStyleType: text
+  text: ”
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F3F2EE'
+  highlightColor: '#FFFDF8'
+cnCommaButtonGrid:
+  backgroundStyle: hintGridBackgroundStyle
+  selectedBackgroundStyle: hintGridSelectedBackgroundStyle
+  size:
+    width: 40
+    height: 46
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  offset:
+    x: 0
+    y: -4
+  moveStep:
+    horizontal: 24
+    vertical: 49
+  moveThreshold: 8
+  selected:
+    row: 0
+    col: 3
+  symbolRows:
+  - - cnCommaButtonGridCell0
+    - cnCommaButtonGridCell1
+    - cnCommaButtonGridCell2
+    - cnCommaButtonGridCell3
+    - cnCommaButtonGridCell4
+    - cnCommaButtonGridCell5
+    - cnCommaButtonGridCell6
+lever10StrikeAnim:
+  animationType: transform
+  target: combLever10
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.01
+    y: -6.27
+  endScale:
+    x: 1.18
+    y: 1.06
+lever10ShadowAnim:
+  animationType: transform
+  target: combShadow10
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 132
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.38
+    y: 5.15
+  endScale:
+    x: 1.28
+    y: 1.08
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.48
+cnCommaButton:
+  size:
+    width: 112.5/1125
+  zPosition: 0
+  backgroundStyle: roundOuterCupRow3
+  foregroundStyle:
+  - roundAmbientShadowRow3
+  - roundCastShadowRow3
+  - bellcrankLeft
+  - roundRimCrestRow3
+  - roundBezelGrooveRow3
+  - roundDishFaceRow3
+  - roundInsetShadeRow3
+  - roundGlassGlintRow3
+  - cnCommaGlyph
+  action:
+    character: ','
+  swipeUpAction:
+    character: .
+  hintSymbolsGridStyle: cnCommaButtonGrid
+  animation:
+  - cnCommaStrikeAnim
+  - roundCupSkirtStrikeAnimRow3
+  - roundShadowStrikeAnimRow3
+  - roundGlintTiltAnimRow3
+  - bellcrankLeftSwingAnim
+  - lever10StrikeAnim
+  - lever10ShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+spaceStrikeAnim:
+  animationType: transform
+  target:
+  - capsuleRimCrestRow3
+  - capsuleBezelGrooveRow3
+  - spaceDishFace
+  - capsuleInsetShadeRow3
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 118
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0.0
+    y: 7.13
+  endScale: 0.962
+lever6SpaceStrikeAnim:
+  animationType: transform
+  target: combLever6
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 140
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.23
+    y: -7.17
+  endScale:
+    x: 1.22
+    y: 1.08
+lever6SpaceShadowAnim:
+  animationType: transform
+  target: combShadow6
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 140
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 6.05
+    y: 5.82
+  endScale:
+    x: 1.32
+    y: 1.1
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.44
+lever9SpaceStrikeAnim:
+  animationType: transform
+  target: combLever9
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 140
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.23
+    y: -7.17
+  endScale:
+    x: 1.22
+    y: 1.08
+lever9SpaceShadowAnim:
+  animationType: transform
+  target: combShadow9
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 140
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 6.05
+    y: 5.82
+  endScale:
+    x: 1.32
+    y: 1.1
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.44
+spaceButton:
+  size:
+    width: 412.5/1125
+  zPosition: 0
+  backgroundStyle: capsuleOuterCupRow3
+  foregroundStyle:
+  - capsuleAmbientShadowRow3
+  - capsuleCastShadowRow3
+  - spaceYoke
+  - capsuleRimCrestRow3
+  - capsuleBezelGrooveRow3
+  - spaceDishFace
+  - capsuleInsetShadeRow3
+  - spaceGlassGlint
+  action: space
+  animation:
+  - spaceStrikeAnim
+  - capsuleCupSkirtStrikeAnimRow3
+  - spaceShadowStrikeAnim
+  - spaceGlintTiltAnim
+  - spaceYokeStrikeAnim
+  - lever6SpaceStrikeAnim
+  - lever6SpaceShadowAnim
+  - lever9SpaceStrikeAnim
+  - lever9SpaceShadowAnim
+  - universalBarPulseAnim
+  - lugLeftAnim
+  - lugRightAnim
+asciiModeZhGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 22.92
+    height: 22.92
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: lbl_zh_en_n
+  highlightImage:
+    file: glyphs
+    image: lbl_zh_en_p
+asciiModeEnGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 22.92
+    height: 22.92
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: lbl_en_zh_n
+  highlightImage:
+    file: glyphs
+    image: lbl_en_zh_p
+asciiModeSecondGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 20.93
+    height: 20.46
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: lbl_ci_n
+  highlightImage:
+    file: glyphs
+    image: lbl_ci_p
+asciiModeStrikeAnim:
+  animationType: transform
+  target:
+  - roundRimCrestRow3
+  - roundBezelGrooveRow3
+  - roundDishFaceRow3
+  - roundInsetShadeRow3
+  - asciiModeZhGlyph
+  - asciiModeEnGlyph
+  - asciiModeSecondGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 112
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -0.49
+    y: 5.4
+  endScale: 0.938
+asciiModeButton:
+  size:
+    width: 112.5/1125
+  zPosition: 0
+  backgroundStyle: roundOuterCupRow3
+  foregroundStyle:
+  - roundAmbientShadowRow3
+  - roundCastShadowRow3
+  - bellcrankRight
+  - roundRimCrestRow3
+  - roundBezelGrooveRow3
+  - roundDishFaceRow3
+  - roundInsetShadeRow3
+  - roundGlassGlintRow3
+  - asciiModeZhGlyph
+  action:
+    shortcut: '#中英切换'
+  animation:
+  - asciiModeStrikeAnim
+  - roundCupSkirtStrikeAnimRow3
+  - roundShadowStrikeAnimRow3
+  - roundGlintTiltAnimRow3
+  - bellcrankRightSwingAnim
+  - lever4StrikeAnim
+  - lever4ShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+  states:
+  - when:
+      rimeOption: ascii_mode
+    foregroundStyle:
+    - roundAmbientShadowRow3
+    - roundCastShadowRow3
+    - bellcrankRight
+    - roundRimCrestRow3
+    - roundBezelGrooveRow3
+    - roundDishFaceRow3
+    - roundInsetShadeRow3
+    - roundGlassGlintRow3
+    - asciiModeEnGlyph
+  preediting:
+    action:
+      shortcut: '#次选上屏'
+    foregroundStyle:
+    - roundAmbientShadowRow3
+    - roundCastShadowRow3
+    - bellcrankRight
+    - roundRimCrestRow3
+    - roundBezelGrooveRow3
+    - roundDishFaceRow3
+    - roundInsetShadeRow3
+    - roundGlassGlintRow3
+    - asciiModeSecondGlyph
+enterGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 24.45
+    height: 16.44
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: icon_return_n
+  highlightImage:
+    file: glyphs
+    image: icon_return_p
+enterAccentGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 24.45
+    height: 16.86
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: icon_return_accent_n
+  highlightImage:
+    file: glyphs
+    image: icon_return_accent_p
+enterDisabledGlyph:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 24.45
+    height: 16.02
+  insets:
+    top: 5.7
+    bottom: 15.4
+    left: 7.5
+    right: 7.5
+  normalImage:
+    file: glyphs
+    image: icon_return_disabled
+  highlightImage:
+    file: glyphs
+    image: icon_return_disabled
+enterStrikeAnim:
+  animationType: transform
+  target:
+  - capsuleRimCrestRow3
+  - capsuleBezelGrooveRow3
+  - capsuleDishFaceRow3
+  - enterAccentFace
+  - capsuleInsetShadeRow3
+  - enterGlyph
+  - enterAccentGlyph
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 46
+  releaseDuration: 114
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.25
+  - 1.44
+  - 0.54
+  - 1.0
+  endPosition:
+    x: -0.76
+    y: 4.97
+  endScale: 0.948
+lever1HeavyStrikeAnim:
+  animationType: transform
+  target: combLever1
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 134
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -1.12
+    y: -6.61
+  endScale:
+    x: 1.19
+    y: 1.07
+lever1HeavyShadowAnim:
+  animationType: transform
+  target: combShadow1
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 134
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 5.6
+    y: 5.38
+  endScale:
+    x: 1.29
+    y: 1.09
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.46
+lever2CascadeStrikeAnim:
+  animationType: transform
+  target: combLever2
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 44
+  releaseDuration: 122
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: -0.67
+    y: -4.03
+  endScale:
+    x: 1.12
+    y: 1.04
+  delay: 16
+lever2CascadeShadowAnim:
+  animationType: transform
+  target: combShadow2
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 44
+  releaseDuration: 122
+  timing:
+  - 0.12
+  - 0.92
+  - 0.24
+  - 1.0
+  releaseTiming:
+  - 0.24
+  - 1.46
+  - 0.52
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.95
+  endPosition:
+    x: 3.81
+    y: 3.58
+  endScale:
+    x: 1.18
+    y: 1.05
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.56
+  delay: 16
+enterButton:
+  size:
+    width: 225/1125
+  zPosition: 0
+  backgroundStyle: capsuleOuterCupRow3
+  foregroundStyle:
+  - capsuleAmbientShadowRow3
+  - capsuleCastShadowRow3
+  - bellcrankCapRight
+  - capsuleRimCrestRow3
+  - capsuleBezelGrooveRow3
+  - capsuleDishFaceRow3
+  - capsuleInsetShadeRow3
+  - enterGlassGlint
+  - enterGlyph
+  action: enter
+  animation:
+  - enterStrikeAnim
+  - capsuleCupSkirtStrikeAnimRow3
+  - capsuleShadowStrikeAnimRow3
+  - enterGlintTiltAnim
+  - bellcrankCapRightSwingAnim
+  - lever1HeavyStrikeAnim
+  - lever1HeavyShadowAnim
+  - lever2CascadeStrikeAnim
+  - lever2CascadeShadowAnim
+  - universalBarPulseAnim
+  - lugRightAnim
+  states:
+  - when:
+      returnKeyType:
+      - 1
+      - 4
+      - 6
+      - 7
+      - 9
+      - 10
+      - 11
+    foregroundStyle:
+    - capsuleAmbientShadowRow3
+    - capsuleCastShadowRow3
+    - bellcrankCapRight
+    - capsuleRimCrestRow3
+    - capsuleBezelGrooveRow3
+    - enterAccentFace
+    - capsuleInsetShadeRow3
+    - enterAccentGlint
+    - enterAccentGlyph
+  - when:
+      returnKeyEnabled: false
+    disabled: true
+    backgroundStyle: capsuleDisabledCup
+    foregroundStyle:
+    - capsuleDisabledShadow
+    - bellcrankCapRight
+    - capsuleBezelGrooveRow3
+    - enterDisabledFace
+    - enterDisabledGlyph
+keyboardLayout:
+- HStack:
+    subviews:
+    - Cell: d1Button
+    - Cell: d2Button
+    - Cell: d3Button
+    - Cell: d4Button
+    - Cell: d5Button
+    - Cell: d6Button
+    - Cell: d7Button
+    - Cell: d8Button
+    - Cell: d9Button
+    - Cell: d0Button
+- HStack:
+    subviews:
+    - Cell: dashButton
+    - Cell: slashButton
+    - Cell: colonButton
+    - Cell: semiButton
+    - Cell: lparenButton
+    - Cell: rparenButton
+    - Cell: dollarButton
+    - Cell: atButton
+    - Cell: dquoteButton
+- HStack:
+    subviews:
+    - Cell: leftRow3Button
+    - Cell: dotButton
+    - Cell: commaButton
+    - Cell: ampButton
+    - Cell: qmarkButton
+    - Cell: bangButton
+    - Cell: graveButton
+    - Cell: squoteButton
+    - Cell: backspaceButton
+- HStack:
+    subviews:
+    - Cell: switchModeButton
+    - Cell: emojiButton
+    - Cell: cnCommaButton
+    - Cell: spaceButton
+    - Cell: asciiModeButton
+    - Cell: enterButton

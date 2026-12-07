@@ -1,0 +1,1050 @@
+lbl_en_zh_n:
+  rect:
+    x: 3
+    y: 3
+    width: 60
+    height: 60
+lbl_en_zh_p:
+  rect:
+    x: 66
+    y: 3
+    width: 60
+    height: 60
+lbl_zh_en_n:
+  rect:
+    x: 129
+    y: 3
+    width: 60
+    height: 60
+lbl_zh_en_p:
+  rect:
+    x: 192
+    y: 3
+    width: 60
+    height: 60
+icon_cn_comma_n:
+  rect:
+    x: 255
+    y: 3
+    width: 26
+    height: 58
+icon_cn_comma_p:
+  rect:
+    x: 284
+    y: 3
+    width: 26
+    height: 58
+sym_bslash_n:
+  rect:
+    x: 313
+    y: 3
+    width: 24
+    height: 53
+sym_bslash_p:
+  rect:
+    x: 340
+    y: 3
+    width: 24
+    height: 53
+sym_pipe_n:
+  rect:
+    x: 367
+    y: 3
+    width: 12
+    height: 53
+sym_pipe_p:
+  rect:
+    x: 382
+    y: 3
+    width: 12
+    height: 53
+sym_slash_n:
+  rect:
+    x: 397
+    y: 3
+    width: 24
+    height: 53
+sym_slash_p:
+  rect:
+    x: 424
+    y: 3
+    width: 24
+    height: 53
+icon_capslock_n:
+  rect:
+    x: 451
+    y: 3
+    width: 50
+    height: 52
+icon_capslock_p:
+  rect:
+    x: 504
+    y: 3
+    width: 50
+    height: 52
+sym_dollar_n:
+  rect:
+    x: 557
+    y: 3
+    width: 33
+    height: 52
+sym_dollar_p:
+  rect:
+    x: 593
+    y: 3
+    width: 33
+    height: 52
+sym_lparen_n:
+  rect:
+    x: 3
+    y: 66
+    width: 18
+    height: 52
+sym_lparen_p:
+  rect:
+    x: 24
+    y: 66
+    width: 18
+    height: 52
+sym_rparen_n:
+  rect:
+    x: 45
+    y: 66
+    width: 19
+    height: 52
+sym_rparen_p:
+  rect:
+    x: 67
+    y: 66
+    width: 19
+    height: 52
+icon_shift_n:
+  rect:
+    x: 89
+    y: 66
+    width: 54
+    height: 51
+icon_shift_p:
+  rect:
+    x: 146
+    y: 66
+    width: 54
+    height: 51
+sym_lbrace_n:
+  rect:
+    x: 203
+    y: 66
+    width: 26
+    height: 51
+sym_lbrace_p:
+  rect:
+    x: 232
+    y: 66
+    width: 26
+    height: 51
+sym_lbrack_n:
+  rect:
+    x: 261
+    y: 66
+    width: 20
+    height: 51
+sym_lbrack_p:
+  rect:
+    x: 284
+    y: 66
+    width: 20
+    height: 51
+sym_rbrace_n:
+  rect:
+    x: 307
+    y: 66
+    width: 26
+    height: 51
+sym_rbrace_p:
+  rect:
+    x: 336
+    y: 66
+    width: 26
+    height: 51
+sym_rbrack_n:
+  rect:
+    x: 365
+    y: 66
+    width: 20
+    height: 51
+sym_rbrack_p:
+  rect:
+    x: 388
+    y: 66
+    width: 20
+    height: 51
+icon_emoji_n:
+  rect:
+    x: 411
+    y: 66
+    width: 50
+    height: 50
+icon_emoji_p:
+  rect:
+    x: 464
+    y: 66
+    width: 50
+    height: 50
+icon_shift_up_n:
+  rect:
+    x: 517
+    y: 66
+    width: 52
+    height: 50
+icon_shift_up_p:
+  rect:
+    x: 572
+    y: 66
+    width: 52
+    height: 50
+upper_Q_n:
+  rect:
+    x: 3
+    y: 121
+    width: 42
+    height: 50
+upper_Q_p:
+  rect:
+    x: 48
+    y: 121
+    width: 42
+    height: 50
+icon_backspace_n:
+  rect:
+    x: 93
+    y: 121
+    width: 64
+    height: 45
+icon_backspace_p:
+  rect:
+    x: 160
+    y: 121
+    width: 64
+    height: 45
+num_0_n:
+  rect:
+    x: 227
+    y: 121
+    width: 36
+    height: 45
+num_0_p:
+  rect:
+    x: 266
+    y: 121
+    width: 36
+    height: 45
+num_1_n:
+  rect:
+    x: 305
+    y: 121
+    width: 24
+    height: 45
+num_1_p:
+  rect:
+    x: 332
+    y: 121
+    width: 24
+    height: 45
+num_2_n:
+  rect:
+    x: 359
+    y: 121
+    width: 33
+    height: 45
+num_2_p:
+  rect:
+    x: 395
+    y: 121
+    width: 33
+    height: 45
+num_3_n:
+  rect:
+    x: 431
+    y: 121
+    width: 34
+    height: 45
+num_3_p:
+  rect:
+    x: 468
+    y: 121
+    width: 34
+    height: 45
+num_4_n:
+  rect:
+    x: 505
+    y: 121
+    width: 37
+    height: 45
+num_4_p:
+  rect:
+    x: 545
+    y: 121
+    width: 37
+    height: 45
+num_5_n:
+  rect:
+    x: 585
+    y: 121
+    width: 34
+    height: 45
+num_5_p:
+  rect:
+    x: 3
+    y: 174
+    width: 34
+    height: 45
+num_6_n:
+  rect:
+    x: 40
+    y: 174
+    width: 36
+    height: 45
+num_6_p:
+  rect:
+    x: 79
+    y: 174
+    width: 36
+    height: 45
+num_7_n:
+  rect:
+    x: 118
+    y: 174
+    width: 33
+    height: 45
+num_7_p:
+  rect:
+    x: 154
+    y: 174
+    width: 33
+    height: 45
+num_8_n:
+  rect:
+    x: 190
+    y: 174
+    width: 36
+    height: 45
+num_8_p:
+  rect:
+    x: 229
+    y: 174
+    width: 36
+    height: 45
+num_9_n:
+  rect:
+    x: 268
+    y: 174
+    width: 35
+    height: 45
+num_9_p:
+  rect:
+    x: 306
+    y: 174
+    width: 35
+    height: 45
+sym_amp_n:
+  rect:
+    x: 344
+    y: 174
+    width: 38
+    height: 45
+sym_amp_p:
+  rect:
+    x: 385
+    y: 174
+    width: 38
+    height: 45
+sym_hash_n:
+  rect:
+    x: 426
+    y: 174
+    width: 39
+    height: 45
+sym_hash_p:
+  rect:
+    x: 468
+    y: 174
+    width: 39
+    height: 45
+sym_pct_n:
+  rect:
+    x: 510
+    y: 174
+    width: 48
+    height: 45
+sym_pct_p:
+  rect:
+    x: 561
+    y: 174
+    width: 48
+    height: 45
+upper_C_n:
+  rect:
+    x: 3
+    y: 222
+    width: 39
+    height: 45
+upper_C_p:
+  rect:
+    x: 45
+    y: 222
+    width: 39
+    height: 45
+upper_G_n:
+  rect:
+    x: 87
+    y: 222
+    width: 40
+    height: 45
+upper_G_p:
+  rect:
+    x: 130
+    y: 222
+    width: 40
+    height: 45
+upper_J_n:
+  rect:
+    x: 173
+    y: 222
+    width: 30
+    height: 45
+upper_J_p:
+  rect:
+    x: 206
+    y: 222
+    width: 30
+    height: 45
+upper_O_n:
+  rect:
+    x: 239
+    y: 222
+    width: 42
+    height: 45
+upper_O_p:
+  rect:
+    x: 284
+    y: 222
+    width: 42
+    height: 45
+upper_S_n:
+  rect:
+    x: 329
+    y: 222
+    width: 35
+    height: 45
+upper_S_p:
+  rect:
+    x: 367
+    y: 222
+    width: 35
+    height: 45
+upper_U_n:
+  rect:
+    x: 405
+    y: 222
+    width: 37
+    height: 45
+upper_U_p:
+  rect:
+    x: 445
+    y: 222
+    width: 37
+    height: 45
+lbl_ci_n:
+  rect:
+    x: 485
+    y: 222
+    width: 45
+    height: 44
+lbl_ci_p:
+  rect:
+    x: 533
+    y: 222
+    width: 45
+    height: 44
+sym_bang_n:
+  rect:
+    x: 581
+    y: 222
+    width: 14
+    height: 44
+sym_bang_p:
+  rect:
+    x: 598
+    y: 222
+    width: 14
+    height: 44
+sym_qmark_n:
+  rect:
+    x: 3
+    y: 270
+    width: 30
+    height: 44
+sym_qmark_p:
+  rect:
+    x: 36
+    y: 270
+    width: 30
+    height: 44
+sym_yen_n:
+  rect:
+    x: 69
+    y: 270
+    width: 36
+    height: 44
+sym_yen_p:
+  rect:
+    x: 108
+    y: 270
+    width: 36
+    height: 44
+upper_A_n:
+  rect:
+    x: 147
+    y: 270
+    width: 39
+    height: 44
+upper_A_p:
+  rect:
+    x: 189
+    y: 270
+    width: 39
+    height: 44
+upper_F_n:
+  rect:
+    x: 231
+    y: 270
+    width: 31
+    height: 44
+upper_F_p:
+  rect:
+    x: 265
+    y: 270
+    width: 31
+    height: 44
+upper_H_n:
+  rect:
+    x: 299
+    y: 270
+    width: 38
+    height: 44
+upper_H_p:
+  rect:
+    x: 340
+    y: 270
+    width: 38
+    height: 44
+upper_I_n:
+  rect:
+    x: 381
+    y: 270
+    width: 13
+    height: 44
+upper_I_p:
+  rect:
+    x: 397
+    y: 270
+    width: 13
+    height: 44
+upper_K_n:
+  rect:
+    x: 413
+    y: 270
+    width: 35
+    height: 44
+upper_K_p:
+  rect:
+    x: 451
+    y: 270
+    width: 35
+    height: 44
+upper_L_n:
+  rect:
+    x: 489
+    y: 270
+    width: 30
+    height: 44
+upper_L_p:
+  rect:
+    x: 522
+    y: 270
+    width: 30
+    height: 44
+upper_M_n:
+  rect:
+    x: 555
+    y: 270
+    width: 45
+    height: 44
+upper_M_p:
+  rect:
+    x: 3
+    y: 317
+    width: 45
+    height: 44
+upper_N_n:
+  rect:
+    x: 51
+    y: 317
+    width: 37
+    height: 44
+upper_N_p:
+  rect:
+    x: 91
+    y: 317
+    width: 37
+    height: 44
+upper_P_n:
+  rect:
+    x: 131
+    y: 317
+    width: 33
+    height: 44
+upper_P_p:
+  rect:
+    x: 167
+    y: 317
+    width: 33
+    height: 44
+upper_R_n:
+  rect:
+    x: 203
+    y: 317
+    width: 34
+    height: 44
+upper_R_p:
+  rect:
+    x: 240
+    y: 317
+    width: 34
+    height: 44
+upper_T_n:
+  rect:
+    x: 277
+    y: 317
+    width: 36
+    height: 44
+upper_T_p:
+  rect:
+    x: 316
+    y: 317
+    width: 36
+    height: 44
+upper_V_n:
+  rect:
+    x: 355
+    y: 317
+    width: 39
+    height: 44
+upper_V_p:
+  rect:
+    x: 397
+    y: 317
+    width: 39
+    height: 44
+upper_W_n:
+  rect:
+    x: 439
+    y: 317
+    width: 53
+    height: 44
+upper_W_p:
+  rect:
+    x: 495
+    y: 317
+    width: 53
+    height: 44
+upper_X_n:
+  rect:
+    x: 551
+    y: 317
+    width: 37
+    height: 44
+upper_X_p:
+  rect:
+    x: 591
+    y: 317
+    width: 37
+    height: 44
+upper_Y_n:
+  rect:
+    x: 3
+    y: 364
+    width: 38
+    height: 44
+upper_Y_p:
+  rect:
+    x: 44
+    y: 364
+    width: 38
+    height: 44
+sym_at_n:
+  rect:
+    x: 85
+    y: 364
+    width: 43
+    height: 43
+sym_at_p:
+  rect:
+    x: 131
+    y: 364
+    width: 43
+    height: 43
+sym_euro_n:
+  rect:
+    x: 177
+    y: 364
+    width: 42
+    height: 43
+sym_euro_p:
+  rect:
+    x: 222
+    y: 364
+    width: 42
+    height: 43
+sym_pound_n:
+  rect:
+    x: 267
+    y: 364
+    width: 35
+    height: 43
+sym_pound_p:
+  rect:
+    x: 305
+    y: 364
+    width: 35
+    height: 43
+upper_B_n:
+  rect:
+    x: 343
+    y: 364
+    width: 35
+    height: 43
+upper_B_p:
+  rect:
+    x: 381
+    y: 364
+    width: 35
+    height: 43
+upper_D_n:
+  rect:
+    x: 419
+    y: 364
+    width: 38
+    height: 43
+upper_D_p:
+  rect:
+    x: 460
+    y: 364
+    width: 38
+    height: 43
+upper_E_n:
+  rect:
+    x: 501
+    y: 364
+    width: 31
+    height: 43
+upper_E_p:
+  rect:
+    x: 535
+    y: 364
+    width: 31
+    height: 43
+upper_Z_n:
+  rect:
+    x: 569
+    y: 364
+    width: 35
+    height: 43
+upper_Z_p:
+  rect:
+    x: 3
+    y: 411
+    width: 35
+    height: 43
+icon_return_accent_n:
+  rect:
+    x: 41
+    y: 411
+    width: 58
+    height: 40
+icon_return_accent_p:
+  rect:
+    x: 102
+    y: 411
+    width: 58
+    height: 40
+icon_return_n:
+  rect:
+    x: 163
+    y: 411
+    width: 58
+    height: 39
+icon_return_p:
+  rect:
+    x: 224
+    y: 411
+    width: 58
+    height: 39
+sym_semi_n:
+  rect:
+    x: 285
+    y: 411
+    width: 16
+    height: 39
+sym_semi_p:
+  rect:
+    x: 304
+    y: 411
+    width: 16
+    height: 39
+icon_return_disabled:
+  rect:
+    x: 323
+    y: 411
+    width: 58
+    height: 38
+lbl_123_n:
+  rect:
+    x: 384
+    y: 411
+    width: 72
+    height: 35
+lbl_123_p:
+  rect:
+    x: 459
+    y: 411
+    width: 72
+    height: 35
+lbl_abc_n:
+  rect:
+    x: 534
+    y: 411
+    width: 85
+    height: 35
+lbl_abc_p:
+  rect:
+    x: 3
+    y: 457
+    width: 85
+    height: 35
+lbl_sym_n:
+  rect:
+    x: 91
+    y: 457
+    width: 81
+    height: 35
+lbl_sym_p:
+  rect:
+    x: 175
+    y: 457
+    width: 81
+    height: 35
+lbl_esc_n:
+  rect:
+    x: 259
+    y: 457
+    width: 68
+    height: 34
+lbl_esc_p:
+  rect:
+    x: 330
+    y: 457
+    width: 68
+    height: 34
+sym_plus_n:
+  rect:
+    x: 401
+    y: 457
+    width: 33
+    height: 34
+sym_plus_p:
+  rect:
+    x: 437
+    y: 457
+    width: 33
+    height: 34
+sym_colon_n:
+  rect:
+    x: 473
+    y: 457
+    width: 14
+    height: 33
+sym_colon_p:
+  rect:
+    x: 490
+    y: 457
+    width: 14
+    height: 33
+sym_gt_n:
+  rect:
+    x: 507
+    y: 457
+    width: 33
+    height: 32
+sym_gt_p:
+  rect:
+    x: 543
+    y: 457
+    width: 33
+    height: 32
+sym_lt_n:
+  rect:
+    x: 579
+    y: 457
+    width: 34
+    height: 32
+sym_lt_p:
+  rect:
+    x: 3
+    y: 495
+    width: 34
+    height: 32
+sym_star_n:
+  rect:
+    x: 40
+    y: 495
+    width: 24
+    height: 26
+sym_star_p:
+  rect:
+    x: 67
+    y: 495
+    width: 24
+    height: 26
+sym_eq_n:
+  rect:
+    x: 94
+    y: 495
+    width: 33
+    height: 24
+sym_eq_p:
+  rect:
+    x: 130
+    y: 495
+    width: 33
+    height: 24
+sym_caret_n:
+  rect:
+    x: 166
+    y: 495
+    width: 25
+    height: 23
+sym_caret_p:
+  rect:
+    x: 194
+    y: 495
+    width: 25
+    height: 23
+sym_comma_n:
+  rect:
+    x: 222
+    y: 495
+    width: 16
+    height: 23
+sym_comma_p:
+  rect:
+    x: 241
+    y: 495
+    width: 16
+    height: 23
+sym_bullet_n:
+  rect:
+    x: 260
+    y: 495
+    width: 22
+    height: 22
+sym_bullet_p:
+  rect:
+    x: 285
+    y: 495
+    width: 22
+    height: 22
+sym_dquote_n:
+  rect:
+    x: 310
+    y: 495
+    width: 23
+    height: 21
+sym_dquote_p:
+  rect:
+    x: 336
+    y: 495
+    width: 23
+    height: 21
+sym_squote_n:
+  rect:
+    x: 362
+    y: 495
+    width: 12
+    height: 21
+sym_squote_p:
+  rect:
+    x: 377
+    y: 495
+    width: 12
+    height: 21
+sym_tilde_n:
+  rect:
+    x: 392
+    y: 495
+    width: 33
+    height: 18
+sym_tilde_p:
+  rect:
+    x: 428
+    y: 495
+    width: 33
+    height: 18
+sym_grave_n:
+  rect:
+    x: 464
+    y: 495
+    width: 15
+    height: 16
+sym_grave_p:
+  rect:
+    x: 482
+    y: 495
+    width: 15
+    height: 16
+sym_dot_n:
+  rect:
+    x: 500
+    y: 495
+    width: 14
+    height: 14
+sym_dot_p:
+  rect:
+    x: 517
+    y: 495
+    width: 14
+    height: 14
+sym_dash_n:
+  rect:
+    x: 534
+    y: 495
+    width: 24
+    height: 12
+sym_dash_p:
+  rect:
+    x: 561
+    y: 495
+    width: 24
+    height: 12
+sym_under_n:
+  rect:
+    x: 588
+    y: 495
+    width: 32
+    height: 11
+sym_under_p:
+  rect:
+    x: 3
+    y: 530
+    width: 32
+    height: 11

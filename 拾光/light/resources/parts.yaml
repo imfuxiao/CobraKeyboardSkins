@@ -1,0 +1,30 @@
+comb_lever:
+  rect:
+    x: 4
+    y: 4
+    width: 42
+    height: 180
+side_pivot_lug:
+  rect:
+    x: 182
+    y: 4
+    width: 36
+    height: 36
+bellcrank_left:
+  rect:
+    x: 50
+    y: 4
+    width: 62
+    height: 74
+bellcrank_right:
+  rect:
+    x: 116
+    y: 4
+    width: 62
+    height: 74
+space_yoke:
+  rect:
+    x: 50
+    y: 82
+    width: 220
+    height: 46
