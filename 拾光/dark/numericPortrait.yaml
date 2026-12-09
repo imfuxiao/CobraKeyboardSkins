@@ -305,11 +305,11 @@ gunmetalRailRow0:
   buttonStyleType: geometry
   zPosition: -26
   size:
-    width: 868/1000
+    width: 882/1000
     height: 4.2
   center:
     x: 0.5
-    y: 0.3492
+    y: 0.3519
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -349,11 +349,11 @@ gunmetalRailRow1:
   buttonStyleType: geometry
   zPosition: -26
   size:
-    width: 816/1000
+    width: 829/1000
     height: 4.2
   center:
     x: 0.5
-    y: 0.5382
+    y: 0.5523
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -393,11 +393,11 @@ gunmetalRailRow2:
   buttonStyleType: geometry
   zPosition: -26
   size:
-    width: 852/1000
+    width: 865/1000
     height: 4.2
   center:
     x: 0.5
-    y: 0.7271
+    y: 0.7527
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -437,11 +437,11 @@ gunmetalRailRow3:
   buttonStyleType: geometry
   zPosition: -26
   size:
-    width: 846/1000
+    width: 859/1000
     height: 4.2
   center:
     x: 0.5
-    y: 0.916
+    y: 0.9531
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2166,8 +2166,8 @@ sideLugLeftBot:
     width: 10.8
     height: 10.8
   center:
-    x: 0.036
-    y: 0.4315
+    x: 0.028
+    y: 0.4426
   normalImage:
     file: parts
     image: side_pivot_lug
@@ -2198,8 +2198,8 @@ sideLugRightBot:
     width: 10.8
     height: 10.8
   center:
-    x: 0.964
-    y: 0.4315
+    x: 0.972
+    y: 0.4426
   normalImage:
     file: parts
     image: side_pivot_lug
@@ -2210,9 +2210,9 @@ keyboardStyle:
   backgroundStyle: transparentBackgroundStyle
   insets:
     top: 41
-    bottom: 23
-    left: 5
-    right: 5
+    bottom: 11
+    left: 2
+    right: 2
   decorations:
   - topDeckShadowCurtain
   - topEscapementLedge
@@ -2292,10 +2292,10 @@ roundAmbientShadowRow0:
   placement: underlay
   zPosition: -7
   insets:
-    top: 3.24
-    bottom: 3.96
-    left: 1.66
-    right: 1.04
+    top: 2.44
+    bottom: 6.36
+    left: 1.26
+    right: 0.64
   cornerRadius: half
   cornerCurve: circular
   normalColor: '#00000001'
@@ -2319,10 +2319,10 @@ roundCastShadowRow0:
   placement: underlay
   zPosition: -6
   insets:
-    top: 3.24
-    bottom: 3.96
-    left: 1.66
-    right: 1.04
+    top: 2.44
+    bottom: 6.36
+    left: 1.26
+    right: 0.64
   cornerRadius: half
   cornerCurve: circular
   normalColor: '#00000001'
@@ -2344,10 +2344,10 @@ roundCastShadowRow0:
 roundOuterCupRow0:
   buttonStyleType: geometry
   insets:
-    top: 3.24
-    bottom: 3.96
-    left: 1.66
-    right: 1.04
+    top: 2.44
+    bottom: 6.36
+    left: 1.26
+    right: 0.64
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2395,10 +2395,10 @@ roundOuterCupRow0:
 roundRimCrestRow0:
   buttonStyleType: geometry
   insets:
-    top: 1.4
-    bottom: 5.8
-    left: 1.35
-    right: 1.35
+    top: 0.6
+    bottom: 8.2
+    left: 0.95
+    right: 0.95
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2430,10 +2430,10 @@ roundRimCrestRow0:
 roundBezelGrooveRow0:
   buttonStyleType: geometry
   insets:
-    top: 2.9
-    bottom: 7.3
-    left: 2.85
-    right: 2.85
+    top: 1.9
+    bottom: 9.5
+    left: 2.25
+    right: 2.25
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2465,10 +2465,10 @@ roundBezelGrooveRow0:
 roundDishFaceRow0:
   buttonStyleType: geometry
   insets:
-    top: 4.6
-    bottom: 9.0
-    left: 4.55
-    right: 4.55
+    top: 3.35
+    bottom: 10.95
+    left: 3.7
+    right: 3.7
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2494,10 +2494,10 @@ roundDishFaceRow0:
 roundInsetShadeRow0:
   buttonStyleType: geometry
   insets:
-    top: 4.6
-    bottom: 9.0
-    left: 4.55
-    right: 4.55
+    top: 3.35
+    bottom: 10.95
+    left: 3.7
+    right: 3.7
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2529,10 +2529,10 @@ roundInsetShadeRow0:
 roundGlassGlintRow0:
   buttonStyleType: geometry
   insets:
-    top: 4.95
-    bottom: 9.35
-    left: 4.9
-    right: 4.9
+    top: 3.7
+    bottom: 11.3
+    left: 4.05
+    right: 4.05
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2569,10 +2569,10 @@ roundAmbientShadowRow1:
   placement: underlay
   zPosition: -7
   insets:
-    top: 3.29
-    bottom: 3.51
-    left: 1.46
-    right: 0.84
+    top: 2.54
+    bottom: 5.96
+    left: 1.11
+    right: 0.49
   cornerRadius: half
   cornerCurve: circular
   normalColor: '#00000001'
@@ -2596,10 +2596,10 @@ roundCastShadowRow1:
   placement: underlay
   zPosition: -6
   insets:
-    top: 3.29
-    bottom: 3.51
-    left: 1.46
-    right: 0.84
+    top: 2.54
+    bottom: 5.96
+    left: 1.11
+    right: 0.49
   cornerRadius: half
   cornerCurve: circular
   normalColor: '#00000001'
@@ -2621,10 +2621,10 @@ roundCastShadowRow1:
 roundOuterCupRow1:
   buttonStyleType: geometry
   insets:
-    top: 3.29
-    bottom: 3.51
-    left: 1.46
-    right: 0.84
+    top: 2.54
+    bottom: 5.96
+    left: 1.11
+    right: 0.49
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2672,10 +2672,10 @@ roundOuterCupRow1:
 roundRimCrestRow1:
   buttonStyleType: geometry
   insets:
-    top: 1.2
-    bottom: 5.6
-    left: 1.15
-    right: 1.15
+    top: 0.45
+    bottom: 8.05
+    left: 0.8
+    right: 0.8
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2707,10 +2707,10 @@ roundRimCrestRow1:
 roundBezelGrooveRow1:
   buttonStyleType: geometry
   insets:
-    top: 2.7
-    bottom: 7.1
-    left: 2.65
-    right: 2.65
+    top: 1.75
+    bottom: 9.35
+    left: 2.1
+    right: 2.1
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2742,10 +2742,10 @@ roundBezelGrooveRow1:
 roundDishFaceRow1:
   buttonStyleType: geometry
   insets:
-    top: 4.4
-    bottom: 8.8
-    left: 4.35
-    right: 4.35
+    top: 3.2
+    bottom: 10.8
+    left: 3.55
+    right: 3.55
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2771,10 +2771,10 @@ roundDishFaceRow1:
 roundInsetShadeRow1:
   buttonStyleType: geometry
   insets:
-    top: 4.4
-    bottom: 8.8
-    left: 4.35
-    right: 4.35
+    top: 3.2
+    bottom: 10.8
+    left: 3.55
+    right: 3.55
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2806,10 +2806,10 @@ roundInsetShadeRow1:
 roundGlassGlintRow1:
   buttonStyleType: geometry
   insets:
-    top: 4.75
-    bottom: 9.15
-    left: 4.7
-    right: 4.7
+    top: 3.55
+    bottom: 11.15
+    left: 3.9
+    right: 3.9
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2846,10 +2846,10 @@ roundAmbientShadowRow2:
   placement: underlay
   zPosition: -7
   insets:
-    top: 3.35
-    bottom: 3.05
-    left: 1.26
-    right: 0.64
+    top: 2.65
+    bottom: 5.55
+    left: 0.96
+    right: 0.34
   cornerRadius: half
   cornerCurve: circular
   normalColor: '#00000001'
@@ -2873,10 +2873,10 @@ roundCastShadowRow2:
   placement: underlay
   zPosition: -6
   insets:
-    top: 3.35
-    bottom: 3.05
-    left: 1.26
-    right: 0.64
+    top: 2.65
+    bottom: 5.55
+    left: 0.96
+    right: 0.34
   cornerRadius: half
   cornerCurve: circular
   normalColor: '#00000001'
@@ -2898,10 +2898,10 @@ roundCastShadowRow2:
 roundOuterCupRow2:
   buttonStyleType: geometry
   insets:
-    top: 3.35
-    bottom: 3.05
-    left: 1.26
-    right: 0.64
+    top: 2.65
+    bottom: 5.55
+    left: 0.96
+    right: 0.34
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2949,10 +2949,10 @@ roundOuterCupRow2:
 roundRimCrestRow2:
   buttonStyleType: geometry
   insets:
-    top: 1.0
-    bottom: 5.4
-    left: 0.95
-    right: 0.95
+    top: 0.3
+    bottom: 7.9
+    left: 0.65
+    right: 0.65
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -2984,10 +2984,10 @@ roundRimCrestRow2:
 roundBezelGrooveRow2:
   buttonStyleType: geometry
   insets:
-    top: 2.5
-    bottom: 6.9
-    left: 2.45
-    right: 2.45
+    top: 1.6
+    bottom: 9.2
+    left: 1.95
+    right: 1.95
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3019,10 +3019,10 @@ roundBezelGrooveRow2:
 roundDishFaceRow2:
   buttonStyleType: geometry
   insets:
-    top: 4.2
-    bottom: 8.6
-    left: 4.15
-    right: 4.15
+    top: 3.05
+    bottom: 10.65
+    left: 3.4
+    right: 3.4
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3048,10 +3048,10 @@ roundDishFaceRow2:
 roundInsetShadeRow2:
   buttonStyleType: geometry
   insets:
-    top: 4.2
-    bottom: 8.6
-    left: 4.15
-    right: 4.15
+    top: 3.05
+    bottom: 10.65
+    left: 3.4
+    right: 3.4
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3083,10 +3083,10 @@ roundInsetShadeRow2:
 roundGlassGlintRow2:
   buttonStyleType: geometry
   insets:
-    top: 4.55
-    bottom: 8.95
-    left: 4.5
-    right: 4.5
+    top: 3.4
+    bottom: 11.0
+    left: 3.75
+    right: 3.75
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3123,10 +3123,10 @@ roundAmbientShadowRow3:
   placement: underlay
   zPosition: -7
   insets:
-    top: 3.4
-    bottom: 2.6
-    left: 1.06
-    right: 0.44
+    top: 2.75
+    bottom: 5.15
+    left: 0.81
+    right: 0.19
   cornerRadius: half
   cornerCurve: circular
   normalColor: '#00000001'
@@ -3150,10 +3150,10 @@ roundCastShadowRow3:
   placement: underlay
   zPosition: -6
   insets:
-    top: 3.4
-    bottom: 2.6
-    left: 1.06
-    right: 0.44
+    top: 2.75
+    bottom: 5.15
+    left: 0.81
+    right: 0.19
   cornerRadius: half
   cornerCurve: circular
   normalColor: '#00000001'
@@ -3175,10 +3175,10 @@ roundCastShadowRow3:
 roundOuterCupRow3:
   buttonStyleType: geometry
   insets:
-    top: 3.4
-    bottom: 2.6
-    left: 1.06
-    right: 0.44
+    top: 2.75
+    bottom: 5.15
+    left: 0.81
+    right: 0.19
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3226,10 +3226,10 @@ roundOuterCupRow3:
 roundRimCrestRow3:
   buttonStyleType: geometry
   insets:
-    top: 0.8
-    bottom: 5.2
-    left: 0.75
-    right: 0.75
+    top: 0.15
+    bottom: 7.75
+    left: 0.5
+    right: 0.5
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3261,10 +3261,10 @@ roundRimCrestRow3:
 roundBezelGrooveRow3:
   buttonStyleType: geometry
   insets:
-    top: 2.3
-    bottom: 6.7
-    left: 2.25
-    right: 2.25
+    top: 1.45
+    bottom: 9.05
+    left: 1.8
+    right: 1.8
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3296,10 +3296,10 @@ roundBezelGrooveRow3:
 roundDishFaceRow3:
   buttonStyleType: geometry
   insets:
-    top: 4.0
-    bottom: 8.4
-    left: 3.95
-    right: 3.95
+    top: 2.9
+    bottom: 10.5
+    left: 3.25
+    right: 3.25
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3325,10 +3325,10 @@ roundDishFaceRow3:
 roundInsetShadeRow3:
   buttonStyleType: geometry
   insets:
-    top: 4.0
-    bottom: 8.4
-    left: 3.95
-    right: 3.95
+    top: 2.9
+    bottom: 10.5
+    left: 3.25
+    right: 3.25
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3360,10 +3360,10 @@ roundInsetShadeRow3:
 roundGlassGlintRow3:
   buttonStyleType: geometry
   insets:
-    top: 4.35
-    bottom: 8.75
-    left: 4.3
-    right: 4.3
+    top: 3.25
+    bottom: 10.85
+    left: 3.6
+    right: 3.6
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3400,10 +3400,10 @@ capsuleAmbientShadowRow2:
   placement: underlay
   zPosition: -7
   insets:
-    top: 6.85
-    bottom: 6.55
-    left: 1.71
-    right: 1.09
+    top: 5.65
+    bottom: 8.55
+    left: 1.31
+    right: 0.69
   cornerRadius: half
   cornerCurve: circular
   normalColor: '#00000001'
@@ -3426,10 +3426,10 @@ capsuleCastShadowRow2:
   placement: underlay
   zPosition: -6
   insets:
-    top: 6.85
-    bottom: 6.55
-    left: 1.71
-    right: 1.09
+    top: 5.65
+    bottom: 8.55
+    left: 1.31
+    right: 0.69
   cornerRadius: half
   cornerCurve: circular
   normalColor: '#00000001'
@@ -3450,10 +3450,10 @@ capsuleCastShadowRow2:
 capsuleOuterCupRow2:
   buttonStyleType: geometry
   insets:
-    top: 6.85
-    bottom: 6.55
-    left: 1.71
-    right: 1.09
+    top: 5.65
+    bottom: 8.55
+    left: 1.31
+    right: 0.69
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3500,10 +3500,10 @@ capsuleOuterCupRow2:
 capsuleRimCrestRow2:
   buttonStyleType: geometry
   insets:
-    top: 4.5
-    bottom: 8.9
-    left: 1.4
-    right: 1.4
+    top: 3.3
+    bottom: 10.9
+    left: 1.0
+    right: 1.0
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3534,10 +3534,10 @@ capsuleRimCrestRow2:
 capsuleBezelGrooveRow2:
   buttonStyleType: geometry
   insets:
-    top: 6.0
-    bottom: 10.4
-    left: 2.9
-    right: 2.9
+    top: 4.6
+    bottom: 12.2
+    left: 2.3
+    right: 2.3
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3568,10 +3568,10 @@ capsuleBezelGrooveRow2:
 capsuleDishFaceRow2:
   buttonStyleType: geometry
   insets:
-    top: 7.7
-    bottom: 12.1
-    left: 4.6
-    right: 4.6
+    top: 6.05
+    bottom: 13.65
+    left: 3.75
+    right: 3.75
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3596,10 +3596,10 @@ capsuleDishFaceRow2:
 capsuleInsetShadeRow2:
   buttonStyleType: geometry
   insets:
-    top: 7.7
-    bottom: 12.1
-    left: 4.6
-    right: 4.6
+    top: 6.05
+    bottom: 13.65
+    left: 3.75
+    right: 3.75
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3630,10 +3630,10 @@ capsuleInsetShadeRow2:
 capsuleGlassGlintRow2:
   buttonStyleType: geometry
   insets:
-    top: 8.05
-    bottom: 12.45
-    left: 4.95
-    right: 4.95
+    top: 6.4
+    bottom: 14.0
+    left: 4.1
+    right: 4.1
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3669,10 +3669,10 @@ capsuleAmbientShadowRow3:
   placement: underlay
   zPosition: -7
   insets:
-    top: 6.9
-    bottom: 6.1
-    left: 1.61
-    right: 0.99
+    top: 5.7
+    bottom: 8.1
+    left: 1.21
+    right: 0.59
   cornerRadius: half
   cornerCurve: circular
   normalColor: '#00000001'
@@ -3695,10 +3695,10 @@ capsuleCastShadowRow3:
   placement: underlay
   zPosition: -6
   insets:
-    top: 6.9
-    bottom: 6.1
-    left: 1.61
-    right: 0.99
+    top: 5.7
+    bottom: 8.1
+    left: 1.21
+    right: 0.59
   cornerRadius: half
   cornerCurve: circular
   normalColor: '#00000001'
@@ -3719,10 +3719,10 @@ capsuleCastShadowRow3:
 capsuleOuterCupRow3:
   buttonStyleType: geometry
   insets:
-    top: 6.9
-    bottom: 6.1
-    left: 1.61
-    right: 0.99
+    top: 5.7
+    bottom: 8.1
+    left: 1.21
+    right: 0.59
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3769,10 +3769,10 @@ capsuleOuterCupRow3:
 capsuleRimCrestRow3:
   buttonStyleType: geometry
   insets:
-    top: 4.3
-    bottom: 8.7
-    left: 1.3
-    right: 1.3
+    top: 3.1
+    bottom: 10.7
+    left: 0.9
+    right: 0.9
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3803,10 +3803,10 @@ capsuleRimCrestRow3:
 capsuleBezelGrooveRow3:
   buttonStyleType: geometry
   insets:
-    top: 5.8
-    bottom: 10.2
-    left: 2.8
-    right: 2.8
+    top: 4.4
+    bottom: 12.0
+    left: 2.2
+    right: 2.2
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3837,10 +3837,10 @@ capsuleBezelGrooveRow3:
 capsuleDishFaceRow3:
   buttonStyleType: geometry
   insets:
-    top: 7.5
-    bottom: 11.9
-    left: 4.5
-    right: 4.5
+    top: 5.85
+    bottom: 13.45
+    left: 3.65
+    right: 3.65
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3865,10 +3865,10 @@ capsuleDishFaceRow3:
 capsuleInsetShadeRow3:
   buttonStyleType: geometry
   insets:
-    top: 7.5
-    bottom: 11.9
-    left: 4.5
-    right: 4.5
+    top: 5.85
+    bottom: 13.45
+    left: 3.65
+    right: 3.65
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3899,10 +3899,10 @@ capsuleInsetShadeRow3:
 capsuleGlassGlintRow3:
   buttonStyleType: geometry
   insets:
-    top: 7.85
-    bottom: 12.25
-    left: 4.85
-    right: 4.85
+    top: 6.2
+    bottom: 13.8
+    left: 4.0
+    right: 4.0
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3938,10 +3938,10 @@ capsuleDisabledShadow:
   placement: underlay
   zPosition: -6
   insets:
-    top: 4.3
-    bottom: 8.7
-    left: 1.3
-    right: 1.3
+    top: 3.1
+    bottom: 10.7
+    left: 0.9
+    right: 0.9
   cornerRadius: half
   cornerCurve: circular
   normalColor: '#00000001'
@@ -3957,10 +3957,10 @@ capsuleDisabledShadow:
 capsuleDisabledCup:
   buttonStyleType: geometry
   insets:
-    top: 4.3
-    bottom: 8.7
-    left: 1.3
-    right: 1.3
+    top: 3.1
+    bottom: 10.7
+    left: 0.9
+    right: 0.9
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -3994,10 +3994,10 @@ capsuleDisabledCup:
 spaceDishFace:
   buttonStyleType: geometry
   insets:
-    top: 7.5
-    bottom: 11.9
-    left: 4.5
-    right: 4.5
+    top: 5.85
+    bottom: 13.45
+    left: 3.65
+    right: 3.65
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -4022,10 +4022,10 @@ spaceDishFace:
 backspaceCrimsonFace:
   buttonStyleType: geometry
   insets:
-    top: 7.7
-    bottom: 12.1
-    left: 4.6
-    right: 4.6
+    top: 6.05
+    bottom: 13.65
+    left: 3.75
+    right: 3.75
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -4050,10 +4050,10 @@ backspaceCrimsonFace:
 enterAccentFace:
   buttonStyleType: geometry
   insets:
-    top: 7.5
-    bottom: 11.9
-    left: 4.5
-    right: 4.5
+    top: 5.85
+    bottom: 13.45
+    left: 3.65
+    right: 3.65
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -4078,10 +4078,10 @@ enterAccentFace:
 enterDisabledFace:
   buttonStyleType: geometry
   insets:
-    top: 7.5
-    bottom: 11.9
-    left: 4.5
-    right: 4.5
+    top: 5.85
+    bottom: 13.45
+    left: 3.65
+    right: 3.65
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -4106,10 +4106,10 @@ enterDisabledFace:
 backspaceInsetShade:
   buttonStyleType: geometry
   insets:
-    top: 7.7
-    bottom: 12.1
-    left: 4.6
-    right: 4.6
+    top: 6.05
+    bottom: 13.65
+    left: 3.75
+    right: 3.75
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -4140,10 +4140,10 @@ backspaceInsetShade:
 redGlassGlint:
   buttonStyleType: geometry
   insets:
-    top: 8.05
-    bottom: 12.45
-    left: 4.95
-    right: 4.95
+    top: 6.4
+    bottom: 14.0
+    left: 4.1
+    right: 4.1
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -4177,10 +4177,10 @@ redGlassGlint:
 enterGlassGlint:
   buttonStyleType: geometry
   insets:
-    top: 7.85
-    bottom: 12.25
-    left: 4.85
-    right: 4.85
+    top: 6.2
+    bottom: 13.8
+    left: 4.0
+    right: 4.0
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -4214,10 +4214,10 @@ enterGlassGlint:
 enterAccentGlint:
   buttonStyleType: geometry
   insets:
-    top: 7.85
-    bottom: 12.25
-    left: 4.85
-    right: 4.85
+    top: 6.2
+    bottom: 13.8
+    left: 4.0
+    right: 4.0
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -4251,10 +4251,10 @@ enterAccentGlint:
 spaceGlassGlint:
   buttonStyleType: geometry
   insets:
-    top: 7.85
-    bottom: 12.25
-    left: 4.85
-    right: 4.85
+    top: 6.2
+    bottom: 13.8
+    left: 4.0
+    right: 4.0
   cornerRadius: half
   cornerCurve: circular
   normalColor:
@@ -4295,7 +4295,7 @@ bellcrankLeft:
     height: 24.8
   center:
     x: 0.57
-    y: 0.8667
+    y: 0.7848
   normalImage:
     file: parts
     image: bellcrank_left
@@ -4312,7 +4312,7 @@ bellcrankRight:
     height: 24.8
   center:
     x: 0.43
-    y: 0.8667
+    y: 0.7848
   normalImage:
     file: parts
     image: bellcrank_right
@@ -4329,7 +4329,7 @@ bellcrankCapLeft:
     height: 24.8
   center:
     x: 0.55
-    y: 0.8667
+    y: 0.7848
   normalImage:
     file: parts
     image: bellcrank_left
@@ -4346,7 +4346,7 @@ bellcrankCapRight:
     height: 24.8
   center:
     x: 0.45
-    y: 0.8667
+    y: 0.7848
   normalImage:
     file: parts
     image: bellcrank_right
@@ -4363,7 +4363,7 @@ spaceYoke:
     height: 22.5
   center:
     x: 0.5
-    y: 1.0
+    y: 0.9562
   normalImage:
     file: parts
     image: space_yoke
@@ -5007,7 +5007,7 @@ spaceYokeStrikeAnim:
   - 1.0
   endPosition:
     x: 0.0
-    y: 3.4
+    y: 2.8
   endScale:
     x: 1.0
     y: 0.94
@@ -5141,8 +5141,8 @@ d1Glyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 9.0
-    height: 16.88
+    width: 9.72
+    height: 18.23
   normalImage:
     file: glyphs
     image: num_1_n
@@ -5151,7 +5151,7 @@ d1Glyph:
     image: num_1_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 d1StrikeAnim:
   animationType: transform
   target:
@@ -5264,8 +5264,8 @@ d2Glyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 12.37
-    height: 16.87
+    width: 13.36
+    height: 18.22
   normalImage:
     file: glyphs
     image: num_2_n
@@ -5274,7 +5274,7 @@ d2Glyph:
     image: num_2_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 d2StrikeAnim:
   animationType: transform
   target:
@@ -5387,8 +5387,8 @@ d3Glyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 12.75
-    height: 16.88
+    width: 13.77
+    height: 18.23
   normalImage:
     file: glyphs
     image: num_3_n
@@ -5397,7 +5397,7 @@ d3Glyph:
     image: num_3_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 d3StrikeAnim:
   animationType: transform
   target:
@@ -5510,8 +5510,8 @@ d4Glyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 13.88
-    height: 16.88
+    width: 14.99
+    height: 18.23
   normalImage:
     file: glyphs
     image: num_4_n
@@ -5520,7 +5520,7 @@ d4Glyph:
     image: num_4_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 d4StrikeAnim:
   animationType: transform
   target:
@@ -5633,8 +5633,8 @@ d5Glyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 12.75
-    height: 16.88
+    width: 13.77
+    height: 18.23
   normalImage:
     file: glyphs
     image: num_5_n
@@ -5643,7 +5643,7 @@ d5Glyph:
     image: num_5_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 d5StrikeAnim:
   animationType: transform
   target:
@@ -5756,8 +5756,8 @@ d6Glyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 13.5
-    height: 16.87
+    width: 14.58
+    height: 18.22
   normalImage:
     file: glyphs
     image: num_6_n
@@ -5766,7 +5766,7 @@ d6Glyph:
     image: num_6_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 d6StrikeAnim:
   animationType: transform
   target:
@@ -5879,8 +5879,8 @@ d7Glyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 12.37
-    height: 16.87
+    width: 13.36
+    height: 18.22
   normalImage:
     file: glyphs
     image: num_7_n
@@ -5889,7 +5889,7 @@ d7Glyph:
     image: num_7_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 d7StrikeAnim:
   animationType: transform
   target:
@@ -6002,8 +6002,8 @@ d8Glyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 13.5
-    height: 16.87
+    width: 14.58
+    height: 18.22
   normalImage:
     file: glyphs
     image: num_8_n
@@ -6012,7 +6012,7 @@ d8Glyph:
     image: num_8_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 d8StrikeAnim:
   animationType: transform
   target:
@@ -6125,8 +6125,8 @@ d9Glyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 13.12
-    height: 16.87
+    width: 14.17
+    height: 18.22
   normalImage:
     file: glyphs
     image: num_9_n
@@ -6135,7 +6135,7 @@ d9Glyph:
     image: num_9_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 d9StrikeAnim:
   animationType: transform
   target:
@@ -6248,8 +6248,8 @@ d0Glyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 13.5
-    height: 16.87
+    width: 14.58
+    height: 18.22
   normalImage:
     file: glyphs
     image: num_0_n
@@ -6258,7 +6258,7 @@ d0Glyph:
     image: num_0_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 d0StrikeAnim:
   animationType: transform
   target:
@@ -6371,8 +6371,8 @@ dashGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 9.0
-    height: 4.5
+    width: 9.72
+    height: 4.86
   normalImage:
     file: glyphs
     image: sym_dash_n
@@ -6381,7 +6381,7 @@ dashGlyph:
     image: sym_dash_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 dashStrikeAnim:
   animationType: transform
   target:
@@ -6497,8 +6497,8 @@ slashGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 9.0
-    height: 19.87
+    width: 9.72
+    height: 21.46
   normalImage:
     file: glyphs
     image: sym_slash_n
@@ -6507,7 +6507,7 @@ slashGlyph:
     image: sym_slash_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 slashStrikeAnim:
   animationType: transform
   target:
@@ -6565,8 +6565,8 @@ colonGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 5.25
-    height: 12.37
+    width: 5.67
+    height: 13.36
   normalImage:
     file: glyphs
     image: sym_colon_n
@@ -6575,7 +6575,7 @@ colonGlyph:
     image: sym_colon_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 colonStrikeAnim:
   animationType: transform
   target:
@@ -6688,8 +6688,8 @@ semiGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 6.0
-    height: 14.62
+    width: 6.48
+    height: 15.79
   normalImage:
     file: glyphs
     image: sym_semi_n
@@ -6698,7 +6698,7 @@ semiGlyph:
     image: sym_semi_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 semiStrikeAnim:
   animationType: transform
   target:
@@ -6756,8 +6756,8 @@ lparenGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 6.75
-    height: 19.49
+    width: 7.29
+    height: 21.05
   normalImage:
     file: glyphs
     image: sym_lparen_n
@@ -6766,7 +6766,7 @@ lparenGlyph:
     image: sym_lparen_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 lparenStrikeAnim:
   animationType: transform
   target:
@@ -6880,8 +6880,8 @@ rparenGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 7.12
-    height: 19.49
+    width: 7.69
+    height: 21.05
   normalImage:
     file: glyphs
     image: sym_rparen_n
@@ -6890,7 +6890,7 @@ rparenGlyph:
     image: sym_rparen_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 rparenStrikeAnim:
   animationType: transform
   target:
@@ -6948,8 +6948,8 @@ dollarGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 12.37
-    height: 19.49
+    width: 13.36
+    height: 21.05
   normalImage:
     file: glyphs
     image: sym_dollar_n
@@ -6958,7 +6958,7 @@ dollarGlyph:
     image: sym_dollar_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 dollarStrikeAnim:
   animationType: transform
   target:
@@ -7016,8 +7016,8 @@ atGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 16.12
-    height: 16.12
+    width: 17.41
+    height: 17.41
   normalImage:
     file: glyphs
     image: sym_at_n
@@ -7026,7 +7026,7 @@ atGlyph:
     image: sym_at_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 atStrikeAnim:
   animationType: transform
   target:
@@ -7084,8 +7084,8 @@ dquoteGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 8.62
-    height: 7.88
+    width: 9.31
+    height: 8.51
   normalImage:
     file: glyphs
     image: sym_dquote_n
@@ -7094,7 +7094,7 @@ dquoteGlyph:
     image: sym_dquote_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 dquoteStrikeAnim:
   animationType: transform
   target:
@@ -7155,8 +7155,8 @@ leftRow3Glyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 30.94
-    height: 13.37
+    width: 33.42
+    height: 14.44
   normalImage:
     file: glyphs
     image: lbl_sym_n
@@ -7165,7 +7165,7 @@ leftRow3Glyph:
     image: lbl_sym_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 leftRow3StrikeAnim:
   animationType: transform
   target:
@@ -7337,8 +7337,8 @@ dotGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 5.25
-    height: 5.25
+    width: 5.67
+    height: 5.67
   normalImage:
     file: glyphs
     image: sym_dot_n
@@ -7347,7 +7347,7 @@ dotGlyph:
     image: sym_dot_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 dotStrikeAnim:
   animationType: transform
   target:
@@ -7405,8 +7405,8 @@ commaGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 6.0
-    height: 8.62
+    width: 6.48
+    height: 9.31
   normalImage:
     file: glyphs
     image: sym_comma_n
@@ -7415,7 +7415,7 @@ commaGlyph:
     image: sym_comma_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 commaStrikeAnim:
   animationType: transform
   target:
@@ -7473,8 +7473,8 @@ ampGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 14.25
-    height: 16.88
+    width: 15.39
+    height: 18.23
   normalImage:
     file: glyphs
     image: sym_amp_n
@@ -7483,7 +7483,7 @@ ampGlyph:
     image: sym_amp_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 ampStrikeAnim:
   animationType: transform
   target:
@@ -7541,8 +7541,8 @@ qmarkGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 11.25
-    height: 16.51
+    width: 12.15
+    height: 17.83
   normalImage:
     file: glyphs
     image: sym_qmark_n
@@ -7551,7 +7551,7 @@ qmarkGlyph:
     image: sym_qmark_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 qmarkStrikeAnim:
   animationType: transform
   target:
@@ -7610,8 +7610,8 @@ bangGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 5.25
-    height: 16.51
+    width: 5.67
+    height: 17.83
   normalImage:
     file: glyphs
     image: sym_bang_n
@@ -7620,7 +7620,7 @@ bangGlyph:
     image: sym_bang_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 bangStrikeAnim:
   animationType: transform
   target:
@@ -7678,8 +7678,8 @@ graveGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 5.62
-    height: 6.0
+    width: 6.07
+    height: 6.48
   normalImage:
     file: glyphs
     image: sym_grave_n
@@ -7688,7 +7688,7 @@ graveGlyph:
     image: sym_grave_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 graveStrikeAnim:
   animationType: transform
   target:
@@ -7746,8 +7746,8 @@ squoteGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 4.5
-    height: 7.88
+    width: 4.86
+    height: 8.51
   normalImage:
     file: glyphs
     image: sym_squote_n
@@ -7756,7 +7756,7 @@ squoteGlyph:
     image: sym_squote_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 squoteStrikeAnim:
   animationType: transform
   target:
@@ -7869,8 +7869,8 @@ backspaceGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 21.12
-    height: 14.85
+    width: 22.81
+    height: 16.04
   normalImage:
     file: glyphs
     image: icon_backspace_n
@@ -7879,7 +7879,7 @@ backspaceGlyph:
     image: icon_backspace_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 backspaceStrikeAnim:
   animationType: transform
   target:
@@ -8055,8 +8055,8 @@ switchModeGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 32.47
-    height: 13.37
+    width: 35.07
+    height: 14.44
   normalImage:
     file: glyphs
     image: lbl_abc_n
@@ -8065,7 +8065,7 @@ switchModeGlyph:
     image: lbl_abc_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 switchModeStrikeAnim:
   animationType: transform
   target:
@@ -8122,8 +8122,8 @@ emojiGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 16.0
-    height: 16.0
+    width: 17.28
+    height: 17.28
   normalImage:
     file: glyphs
     image: icon_emoji_n
@@ -8132,7 +8132,7 @@ emojiGlyph:
     image: icon_emoji_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 emojiStrikeAnim:
   animationType: transform
   target:
@@ -8190,8 +8190,8 @@ cnCommaGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 8.27
-    height: 18.44
+    width: 8.93
+    height: 19.92
   normalImage:
     file: glyphs
     image: icon_cn_comma_n
@@ -8200,7 +8200,7 @@ cnCommaGlyph:
     image: icon_cn_comma_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 cnCommaStrikeAnim:
   animationType: transform
   target:
@@ -8588,8 +8588,8 @@ asciiModeZhGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 18.48
-    height: 18.48
+    width: 19.96
+    height: 19.96
   normalImage:
     file: glyphs
     image: lbl_zh_en_n
@@ -8598,13 +8598,13 @@ asciiModeZhGlyph:
     image: lbl_zh_en_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 asciiModeEnGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 18.48
-    height: 18.48
+    width: 19.96
+    height: 19.96
   normalImage:
     file: glyphs
     image: lbl_en_zh_n
@@ -8613,13 +8613,13 @@ asciiModeEnGlyph:
     image: lbl_en_zh_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 asciiModeSecondGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 16.88
-    height: 16.5
+    width: 18.23
+    height: 17.82
   normalImage:
     file: glyphs
     image: lbl_ci_n
@@ -8628,7 +8628,7 @@ asciiModeSecondGlyph:
     image: lbl_ci_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 asciiModeStrikeAnim:
   animationType: transform
   target:
@@ -8714,8 +8714,8 @@ enterGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 19.72
-    height: 13.26
+    width: 21.3
+    height: 14.32
   normalImage:
     file: glyphs
     image: icon_return_n
@@ -8724,13 +8724,13 @@ enterGlyph:
     image: icon_return_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 enterAccentGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 19.72
-    height: 13.6
+    width: 21.3
+    height: 14.69
   normalImage:
     file: glyphs
     image: icon_return_accent_n
@@ -8739,13 +8739,13 @@ enterAccentGlyph:
     image: icon_return_accent_p
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 enterDisabledGlyph:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size:
-    width: 19.72
-    height: 12.92
+    width: 21.3
+    height: 13.95
   normalImage:
     file: glyphs
     image: icon_return_disabled
@@ -8754,7 +8754,7 @@ enterDisabledGlyph:
     image: icon_return_disabled
   insets:
     top: 0.0
-    bottom: 4.4
+    bottom: 7.6
 enterStrikeAnim:
   animationType: transform
   target:
