@@ -1,0 +1,150 @@
+hint_flower8:
+  rect:
+    x: 6
+    y: 6
+    width: 180
+    height: 178
+flower6_emoji_normal:
+  rect:
+    x: 192
+    y: 6
+    width: 134
+    height: 164
+flower6_emoji_pressed:
+  rect:
+    x: 332
+    y: 6
+    width: 134
+    height: 164
+ripple_flower6_emoji:
+  rect:
+    x: 472
+    y: 6
+    width: 134
+    height: 164
+ripple_pebble:
+  rect:
+    x: 612
+    y: 6
+    width: 120
+    height: 152
+ripple_space:
+  rect:
+    x: 6
+    y: 190
+    width: 416
+    height: 152
+ripple_wide:
+  rect:
+    x: 428
+    y: 190
+    width: 244
+    height: 152
+flower6_shift_active:
+  rect:
+    x: 678
+    y: 190
+    width: 176
+    height: 140
+flower6_shift_normal:
+  rect:
+    x: 6
+    y: 348
+    width: 176
+    height: 140
+flower6_shift_pressed:
+  rect:
+    x: 188
+    y: 348
+    width: 176
+    height: 140
+ripple_flower6_shift:
+  rect:
+    x: 370
+    y: 348
+    width: 176
+    height: 140
+icon_dismiss_normal:
+  rect:
+    x: 552
+    y: 348
+    width: 90
+    height: 90
+icon_dismiss_pressed:
+  rect:
+    x: 648
+    y: 348
+    width: 90
+    height: 90
+icon_menu_normal:
+  rect:
+    x: 744
+    y: 348
+    width: 90
+    height: 90
+icon_menu_pressed:
+  rect:
+    x: 840
+    y: 348
+    width: 90
+    height: 90
+icon_shift_active:
+  rect:
+    x: 936
+    y: 348
+    width: 56
+    height: 61
+icon_shift_caps:
+  rect:
+    x: 6
+    y: 494
+    width: 56
+    height: 61
+icon_shift_normal:
+  rect:
+    x: 68
+    y: 494
+    width: 56
+    height: 61
+icon_shift_pressed:
+  rect:
+    x: 130
+    y: 494
+    width: 56
+    height: 61
+comma_period_normal:
+  rect:
+    x: 192
+    y: 494
+    width: 24
+    height: 54
+comma_period_pressed:
+  rect:
+    x: 222
+    y: 494
+    width: 24
+    height: 54
+icon_emoji_normal:
+  rect:
+    x: 252
+    y: 494
+    width: 54
+    height: 54
+icon_emoji_pressed:
+  rect:
+    x: 312
+    y: 494
+    width: 54
+    height: 54
+icon_backspace_normal:
+  rect:
+    x: 372
+    y: 494
+    width: 64
+    height: 48
+icon_backspace_pressed:
+  rect:
+    x: 442
+    y: 494
+    width: 64
+    height: 48

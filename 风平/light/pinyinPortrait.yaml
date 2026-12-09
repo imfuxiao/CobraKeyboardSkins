@@ -1,0 +1,4927 @@
+preeditHeight: 24
+toolbarHeight: 38
+keyboardHeight: 216
+topAreaBg:
+  buttonStyleType: geometry
+  normalColor: '#F5F4F001'
+  highlightColor: '#F5F4F001'
+keyboardAreaBg:
+  buttonStyleType: geometry
+  normalColor: &id001
+  - '#F6F5F100'
+  - '#F6F5F178'
+  - '#F6F5F178'
+  - '#F6F5F100'
+  highlightColor: *id001
+  colorLocation:
+  - 0.0
+  - 0.16
+  - 0.84
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+preeditStyle:
+  backgroundStyle: topAreaBg
+  foregroundStyle: preeditFg
+  insets:
+    top: 2
+    left: 14
+    bottom: 1
+    right: 14
+preeditFg:
+  buttonStyleType: text
+  fontSize: 13.5
+  fontWeight: regular
+  textColor: '#1A1A18'
+toolbarStyle:
+  backgroundStyle: topAreaBg
+  insets:
+    top: 0
+    left: 6
+    bottom: 0
+    right: 6
+toolbarLayout:
+- HStack:
+    subviews:
+    - Cell: toolbarMenuButton
+    - Cell: toolbarSpacer
+    - Cell: toolbarDismissButton
+toolbarMenuIcon:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 25.0
+    height: 25.0
+  center:
+    x: 0.5
+    y: 0.5
+  normalImage:
+    file: lull_atlas
+    image: icon_menu_normal
+  highlightImage:
+    file: lull_atlas
+    image: icon_menu_pressed
+toolbarMenuButton:
+  size:
+    width: 44
+  foregroundStyle: toolbarMenuIcon
+  action:
+    shortcut: '#keyboardMenu'
+  animation:
+  - keyCushionAnim
+toolbarSpacer: {}
+toolbarDismissIcon:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 25.0
+    height: 25.0
+  center:
+    x: 0.5
+    y: 0.5
+  normalImage:
+    file: lull_atlas
+    image: icon_dismiss_normal
+  highlightImage:
+    file: lull_atlas
+    image: icon_dismiss_pressed
+toolbarDismissButton:
+  size:
+    width: 44
+  foregroundStyle: toolbarDismissIcon
+  action: dismissKeyboard
+  animation:
+  - keyCushionAnim
+horizontalCandidatesStyle:
+  backgroundStyle: topAreaBg
+  insets:
+    top: 2
+    left: 8
+    bottom: 2
+    right: 6
+horizontalCandidatesLayout:
+- HStack:
+    subviews:
+    - Cell: horizontalCandidatesCell
+    - Cell: candidatesExpandButton
+horizontalCandidatesCell:
+  type: horizontalCandidates
+  candidateStyle: candidateCellStyle
+  maxColumns: 7
+candidatesExpandButton:
+  size:
+    width: 44
+  foregroundStyle: toolbarDismissIcon
+  action:
+    shortcut: '#candidateFilterPanelToggle'
+  animation:
+  - keyCushionAnim
+candidateCellStyle:
+  insets:
+    top: 4
+    left: 0
+    bottom: 4
+    right: 0
+  backgroundCornerRadius: 13
+  textFontSize: 17
+  commentFontSize: 12
+  indexFontSize: 11
+  textColor: '#1A1A18'
+  commentColor: '#8E8D87'
+  indexColor: '#9E9D97'
+  preferredBackgroundColor: '#D96B52'
+  preferredTextColor: '#FAF9F6'
+  preferredCommentColor: '#FAF9F6'
+  preferredIndexColor: '#FAF9F6'
+  highlightBackgroundColor: '#D96B5224'
+candidateFilterPanelStyle:
+  textColor: '#1A1A18'
+  selected:
+    textColor: '#FAF9F6'
+    backgroundColor: '#D96B52'
+  pressed:
+    textColor: '#1A1A18'
+    backgroundColor: '#D96B5224'
+  stroke:
+    textColor: '#1A1A18'
+    selected:
+      textColor: '#FAF9F6'
+      backgroundColor: '#D96B52'
+    pressed:
+      textColor: '#1A1A18'
+      backgroundColor: '#D96B5224'
+  tool:
+    textColor: '#1A1A18'
+    selected:
+      textColor: '#FAF9F6'
+      backgroundColor: '#D96B52'
+    pressed:
+      textColor: '#1A1A18'
+      backgroundColor: '#D96B5224'
+  heading:
+    textColor: '#8E8D87'
+letterCapBg:
+  buttonStyleType: geometry
+  insets: &id002
+    top: 4.2
+    left: 2.8
+    bottom: 4.2
+    right: 2.8
+  cornerRadius: 15.0
+  cornerCurve: continuous
+  normalColor: '#FFFFFF'
+  highlightColor: '#FDF5F2'
+  borderSize: 1.35
+  normalBorderColor: '#1A1A181A'
+  highlightBorderColor: '#E07E68'
+  shadowPathMode: bounds
+  normalShadowColor: '#1A1A181C'
+  highlightShadowColor: '#D96B522E'
+  shadowOpacity: 1.0
+  shadowRadius: 2.8
+  highlightShadowRadius: 4.0
+  shadowOffset:
+    x: 0
+    y: 1.4
+  highlightShadowOffset:
+    x: 0
+    y: 0.6
+funcCapBg:
+  buttonStyleType: geometry
+  insets: *id002
+  cornerRadius: 15.0
+  cornerCurve: continuous
+  normalColor:
+  - '#F6F4EF'
+  - '#F2EFE9'
+  highlightColor:
+  - '#FDF4F0'
+  - '#F7E6DF'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 1.05
+  normalBorderColor: '#C0BCB2'
+  highlightBorderColor: '#E07E68'
+  shadowPathMode: bounds
+  normalShadowColor: '#1A1A181A'
+  highlightShadowColor: '#D96B522A'
+  shadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 3.4
+  shadowOffset:
+    x: 0
+    y: 1.4
+  highlightShadowOffset:
+    x: 0
+    y: 0.6
+enterAccentBg:
+  buttonStyleType: geometry
+  insets: *id002
+  cornerRadius: 20.0
+  cornerCurve: continuous
+  normalColor: '#D96B52'
+  highlightColor: '#C45A42'
+  borderSize: 1.3
+  normalBorderColor: '#D96B52'
+  highlightBorderColor: '#E07E68'
+  shadowPathMode: bounds
+  normalShadowColor: '#D96B522E'
+  highlightShadowColor: '#D96B522E'
+  shadowOpacity: 1.0
+  shadowRadius: 3.4
+  shadowOffset:
+    x: 0
+    y: 1.6
+enterDisabledBg:
+  buttonStyleType: geometry
+  insets: *id002
+  cornerRadius: 20.0
+  cornerCurve: continuous
+  normalColor: '#EEECE6'
+  highlightColor: '#EEECE6'
+  borderSize: 1.1
+  normalBorderColor: '#CECAC0'
+  highlightBorderColor: '#CECAC0'
+flowerShiftBg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  insets:
+    top: 2.0
+    left: 1.5
+    bottom: 2.0
+    right: 1.5
+  normalImage:
+    file: lull_atlas
+    image: flower6_shift_normal
+  highlightImage:
+    file: lull_atlas
+    image: flower6_shift_pressed
+flowerShiftActiveBg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  insets:
+    top: 2.0
+    left: 1.5
+    bottom: 2.0
+    right: 1.5
+  normalImage:
+    file: lull_atlas
+    image: flower6_shift_active
+  highlightImage:
+    file: lull_atlas
+    image: flower6_shift_active
+flowerEmojiBg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  insets:
+    top: 1.0
+    left: 0.5
+    bottom: 1.0
+    right: 0.5
+  normalImage:
+    file: lull_atlas
+    image: flower6_emoji_normal
+  highlightImage:
+    file: lull_atlas
+    image: flower6_emoji_pressed
+pebbleRippleFx:
+  buttonStyleType: fileImage
+  contentMode: scaleToFill
+  insets:
+    top: 2.2
+    left: 0.7999999999999998
+    bottom: 2.2
+    right: 0.7999999999999998
+  highlightImage:
+    file: lull_atlas
+    image: ripple_pebble
+wideRippleFx:
+  buttonStyleType: fileImage
+  contentMode: scaleToFill
+  insets:
+    top: 2.2
+    left: 0.7999999999999998
+    bottom: 2.2
+    right: 0.7999999999999998
+  highlightImage:
+    file: lull_atlas
+    image: ripple_wide
+spaceRippleFx:
+  buttonStyleType: fileImage
+  contentMode: scaleToFill
+  insets:
+    top: 2.2
+    left: 0.7999999999999998
+    bottom: 2.2
+    right: 0.7999999999999998
+  highlightImage:
+    file: lull_atlas
+    image: ripple_space
+flowerShiftRippleFx:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  insets:
+    top: 1.0
+    left: 0.5
+    bottom: 1.0
+    right: 0.5
+  highlightImage:
+    file: lull_atlas
+    image: ripple_flower6_shift
+flowerEmojiRippleFx:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  insets:
+    top: 1.0
+    left: 0.5
+    bottom: 1.0
+    right: 0.5
+  highlightImage:
+    file: lull_atlas
+    image: ripple_flower6_emoji
+keyCushionAnim:
+  animationType: transform
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 60
+  releaseDuration: 175
+  timing: easeOut
+  releaseTiming:
+  - 0.3
+  - 1.52
+  - 0.54
+  - 1.0
+  endPosition:
+    x: 0
+    y: 1.6
+  endScale: 0.945
+pebbleRippleAnim:
+  animationType: transform
+  target: pebbleRippleFx
+  detached: true
+  zPosition: 24
+  duration: 270
+  timing: easeOut
+  startScale: 0.93
+  endScale: 1.18
+  useOpacity: true
+  startOpacity: 0.85
+  endOpacity: 0.0
+wideRippleAnim:
+  animationType: transform
+  target: wideRippleFx
+  detached: true
+  zPosition: 24
+  duration: 280
+  timing: easeOut
+  startScale: 0.94
+  endScale: 1.12
+  useOpacity: true
+  startOpacity: 0.82
+  endOpacity: 0.0
+spaceRippleAnim:
+  animationType: transform
+  target: spaceRippleFx
+  detached: true
+  zPosition: 24
+  duration: 280
+  timing: easeOut
+  startScale: 0.95
+  endScale: 1.08
+  useOpacity: true
+  startOpacity: 0.8
+  endOpacity: 0.0
+flowerShiftRippleAnim:
+  animationType: transform
+  target: flowerShiftRippleFx
+  detached: true
+  zPosition: 24
+  duration: 270
+  timing: easeOut
+  startScale: 0.93
+  endScale: 1.16
+  useOpacity: true
+  startOpacity: 0.85
+  endOpacity: 0.0
+flowerEmojiRippleAnim:
+  animationType: transform
+  target: flowerEmojiRippleFx
+  detached: true
+  zPosition: 24
+  duration: 270
+  timing: easeOut
+  startScale: 0.93
+  endScale: 1.16
+  useOpacity: true
+  startOpacity: 0.85
+  endOpacity: 0.0
+spaceBarStretchAnim:
+  animationType: transform
+  target:
+  - spaceAccentBarFg
+  - spacePreeditBarFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 65
+  releaseDuration: 190
+  timing: easeOut
+  releaseTiming:
+  - 0.3
+  - 1.52
+  - 0.54
+  - 1.0
+  endScale:
+    x: 1.38
+    y: 1.15
+hintBubbleBg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  normalImage:
+    file: lull_atlas
+    image: hint_flower8
+  highlightImage:
+    file: lull_atlas
+    image: hint_flower8
+hintGridBg:
+  buttonStyleType: geometry
+  cornerRadius: 14
+  cornerCurve: continuous
+  normalColor: '#FFFFFF'
+  highlightColor: '#FFFFFF'
+  borderSize: 0.8
+  normalBorderColor: '#1A1A1820'
+  highlightBorderColor: '#1A1A1820'
+  shadowPathMode: bounds
+  normalShadowColor: '#1A1A1828'
+  highlightShadowColor: '#1A1A1828'
+  shadowOpacity: 1.0
+  shadowRadius: 7.0
+  shadowOffset:
+    x: 0
+    y: 3.0
+hintGridSelectedBg:
+  buttonStyleType: geometry
+  insets:
+    top: 3
+    left: 3
+    bottom: 3
+    right: 3
+  cornerRadius: 10
+  cornerCurve: continuous
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+keyboardStyle:
+  backgroundStyle: keyboardAreaBg
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+qFg:
+  buttonStyleType: text
+  text: q
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+qUpFg:
+  buttonStyleType: text
+  text: Q
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+qSubFg:
+  buttonStyleType: text
+  text: '1'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+qHintFg:
+  buttonStyleType: text
+  text: q
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+qHintUpFg:
+  buttonStyleType: text
+  text: '1'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+qHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: qHintFg
+  swipeUpForegroundStyle: qHintUpFg
+qUpHintFg:
+  buttonStyleType: text
+  text: Q
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+qUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: qUpHintFg
+  swipeUpForegroundStyle: qHintUpFg
+qGridCell0Fg:
+  buttonStyleType: text
+  text: '1'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+qGridCell0:
+  foregroundStyle: qGridCell0Fg
+  action:
+    character: '1'
+qGridCell1Fg:
+  buttonStyleType: text
+  text: q
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+qGridCell1:
+  foregroundStyle: qGridCell1Fg
+  action:
+    character: q
+qGridCell2Fg:
+  buttonStyleType: text
+  text: Q
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+qGridCell2:
+  foregroundStyle: qGridCell2Fg
+  action:
+    character: Q
+qGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 0
+  selected:
+    row: 0
+    col: 0
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - qGridCell0
+    - qGridCell1
+    - qGridCell2
+qButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - qFg
+  - qSubFg
+  hintStyle: qHint
+  hintSymbolsGridStyle: qGrid
+  action:
+    character: q
+  swipeUpAction:
+    character: '1'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: Q
+    foregroundStyle:
+    - pebbleRippleFx
+    - qUpFg
+    - qSubFg
+    hintStyle: qUpHint
+wFg:
+  buttonStyleType: text
+  text: w
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+wUpFg:
+  buttonStyleType: text
+  text: W
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+wSubFg:
+  buttonStyleType: text
+  text: '2'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+wHintFg:
+  buttonStyleType: text
+  text: w
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+wHintUpFg:
+  buttonStyleType: text
+  text: '2'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+wHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: wHintFg
+  swipeUpForegroundStyle: wHintUpFg
+wUpHintFg:
+  buttonStyleType: text
+  text: W
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+wUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: wUpHintFg
+  swipeUpForegroundStyle: wHintUpFg
+wGridCell0Fg:
+  buttonStyleType: text
+  text: '2'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+wGridCell0:
+  foregroundStyle: wGridCell0Fg
+  action:
+    character: '2'
+wGridCell1Fg:
+  buttonStyleType: text
+  text: w
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+wGridCell1:
+  foregroundStyle: wGridCell1Fg
+  action:
+    character: w
+wGridCell2Fg:
+  buttonStyleType: text
+  text: W
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+wGridCell2:
+  foregroundStyle: wGridCell2Fg
+  action:
+    character: W
+wGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 0
+  selected:
+    row: 0
+    col: 0
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - wGridCell0
+    - wGridCell1
+    - wGridCell2
+wButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - wFg
+  - wSubFg
+  hintStyle: wHint
+  hintSymbolsGridStyle: wGrid
+  action:
+    character: w
+  swipeUpAction:
+    character: '2'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: W
+    foregroundStyle:
+    - pebbleRippleFx
+    - wUpFg
+    - wSubFg
+    hintStyle: wUpHint
+eFg:
+  buttonStyleType: text
+  text: e
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+eUpFg:
+  buttonStyleType: text
+  text: E
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+eSubFg:
+  buttonStyleType: text
+  text: '3'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+eHintFg:
+  buttonStyleType: text
+  text: e
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+eHintUpFg:
+  buttonStyleType: text
+  text: '3'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+eHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: eHintFg
+  swipeUpForegroundStyle: eHintUpFg
+eUpHintFg:
+  buttonStyleType: text
+  text: E
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+eUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: eUpHintFg
+  swipeUpForegroundStyle: eHintUpFg
+eGridCell0Fg:
+  buttonStyleType: text
+  text: E
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+eGridCell0:
+  foregroundStyle: eGridCell0Fg
+  action:
+    character: E
+eGridCell1Fg:
+  buttonStyleType: text
+  text: '3'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+eGridCell1:
+  foregroundStyle: eGridCell1Fg
+  action:
+    character: '3'
+eGridCell2Fg:
+  buttonStyleType: text
+  text: e
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+eGridCell2:
+  foregroundStyle: eGridCell2Fg
+  action:
+    character: e
+eGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - eGridCell0
+    - eGridCell1
+    - eGridCell2
+eButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - eFg
+  - eSubFg
+  hintStyle: eHint
+  hintSymbolsGridStyle: eGrid
+  action:
+    character: e
+  swipeUpAction:
+    character: '3'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: E
+    foregroundStyle:
+    - pebbleRippleFx
+    - eUpFg
+    - eSubFg
+    hintStyle: eUpHint
+rFg:
+  buttonStyleType: text
+  text: r
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+rUpFg:
+  buttonStyleType: text
+  text: R
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+rSubFg:
+  buttonStyleType: text
+  text: '4'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+rHintFg:
+  buttonStyleType: text
+  text: r
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+rHintUpFg:
+  buttonStyleType: text
+  text: '4'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+rHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: rHintFg
+  swipeUpForegroundStyle: rHintUpFg
+rUpHintFg:
+  buttonStyleType: text
+  text: R
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+rUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: rUpHintFg
+  swipeUpForegroundStyle: rHintUpFg
+rGridCell0Fg:
+  buttonStyleType: text
+  text: R
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+rGridCell0:
+  foregroundStyle: rGridCell0Fg
+  action:
+    character: R
+rGridCell1Fg:
+  buttonStyleType: text
+  text: '4'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+rGridCell1:
+  foregroundStyle: rGridCell1Fg
+  action:
+    character: '4'
+rGridCell2Fg:
+  buttonStyleType: text
+  text: r
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+rGridCell2:
+  foregroundStyle: rGridCell2Fg
+  action:
+    character: r
+rGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - rGridCell0
+    - rGridCell1
+    - rGridCell2
+rButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - rFg
+  - rSubFg
+  hintStyle: rHint
+  hintSymbolsGridStyle: rGrid
+  action:
+    character: r
+  swipeUpAction:
+    character: '4'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: R
+    foregroundStyle:
+    - pebbleRippleFx
+    - rUpFg
+    - rSubFg
+    hintStyle: rUpHint
+tFg:
+  buttonStyleType: text
+  text: t
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+tUpFg:
+  buttonStyleType: text
+  text: T
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+tSubFg:
+  buttonStyleType: text
+  text: '5'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+tHintFg:
+  buttonStyleType: text
+  text: t
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+tHintUpFg:
+  buttonStyleType: text
+  text: '5'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+tHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: tHintFg
+  swipeUpForegroundStyle: tHintUpFg
+tUpHintFg:
+  buttonStyleType: text
+  text: T
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+tUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: tUpHintFg
+  swipeUpForegroundStyle: tHintUpFg
+tGridCell0Fg:
+  buttonStyleType: text
+  text: T
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+tGridCell0:
+  foregroundStyle: tGridCell0Fg
+  action:
+    character: T
+tGridCell1Fg:
+  buttonStyleType: text
+  text: '5'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+tGridCell1:
+  foregroundStyle: tGridCell1Fg
+  action:
+    character: '5'
+tGridCell2Fg:
+  buttonStyleType: text
+  text: t
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+tGridCell2:
+  foregroundStyle: tGridCell2Fg
+  action:
+    character: t
+tGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - tGridCell0
+    - tGridCell1
+    - tGridCell2
+tButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - tFg
+  - tSubFg
+  hintStyle: tHint
+  hintSymbolsGridStyle: tGrid
+  action:
+    character: t
+  swipeUpAction:
+    character: '5'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: T
+    foregroundStyle:
+    - pebbleRippleFx
+    - tUpFg
+    - tSubFg
+    hintStyle: tUpHint
+yFg:
+  buttonStyleType: text
+  text: y
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+yUpFg:
+  buttonStyleType: text
+  text: Y
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+ySubFg:
+  buttonStyleType: text
+  text: '6'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+yHintFg:
+  buttonStyleType: text
+  text: y
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+yHintUpFg:
+  buttonStyleType: text
+  text: '6'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+yHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: yHintFg
+  swipeUpForegroundStyle: yHintUpFg
+yUpHintFg:
+  buttonStyleType: text
+  text: Y
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+yUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: yUpHintFg
+  swipeUpForegroundStyle: yHintUpFg
+yGridCell0Fg:
+  buttonStyleType: text
+  text: Y
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+yGridCell0:
+  foregroundStyle: yGridCell0Fg
+  action:
+    character: Y
+yGridCell1Fg:
+  buttonStyleType: text
+  text: '6'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+yGridCell1:
+  foregroundStyle: yGridCell1Fg
+  action:
+    character: '6'
+yGridCell2Fg:
+  buttonStyleType: text
+  text: y
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+yGridCell2:
+  foregroundStyle: yGridCell2Fg
+  action:
+    character: y
+yGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - yGridCell0
+    - yGridCell1
+    - yGridCell2
+yButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - yFg
+  - ySubFg
+  hintStyle: yHint
+  hintSymbolsGridStyle: yGrid
+  action:
+    character: y
+  swipeUpAction:
+    character: '6'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: Y
+    foregroundStyle:
+    - pebbleRippleFx
+    - yUpFg
+    - ySubFg
+    hintStyle: yUpHint
+uFg:
+  buttonStyleType: text
+  text: u
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+uUpFg:
+  buttonStyleType: text
+  text: U
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+uSubFg:
+  buttonStyleType: text
+  text: '7'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+uHintFg:
+  buttonStyleType: text
+  text: u
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+uHintUpFg:
+  buttonStyleType: text
+  text: '7'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+uHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: uHintFg
+  swipeUpForegroundStyle: uHintUpFg
+uUpHintFg:
+  buttonStyleType: text
+  text: U
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+uUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: uUpHintFg
+  swipeUpForegroundStyle: uHintUpFg
+uGridCell0Fg:
+  buttonStyleType: text
+  text: U
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+uGridCell0:
+  foregroundStyle: uGridCell0Fg
+  action:
+    character: U
+uGridCell1Fg:
+  buttonStyleType: text
+  text: '7'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+uGridCell1:
+  foregroundStyle: uGridCell1Fg
+  action:
+    character: '7'
+uGridCell2Fg:
+  buttonStyleType: text
+  text: u
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+uGridCell2:
+  foregroundStyle: uGridCell2Fg
+  action:
+    character: u
+uGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - uGridCell0
+    - uGridCell1
+    - uGridCell2
+uButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - uFg
+  - uSubFg
+  hintStyle: uHint
+  hintSymbolsGridStyle: uGrid
+  action:
+    character: u
+  swipeUpAction:
+    character: '7'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: U
+    foregroundStyle:
+    - pebbleRippleFx
+    - uUpFg
+    - uSubFg
+    hintStyle: uUpHint
+iFg:
+  buttonStyleType: text
+  text: i
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+iUpFg:
+  buttonStyleType: text
+  text: I
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+iSubFg:
+  buttonStyleType: text
+  text: '8'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+iHintFg:
+  buttonStyleType: text
+  text: i
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+iHintUpFg:
+  buttonStyleType: text
+  text: '8'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+iHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: iHintFg
+  swipeUpForegroundStyle: iHintUpFg
+iUpHintFg:
+  buttonStyleType: text
+  text: I
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+iUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: iUpHintFg
+  swipeUpForegroundStyle: iHintUpFg
+iGridCell0Fg:
+  buttonStyleType: text
+  text: I
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+iGridCell0:
+  foregroundStyle: iGridCell0Fg
+  action:
+    character: I
+iGridCell1Fg:
+  buttonStyleType: text
+  text: '8'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+iGridCell1:
+  foregroundStyle: iGridCell1Fg
+  action:
+    character: '8'
+iGridCell2Fg:
+  buttonStyleType: text
+  text: i
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+iGridCell2:
+  foregroundStyle: iGridCell2Fg
+  action:
+    character: i
+iGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - iGridCell0
+    - iGridCell1
+    - iGridCell2
+iButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - iFg
+  - iSubFg
+  hintStyle: iHint
+  hintSymbolsGridStyle: iGrid
+  action:
+    character: i
+  swipeUpAction:
+    character: '8'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: I
+    foregroundStyle:
+    - pebbleRippleFx
+    - iUpFg
+    - iSubFg
+    hintStyle: iUpHint
+oFg:
+  buttonStyleType: text
+  text: o
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+oUpFg:
+  buttonStyleType: text
+  text: O
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+oSubFg:
+  buttonStyleType: text
+  text: '9'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+oHintFg:
+  buttonStyleType: text
+  text: o
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+oHintUpFg:
+  buttonStyleType: text
+  text: '9'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+oHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: oHintFg
+  swipeUpForegroundStyle: oHintUpFg
+oUpHintFg:
+  buttonStyleType: text
+  text: O
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+oUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: oUpHintFg
+  swipeUpForegroundStyle: oHintUpFg
+oGridCell0Fg:
+  buttonStyleType: text
+  text: O
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+oGridCell0:
+  foregroundStyle: oGridCell0Fg
+  action:
+    character: O
+oGridCell1Fg:
+  buttonStyleType: text
+  text: o
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+oGridCell1:
+  foregroundStyle: oGridCell1Fg
+  action:
+    character: o
+oGridCell2Fg:
+  buttonStyleType: text
+  text: '9'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+oGridCell2:
+  foregroundStyle: oGridCell2Fg
+  action:
+    character: '9'
+oGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 2
+  selected:
+    row: 0
+    col: 2
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - oGridCell0
+    - oGridCell1
+    - oGridCell2
+oButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - oFg
+  - oSubFg
+  hintStyle: oHint
+  hintSymbolsGridStyle: oGrid
+  action:
+    character: o
+  swipeUpAction:
+    character: '9'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: O
+    foregroundStyle:
+    - pebbleRippleFx
+    - oUpFg
+    - oSubFg
+    hintStyle: oUpHint
+pFg:
+  buttonStyleType: text
+  text: p
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+pUpFg:
+  buttonStyleType: text
+  text: P
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+pSubFg:
+  buttonStyleType: text
+  text: '0'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+pHintFg:
+  buttonStyleType: text
+  text: p
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+pHintUpFg:
+  buttonStyleType: text
+  text: '0'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+pHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: pHintFg
+  swipeUpForegroundStyle: pHintUpFg
+pUpHintFg:
+  buttonStyleType: text
+  text: P
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+pUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: pUpHintFg
+  swipeUpForegroundStyle: pHintUpFg
+pGridCell0Fg:
+  buttonStyleType: text
+  text: P
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+pGridCell0:
+  foregroundStyle: pGridCell0Fg
+  action:
+    character: P
+pGridCell1Fg:
+  buttonStyleType: text
+  text: p
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+pGridCell1:
+  foregroundStyle: pGridCell1Fg
+  action:
+    character: p
+pGridCell2Fg:
+  buttonStyleType: text
+  text: '0'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+pGridCell2:
+  foregroundStyle: pGridCell2Fg
+  action:
+    character: '0'
+pGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 2
+  selected:
+    row: 0
+    col: 2
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - pGridCell0
+    - pGridCell1
+    - pGridCell2
+pButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - pFg
+  - pSubFg
+  hintStyle: pHint
+  hintSymbolsGridStyle: pGrid
+  action:
+    character: p
+  swipeUpAction:
+    character: '0'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: P
+    foregroundStyle:
+    - pebbleRippleFx
+    - pUpFg
+    - pSubFg
+    hintStyle: pUpHint
+aFg:
+  buttonStyleType: text
+  text: a
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+aUpFg:
+  buttonStyleType: text
+  text: A
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+aSubFg:
+  buttonStyleType: text
+  text: '`'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+aHintFg:
+  buttonStyleType: text
+  text: a
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+aHintUpFg:
+  buttonStyleType: text
+  text: '`'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+aHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: aHintFg
+  swipeUpForegroundStyle: aHintUpFg
+aUpHintFg:
+  buttonStyleType: text
+  text: A
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+aUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: aUpHintFg
+  swipeUpForegroundStyle: aHintUpFg
+aGridCell0Fg:
+  buttonStyleType: text
+  text: '`'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+aGridCell0:
+  foregroundStyle: aGridCell0Fg
+  action:
+    character: '`'
+aGridCell1Fg:
+  buttonStyleType: text
+  text: a
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+aGridCell1:
+  foregroundStyle: aGridCell1Fg
+  action:
+    character: a
+aGridCell2Fg:
+  buttonStyleType: text
+  text: A
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+aGridCell2:
+  foregroundStyle: aGridCell2Fg
+  action:
+    character: A
+aGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 0
+  selected:
+    row: 0
+    col: 0
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - aGridCell0
+    - aGridCell1
+    - aGridCell2
+aButton:
+  size:
+    width: 168.75/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - aFg
+  - aSubFg
+  hintStyle: aHint
+  hintSymbolsGridStyle: aGrid
+  action:
+    character: a
+  swipeUpAction:
+    character: '`'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: A
+    foregroundStyle:
+    - pebbleRippleFx
+    - aUpFg
+    - aSubFg
+    hintStyle: aUpHint
+  bounds:
+    alignment: right
+    width: 112.5/168.75
+sFg:
+  buttonStyleType: text
+  text: s
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+sUpFg:
+  buttonStyleType: text
+  text: S
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+sSubFg:
+  buttonStyleType: text
+  text: /
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+sHintFg:
+  buttonStyleType: text
+  text: s
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+sHintUpFg:
+  buttonStyleType: text
+  text: /
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+sHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: sHintFg
+  swipeUpForegroundStyle: sHintUpFg
+sUpHintFg:
+  buttonStyleType: text
+  text: S
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+sUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: sUpHintFg
+  swipeUpForegroundStyle: sHintUpFg
+sGridCell0Fg:
+  buttonStyleType: text
+  text: S
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+sGridCell0:
+  foregroundStyle: sGridCell0Fg
+  action:
+    character: S
+sGridCell1Fg:
+  buttonStyleType: text
+  text: /
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+sGridCell1:
+  foregroundStyle: sGridCell1Fg
+  action:
+    character: /
+sGridCell2Fg:
+  buttonStyleType: text
+  text: s
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+sGridCell2:
+  foregroundStyle: sGridCell2Fg
+  action:
+    character: s
+sGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - sGridCell0
+    - sGridCell1
+    - sGridCell2
+sButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - sFg
+  - sSubFg
+  hintStyle: sHint
+  hintSymbolsGridStyle: sGrid
+  action:
+    character: s
+  swipeUpAction:
+    character: /
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: S
+    foregroundStyle:
+    - pebbleRippleFx
+    - sUpFg
+    - sSubFg
+    hintStyle: sUpHint
+dFg:
+  buttonStyleType: text
+  text: d
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+dUpFg:
+  buttonStyleType: text
+  text: D
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+dSubFg:
+  buttonStyleType: text
+  text: ':'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+dHintFg:
+  buttonStyleType: text
+  text: d
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+dHintUpFg:
+  buttonStyleType: text
+  text: ':'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+dHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: dHintFg
+  swipeUpForegroundStyle: dHintUpFg
+dUpHintFg:
+  buttonStyleType: text
+  text: D
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+dUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: dUpHintFg
+  swipeUpForegroundStyle: dHintUpFg
+dGridCell0Fg:
+  buttonStyleType: text
+  text: D
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+dGridCell0:
+  foregroundStyle: dGridCell0Fg
+  action:
+    character: D
+dGridCell1Fg:
+  buttonStyleType: text
+  text: ':'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+dGridCell1:
+  foregroundStyle: dGridCell1Fg
+  action:
+    character: ':'
+dGridCell2Fg:
+  buttonStyleType: text
+  text: d
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+dGridCell2:
+  foregroundStyle: dGridCell2Fg
+  action:
+    character: d
+dGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - dGridCell0
+    - dGridCell1
+    - dGridCell2
+dButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - dFg
+  - dSubFg
+  hintStyle: dHint
+  hintSymbolsGridStyle: dGrid
+  action:
+    character: d
+  swipeUpAction:
+    character: ':'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: D
+    foregroundStyle:
+    - pebbleRippleFx
+    - dUpFg
+    - dSubFg
+    hintStyle: dUpHint
+fFg:
+  buttonStyleType: text
+  text: f
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+fUpFg:
+  buttonStyleType: text
+  text: F
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+fSubFg:
+  buttonStyleType: text
+  text: ;
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+fHintFg:
+  buttonStyleType: text
+  text: f
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+fHintUpFg:
+  buttonStyleType: text
+  text: ;
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+fHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: fHintFg
+  swipeUpForegroundStyle: fHintUpFg
+fUpHintFg:
+  buttonStyleType: text
+  text: F
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+fUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: fUpHintFg
+  swipeUpForegroundStyle: fHintUpFg
+fGridCell0Fg:
+  buttonStyleType: text
+  text: F
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+fGridCell0:
+  foregroundStyle: fGridCell0Fg
+  action:
+    character: F
+fGridCell1Fg:
+  buttonStyleType: text
+  text: ;
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+fGridCell1:
+  foregroundStyle: fGridCell1Fg
+  action:
+    character: ;
+fGridCell2Fg:
+  buttonStyleType: text
+  text: f
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+fGridCell2:
+  foregroundStyle: fGridCell2Fg
+  action:
+    character: f
+fGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - fGridCell0
+    - fGridCell1
+    - fGridCell2
+fButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - fFg
+  - fSubFg
+  hintStyle: fHint
+  hintSymbolsGridStyle: fGrid
+  action:
+    character: f
+  swipeUpAction:
+    character: ;
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: F
+    foregroundStyle:
+    - pebbleRippleFx
+    - fUpFg
+    - fSubFg
+    hintStyle: fUpHint
+gFg:
+  buttonStyleType: text
+  text: g
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+gUpFg:
+  buttonStyleType: text
+  text: G
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+gSubFg:
+  buttonStyleType: text
+  text: (
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+gHintFg:
+  buttonStyleType: text
+  text: g
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+gHintUpFg:
+  buttonStyleType: text
+  text: (
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+gHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: gHintFg
+  swipeUpForegroundStyle: gHintUpFg
+gUpHintFg:
+  buttonStyleType: text
+  text: G
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+gUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: gUpHintFg
+  swipeUpForegroundStyle: gHintUpFg
+gGridCell0Fg:
+  buttonStyleType: text
+  text: G
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+gGridCell0:
+  foregroundStyle: gGridCell0Fg
+  action:
+    character: G
+gGridCell1Fg:
+  buttonStyleType: text
+  text: (
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+gGridCell1:
+  foregroundStyle: gGridCell1Fg
+  action:
+    character: (
+gGridCell2Fg:
+  buttonStyleType: text
+  text: g
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+gGridCell2:
+  foregroundStyle: gGridCell2Fg
+  action:
+    character: g
+gGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - gGridCell0
+    - gGridCell1
+    - gGridCell2
+gButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - gFg
+  - gSubFg
+  hintStyle: gHint
+  hintSymbolsGridStyle: gGrid
+  action:
+    character: g
+  swipeUpAction:
+    character: (
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: G
+    foregroundStyle:
+    - pebbleRippleFx
+    - gUpFg
+    - gSubFg
+    hintStyle: gUpHint
+hFg:
+  buttonStyleType: text
+  text: h
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+hUpFg:
+  buttonStyleType: text
+  text: H
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+hSubFg:
+  buttonStyleType: text
+  text: )
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+hHintFg:
+  buttonStyleType: text
+  text: h
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+hHintUpFg:
+  buttonStyleType: text
+  text: )
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+hHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: hHintFg
+  swipeUpForegroundStyle: hHintUpFg
+hUpHintFg:
+  buttonStyleType: text
+  text: H
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+hUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: hUpHintFg
+  swipeUpForegroundStyle: hHintUpFg
+hGridCell0Fg:
+  buttonStyleType: text
+  text: H
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+hGridCell0:
+  foregroundStyle: hGridCell0Fg
+  action:
+    character: H
+hGridCell1Fg:
+  buttonStyleType: text
+  text: )
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+hGridCell1:
+  foregroundStyle: hGridCell1Fg
+  action:
+    character: )
+hGridCell2Fg:
+  buttonStyleType: text
+  text: h
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+hGridCell2:
+  foregroundStyle: hGridCell2Fg
+  action:
+    character: h
+hGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - hGridCell0
+    - hGridCell1
+    - hGridCell2
+hButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - hFg
+  - hSubFg
+  hintStyle: hHint
+  hintSymbolsGridStyle: hGrid
+  action:
+    character: h
+  swipeUpAction:
+    character: )
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: H
+    foregroundStyle:
+    - pebbleRippleFx
+    - hUpFg
+    - hSubFg
+    hintStyle: hUpHint
+jFg:
+  buttonStyleType: text
+  text: j
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+jUpFg:
+  buttonStyleType: text
+  text: J
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+jSubFg:
+  buttonStyleType: text
+  text: '~'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+jHintFg:
+  buttonStyleType: text
+  text: j
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+jHintUpFg:
+  buttonStyleType: text
+  text: '~'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+jHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: jHintFg
+  swipeUpForegroundStyle: jHintUpFg
+jUpHintFg:
+  buttonStyleType: text
+  text: J
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+jUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: jUpHintFg
+  swipeUpForegroundStyle: jHintUpFg
+jGridCell0Fg:
+  buttonStyleType: text
+  text: J
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+jGridCell0:
+  foregroundStyle: jGridCell0Fg
+  action:
+    character: J
+jGridCell1Fg:
+  buttonStyleType: text
+  text: '~'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+jGridCell1:
+  foregroundStyle: jGridCell1Fg
+  action:
+    character: '~'
+jGridCell2Fg:
+  buttonStyleType: text
+  text: j
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+jGridCell2:
+  foregroundStyle: jGridCell2Fg
+  action:
+    character: j
+jGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - jGridCell0
+    - jGridCell1
+    - jGridCell2
+jButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - jFg
+  - jSubFg
+  hintStyle: jHint
+  hintSymbolsGridStyle: jGrid
+  action:
+    character: j
+  swipeUpAction:
+    character: '~'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: J
+    foregroundStyle:
+    - pebbleRippleFx
+    - jUpFg
+    - jSubFg
+    hintStyle: jUpHint
+kFg:
+  buttonStyleType: text
+  text: k
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+kUpFg:
+  buttonStyleType: text
+  text: K
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+kSubFg:
+  buttonStyleType: text
+  text: “
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+kHintFg:
+  buttonStyleType: text
+  text: k
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+kHintUpFg:
+  buttonStyleType: text
+  text: “
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+kHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: kHintFg
+  swipeUpForegroundStyle: kHintUpFg
+kUpHintFg:
+  buttonStyleType: text
+  text: K
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+kUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: kUpHintFg
+  swipeUpForegroundStyle: kHintUpFg
+kGridCell0Fg:
+  buttonStyleType: text
+  text: K
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+kGridCell0:
+  foregroundStyle: kGridCell0Fg
+  action:
+    character: K
+kGridCell1Fg:
+  buttonStyleType: text
+  text: “
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+kGridCell1:
+  foregroundStyle: kGridCell1Fg
+  action:
+    character: “
+kGridCell2Fg:
+  buttonStyleType: text
+  text: k
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+kGridCell2:
+  foregroundStyle: kGridCell2Fg
+  action:
+    character: k
+kGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - kGridCell0
+    - kGridCell1
+    - kGridCell2
+kButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - kFg
+  - kSubFg
+  hintStyle: kHint
+  hintSymbolsGridStyle: kGrid
+  action:
+    character: k
+  swipeUpAction:
+    character: “
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: K
+    foregroundStyle:
+    - pebbleRippleFx
+    - kUpFg
+    - kSubFg
+    hintStyle: kUpHint
+lFg:
+  buttonStyleType: text
+  text: l
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+lUpFg:
+  buttonStyleType: text
+  text: L
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+lSubFg:
+  buttonStyleType: text
+  text: ”
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+lHintFg:
+  buttonStyleType: text
+  text: l
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+lHintUpFg:
+  buttonStyleType: text
+  text: ”
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+lHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: lHintFg
+  swipeUpForegroundStyle: lHintUpFg
+lUpHintFg:
+  buttonStyleType: text
+  text: L
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+lUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: lUpHintFg
+  swipeUpForegroundStyle: lHintUpFg
+lGridCell0Fg:
+  buttonStyleType: text
+  text: L
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+lGridCell0:
+  foregroundStyle: lGridCell0Fg
+  action:
+    character: L
+lGridCell1Fg:
+  buttonStyleType: text
+  text: l
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+lGridCell1:
+  foregroundStyle: lGridCell1Fg
+  action:
+    character: l
+lGridCell2Fg:
+  buttonStyleType: text
+  text: ”
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+lGridCell2:
+  foregroundStyle: lGridCell2Fg
+  action:
+    character: ”
+lGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 2
+  selected:
+    row: 0
+    col: 2
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - lGridCell0
+    - lGridCell1
+    - lGridCell2
+lButton:
+  size:
+    width: 168.75/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - lFg
+  - lSubFg
+  hintStyle: lHint
+  hintSymbolsGridStyle: lGrid
+  action:
+    character: l
+  swipeUpAction:
+    character: ”
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: L
+    foregroundStyle:
+    - pebbleRippleFx
+    - lUpFg
+    - lSubFg
+    hintStyle: lUpHint
+  bounds:
+    alignment: left
+    width: 112.5/168.75
+shiftIconFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 18.5
+    height: 18.5
+  center:
+    x: 0.5
+    y: 0.5
+  normalImage:
+    file: lull_atlas
+    image: icon_shift_normal
+  highlightImage:
+    file: lull_atlas
+    image: icon_shift_pressed
+shiftUpperIconFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 18.5
+    height: 18.5
+  center:
+    x: 0.5
+    y: 0.5
+  normalImage:
+    file: lull_atlas
+    image: icon_shift_active
+  highlightImage:
+    file: lull_atlas
+    image: icon_shift_active
+shiftCapsIconFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 18.5
+    height: 18.5
+  center:
+    x: 0.5
+    y: 0.5
+  normalImage:
+    file: lull_atlas
+    image: icon_shift_caps
+  highlightImage:
+    file: lull_atlas
+    image: icon_shift_caps
+escFg:
+  buttonStyleType: text
+  text: esc
+  fontSize: 14.0
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+shiftButton:
+  size:
+    width: 168.75/1125
+  bounds:
+    alignment: left
+    width: 152/168.75
+  pressedZPosition: 20
+  backgroundStyle: flowerShiftBg
+  foregroundStyle:
+  - flowerShiftRippleFx
+  - shiftIconFg
+  action: shift
+  swipeUpAction:
+    sendKeys: Tab
+  animation:
+  - keyCushionAnim
+  - flowerShiftRippleAnim
+  uppercased:
+    backgroundStyle: flowerShiftActiveBg
+    foregroundStyle:
+    - flowerShiftRippleFx
+    - shiftUpperIconFg
+  capsLocked:
+    backgroundStyle: flowerShiftActiveBg
+    foregroundStyle:
+    - flowerShiftRippleFx
+    - shiftCapsIconFg
+  preediting:
+    backgroundStyle: flowerShiftBg
+    foregroundStyle:
+    - flowerShiftRippleFx
+    - escFg
+    action:
+      shortcut: '#重输'
+zFg:
+  buttonStyleType: text
+  text: z
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+zUpFg:
+  buttonStyleType: text
+  text: Z
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+zSubFg:
+  buttonStyleType: text
+  text: '@'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+zHintFg:
+  buttonStyleType: text
+  text: z
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+zHintUpFg:
+  buttonStyleType: text
+  text: '@'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+zHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: zHintFg
+  swipeUpForegroundStyle: zHintUpFg
+zUpHintFg:
+  buttonStyleType: text
+  text: Z
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+zUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: zUpHintFg
+  swipeUpForegroundStyle: zHintUpFg
+zGridCell0Fg:
+  buttonStyleType: text
+  text: Z
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+zGridCell0:
+  foregroundStyle: zGridCell0Fg
+  action:
+    character: Z
+zGridCell1Fg:
+  buttonStyleType: text
+  text: '@'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+zGridCell1:
+  foregroundStyle: zGridCell1Fg
+  action:
+    character: '@'
+zGridCell2Fg:
+  buttonStyleType: text
+  text: z
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+zGridCell2:
+  foregroundStyle: zGridCell2Fg
+  action:
+    character: z
+zGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - zGridCell0
+    - zGridCell1
+    - zGridCell2
+zButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - zFg
+  - zSubFg
+  hintStyle: zHint
+  hintSymbolsGridStyle: zGrid
+  action:
+    character: z
+  swipeUpAction:
+    character: '@'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: Z
+    foregroundStyle:
+    - pebbleRippleFx
+    - zUpFg
+    - zSubFg
+    hintStyle: zUpHint
+xFg:
+  buttonStyleType: text
+  text: x
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+xUpFg:
+  buttonStyleType: text
+  text: X
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+xSubFg:
+  buttonStyleType: text
+  text: ''''
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+xHintFg:
+  buttonStyleType: text
+  text: x
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+xHintUpFg:
+  buttonStyleType: text
+  text: ''''
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+xHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: xHintFg
+  swipeUpForegroundStyle: xHintUpFg
+xUpHintFg:
+  buttonStyleType: text
+  text: X
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+xUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: xUpHintFg
+  swipeUpForegroundStyle: xHintUpFg
+xGridCell0Fg:
+  buttonStyleType: text
+  text: X
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+xGridCell0:
+  foregroundStyle: xGridCell0Fg
+  action:
+    character: X
+xGridCell1Fg:
+  buttonStyleType: text
+  text: ''''
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+xGridCell1:
+  foregroundStyle: xGridCell1Fg
+  action:
+    character: ''''
+xGridCell2Fg:
+  buttonStyleType: text
+  text: x
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+xGridCell2:
+  foregroundStyle: xGridCell2Fg
+  action:
+    character: x
+xGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - xGridCell0
+    - xGridCell1
+    - xGridCell2
+xButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - xFg
+  - xSubFg
+  hintStyle: xHint
+  hintSymbolsGridStyle: xGrid
+  action:
+    character: x
+  swipeUpAction:
+    character: ''''
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: X
+    foregroundStyle:
+    - pebbleRippleFx
+    - xUpFg
+    - xSubFg
+    hintStyle: xUpHint
+cFg:
+  buttonStyleType: text
+  text: c
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+cUpFg:
+  buttonStyleType: text
+  text: C
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+cSubFg:
+  buttonStyleType: text
+  text: '#'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+cHintFg:
+  buttonStyleType: text
+  text: c
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+cHintUpFg:
+  buttonStyleType: text
+  text: '#'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+cHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: cHintFg
+  swipeUpForegroundStyle: cHintUpFg
+cUpHintFg:
+  buttonStyleType: text
+  text: C
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+cUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: cUpHintFg
+  swipeUpForegroundStyle: cHintUpFg
+cGridCell0Fg:
+  buttonStyleType: text
+  text: C
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+cGridCell0:
+  foregroundStyle: cGridCell0Fg
+  action:
+    character: C
+cGridCell1Fg:
+  buttonStyleType: text
+  text: '#'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+cGridCell1:
+  foregroundStyle: cGridCell1Fg
+  action:
+    character: '#'
+cGridCell2Fg:
+  buttonStyleType: text
+  text: c
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+cGridCell2:
+  foregroundStyle: cGridCell2Fg
+  action:
+    character: c
+cGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - cGridCell0
+    - cGridCell1
+    - cGridCell2
+cButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - cFg
+  - cSubFg
+  hintStyle: cHint
+  hintSymbolsGridStyle: cGrid
+  action:
+    character: c
+  swipeUpAction:
+    character: '#'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: C
+    foregroundStyle:
+    - pebbleRippleFx
+    - cUpFg
+    - cSubFg
+    hintStyle: cUpHint
+vFg:
+  buttonStyleType: text
+  text: v
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+vUpFg:
+  buttonStyleType: text
+  text: V
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+vSubFg:
+  buttonStyleType: text
+  text: 、
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+vHintFg:
+  buttonStyleType: text
+  text: v
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+vHintUpFg:
+  buttonStyleType: text
+  text: 、
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+vHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: vHintFg
+  swipeUpForegroundStyle: vHintUpFg
+vUpHintFg:
+  buttonStyleType: text
+  text: V
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+vUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: vUpHintFg
+  swipeUpForegroundStyle: vHintUpFg
+vGridCell0Fg:
+  buttonStyleType: text
+  text: V
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+vGridCell0:
+  foregroundStyle: vGridCell0Fg
+  action:
+    character: V
+vGridCell1Fg:
+  buttonStyleType: text
+  text: 、
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+vGridCell1:
+  foregroundStyle: vGridCell1Fg
+  action:
+    character: 、
+vGridCell2Fg:
+  buttonStyleType: text
+  text: v
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+vGridCell2:
+  foregroundStyle: vGridCell2Fg
+  action:
+    character: v
+vGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - vGridCell0
+    - vGridCell1
+    - vGridCell2
+vButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - vFg
+  - vSubFg
+  hintStyle: vHint
+  hintSymbolsGridStyle: vGrid
+  action:
+    character: v
+  swipeUpAction:
+    character: 、
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: V
+    foregroundStyle:
+    - pebbleRippleFx
+    - vUpFg
+    - vSubFg
+    hintStyle: vUpHint
+bFg:
+  buttonStyleType: text
+  text: b
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+bUpFg:
+  buttonStyleType: text
+  text: B
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+bSubFg:
+  buttonStyleType: text
+  text: '?'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+bHintFg:
+  buttonStyleType: text
+  text: b
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+bHintUpFg:
+  buttonStyleType: text
+  text: '?'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+bHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: bHintFg
+  swipeUpForegroundStyle: bHintUpFg
+bUpHintFg:
+  buttonStyleType: text
+  text: B
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+bUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: bUpHintFg
+  swipeUpForegroundStyle: bHintUpFg
+bGridCell0Fg:
+  buttonStyleType: text
+  text: B
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+bGridCell0:
+  foregroundStyle: bGridCell0Fg
+  action:
+    character: B
+bGridCell1Fg:
+  buttonStyleType: text
+  text: '?'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+bGridCell1:
+  foregroundStyle: bGridCell1Fg
+  action:
+    character: '?'
+bGridCell2Fg:
+  buttonStyleType: text
+  text: b
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+bGridCell2:
+  foregroundStyle: bGridCell2Fg
+  action:
+    character: b
+bGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - bGridCell0
+    - bGridCell1
+    - bGridCell2
+bButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - bFg
+  - bSubFg
+  hintStyle: bHint
+  hintSymbolsGridStyle: bGrid
+  action:
+    character: b
+  swipeUpAction:
+    character: '?'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: B
+    foregroundStyle:
+    - pebbleRippleFx
+    - bUpFg
+    - bSubFg
+    hintStyle: bUpHint
+nFg:
+  buttonStyleType: text
+  text: n
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+nUpFg:
+  buttonStyleType: text
+  text: N
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+nSubFg:
+  buttonStyleType: text
+  text: '!'
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+nHintFg:
+  buttonStyleType: text
+  text: n
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+nHintUpFg:
+  buttonStyleType: text
+  text: '!'
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+nHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: nHintFg
+  swipeUpForegroundStyle: nHintUpFg
+nUpHintFg:
+  buttonStyleType: text
+  text: N
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+nUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: nUpHintFg
+  swipeUpForegroundStyle: nHintUpFg
+nGridCell0Fg:
+  buttonStyleType: text
+  text: N
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+nGridCell0:
+  foregroundStyle: nGridCell0Fg
+  action:
+    character: N
+nGridCell1Fg:
+  buttonStyleType: text
+  text: '!'
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+nGridCell1:
+  foregroundStyle: nGridCell1Fg
+  action:
+    character: '!'
+nGridCell2Fg:
+  buttonStyleType: text
+  text: n
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+nGridCell2:
+  foregroundStyle: nGridCell2Fg
+  action:
+    character: n
+nGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - nGridCell0
+    - nGridCell1
+    - nGridCell2
+nButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - nFg
+  - nSubFg
+  hintStyle: nHint
+  hintSymbolsGridStyle: nGrid
+  action:
+    character: n
+  swipeUpAction:
+    character: '!'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: N
+    foregroundStyle:
+    - pebbleRippleFx
+    - nUpFg
+    - nSubFg
+    hintStyle: nUpHint
+mFg:
+  buttonStyleType: text
+  text: m
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+mUpFg:
+  buttonStyleType: text
+  text: M
+  fontSize: 20.5
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.57
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+mSubFg:
+  buttonStyleType: text
+  text: …
+  fontSize: 9.0
+  fontWeight: regular
+  center:
+    x: 0.5
+    y: 0.22
+  normalColor: '#9A9993'
+  highlightColor: '#D96B52'
+mHintFg:
+  buttonStyleType: text
+  text: m
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+mHintUpFg:
+  buttonStyleType: text
+  text: …
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+mHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: mHintFg
+  swipeUpForegroundStyle: mHintUpFg
+mUpHintFg:
+  buttonStyleType: text
+  text: M
+  fontSize: 24.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#D96B52'
+mUpHint:
+  size:
+    width: 52
+    height: 52
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: mUpHintFg
+  swipeUpForegroundStyle: mHintUpFg
+mGridCell0Fg:
+  buttonStyleType: text
+  text: M
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+mGridCell0:
+  foregroundStyle: mGridCell0Fg
+  action:
+    character: M
+mGridCell1Fg:
+  buttonStyleType: text
+  text: …
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+mGridCell1:
+  foregroundStyle: mGridCell1Fg
+  action:
+    character: …
+mGridCell2Fg:
+  buttonStyleType: text
+  text: m
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+mGridCell2:
+  foregroundStyle: mGridCell2Fg
+  action:
+    character: m
+mGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - mGridCell0
+    - mGridCell1
+    - mGridCell2
+mButton:
+  size:
+    width: 112.5/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - mFg
+  - mSubFg
+  hintStyle: mHint
+  hintSymbolsGridStyle: mGrid
+  action:
+    character: m
+  swipeUpAction:
+    character: …
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  uppercased:
+    action:
+      character: M
+    foregroundStyle:
+    - pebbleRippleFx
+    - mUpFg
+    - mSubFg
+    hintStyle: mUpHint
+backspaceIconFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 21.0
+    height: 17.0
+  center:
+    x: 0.5
+    y: 0.5
+  normalImage:
+    file: lull_atlas
+    image: icon_backspace_normal
+  highlightImage:
+    file: lull_atlas
+    image: icon_backspace_pressed
+backspaceButton:
+  size:
+    width: 168.75/1125
+  bounds:
+    alignment: right
+    width: 152/168.75
+  pressedZPosition: 20
+  backgroundStyle: funcCapBg
+  foregroundStyle:
+  - wideRippleFx
+  - backspaceIconFg
+  action: backspace
+  repeatAction: backspace
+  animation:
+  - keyCushionAnim
+  - wideRippleAnim
+switchModeFg:
+  buttonStyleType: text
+  text: '123'
+  fontSize: 14.0
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+switchModeButton:
+  size:
+    width: 145/1125
+  pressedZPosition: 20
+  backgroundStyle: funcCapBg
+  foregroundStyle:
+  - wideRippleFx
+  - switchModeFg
+  action:
+    keyboardType: numeric
+  animation:
+  - keyCushionAnim
+  - wideRippleAnim
+emojiIconFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 18.5
+    height: 18.5
+  center:
+    x: 0.5
+    y: 0.5
+  normalImage:
+    file: lull_atlas
+    image: icon_emoji_normal
+  highlightImage:
+    file: lull_atlas
+    image: icon_emoji_pressed
+emojiButton:
+  size:
+    width: 110/1125
+  pressedZPosition: 20
+  backgroundStyle: flowerEmojiBg
+  foregroundStyle:
+  - flowerEmojiRippleFx
+  - emojiIconFg
+  action:
+    keyboardType: emojis
+  animation:
+  - keyCushionAnim
+  - flowerEmojiRippleAnim
+commaPeriodFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 11.0
+    height: 21.0
+  center:
+    x: 0.5
+    y: 0.5
+  normalImage:
+    file: lull_atlas
+    image: comma_period_normal
+  highlightImage:
+    file: lull_atlas
+    image: comma_period_pressed
+commaGridCell0Fg:
+  buttonStyleType: text
+  text: ，
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+commaGridCell0:
+  foregroundStyle: commaGridCell0Fg
+  action:
+    character: ，
+commaGridCell1Fg:
+  buttonStyleType: text
+  text: 、
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+commaGridCell1:
+  foregroundStyle: commaGridCell1Fg
+  action:
+    character: 、
+commaGridCell2Fg:
+  buttonStyleType: text
+  text: ；
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+commaGridCell2:
+  foregroundStyle: commaGridCell2Fg
+  action:
+    character: ；
+commaGridCell3Fg:
+  buttonStyleType: text
+  text: ：
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+commaGridCell3:
+  foregroundStyle: commaGridCell3Fg
+  action:
+    character: ：
+commaGridCell4Fg:
+  buttonStyleType: text
+  text: “
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+commaGridCell4:
+  foregroundStyle: commaGridCell4Fg
+  action:
+    character: “
+commaGridCell5Fg:
+  buttonStyleType: text
+  text: ”
+  fontSize: 19
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#FAF9F6'
+commaGridCell5:
+  foregroundStyle: commaGridCell5Fg
+  action:
+    character: ”
+commaButtonGrid:
+  size:
+    width: 36
+    height: 42
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -50.0
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  symbolRows:
+  - - commaGridCell0
+    - commaGridCell1
+    - commaGridCell2
+    - commaGridCell3
+    - commaGridCell4
+    - commaGridCell5
+commaButton:
+  size:
+    width: 110/1125
+  pressedZPosition: 20
+  backgroundStyle: funcCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - commaPeriodFg
+  hintSymbolsGridStyle: commaButtonGrid
+  action:
+    character: ','
+  swipeUpAction:
+    character: .
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+spaceAccentBarFg:
+  buttonStyleType: geometry
+  size:
+    width: 26.0
+    height: 2.4
+  center:
+    x: 0.5
+    y: 0.8
+  cornerRadius: half
+  normalColor: '#E57A54'
+  highlightColor: '#D96B52'
+spacePreeditBarFg:
+  buttonStyleType: geometry
+  size:
+    width: 36.0
+    height: 2.4
+  center:
+    x: 0.5
+    y: 0.8
+  cornerRadius: half
+  normalColor: '#D96B52'
+  highlightColor: '#C45A42'
+spaceButton:
+  size:
+    width: 410/1125
+  pressedZPosition: 20
+  backgroundStyle: letterCapBg
+  foregroundStyle:
+  - spaceRippleFx
+  - spaceAccentBarFg
+  action: space
+  swipeUpAction:
+    shortcut: '#次选上屏'
+  animation:
+  - keyCushionAnim
+  - spaceRippleAnim
+  - spaceBarStretchAnim
+  preediting:
+    foregroundStyle:
+    - spaceRippleFx
+    - spacePreeditBarFg
+langZhFg:
+  buttonStyleType: text
+  text: 中
+  fontSize: 14.0
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+langEnFg:
+  buttonStyleType: text
+  text: en
+  fontSize: 14.0
+  fontWeight: regular
+  normalColor: '#D96B52'
+  highlightColor: '#C45A42'
+langSecondFg:
+  buttonStyleType: text
+  text: 次
+  fontSize: 14.0
+  fontWeight: medium
+  normalColor: '#D96B52'
+  highlightColor: '#C45A42'
+asciiModeButton:
+  size:
+    width: 120/1125
+  pressedZPosition: 20
+  backgroundStyle: funcCapBg
+  foregroundStyle:
+  - pebbleRippleFx
+  - langZhFg
+  action:
+    shortcut: '#中英切换'
+  animation:
+  - keyCushionAnim
+  - pebbleRippleAnim
+  states:
+  - when:
+      rimeOption: ascii_mode
+    foregroundStyle:
+    - pebbleRippleFx
+    - langEnFg
+  preediting:
+    action:
+      shortcut: '#次选上屏'
+    foregroundStyle:
+    - pebbleRippleFx
+    - langSecondFg
+enterNormalFg:
+  buttonStyleType: text
+  text: $returnKeyType
+  fontSize: 14.5
+  fontWeight: regular
+  normalColor: '#1A1A18'
+  highlightColor: '#D96B52'
+enterAccentFg:
+  buttonStyleType: text
+  text: $returnKeyType
+  fontSize: 14.5
+  fontWeight: medium
+  normalColor: '#FAF9F6'
+  highlightColor: '#FAF9F6'
+enterDisabledFg:
+  buttonStyleType: text
+  text: $returnKeyType
+  fontSize: 14.5
+  fontWeight: regular
+  normalColor: '#A29E95'
+  highlightColor: '#A29E95'
+enterButton:
+  size:
+    width: 230/1125
+  pressedZPosition: 20
+  backgroundStyle: funcCapBg
+  foregroundStyle:
+  - wideRippleFx
+  - enterNormalFg
+  action: enter
+  swipeUpAction:
+    symbol: "\r\n"
+  animation:
+  - keyCushionAnim
+  - wideRippleAnim
+  states:
+  - when:
+      returnKeyType:
+      - 1
+      - 4
+      - 6
+      - 7
+      - 9
+      - 10
+      - 11
+    backgroundStyle: enterAccentBg
+    foregroundStyle:
+    - wideRippleFx
+    - enterAccentFg
+  - when:
+      returnKeyEnabled: false
+    disabled: true
+    backgroundStyle: enterDisabledBg
+    foregroundStyle: enterDisabledFg
+keyboardLayout:
+- HStack:
+    subviews:
+    - Cell: qButton
+    - Cell: wButton
+    - Cell: eButton
+    - Cell: rButton
+    - Cell: tButton
+    - Cell: yButton
+    - Cell: uButton
+    - Cell: iButton
+    - Cell: oButton
+    - Cell: pButton
+- HStack:
+    subviews:
+    - Cell: aButton
+    - Cell: sButton
+    - Cell: dButton
+    - Cell: fButton
+    - Cell: gButton
+    - Cell: hButton
+    - Cell: jButton
+    - Cell: kButton
+    - Cell: lButton
+- HStack:
+    subviews:
+    - Cell: shiftButton
+    - Cell: zButton
+    - Cell: xButton
+    - Cell: cButton
+    - Cell: vButton
+    - Cell: bButton
+    - Cell: nButton
+    - Cell: mButton
+    - Cell: backspaceButton
+- HStack:
+    subviews:
+    - Cell: switchModeButton
+    - Cell: emojiButton
+    - Cell: commaButton
+    - Cell: spaceButton
+    - Cell: asciiModeButton
+    - Cell: enterButton
