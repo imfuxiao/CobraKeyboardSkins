@@ -1,0 +1,7026 @@
+preeditHeight: 20
+toolbarHeight: 34
+keyboardHeight: 162
+backdropStyle:
+  theme: ribbons
+  preferredFPS: 20
+  pauseInLowPowerMode: true
+  ribbons:
+    mode: silkWaves
+    preset: freshMint
+    colors:
+    - '#86EFAC'
+    - '#A7F3D0'
+    - '#FBCFE8'
+    - '#FEF08A'
+    density: 0.75
+    speed: 1.3
+    windAngle: 14.0
+topAreaBg:
+  buttonStyleType: geometry
+  normalColor: '#FFF5F701'
+  highlightColor: '#FFF5F701'
+skyBackdropBg:
+  buttonStyleType: geometry
+  normalColor: &id001
+  - '#ECFDF500'
+  - '#A7F3D044'
+  - '#A7F3D044'
+  - '#ECFDF500'
+  highlightColor: *id001
+  colorLocation:
+  - 0.0
+  - 0.16
+  - 0.82
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+preeditStyle:
+  backgroundStyle: topAreaBg
+  foregroundStyle: preeditFg
+  insets:
+    top: 2
+    left: 10
+    bottom: 1
+    right: 10
+preeditFg:
+  buttonStyleType: text
+  fontSize: 14
+  fontWeight: medium
+  textColor: '#23493B'
+toolbarStyle:
+  backgroundStyle: topAreaBg
+toolbarLayout:
+- HStack:
+    subviews:
+    - Cell: tbMenuButton
+    - Cell: tbCenterSpacer
+    - Cell: tbDismissButton
+tbCenterSpacer:
+  size:
+    width: 84/100
+tbMenuIcon:
+  buttonStyleType: systemImage
+  systemImageName:
+    ios: square.grid.2x2
+    android: apps
+  fontSize: 16
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+tbMenuButton:
+  size:
+    width: 8/100
+  foregroundStyle: tbMenuIcon
+  action:
+    shortcut: '#keyboardMenu'
+tbDismissIcon:
+  buttonStyleType: systemImage
+  systemImageName:
+    ios: keyboard.chevron.compact.down
+    android: keyboard_hide
+  fontSize: 16
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+tbDismissButton:
+  size:
+    width: 8/100
+  foregroundStyle: tbDismissIcon
+  action: dismissKeyboard
+horizontalCandidatesStyle:
+  backgroundStyle: topAreaBg
+  insets:
+    top: 2
+    left: 6
+    bottom: 2
+    right: 6
+horizontalCandidatesLayout:
+- HStack:
+    subviews:
+    - Cell: horizontalCandidatesCell
+    - Cell: candidatesExpandButton
+horizontalCandidatesCell:
+  type: horizontalCandidates
+  maxColumns: 7
+  interCellSpacing: 6
+  candidateStyle: candidateCellStyle
+candidatesExpandButton:
+  size:
+    width: 40
+  action:
+    shortcut: '#candidateFilterPanelToggle'
+  foregroundStyle: candidatesExpandIcon
+candidatesExpandIcon:
+  buttonStyleType: systemImage
+  systemImageName:
+    ios: chevron.down
+    android: expand_more
+  fontSize: 15
+  fontWeight: semibold
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+candidateCellStyle:
+  insets:
+    top: 3
+    left: 0
+    bottom: 3
+    right: 0
+  backgroundCornerRadius: 12
+  textFontSize: 17
+  commentFontSize: 12
+  indexFontSize: 11
+  textColor: '#23493B'
+  commentColor: '#5B8876'
+  indexColor: '#5B8876'
+  preferredBackgroundColor: '#10B981'
+  preferredTextColor: '#FFFFFF'
+  preferredCommentColor: '#FFFFFF'
+  preferredIndexColor: '#FFFFFF'
+  highlightBackgroundColor: '#A7F3D055'
+candidateFilterPanelStyle:
+  backgroundColor: '#F2FDF7F0'
+  textColor: '#23493B'
+  selected:
+    textColor: '#FFFFFF'
+    backgroundColor: '#10B981'
+  pressed:
+    textColor: '#23493B'
+    backgroundColor: '#A7F3D055'
+  stroke:
+    textColor: '#23493B'
+    selected:
+      textColor: '#FFFFFF'
+      backgroundColor: '#059669'
+    pressed:
+      textColor: '#23493B'
+      backgroundColor: '#A7F3D055'
+  tool:
+    textColor: '#23493B'
+    selected:
+      textColor: '#FFFFFF'
+      backgroundColor: '#059669'
+    pressed:
+      textColor: '#23493B'
+      backgroundColor: '#A7F3D055'
+  heading:
+    textColor: '#5B8876'
+candidateContextMenu:
+- name: 复制
+  action:
+    shortcut: '#copy'
+keyboardStyle:
+  backgroundStyle: skyBackdropBg
+  insets:
+    top: 5
+    bottom: 4
+    left: 6
+    right: 6
+  decorations:
+  - cloudBedLeft
+  - cloudBedCenter
+  - cloudBedRight
+  - clawGantryRail
+  animation:
+  - railMarqueeAnim
+  - cloudBedBreatheAnim
+cloudBedLeft:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  zPosition: -34
+  size:
+    width: 160
+    height: 34
+  center:
+    x: 0.2
+    y: 0.83
+  normalImage:
+    file: mochi_atlas
+    image: marshmallow_cloud_a
+  highlightImage:
+    file: mochi_atlas
+    image: marshmallow_cloud_a
+cloudBedCenter:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  zPosition: -33
+  size:
+    width: 179.2
+    height: 35.7
+  center:
+    x: 0.5
+    y: 0.85
+  normalImage:
+    file: mochi_atlas
+    image: marshmallow_cloud_a
+  highlightImage:
+    file: mochi_atlas
+    image: marshmallow_cloud_a
+cloudBedRight:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  zPosition: -34
+  size:
+    width: 160
+    height: 34
+  center:
+    x: 0.8
+    y: 0.83
+  normalImage:
+    file: mochi_atlas
+    image: marshmallow_cloud_a
+  highlightImage:
+    file: mochi_atlas
+    image: marshmallow_cloud_a
+cloudBedBreatheAnim:
+  animationType: breathe
+  target:
+  - cloudBedLeft
+  - cloudBedCenter
+  - cloudBedRight
+  duration: 4400
+  preferredFPS: 15
+  phaseMode: horizontalWave
+  phaseSpread: 0.65
+  minScale:
+    x: 0.98
+    y: 0.94
+  maxScale:
+    x: 1.03
+    y: 1.06
+  minOpacity: 0.8
+  maxOpacity: 1.0
+  pauseInLowPowerMode: true
+clawGantryRail:
+  buttonStyleType: geometry
+  zPosition: -16
+  size:
+    width: 94/100
+    height: 3.4
+  center:
+    x: 0.5
+    y: 0.018
+  cornerRadius: half
+  normalColor: &id002
+  - '#6EE7B7'
+  - '#FDE68A'
+  - '#7DD3FC'
+  - '#F9A8D4'
+  - '#A7F3D0'
+  highlightColor: *id002
+  colorStartPoint:
+    x: 0.0
+    y: 0.5
+  colorEndPoint:
+    x: 1.0
+    y: 0.5
+  colorGradientType: axial
+railMarqueeAnim:
+  animationType: marquee
+  target: clawGantryRail
+  colors: *id002
+  duration: 3600
+  preferredFPS: 20
+  wavelength: 1.0
+  direction: forward
+  pauseInLowPowerMode: true
+jellyCapBg:
+  buttonStyleType: geometry
+  insets: &id003
+    top: 2.4
+    bottom: 2.4
+    left: 2.8
+    right: 2.8
+  cornerRadius: 12.5
+  cornerCurve: continuous
+  normalColor: &id004
+  - '#FBFFFDB4'
+  - '#E6FAF0A4'
+  highlightColor: &id005
+  - '#D1FAE5E8'
+  - '#A7F3D0E2'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 1.25
+  normalBorderColor: '#FFFFFFF0'
+  highlightBorderColor: '#34D399F5'
+  normalLowerEdgeColor: '#86D9AF99'
+  highlightLowerEdgeColor: '#86D9AF99'
+  shadowPathMode: bounds
+  normalShadowColor: '#34A87833'
+  highlightShadowColor: '#10B98155'
+  shadowOpacity: 0.92
+  highlightShadowOpacity: 0.98
+  shadowRadius: 4.2
+  highlightShadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 2.8
+  highlightShadowOffset:
+    x: 0
+    y: 0.7
+funcCapBg:
+  buttonStyleType: geometry
+  insets: *id003
+  cornerRadius: half
+  cornerCurve: continuous
+  normalColor:
+  - '#E2F8EEB8'
+  - '#C8F0DFAA'
+  highlightColor:
+  - '#A7F3D0E4'
+  - '#6EE7B7DC'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 1.25
+  normalBorderColor: '#FFFFFFEB'
+  highlightBorderColor: '#34D399F5'
+  normalLowerEdgeColor: '#86D9AF99'
+  highlightLowerEdgeColor: '#86D9AF99'
+  shadowPathMode: bounds
+  normalShadowColor: '#34A87833'
+  highlightShadowColor: '#10B98155'
+  shadowOpacity: 0.92
+  highlightShadowOpacity: 0.98
+  shadowRadius: 4.2
+  highlightShadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 2.8
+  highlightShadowOffset:
+    x: 0
+    y: 0.7
+spaceCapBg:
+  buttonStyleType: geometry
+  insets: *id003
+  cornerRadius: half
+  cornerCurve: continuous
+  normalColor: *id004
+  highlightColor: *id005
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 1.25
+  normalBorderColor: '#FFFFFFF0'
+  highlightBorderColor: '#34D399F5'
+  normalLowerEdgeColor: '#86D9AF99'
+  highlightLowerEdgeColor: '#86D9AF99'
+  shadowPathMode: bounds
+  normalShadowColor: '#34A87833'
+  highlightShadowColor: '#10B98155'
+  shadowOpacity: 0.92
+  highlightShadowOpacity: 0.98
+  shadowRadius: 4.2
+  highlightShadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 2.8
+  highlightShadowOffset:
+    x: 0
+    y: 0.7
+keyAvatar_bunny:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 13.5
+    height: 13.5
+  center:
+    x: 0.26
+    y: 0.25
+  normalImage:
+    file: mochi_atlas
+    image: bunny_idle
+  highlightImage:
+    file: mochi_atlas
+    image: bunny_happy
+hintAvatar_bunny:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 15.0
+    height: 15.0
+  center:
+    x: 0.23
+    y: 0.23
+  normalImage:
+    file: mochi_atlas
+    image: bunny_happy
+  highlightImage:
+    file: mochi_atlas
+    image: bunny_happy
+keyAvatar_kitty:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 13.5
+    height: 13.5
+  center:
+    x: 0.26
+    y: 0.25
+  normalImage:
+    file: mochi_atlas
+    image: kitty_idle
+  highlightImage:
+    file: mochi_atlas
+    image: kitty_happy
+hintAvatar_kitty:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 15.0
+    height: 15.0
+  center:
+    x: 0.23
+    y: 0.23
+  normalImage:
+    file: mochi_atlas
+    image: kitty_happy
+  highlightImage:
+    file: mochi_atlas
+    image: kitty_happy
+keyAvatar_bear:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 13.5
+    height: 13.5
+  center:
+    x: 0.26
+    y: 0.25
+  normalImage:
+    file: mochi_atlas
+    image: bear_idle
+  highlightImage:
+    file: mochi_atlas
+    image: bear_happy
+hintAvatar_bear:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 15.0
+    height: 15.0
+  center:
+    x: 0.23
+    y: 0.23
+  normalImage:
+    file: mochi_atlas
+    image: bear_happy
+  highlightImage:
+    file: mochi_atlas
+    image: bear_happy
+keyAvatar_chick:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 13.5
+    height: 13.5
+  center:
+    x: 0.26
+    y: 0.25
+  normalImage:
+    file: mochi_atlas
+    image: chick_idle
+  highlightImage:
+    file: mochi_atlas
+    image: chick_happy
+hintAvatar_chick:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 15.0
+    height: 15.0
+  center:
+    x: 0.23
+    y: 0.23
+  normalImage:
+    file: mochi_atlas
+    image: chick_happy
+  highlightImage:
+    file: mochi_atlas
+    image: chick_happy
+keyAvatar_star:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 13.5
+    height: 13.5
+  center:
+    x: 0.26
+    y: 0.25
+  normalImage:
+    file: mochi_atlas
+    image: star_idle
+  highlightImage:
+    file: mochi_atlas
+    image: star_happy
+hintAvatar_star:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 15.0
+    height: 15.0
+  center:
+    x: 0.23
+    y: 0.23
+  normalImage:
+    file: mochi_atlas
+    image: star_happy
+  highlightImage:
+    file: mochi_atlas
+    image: star_happy
+keyAvatar_cloud:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 13.5
+    height: 13.5
+  center:
+    x: 0.26
+    y: 0.25
+  normalImage:
+    file: mochi_atlas
+    image: cloud_idle
+  highlightImage:
+    file: mochi_atlas
+    image: cloud_happy
+hintAvatar_cloud:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 15.0
+    height: 15.0
+  center:
+    x: 0.23
+    y: 0.23
+  normalImage:
+    file: mochi_atlas
+    image: cloud_happy
+  highlightImage:
+    file: mochi_atlas
+    image: cloud_happy
+confettiRingFx:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 40.5
+    height: 40.5
+  center:
+    x: 0.5
+    y: 0.5
+  highlightImage:
+    file: mochi_atlas
+    image: confetti_ribbon_ring
+jellyHaloUnderlay:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -10
+  insets: &id006
+    top: 0.7
+    bottom: 0.7
+    left: 1.1
+    right: 1.1
+  cornerRadius: 14.5
+  cornerCurve: continuous
+  normalColor: '#6EE7B74A'
+  highlightColor: '#6EE7B75C'
+  borderSize: 1.4
+  normalBorderColor: '#34D399CC'
+  highlightBorderColor: '#10B981AA'
+capsuleHaloUnderlay:
+  buttonStyleType: geometry
+  placement: underlay
+  zPosition: -10
+  insets: *id006
+  cornerRadius: half
+  cornerCurve: continuous
+  normalColor: '#6EE7B74A'
+  highlightColor: '#6EE7B75C'
+  borderSize: 1.4
+  normalBorderColor: '#34D399CC'
+  highlightBorderColor: '#10B981AA'
+keyJellyBreatheAnim:
+  animationType: breathe
+  target:
+  - jellyHaloUnderlay
+  - capsuleHaloUnderlay
+  duration: 3200
+  preferredFPS: 20
+  phaseMode: diagonalWave
+  phaseSpread: 0.85
+  minOpacity: 0.18
+  maxOpacity: 0.92
+  borderColors:
+  - '#34D399CC'
+  - '#6EE7B7CC'
+  - '#FBBF24BB'
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+jellyGlazeFg:
+  buttonStyleType: geometry
+  size:
+    width: 7.5
+    height: 2.4
+  center:
+    x: 0.52
+    y: 0.12
+  rotation: 0
+  cornerRadius: half
+  normalColor: '#FFFFFFB0'
+  highlightColor: '#FFFFFFF5'
+spaceGlazeFg:
+  buttonStyleType: geometry
+  size:
+    width: 13.5
+    height: 2.4
+  center:
+    x: 0.5
+    y: 0.13
+  rotation: 0
+  cornerRadius: half
+  normalColor: '#FFFFFFB0'
+  highlightColor: '#FFFFFFF5'
+pawStampFx:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 15
+    height: 15
+  center:
+    x: 0.74
+    y: 0.72
+  highlightImage:
+    file: mochi_atlas
+    image: mini_paw_stamp
+keyAvatarHopLAnim:
+  animationType: transform
+  target: &id007
+  - keyAvatar_bunny
+  - keyAvatar_kitty
+  - keyAvatar_bear
+  - keyAvatar_chick
+  - keyAvatar_star
+  - keyAvatar_cloud
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 130
+  releaseDuration: 240
+  timing: easeOut
+  releaseTiming:
+  - 0.22
+  - 1.82
+  - 0.4
+  - 1.0
+  endPosition:
+    x: -1.2
+    y: -9.5
+  endScale: 1.38
+  useRotation: true
+  endAngle: -16
+keyAvatarHopRAnim:
+  animationType: transform
+  target: *id007
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 130
+  releaseDuration: 240
+  timing: easeOut
+  releaseTiming:
+  - 0.22
+  - 1.82
+  - 0.4
+  - 1.0
+  endPosition:
+    x: -1.2
+    y: -9.5
+  endScale: 1.38
+  useRotation: true
+  endAngle: 16
+confettiRingBurstAnim:
+  animationType: transform
+  target: confettiRingFx
+  detached: true
+  zPosition: 950
+  duration: 360
+  timing:
+  - 0.18
+  - 0.88
+  - 0.32
+  - 1.0
+  startScale: 0.3
+  endScale: 1.72
+  useRotation: true
+  startAngle: -18
+  endAngle: 28
+  useOpacity: true
+  startOpacity: 0.94
+  endOpacity: 0.0
+jellySquashAnim:
+  animationType: transform
+  target:
+  - jellyCapBg
+  - funcCapBg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 52
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.32
+  - 1.68
+  - 0.46
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.92
+  endPosition:
+    x: 0
+    y: 2.8
+  endScale:
+    x: 1.07
+    y: 0.89
+glazeSweepAnim:
+  animationType: transform
+  target:
+  - jellyGlazeFg
+  - spaceGlazeFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 55
+  releaseDuration: 205
+  timing: easeOut
+  releaseTiming:
+  - 0.3
+  - 1.56
+  - 0.48
+  - 1.0
+  endPosition:
+    x: 2.5
+    y: -1.2
+  endScale:
+    x: 1.24
+    y: 0.82
+pawStampDetachedAnim:
+  animationType: transform
+  target: pawStampFx
+  detached: true
+  zPosition: 25
+  duration: 280
+  timing: easeOut
+  startScale: 0.55
+  endScale: 1.22
+  useRotation: true
+  startAngle: -12
+  endAngle: 6
+  useOpacity: true
+  startOpacity: 0.92
+  endOpacity: 0.0
+haloRippleAnim:
+  animationType: transform
+  target:
+  - jellyHaloUnderlay
+  - capsuleHaloUnderlay
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 58
+  releaseDuration: 210
+  timing: easeOut
+  endScale: 1.14
+confettiStreamNW:
+  animationType: physics
+  zPosition: 1000
+  images:
+  - ribbon_pink.png
+  - particle_star.png
+  targetScale: 0.29
+  duration: 410
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: -31.4
+    y: -10.0
+  startRandomPosition:
+    x: 4.0
+    y: 4.0
+  endRandomPosition:
+    x: 11.5
+    y: 9.2
+  useRotation: true
+  startAngle: -15
+  endAngle: -145
+  randomAngle: 75
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+confettiStreamNE:
+  animationType: physics
+  zPosition: 1000
+  images:
+  - ribbon_gold.png
+  - particle_heart.png
+  targetScale: 0.29
+  duration: 410
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: 31.4
+    y: -10.0
+  startRandomPosition:
+    x: 4.0
+    y: 4.0
+  endRandomPosition:
+    x: 11.5
+    y: 9.2
+  useRotation: true
+  startAngle: 15
+  endAngle: 145
+  randomAngle: 75
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+confettiStreamSW:
+  animationType: physics
+  zPosition: 1000
+  images:
+  - ribbon_mint.png
+  - particle_bubble.png
+  targetScale: 0.29
+  duration: 390
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: -33.7
+    y: 32.1
+  startRandomPosition:
+    x: 4.0
+    y: 4.0
+  endRandomPosition:
+    x: 10.7
+    y: 5.7
+  useRotation: true
+  startAngle: 20
+  endAngle: -160
+  randomAngle: 80
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+confettiStreamSE:
+  animationType: physics
+  zPosition: 1000
+  images:
+  - ribbon_lavender.png
+  targetScale: 0.29
+  duration: 390
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: 33.7
+    y: 32.1
+  startRandomPosition:
+    x: 4.0
+    y: 4.0
+  endRandomPosition:
+    x: 10.7
+    y: 5.7
+  useRotation: true
+  startAngle: -20
+  endAngle: 160
+  randomAngle: 80
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+petPopKittyNW:
+  animationType: physics
+  zPosition: 1015
+  images:
+  - pop_kitty.png
+  targetScale: 0.25
+  duration: 480
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: -26.0
+    y: -16.1
+  startRandomPosition:
+    x: 4.0
+    y: 4.0
+  endRandomPosition:
+    x: 8.4
+    y: 6.9
+  useRotation: true
+  startAngle: 4
+  endAngle: -20
+  randomAngle: 10
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+petPopKittyNE:
+  animationType: physics
+  zPosition: 1015
+  images:
+  - pop_kitty.png
+  targetScale: 0.25
+  duration: 480
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: 26.0
+    y: -16.1
+  startRandomPosition:
+    x: 4.0
+    y: 4.0
+  endRandomPosition:
+    x: 8.4
+    y: 6.9
+  useRotation: true
+  startAngle: -4
+  endAngle: 20
+  randomAngle: 10
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+petPopBunnyNW:
+  animationType: physics
+  zPosition: 1015
+  images:
+  - pop_bunny.png
+  targetScale: 0.25
+  duration: 480
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: -25.2
+    y: -16.9
+  startRandomPosition:
+    x: 4.0
+    y: 4.0
+  endRandomPosition:
+    x: 8.4
+    y: 6.9
+  useRotation: true
+  startAngle: 4
+  endAngle: -18
+  randomAngle: 10
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+petPopBunnyNE:
+  animationType: physics
+  zPosition: 1015
+  images:
+  - pop_bunny.png
+  targetScale: 0.25
+  duration: 480
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: 25.2
+    y: -16.9
+  startRandomPosition:
+    x: 4.0
+    y: 4.0
+  endRandomPosition:
+    x: 8.4
+    y: 6.9
+  useRotation: true
+  startAngle: -4
+  endAngle: 18
+  randomAngle: 10
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+petPopBearNW:
+  animationType: physics
+  zPosition: 1015
+  images:
+  - pop_bear_chick.png
+  targetScale: 0.25
+  duration: 490
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: -17.6
+    y: -19.1
+  startRandomPosition:
+    x: 4.0
+    y: 4.0
+  endRandomPosition:
+    x: 9.2
+    y: 6.1
+  useRotation: true
+  startAngle: 2
+  endAngle: -14
+  randomAngle: 10
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+petPopBearNE:
+  animationType: physics
+  zPosition: 1015
+  images:
+  - pop_bear_chick.png
+  targetScale: 0.25
+  duration: 490
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: 17.6
+    y: -19.1
+  startRandomPosition:
+    x: 4.0
+    y: 4.0
+  endRandomPosition:
+    x: 9.2
+    y: 6.1
+  useRotation: true
+  startAngle: -2
+  endAngle: 14
+  randomAngle: 10
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+spacePillowSquashAnim:
+  animationType: transform
+  target: spaceCapBg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 58
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.3
+  - 1.66
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.92
+  endPosition:
+    x: 0
+    y: 3.2
+  endScale:
+    x: 1.03
+    y: 0.87
+spaceBunnyAvatarFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 20.5
+    height: 20.5
+  center:
+    x: 0.5
+    y: 0.48
+  normalImage:
+    file: mochi_atlas
+    image: bunny_idle
+  highlightImage:
+    file: mochi_atlas
+    image: bunny_happy
+spaceBunnyPreeditAvatarFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 18.5
+    height: 18.5
+  center:
+    x: 0.34
+    y: 0.48
+  normalImage:
+    file: mochi_atlas
+    image: bunny_idle
+  highlightImage:
+    file: mochi_atlas
+    image: bunny_happy
+spaceBunnyJumpAnim:
+  animationType: transform
+  target:
+  - spaceBunnyAvatarFg
+  - spaceBunnyPreeditAvatarFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 150
+  releaseDuration: 280
+  timing: easeOut
+  releaseTiming:
+  - 0.22
+  - 1.8
+  - 0.4
+  - 1.0
+  endPosition:
+    x: 0
+    y: -13.0
+  endScale: 1.46
+  useRotation: true
+  endAngle: 22
+spaceBowHaloFx:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 110
+    height: 110
+  center:
+    x: 0.5
+    y: -0.95
+  highlightImage:
+    file: mochi_atlas
+    image: bow_heart_halo
+spaceBowHaloDetachedAnim:
+  animationType: transform
+  target: spaceBowHaloFx
+  detached: true
+  zPosition: 960
+  duration: 440
+  timing: easeOut
+  startScale: 0.45
+  endScale: 1.85
+  useRotation: true
+  startAngle: -10
+  endAngle: 10
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.0
+spacePetFanLeft:
+  animationType: physics
+  zPosition: 1018
+  images:
+  - pop_kitty.png
+  targetScale: 0.28
+  duration: 520
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: -49.0
+    y: -21.4
+  startRandomPosition:
+    x: 12.0
+    y: 12.0
+  endRandomPosition:
+    x: 9.2
+    y: 6.9
+  useRotation: true
+  startAngle: 6
+  endAngle: -22
+  randomAngle: 10
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+spacePetFanCenter:
+  animationType: physics
+  zPosition: 1020
+  images:
+  - pop_bunny.png
+  targetScale: 0.28
+  duration: 540
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: 0.0
+    y: -28.3
+  startRandomPosition:
+    x: 10.0
+    y: 10.0
+  endRandomPosition:
+    x: 9.2
+    y: 6.9
+  useRotation: true
+  startAngle: -4
+  endAngle: 6
+  randomAngle: 12
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+spacePetFanRight:
+  animationType: physics
+  zPosition: 1018
+  images:
+  - pop_bear_chick.png
+  targetScale: 0.28
+  duration: 520
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: 49.0
+    y: -21.4
+  startRandomPosition:
+    x: 12.0
+    y: 12.0
+  endRandomPosition:
+    x: 9.2
+    y: 6.9
+  useRotation: true
+  startAngle: -6
+  endAngle: 22
+  randomAngle: 10
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+enterPawGlowFg:
+  buttonStyleType: fileImage
+  placement: underlay
+  zPosition: -9
+  contentMode: scaleAspectFit
+  size:
+    width: 61.6
+    height: 40.5
+  center:
+    x: 0.5
+    y: 0.52
+  normalImage:
+    file: mochi_atlas
+    image: enter_paw_matcha_glow
+  highlightImage:
+    file: mochi_atlas
+    image: enter_paw_matcha_glow
+enterCatClawCapFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 54.0
+    height: 35.5
+  center:
+    x: 0.5
+    y: 0.52
+  normalImage:
+    file: mochi_atlas
+    image: enter_paw_matcha_idle
+  highlightImage:
+    file: mochi_atlas
+    image: enter_paw_matcha_happy
+enterCatClawDisabledFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 54.0
+    height: 35.5
+  center:
+    x: 0.5
+    y: 0.52
+  normalImage:
+    file: mochi_atlas
+    image: enter_paw_disabled
+  highlightImage:
+    file: mochi_atlas
+    image: enter_paw_disabled
+enterPawBreatheAnim:
+  animationType: breathe
+  target: enterPawGlowFg
+  duration: 2800
+  preferredFPS: 20
+  minOpacity: 0.28
+  maxOpacity: 0.98
+  minScale: 0.95
+  maxScale: 1.07
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+enterHeartBeatAnim:
+  animationType: transform
+  target: enterCatClawCapFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 55
+  releaseDuration: 220
+  timing: easeOut
+  releaseTiming:
+  - 0.26
+  - 1.78
+  - 0.42
+  - 1.0
+  anchorPoint:
+    x: 0.5
+    y: 0.85
+  endPosition:
+    x: 0
+    y: 2.2
+  endScale:
+    x: 1.07
+    y: 0.91
+enterRainbowFx:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 192
+    height: 102
+  center:
+    x: -1.5
+    y: -2.15
+  highlightImage:
+    file: mochi_atlas
+    image: sweet_rainbow_arc
+enterRainbowDetachedAnim:
+  animationType: transform
+  target: enterRainbowFx
+  detached: true
+  zPosition: 960
+  duration: 460
+  timing: easeOut
+  startScale: 0.75
+  endScale: 1.28
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.0
+enterPetFanA:
+  animationType: physics
+  zPosition: 1020
+  images:
+  - pop_kitty.png
+  targetScale: 0.28
+  duration: 540
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: -72.7
+    y: -22.2
+  startRandomPosition:
+    x: 6.0
+    y: 6.0
+  endRandomPosition:
+    x: 10.7
+    y: 7.7
+  useRotation: true
+  startAngle: 8
+  endAngle: -22
+  randomAngle: 10
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+enterPetFanB:
+  animationType: physics
+  zPosition: 1022
+  images:
+  - pop_bunny.png
+  targetScale: 0.28
+  duration: 560
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: -42.8
+    y: -34.4
+  startRandomPosition:
+    x: 6.0
+    y: 6.0
+  endRandomPosition:
+    x: 9.9
+    y: 7.7
+  useRotation: true
+  startAngle: 4
+  endAngle: -14
+  randomAngle: 10
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+enterPetFanC:
+  animationType: physics
+  zPosition: 1020
+  images:
+  - pop_bear_chick.png
+  targetScale: 0.28
+  duration: 540
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: -13.8
+    y: -27.6
+  startRandomPosition:
+    x: 6.0
+    y: 6.0
+  endRandomPosition:
+    x: 8.4
+    y: 6.9
+  useRotation: true
+  startAngle: -4
+  endAngle: 12
+  randomAngle: 10
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+enterRibbonSpray:
+  animationType: physics
+  zPosition: 1005
+  images:
+  - ribbon_pink.png
+  - ribbon_gold.png
+  - ribbon_mint.png
+  - ribbon_lavender.png
+  - particle_heart.png
+  - particle_star.png
+  targetScale: 0.32
+  duration: 460
+  randomImage: false
+  startPosition:
+    x: 0
+    y: -19.1
+  endPosition:
+    x: -47.8
+    y: -24.9
+  startRandomPosition:
+    x: 10.0
+    y: 10.0
+  endRandomPosition:
+    x: 36.3
+    y: 21.0
+  useRotation: true
+  startAngle: -25
+  endAngle: -165
+  randomAngle: 110
+  useOpacity: true
+  startOpacity: 0.98
+  endOpacity: 0.0
+shiftCloudAvatarFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 14.5
+    height: 14.5
+  center:
+    x: 0.24
+    y: 0.26
+  normalImage:
+    file: mochi_atlas
+    image: cloud_idle
+  highlightImage:
+    file: mochi_atlas
+    image: cloud_happy
+shiftCloudTwirlAnim:
+  animationType: transform
+  target: shiftCloudAvatarFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 165
+  releaseDuration: 260
+  timing: easeOut
+  releaseTiming:
+  - 0.22
+  - 1.72
+  - 0.42
+  - 1.0
+  endPosition:
+    x: 0
+    y: -11.0
+  endScale: 1.42
+  useRotation: true
+  endAngle: 360
+bsKittyAvatarFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 14.5
+    height: 14.5
+  center:
+    x: 0.24
+    y: 0.26
+  normalImage:
+    file: mochi_atlas
+    image: kitty_idle
+  highlightImage:
+    file: mochi_atlas
+    image: kitty_happy
+bsKittyHopAnim:
+  animationType: transform
+  target: bsKittyAvatarFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 135
+  releaseDuration: 240
+  timing: easeOut
+  releaseTiming:
+  - 0.24
+  - 1.76
+  - 0.42
+  - 1.0
+  endPosition:
+    x: -1.5
+    y: -9.0
+  endScale: 1.36
+  useRotation: true
+  endAngle: -18
+backspaceTiltAnim:
+  animationType: transform
+  target: funcCapBg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 52
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.3
+  - 1.65
+  - 0.45
+  - 1.0
+  endPosition:
+    x: -3.0
+    y: 1.8
+  endScale:
+    x: 1.04
+    y: 0.91
+  useRotation: true
+  endAngle: -8
+backspacePuffFx:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 90
+    height: 84
+  center:
+    x: -0.25
+    y: -0.25
+  highlightImage:
+    file: mochi_atlas
+    image: puff_cloud_duo
+backspacePuffDetachedAnim:
+  animationType: transform
+  target: backspacePuffFx
+  detached: true
+  zPosition: 960
+  duration: 360
+  timing: easeOut
+  startScale: 0.55
+  endScale: 1.38
+  useOpacity: true
+  startOpacity: 1.0
+  endOpacity: 0.0
+modeBearAvatarFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 13.5
+    height: 13.5
+  center:
+    x: 0.24
+    y: 0.24
+  normalImage:
+    file: mochi_atlas
+    image: bear_idle
+  highlightImage:
+    file: mochi_atlas
+    image: bear_happy
+langChickAvatarFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 13.0
+    height: 13.0
+  center:
+    x: 0.25
+    y: 0.24
+  normalImage:
+    file: mochi_atlas
+    image: chick_idle
+  highlightImage:
+    file: mochi_atlas
+    image: chick_happy
+funcAvatarHopAnim:
+  animationType: transform
+  target:
+  - modeBearAvatarFg
+  - langChickAvatarFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 130
+  releaseDuration: 235
+  timing: easeOut
+  releaseTiming:
+  - 0.22
+  - 1.8
+  - 0.4
+  - 1.0
+  endPosition:
+    x: -1.0
+    y: -8.5
+  endScale: 1.36
+  useRotation: true
+  endAngle: 15
+hintBubbleBg:
+  buttonStyleType: geometry
+  cornerRadius: 14.0
+  cornerCurve: continuous
+  normalColor: '#F6FFFBF8'
+  highlightColor: '#F6FFFBF8'
+  borderSize: 1.2
+  normalBorderColor: '#34D399F5'
+  highlightBorderColor: '#34D399F5'
+  shadowPathMode: bounds
+  normalShadowColor: '#34A87833'
+  shadowOpacity: 0.95
+  shadowRadius: 5.5
+  shadowOffset:
+    x: 0
+    y: 2.8
+hintGridBg:
+  buttonStyleType: geometry
+  cornerRadius: 12.0
+  cornerCurve: continuous
+  normalColor: '#F6FFFBF8'
+  highlightColor: '#F6FFFBF8'
+  borderSize: 1.0
+  normalBorderColor: '#34D399F5'
+  highlightBorderColor: '#34D399F5'
+  shadowPathMode: bounds
+  normalShadowColor: '#34A87833'
+  shadowOpacity: 0.95
+  shadowRadius: 5.0
+  shadowOffset:
+    x: 0
+    y: 2.5
+hintSelectedBg:
+  buttonStyleType: geometry
+  insets:
+    top: 2
+    left: 2
+    bottom: 2
+    right: 2
+  cornerRadius: 7.0
+  normalColor: '#10B981'
+  highlightColor: '#10B981'
+d1Fg:
+  buttonStyleType: text
+  text: '1'
+  fontSize: 18.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+d1SubFg:
+  buttonStyleType: text
+  text: '!'
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+d1GlyphPopAnim:
+  animationType: transform
+  target: d1Fg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+d1SubEarAnim:
+  animationType: transform
+  target: d1SubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+d1HintFg:
+  buttonStyleType: text
+  text: '1'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+d1SwipeHintFg:
+  buttonStyleType: text
+  text: '!'
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+d1Hint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_bunny
+  - d1HintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_bunny
+  - d1SwipeHintFg
+d1GridCell0Label:
+  buttonStyleType: text
+  text: '!'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d1GridCell0:
+  foregroundStyle: d1GridCell0Label
+  action:
+    character: '!'
+d1GridCell1Label:
+  buttonStyleType: text
+  text: '1'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d1GridCell1:
+  foregroundStyle: d1GridCell1Label
+  action:
+    character: '1'
+d1GridCell2Label:
+  buttonStyleType: text
+  text: ①
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d1GridCell2:
+  foregroundStyle: d1GridCell2Label
+  action:
+    character: ①
+d1Grid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 0
+  selected:
+    row: 0
+    col: 0
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - d1GridCell0
+    - d1GridCell1
+    - d1GridCell2
+d1Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_bunny
+  - pawStampFx
+  - d1Fg
+  - d1SubFg
+  hintStyle: d1Hint
+  hintSymbolsGridStyle: d1Grid
+  action:
+    character: '1'
+  swipeUpAction:
+    character: '!'
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - d1GlyphPopAnim
+  - d1SubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopKittyNE
+d2Fg:
+  buttonStyleType: text
+  text: '2'
+  fontSize: 18.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+d2SubFg:
+  buttonStyleType: text
+  text: '@'
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+d2GlyphPopAnim:
+  animationType: transform
+  target: d2Fg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+d2SubEarAnim:
+  animationType: transform
+  target: d2SubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+d2HintFg:
+  buttonStyleType: text
+  text: '2'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+d2SwipeHintFg:
+  buttonStyleType: text
+  text: '@'
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+d2Hint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_chick
+  - d2HintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_chick
+  - d2SwipeHintFg
+d2GridCell0Label:
+  buttonStyleType: text
+  text: '@'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d2GridCell0:
+  foregroundStyle: d2GridCell0Label
+  action:
+    character: '@'
+d2GridCell1Label:
+  buttonStyleType: text
+  text: '2'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d2GridCell1:
+  foregroundStyle: d2GridCell1Label
+  action:
+    character: '2'
+d2GridCell2Label:
+  buttonStyleType: text
+  text: ②
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d2GridCell2:
+  foregroundStyle: d2GridCell2Label
+  action:
+    character: ②
+d2Grid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 0
+  selected:
+    row: 0
+    col: 0
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - d2GridCell0
+    - d2GridCell1
+    - d2GridCell2
+d2Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_chick
+  - pawStampFx
+  - d2Fg
+  - d2SubFg
+  hintStyle: d2Hint
+  hintSymbolsGridStyle: d2Grid
+  action:
+    character: '2'
+  swipeUpAction:
+    character: '@'
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopRAnim
+  - d2GlyphPopAnim
+  - d2SubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBunnyNE
+d3Fg:
+  buttonStyleType: text
+  text: '3'
+  fontSize: 18.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+d3SubFg:
+  buttonStyleType: text
+  text: '#'
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+d3GlyphPopAnim:
+  animationType: transform
+  target: d3Fg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+d3SubEarAnim:
+  animationType: transform
+  target: d3SubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+d3HintFg:
+  buttonStyleType: text
+  text: '3'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+d3SwipeHintFg:
+  buttonStyleType: text
+  text: '#'
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+d3Hint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_kitty
+  - d3HintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_kitty
+  - d3SwipeHintFg
+d3GridCell0Label:
+  buttonStyleType: text
+  text: ③
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d3GridCell0:
+  foregroundStyle: d3GridCell0Label
+  action:
+    character: ③
+d3GridCell1Label:
+  buttonStyleType: text
+  text: '#'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d3GridCell1:
+  foregroundStyle: d3GridCell1Label
+  action:
+    character: '#'
+d3GridCell2Label:
+  buttonStyleType: text
+  text: '3'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d3GridCell2:
+  foregroundStyle: d3GridCell2Label
+  action:
+    character: '3'
+d3Grid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - d3GridCell0
+    - d3GridCell1
+    - d3GridCell2
+d3Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_kitty
+  - pawStampFx
+  - d3Fg
+  - d3SubFg
+  hintStyle: d3Hint
+  hintSymbolsGridStyle: d3Grid
+  action:
+    character: '3'
+  swipeUpAction:
+    character: '#'
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - d3GlyphPopAnim
+  - d3SubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBearNW
+d4Fg:
+  buttonStyleType: text
+  text: '4'
+  fontSize: 18.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+d4SubFg:
+  buttonStyleType: text
+  text: $
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+d4GlyphPopAnim:
+  animationType: transform
+  target: d4Fg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+d4SubEarAnim:
+  animationType: transform
+  target: d4SubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+d4HintFg:
+  buttonStyleType: text
+  text: '4'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+d4SwipeHintFg:
+  buttonStyleType: text
+  text: $
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+d4Hint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_star
+  - d4HintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_star
+  - d4SwipeHintFg
+d4GridCell0Label:
+  buttonStyleType: text
+  text: ④
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d4GridCell0:
+  foregroundStyle: d4GridCell0Label
+  action:
+    character: ④
+d4GridCell1Label:
+  buttonStyleType: text
+  text: $
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d4GridCell1:
+  foregroundStyle: d4GridCell1Label
+  action:
+    character: $
+d4GridCell2Label:
+  buttonStyleType: text
+  text: '4'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d4GridCell2:
+  foregroundStyle: d4GridCell2Label
+  action:
+    character: '4'
+d4Grid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - d4GridCell0
+    - d4GridCell1
+    - d4GridCell2
+d4Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_star
+  - pawStampFx
+  - d4Fg
+  - d4SubFg
+  hintStyle: d4Hint
+  hintSymbolsGridStyle: d4Grid
+  action:
+    character: '4'
+  swipeUpAction:
+    character: $
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopRAnim
+  - d4GlyphPopAnim
+  - d4SubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopKittyNE
+d5Fg:
+  buttonStyleType: text
+  text: '5'
+  fontSize: 18.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+d5SubFg:
+  buttonStyleType: text
+  text: '%'
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+d5GlyphPopAnim:
+  animationType: transform
+  target: d5Fg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+d5SubEarAnim:
+  animationType: transform
+  target: d5SubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+d5HintFg:
+  buttonStyleType: text
+  text: '5'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+d5SwipeHintFg:
+  buttonStyleType: text
+  text: '%'
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+d5Hint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_bear
+  - d5HintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_bear
+  - d5SwipeHintFg
+d5GridCell0Label:
+  buttonStyleType: text
+  text: ⑤
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d5GridCell0:
+  foregroundStyle: d5GridCell0Label
+  action:
+    character: ⑤
+d5GridCell1Label:
+  buttonStyleType: text
+  text: '%'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d5GridCell1:
+  foregroundStyle: d5GridCell1Label
+  action:
+    character: '%'
+d5GridCell2Label:
+  buttonStyleType: text
+  text: '5'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d5GridCell2:
+  foregroundStyle: d5GridCell2Label
+  action:
+    character: '5'
+d5Grid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - d5GridCell0
+    - d5GridCell1
+    - d5GridCell2
+d5Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_bear
+  - pawStampFx
+  - d5Fg
+  - d5SubFg
+  hintStyle: d5Hint
+  hintSymbolsGridStyle: d5Grid
+  action:
+    character: '5'
+  swipeUpAction:
+    character: '%'
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - d5GlyphPopAnim
+  - d5SubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBunnyNW
+d6Fg:
+  buttonStyleType: text
+  text: '6'
+  fontSize: 18.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+d6SubFg:
+  buttonStyleType: text
+  text: ^
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+d6GlyphPopAnim:
+  animationType: transform
+  target: d6Fg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+d6SubEarAnim:
+  animationType: transform
+  target: d6SubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+d6HintFg:
+  buttonStyleType: text
+  text: '6'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+d6SwipeHintFg:
+  buttonStyleType: text
+  text: ^
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+d6Hint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_cloud
+  - d6HintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_cloud
+  - d6SwipeHintFg
+d6GridCell0Label:
+  buttonStyleType: text
+  text: ⑥
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d6GridCell0:
+  foregroundStyle: d6GridCell0Label
+  action:
+    character: ⑥
+d6GridCell1Label:
+  buttonStyleType: text
+  text: ^
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d6GridCell1:
+  foregroundStyle: d6GridCell1Label
+  action:
+    character: ^
+d6GridCell2Label:
+  buttonStyleType: text
+  text: '6'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d6GridCell2:
+  foregroundStyle: d6GridCell2Label
+  action:
+    character: '6'
+d6Grid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - d6GridCell0
+    - d6GridCell1
+    - d6GridCell2
+d6Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_cloud
+  - pawStampFx
+  - d6Fg
+  - d6SubFg
+  hintStyle: d6Hint
+  hintSymbolsGridStyle: d6Grid
+  action:
+    character: '6'
+  swipeUpAction:
+    character: ^
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopRAnim
+  - d6GlyphPopAnim
+  - d6SubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBearNE
+d7Fg:
+  buttonStyleType: text
+  text: '7'
+  fontSize: 18.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+d7SubFg:
+  buttonStyleType: text
+  text: '&'
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+d7GlyphPopAnim:
+  animationType: transform
+  target: d7Fg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+d7SubEarAnim:
+  animationType: transform
+  target: d7SubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+d7HintFg:
+  buttonStyleType: text
+  text: '7'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+d7SwipeHintFg:
+  buttonStyleType: text
+  text: '&'
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+d7Hint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_bunny
+  - d7HintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_bunny
+  - d7SwipeHintFg
+d7GridCell0Label:
+  buttonStyleType: text
+  text: ⑦
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d7GridCell0:
+  foregroundStyle: d7GridCell0Label
+  action:
+    character: ⑦
+d7GridCell1Label:
+  buttonStyleType: text
+  text: '&'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d7GridCell1:
+  foregroundStyle: d7GridCell1Label
+  action:
+    character: '&'
+d7GridCell2Label:
+  buttonStyleType: text
+  text: '7'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d7GridCell2:
+  foregroundStyle: d7GridCell2Label
+  action:
+    character: '7'
+d7Grid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - d7GridCell0
+    - d7GridCell1
+    - d7GridCell2
+d7Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_bunny
+  - pawStampFx
+  - d7Fg
+  - d7SubFg
+  hintStyle: d7Hint
+  hintSymbolsGridStyle: d7Grid
+  action:
+    character: '7'
+  swipeUpAction:
+    character: '&'
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - d7GlyphPopAnim
+  - d7SubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopKittyNW
+d8Fg:
+  buttonStyleType: text
+  text: '8'
+  fontSize: 18.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+d8SubFg:
+  buttonStyleType: text
+  text: '*'
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+d8GlyphPopAnim:
+  animationType: transform
+  target: d8Fg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+d8SubEarAnim:
+  animationType: transform
+  target: d8SubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+d8HintFg:
+  buttonStyleType: text
+  text: '8'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+d8SwipeHintFg:
+  buttonStyleType: text
+  text: '*'
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+d8Hint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_kitty
+  - d8HintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_kitty
+  - d8SwipeHintFg
+d8GridCell0Label:
+  buttonStyleType: text
+  text: ⑧
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d8GridCell0:
+  foregroundStyle: d8GridCell0Label
+  action:
+    character: ⑧
+d8GridCell1Label:
+  buttonStyleType: text
+  text: '*'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d8GridCell1:
+  foregroundStyle: d8GridCell1Label
+  action:
+    character: '*'
+d8GridCell2Label:
+  buttonStyleType: text
+  text: '8'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d8GridCell2:
+  foregroundStyle: d8GridCell2Label
+  action:
+    character: '8'
+d8Grid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - d8GridCell0
+    - d8GridCell1
+    - d8GridCell2
+d8Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_kitty
+  - pawStampFx
+  - d8Fg
+  - d8SubFg
+  hintStyle: d8Hint
+  hintSymbolsGridStyle: d8Grid
+  action:
+    character: '8'
+  swipeUpAction:
+    character: '*'
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopRAnim
+  - d8GlyphPopAnim
+  - d8SubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBunnyNE
+d9Fg:
+  buttonStyleType: text
+  text: '9'
+  fontSize: 18.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+d9SubFg:
+  buttonStyleType: text
+  text: (
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+d9GlyphPopAnim:
+  animationType: transform
+  target: d9Fg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+d9SubEarAnim:
+  animationType: transform
+  target: d9SubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+d9HintFg:
+  buttonStyleType: text
+  text: '9'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+d9SwipeHintFg:
+  buttonStyleType: text
+  text: (
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+d9Hint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_chick
+  - d9HintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_chick
+  - d9SwipeHintFg
+d9GridCell0Label:
+  buttonStyleType: text
+  text: ⑨
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d9GridCell0:
+  foregroundStyle: d9GridCell0Label
+  action:
+    character: ⑨
+d9GridCell1Label:
+  buttonStyleType: text
+  text: '9'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d9GridCell1:
+  foregroundStyle: d9GridCell1Label
+  action:
+    character: '9'
+d9GridCell2Label:
+  buttonStyleType: text
+  text: (
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d9GridCell2:
+  foregroundStyle: d9GridCell2Label
+  action:
+    character: (
+d9Grid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 2
+  selected:
+    row: 0
+    col: 2
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - d9GridCell0
+    - d9GridCell1
+    - d9GridCell2
+d9Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_chick
+  - pawStampFx
+  - d9Fg
+  - d9SubFg
+  hintStyle: d9Hint
+  hintSymbolsGridStyle: d9Grid
+  action:
+    character: '9'
+  swipeUpAction:
+    character: (
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - d9GlyphPopAnim
+  - d9SubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBearNW
+d0Fg:
+  buttonStyleType: text
+  text: '0'
+  fontSize: 18.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+d0SubFg:
+  buttonStyleType: text
+  text: )
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+d0GlyphPopAnim:
+  animationType: transform
+  target: d0Fg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+d0SubEarAnim:
+  animationType: transform
+  target: d0SubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+d0HintFg:
+  buttonStyleType: text
+  text: '0'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+d0SwipeHintFg:
+  buttonStyleType: text
+  text: )
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+d0Hint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_star
+  - d0HintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_star
+  - d0SwipeHintFg
+d0GridCell0Label:
+  buttonStyleType: text
+  text: °
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d0GridCell0:
+  foregroundStyle: d0GridCell0Label
+  action:
+    character: °
+d0GridCell1Label:
+  buttonStyleType: text
+  text: '0'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d0GridCell1:
+  foregroundStyle: d0GridCell1Label
+  action:
+    character: '0'
+d0GridCell2Label:
+  buttonStyleType: text
+  text: )
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+d0GridCell2:
+  foregroundStyle: d0GridCell2Label
+  action:
+    character: )
+d0Grid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 2
+  selected:
+    row: 0
+    col: 2
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - d0GridCell0
+    - d0GridCell1
+    - d0GridCell2
+d0Button:
+  size:
+    width: 112.5/1125
+  zPosition: 3
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_star
+  - pawStampFx
+  - d0Fg
+  - d0SubFg
+  hintStyle: d0Hint
+  hintSymbolsGridStyle: d0Grid
+  action:
+    character: '0'
+  swipeUpAction:
+    character: )
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopRAnim
+  - d0GlyphPopAnim
+  - d0SubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopKittyNW
+dashFg:
+  buttonStyleType: text
+  text: '-'
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+dashSubFg:
+  buttonStyleType: text
+  text: —
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+dashGlyphPopAnim:
+  animationType: transform
+  target: dashFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+dashSubEarAnim:
+  animationType: transform
+  target: dashSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+dashHintFg:
+  buttonStyleType: text
+  text: '-'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+dashSwipeHintFg:
+  buttonStyleType: text
+  text: —
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+dashHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_bear
+  - dashHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_bear
+  - dashSwipeHintFg
+dashGridCell0Label:
+  buttonStyleType: text
+  text: ——
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+dashGridCell0:
+  foregroundStyle: dashGridCell0Label
+  action:
+    character: ——
+dashGridCell1Label:
+  buttonStyleType: text
+  text: '-'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+dashGridCell1:
+  foregroundStyle: dashGridCell1Label
+  action:
+    character: '-'
+dashGridCell2Label:
+  buttonStyleType: text
+  text: _
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+dashGridCell2:
+  foregroundStyle: dashGridCell2Label
+  action:
+    character: _
+dashGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 0
+  selected:
+    row: 0
+    col: 0
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - dashGridCell0
+    - dashGridCell1
+    - dashGridCell2
+dashButton:
+  size:
+    width: 168.75/1125
+  zPosition: 2
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_bear
+  - pawStampFx
+  - dashFg
+  - dashSubFg
+  hintStyle: dashHint
+  hintSymbolsGridStyle: dashGrid
+  action:
+    character: '-'
+  swipeUpAction:
+    character: ——
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - dashGlyphPopAnim
+  - dashSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBunnyNE
+  bounds:
+    width: 112.5/168.75
+    alignment: right
+slashFg:
+  buttonStyleType: text
+  text: /
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+slashSubFg:
+  buttonStyleType: text
+  text: '?'
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+slashGlyphPopAnim:
+  animationType: transform
+  target: slashFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+slashSubEarAnim:
+  animationType: transform
+  target: slashSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+slashHintFg:
+  buttonStyleType: text
+  text: /
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+slashSwipeHintFg:
+  buttonStyleType: text
+  text: '?'
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+slashHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_cloud
+  - slashHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_cloud
+  - slashSwipeHintFg
+slashGridCell0Label:
+  buttonStyleType: text
+  text: \
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+slashGridCell0:
+  foregroundStyle: slashGridCell0Label
+  action:
+    character: \
+slashGridCell1Label:
+  buttonStyleType: text
+  text: '?'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+slashGridCell1:
+  foregroundStyle: slashGridCell1Label
+  action:
+    character: '?'
+slashGridCell2Label:
+  buttonStyleType: text
+  text: /
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+slashGridCell2:
+  foregroundStyle: slashGridCell2Label
+  action:
+    character: /
+slashGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - slashGridCell0
+    - slashGridCell1
+    - slashGridCell2
+slashButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_cloud
+  - pawStampFx
+  - slashFg
+  - slashSubFg
+  hintStyle: slashHint
+  hintSymbolsGridStyle: slashGrid
+  action:
+    character: /
+  swipeUpAction:
+    character: '?'
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopRAnim
+  - slashGlyphPopAnim
+  - slashSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBearNE
+colonFg:
+  buttonStyleType: text
+  text: ':'
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+colonSubFg:
+  buttonStyleType: text
+  text: ：
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+colonGlyphPopAnim:
+  animationType: transform
+  target: colonFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+colonSubEarAnim:
+  animationType: transform
+  target: colonSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+colonHintFg:
+  buttonStyleType: text
+  text: ':'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+colonSwipeHintFg:
+  buttonStyleType: text
+  text: ：
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+colonHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_bunny
+  - colonHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_bunny
+  - colonSwipeHintFg
+colonGridCell0Label:
+  buttonStyleType: text
+  text: ;
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+colonGridCell0:
+  foregroundStyle: colonGridCell0Label
+  action:
+    character: ;
+colonGridCell1Label:
+  buttonStyleType: text
+  text: ：
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+colonGridCell1:
+  foregroundStyle: colonGridCell1Label
+  action:
+    character: ：
+colonGridCell2Label:
+  buttonStyleType: text
+  text: ':'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+colonGridCell2:
+  foregroundStyle: colonGridCell2Label
+  action:
+    character: ':'
+colonGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - colonGridCell0
+    - colonGridCell1
+    - colonGridCell2
+colonButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_bunny
+  - pawStampFx
+  - colonFg
+  - colonSubFg
+  hintStyle: colonHint
+  hintSymbolsGridStyle: colonGrid
+  action:
+    character: ':'
+  swipeUpAction:
+    symbol: ：
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - colonGlyphPopAnim
+  - colonSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopKittyNW
+semiFg:
+  buttonStyleType: text
+  text: ;
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+semiSubFg:
+  buttonStyleType: text
+  text: ':'
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+semiGlyphPopAnim:
+  animationType: transform
+  target: semiFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+semiSubEarAnim:
+  animationType: transform
+  target: semiSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+semiHintFg:
+  buttonStyleType: text
+  text: ;
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+semiSwipeHintFg:
+  buttonStyleType: text
+  text: ':'
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+semiHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_chick
+  - semiHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_chick
+  - semiSwipeHintFg
+semiGridCell0Label:
+  buttonStyleType: text
+  text: ；
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+semiGridCell0:
+  foregroundStyle: semiGridCell0Label
+  action:
+    character: ；
+semiGridCell1Label:
+  buttonStyleType: text
+  text: ':'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+semiGridCell1:
+  foregroundStyle: semiGridCell1Label
+  action:
+    character: ':'
+semiGridCell2Label:
+  buttonStyleType: text
+  text: ;
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+semiGridCell2:
+  foregroundStyle: semiGridCell2Label
+  action:
+    character: ;
+semiGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - semiGridCell0
+    - semiGridCell1
+    - semiGridCell2
+semiButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_chick
+  - pawStampFx
+  - semiFg
+  - semiSubFg
+  hintStyle: semiHint
+  hintSymbolsGridStyle: semiGrid
+  action:
+    character: ;
+  swipeUpAction:
+    character: ':'
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopRAnim
+  - semiGlyphPopAnim
+  - semiSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBunnyNE
+lparenFg:
+  buttonStyleType: text
+  text: (
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+lparenSubFg:
+  buttonStyleType: text
+  text: （
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+lparenGlyphPopAnim:
+  animationType: transform
+  target: lparenFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+lparenSubEarAnim:
+  animationType: transform
+  target: lparenSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+lparenHintFg:
+  buttonStyleType: text
+  text: (
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+lparenSwipeHintFg:
+  buttonStyleType: text
+  text: （
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+lparenHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_kitty
+  - lparenHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_kitty
+  - lparenSwipeHintFg
+lparenGridCell0Label:
+  buttonStyleType: text
+  text: '['
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+lparenGridCell0:
+  foregroundStyle: lparenGridCell0Label
+  action:
+    character: '['
+lparenGridCell1Label:
+  buttonStyleType: text
+  text: （
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+lparenGridCell1:
+  foregroundStyle: lparenGridCell1Label
+  action:
+    character: （
+lparenGridCell2Label:
+  buttonStyleType: text
+  text: (
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+lparenGridCell2:
+  foregroundStyle: lparenGridCell2Label
+  action:
+    character: (
+lparenGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - lparenGridCell0
+    - lparenGridCell1
+    - lparenGridCell2
+lparenButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_kitty
+  - pawStampFx
+  - lparenFg
+  - lparenSubFg
+  hintStyle: lparenHint
+  hintSymbolsGridStyle: lparenGrid
+  action:
+    symbol: (
+  swipeUpAction:
+    symbol: （
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - lparenGlyphPopAnim
+  - lparenSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBearNW
+rparenFg:
+  buttonStyleType: text
+  text: )
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+rparenSubFg:
+  buttonStyleType: text
+  text: ）
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+rparenGlyphPopAnim:
+  animationType: transform
+  target: rparenFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+rparenSubEarAnim:
+  animationType: transform
+  target: rparenSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+rparenHintFg:
+  buttonStyleType: text
+  text: )
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+rparenSwipeHintFg:
+  buttonStyleType: text
+  text: ）
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+rparenHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_star
+  - rparenHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_star
+  - rparenSwipeHintFg
+rparenGridCell0Label:
+  buttonStyleType: text
+  text: ']'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+rparenGridCell0:
+  foregroundStyle: rparenGridCell0Label
+  action:
+    character: ']'
+rparenGridCell1Label:
+  buttonStyleType: text
+  text: ）
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+rparenGridCell1:
+  foregroundStyle: rparenGridCell1Label
+  action:
+    character: ）
+rparenGridCell2Label:
+  buttonStyleType: text
+  text: )
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+rparenGridCell2:
+  foregroundStyle: rparenGridCell2Label
+  action:
+    character: )
+rparenGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - rparenGridCell0
+    - rparenGridCell1
+    - rparenGridCell2
+rparenButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_star
+  - pawStampFx
+  - rparenFg
+  - rparenSubFg
+  hintStyle: rparenHint
+  hintSymbolsGridStyle: rparenGrid
+  action:
+    symbol: )
+  swipeUpAction:
+    symbol: ）
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopRAnim
+  - rparenGlyphPopAnim
+  - rparenSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopKittyNE
+yenFg:
+  buttonStyleType: text
+  text: ¥
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+yenSubFg:
+  buttonStyleType: text
+  text: $
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+yenGlyphPopAnim:
+  animationType: transform
+  target: yenFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+yenSubEarAnim:
+  animationType: transform
+  target: yenSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+yenHintFg:
+  buttonStyleType: text
+  text: ¥
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+yenSwipeHintFg:
+  buttonStyleType: text
+  text: $
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+yenHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_bear
+  - yenHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_bear
+  - yenSwipeHintFg
+yenGridCell0Label:
+  buttonStyleType: text
+  text: €
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+yenGridCell0:
+  foregroundStyle: yenGridCell0Label
+  action:
+    character: €
+yenGridCell1Label:
+  buttonStyleType: text
+  text: $
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+yenGridCell1:
+  foregroundStyle: yenGridCell1Label
+  action:
+    character: $
+yenGridCell2Label:
+  buttonStyleType: text
+  text: ¥
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+yenGridCell2:
+  foregroundStyle: yenGridCell2Label
+  action:
+    character: ¥
+yenGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - yenGridCell0
+    - yenGridCell1
+    - yenGridCell2
+yenButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_bear
+  - pawStampFx
+  - yenFg
+  - yenSubFg
+  hintStyle: yenHint
+  hintSymbolsGridStyle: yenGrid
+  action:
+    symbol: ¥
+  swipeUpAction:
+    symbol: $
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - yenGlyphPopAnim
+  - yenSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBunnyNW
+atFg:
+  buttonStyleType: text
+  text: '@'
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+atSubFg:
+  buttonStyleType: text
+  text: '#'
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+atGlyphPopAnim:
+  animationType: transform
+  target: atFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+atSubEarAnim:
+  animationType: transform
+  target: atSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+atHintFg:
+  buttonStyleType: text
+  text: '@'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+atSwipeHintFg:
+  buttonStyleType: text
+  text: '#'
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+atHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_cloud
+  - atHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_cloud
+  - atSwipeHintFg
+atGridCell0Label:
+  buttonStyleType: text
+  text: '*'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+atGridCell0:
+  foregroundStyle: atGridCell0Label
+  action:
+    character: '*'
+atGridCell1Label:
+  buttonStyleType: text
+  text: '#'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+atGridCell1:
+  foregroundStyle: atGridCell1Label
+  action:
+    character: '#'
+atGridCell2Label:
+  buttonStyleType: text
+  text: '@'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+atGridCell2:
+  foregroundStyle: atGridCell2Label
+  action:
+    character: '@'
+atGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - atGridCell0
+    - atGridCell1
+    - atGridCell2
+atButton:
+  size:
+    width: 112.5/1125
+  zPosition: 2
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_cloud
+  - pawStampFx
+  - atFg
+  - atSubFg
+  hintStyle: atHint
+  hintSymbolsGridStyle: atGrid
+  action:
+    symbol: '@'
+  swipeUpAction:
+    character: '#'
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopRAnim
+  - atGlyphPopAnim
+  - atSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBearNE
+dquoteFg:
+  buttonStyleType: text
+  text: '"'
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+dquoteSubFg:
+  buttonStyleType: text
+  text: “
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+dquoteGlyphPopAnim:
+  animationType: transform
+  target: dquoteFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+dquoteSubEarAnim:
+  animationType: transform
+  target: dquoteSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+dquoteHintFg:
+  buttonStyleType: text
+  text: '"'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+dquoteSwipeHintFg:
+  buttonStyleType: text
+  text: “
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+dquoteHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_bunny
+  - dquoteHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_bunny
+  - dquoteSwipeHintFg
+dquoteGridCell0Label:
+  buttonStyleType: text
+  text: ”
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+dquoteGridCell0:
+  foregroundStyle: dquoteGridCell0Label
+  action:
+    character: ”
+dquoteGridCell1Label:
+  buttonStyleType: text
+  text: '"'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+dquoteGridCell1:
+  foregroundStyle: dquoteGridCell1Label
+  action:
+    character: '"'
+dquoteGridCell2Label:
+  buttonStyleType: text
+  text: “
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+dquoteGridCell2:
+  foregroundStyle: dquoteGridCell2Label
+  action:
+    character: “
+dquoteGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 2
+  selected:
+    row: 0
+    col: 2
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - dquoteGridCell0
+    - dquoteGridCell1
+    - dquoteGridCell2
+dquoteButton:
+  size:
+    width: 168.75/1125
+  zPosition: 2
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_bunny
+  - pawStampFx
+  - dquoteFg
+  - dquoteSubFg
+  hintStyle: dquoteHint
+  hintSymbolsGridStyle: dquoteGrid
+  action:
+    symbol: '"'
+  swipeUpAction:
+    symbol: “
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - dquoteGlyphPopAnim
+  - dquoteSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopKittyNW
+  bounds:
+    width: 112.5/168.75
+    alignment: left
+leftRow3Fg:
+  buttonStyleType: text
+  text: '#+='
+  center:
+    x: 0.58
+    y: 0.56
+  fontSize: 12.5
+  fontWeight: semibold
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+leftRow3Button:
+  size:
+    width: 168.75/1125
+  zPosition: 1
+  pressedZPosition: 20
+  backgroundStyle: funcCapBg
+  foregroundStyle:
+  - capsuleHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - shiftCloudAvatarFg
+  - leftRow3Fg
+  action:
+    keyboardType: symbolic
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - shiftCloudTwirlAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBunnyNE
+dotFg:
+  buttonStyleType: text
+  text: .
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+dotSubFg:
+  buttonStyleType: text
+  text: 。
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+dotGlyphPopAnim:
+  animationType: transform
+  target: dotFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+dotSubEarAnim:
+  animationType: transform
+  target: dotSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+dotHintFg:
+  buttonStyleType: text
+  text: .
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+dotSwipeHintFg:
+  buttonStyleType: text
+  text: 。
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+dotHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_kitty
+  - dotHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_kitty
+  - dotSwipeHintFg
+dotGridCell0Label:
+  buttonStyleType: text
+  text: …
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+dotGridCell0:
+  foregroundStyle: dotGridCell0Label
+  action:
+    character: …
+dotGridCell1Label:
+  buttonStyleType: text
+  text: 。
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+dotGridCell1:
+  foregroundStyle: dotGridCell1Label
+  action:
+    character: 。
+dotGridCell2Label:
+  buttonStyleType: text
+  text: .
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+dotGridCell2:
+  foregroundStyle: dotGridCell2Label
+  action:
+    character: .
+dotGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - dotGridCell0
+    - dotGridCell1
+    - dotGridCell2
+dotButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_kitty
+  - pawStampFx
+  - dotFg
+  - dotSubFg
+  hintStyle: dotHint
+  hintSymbolsGridStyle: dotGrid
+  action:
+    symbol: .
+  swipeUpAction:
+    symbol: 。
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - dotGlyphPopAnim
+  - dotSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBearNW
+  preediting:
+    action:
+      character: .
+commaFg:
+  buttonStyleType: text
+  text: ','
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+commaSubFg:
+  buttonStyleType: text
+  text: ，
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+commaGlyphPopAnim:
+  animationType: transform
+  target: commaPeriodGlyphFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+commaSubEarAnim:
+  animationType: transform
+  target: commaSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+commaHintFg:
+  buttonStyleType: text
+  text: ','
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+commaSwipeHintFg:
+  buttonStyleType: text
+  text: ，
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+commaHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_star
+  - commaHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_star
+  - commaSwipeHintFg
+commaGridCell0Label:
+  buttonStyleType: text
+  text: 、
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+commaGridCell0:
+  foregroundStyle: commaGridCell0Label
+  action:
+    character: 、
+commaGridCell1Label:
+  buttonStyleType: text
+  text: ，
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+commaGridCell1:
+  foregroundStyle: commaGridCell1Label
+  action:
+    character: ，
+commaGridCell2Label:
+  buttonStyleType: text
+  text: ','
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+commaGridCell2:
+  foregroundStyle: commaGridCell2Label
+  action:
+    character: ','
+commaGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - commaGridCell0
+    - commaGridCell1
+    - commaGridCell2
+commaButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_star
+  - pawStampFx
+  - commaFg
+  - commaSubFg
+  hintStyle: commaHint
+  hintSymbolsGridStyle: commaGrid
+  action:
+    symbol: ','
+  swipeUpAction:
+    symbol: ，
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopRAnim
+  - commaGlyphPopAnim
+  - commaSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopKittyNE
+qmarkFg:
+  buttonStyleType: text
+  text: '?'
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+qmarkSubFg:
+  buttonStyleType: text
+  text: ？
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+qmarkGlyphPopAnim:
+  animationType: transform
+  target: qmarkFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+qmarkSubEarAnim:
+  animationType: transform
+  target: qmarkSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+qmarkHintFg:
+  buttonStyleType: text
+  text: '?'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+qmarkSwipeHintFg:
+  buttonStyleType: text
+  text: ？
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+qmarkHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_bear
+  - qmarkHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_bear
+  - qmarkSwipeHintFg
+qmarkGridCell0Label:
+  buttonStyleType: text
+  text: /
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+qmarkGridCell0:
+  foregroundStyle: qmarkGridCell0Label
+  action:
+    character: /
+qmarkGridCell1Label:
+  buttonStyleType: text
+  text: ？
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+qmarkGridCell1:
+  foregroundStyle: qmarkGridCell1Label
+  action:
+    character: ？
+qmarkGridCell2Label:
+  buttonStyleType: text
+  text: '?'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+qmarkGridCell2:
+  foregroundStyle: qmarkGridCell2Label
+  action:
+    character: '?'
+qmarkGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - qmarkGridCell0
+    - qmarkGridCell1
+    - qmarkGridCell2
+qmarkButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_bear
+  - pawStampFx
+  - qmarkFg
+  - qmarkSubFg
+  hintStyle: qmarkHint
+  hintSymbolsGridStyle: qmarkGrid
+  action:
+    character: '?'
+  swipeUpAction:
+    symbol: ？
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - qmarkGlyphPopAnim
+  - qmarkSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBunnyNW
+bangFg:
+  buttonStyleType: text
+  text: '!'
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+bangSubFg:
+  buttonStyleType: text
+  text: ！
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+bangGlyphPopAnim:
+  animationType: transform
+  target: bangFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+bangSubEarAnim:
+  animationType: transform
+  target: bangSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+bangHintFg:
+  buttonStyleType: text
+  text: '!'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+bangSwipeHintFg:
+  buttonStyleType: text
+  text: ！
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+bangHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_bunny
+  - bangHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_bunny
+  - bangSwipeHintFg
+bangGridCell0Label:
+  buttonStyleType: text
+  text: '~'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+bangGridCell0:
+  foregroundStyle: bangGridCell0Label
+  action:
+    character: '~'
+bangGridCell1Label:
+  buttonStyleType: text
+  text: ！
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+bangGridCell1:
+  foregroundStyle: bangGridCell1Label
+  action:
+    character: ！
+bangGridCell2Label:
+  buttonStyleType: text
+  text: '!'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+bangGridCell2:
+  foregroundStyle: bangGridCell2Label
+  action:
+    character: '!'
+bangGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - bangGridCell0
+    - bangGridCell1
+    - bangGridCell2
+bangButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_bunny
+  - pawStampFx
+  - bangFg
+  - bangSubFg
+  hintStyle: bangHint
+  hintSymbolsGridStyle: bangGrid
+  action:
+    character: '!'
+  swipeUpAction:
+    symbol: ！
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopRAnim
+  - bangGlyphPopAnim
+  - bangSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBearNE
+squoteFg:
+  buttonStyleType: text
+  text: ''''
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+squoteSubFg:
+  buttonStyleType: text
+  text: '"'
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+squoteGlyphPopAnim:
+  animationType: transform
+  target: squoteFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+squoteSubEarAnim:
+  animationType: transform
+  target: squoteSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+squoteHintFg:
+  buttonStyleType: text
+  text: ''''
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+squoteSwipeHintFg:
+  buttonStyleType: text
+  text: '"'
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+squoteHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_chick
+  - squoteHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_chick
+  - squoteSwipeHintFg
+squoteGridCell0Label:
+  buttonStyleType: text
+  text: ‘
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+squoteGridCell0:
+  foregroundStyle: squoteGridCell0Label
+  action:
+    character: ‘
+squoteGridCell1Label:
+  buttonStyleType: text
+  text: '"'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+squoteGridCell1:
+  foregroundStyle: squoteGridCell1Label
+  action:
+    character: '"'
+squoteGridCell2Label:
+  buttonStyleType: text
+  text: ''''
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+squoteGridCell2:
+  foregroundStyle: squoteGridCell2Label
+  action:
+    character: ''''
+squoteGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - squoteGridCell0
+    - squoteGridCell1
+    - squoteGridCell2
+squoteButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_chick
+  - pawStampFx
+  - squoteFg
+  - squoteSubFg
+  hintStyle: squoteHint
+  hintSymbolsGridStyle: squoteGrid
+  action:
+    character: ''''
+  swipeUpAction:
+    character: '"'
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - squoteGlyphPopAnim
+  - squoteSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopKittyNW
+ampFg:
+  buttonStyleType: text
+  text: '&'
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+ampSubFg:
+  buttonStyleType: text
+  text: '|'
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+ampGlyphPopAnim:
+  animationType: transform
+  target: ampFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+ampSubEarAnim:
+  animationType: transform
+  target: ampSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+ampHintFg:
+  buttonStyleType: text
+  text: '&'
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+ampSwipeHintFg:
+  buttonStyleType: text
+  text: '|'
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+ampHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_cloud
+  - ampHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_cloud
+  - ampSwipeHintFg
+ampGridCell0Label:
+  buttonStyleType: text
+  text: §
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+ampGridCell0:
+  foregroundStyle: ampGridCell0Label
+  action:
+    character: §
+ampGridCell1Label:
+  buttonStyleType: text
+  text: '|'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+ampGridCell1:
+  foregroundStyle: ampGridCell1Label
+  action:
+    character: '|'
+ampGridCell2Label:
+  buttonStyleType: text
+  text: '&'
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+ampGridCell2:
+  foregroundStyle: ampGridCell2Label
+  action:
+    character: '&'
+ampGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - ampGridCell0
+    - ampGridCell1
+    - ampGridCell2
+ampButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_cloud
+  - pawStampFx
+  - ampFg
+  - ampSubFg
+  hintStyle: ampHint
+  hintSymbolsGridStyle: ampGrid
+  action:
+    symbol: '&'
+  swipeUpAction:
+    character: '|'
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopRAnim
+  - ampGlyphPopAnim
+  - ampSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBunnyNE
+plusFg:
+  buttonStyleType: text
+  text: +
+  fontSize: 17.5
+  fontWeight: semibold
+  center:
+    x: 0.53
+    y: 0.6
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+plusSubFg:
+  buttonStyleType: text
+  text: '='
+  fontSize: 8.5
+  fontWeight: medium
+  center:
+    x: 0.73
+    y: 0.25
+  normalColor: '#5B8876'
+  highlightColor: '#047857'
+plusGlyphPopAnim:
+  animationType: transform
+  target: plusFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 48
+  releaseDuration: 210
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.72
+  - 0.44
+  - 1.0
+  endPosition:
+    x: 0
+    y: -2.2
+  endScale: 1.14
+plusSubEarAnim:
+  animationType: transform
+  target: plusSubFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 50
+  releaseDuration: 195
+  timing: easeOut
+  releaseTiming:
+  - 0.28
+  - 1.65
+  - 0.45
+  - 1.0
+  anchorPoint:
+    x: 0.9
+    y: 0.1
+  endPosition:
+    x: 1.2
+    y: -1.8
+  endScale: 1.18
+  useRotation: true
+  endAngle: 10
+plusHintFg:
+  buttonStyleType: text
+  text: +
+  fontSize: 23.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#23493B'
+  highlightColor: '#23493B'
+plusSwipeHintFg:
+  buttonStyleType: text
+  text: '='
+  fontSize: 21.5
+  fontWeight: bold
+  center:
+    x: 0.54
+    y: 0.58
+  normalColor: '#047857'
+  highlightColor: '#047857'
+plusHint:
+  size:
+    width: 46
+    height: 46
+  backgroundStyle: hintBubbleBg
+  foregroundStyle:
+  - hintAvatar_kitty
+  - plusHintFg
+  swipeUpForegroundStyle:
+  - hintAvatar_kitty
+  - plusSwipeHintFg
+plusGridCell0Label:
+  buttonStyleType: text
+  text: ±
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+plusGridCell0:
+  foregroundStyle: plusGridCell0Label
+  action:
+    character: ±
+plusGridCell1Label:
+  buttonStyleType: text
+  text: '='
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+plusGridCell1:
+  foregroundStyle: plusGridCell1Label
+  action:
+    character: '='
+plusGridCell2Label:
+  buttonStyleType: text
+  text: +
+  fontSize: 18
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+plusGridCell2:
+  foregroundStyle: plusGridCell2Label
+  action:
+    character: +
+plusGrid:
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  moveThreshold: 8
+  anchor:
+    row: 0
+    col: 1
+  selected:
+    row: 0
+    col: 1
+  offset:
+    x: 0
+    y: -44.1
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  symbolRows:
+  - - plusGridCell0
+    - plusGridCell1
+    - plusGridCell2
+plusButton:
+  size:
+    width: 112.5/1125
+  zPosition: 1
+  pressedZPosition: 20
+  backgroundStyle: jellyCapBg
+  foregroundStyle:
+  - jellyHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - keyAvatar_kitty
+  - pawStampFx
+  - plusFg
+  - plusSubFg
+  hintStyle: plusHint
+  hintSymbolsGridStyle: plusGrid
+  action:
+    character: +
+  swipeUpAction:
+    character: '='
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - keyAvatarHopLAnim
+  - plusGlyphPopAnim
+  - plusSubEarAnim
+  - pawStampDetachedAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBearNW
+backspaceIcon:
+  buttonStyleType: systemImage
+  systemImageName:
+    ios: delete.left
+    android: backspace
+  highlightSystemImageName:
+    ios: delete.left.fill
+    android: backspace
+  center:
+    x: 0.58
+    y: 0.56
+  fontSize: 14.5
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+backspaceButton:
+  size:
+    width: 168.75/1125
+  zPosition: 1
+  pressedZPosition: 20
+  backgroundStyle: funcCapBg
+  foregroundStyle:
+  - backspacePuffFx
+  - capsuleHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - bsKittyAvatarFg
+  - backspaceIcon
+  action: backspace
+  repeatAction: backspace
+  animation:
+  - backspaceTiltAnim
+  - glazeSweepAnim
+  - bsKittyHopAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - backspacePuffDetachedAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopKittyNW
+switchModeFg:
+  buttonStyleType: text
+  text: 返回
+  center:
+    x: 0.58
+    y: 0.58
+  fontSize: 13.0
+  fontWeight: semibold
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+switchModeButton:
+  size:
+    width: 135/1125
+  zPosition: 0
+  pressedZPosition: 20
+  backgroundStyle: funcCapBg
+  foregroundStyle:
+  - capsuleHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - modeBearAvatarFg
+  - switchModeFg
+  action: returnPrimaryKeyboard
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - funcAvatarHopAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBearNE
+emojiIcon:
+  buttonStyleType: systemImage
+  systemImageName:
+    ios: face.smiling
+    android: mood
+  fontSize: 14.5
+  fontWeight: regular
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+emojiButton:
+  size:
+    width: 101.25/1125
+  zPosition: 0
+  pressedZPosition: 20
+  backgroundStyle: funcCapBg
+  foregroundStyle:
+  - capsuleHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - emojiIcon
+  action:
+    keyboardType: emojis
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopKittyNE
+commaPeriodGlyphFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size:
+    width: 9.8
+    height: 19.6
+  center:
+    x: 0.5
+    y: 0.5
+  normalImage:
+    file: mochi_atlas
+    image: comma_numeric_idle
+  highlightImage:
+    file: mochi_atlas
+    image: comma_numeric_happy
+cnCommaButtonGridCell0:
+  action:
+    character: ，
+  foregroundStyle: cnCommaButtonGridCell0Label
+cnCommaButtonGridCell0Label:
+  buttonStyleType: text
+  text: ，
+  fontSize: 20
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+cnCommaButtonGridCell1:
+  action:
+    character: 、
+  foregroundStyle: cnCommaButtonGridCell1Label
+cnCommaButtonGridCell1Label:
+  buttonStyleType: text
+  text: 、
+  fontSize: 20
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+cnCommaButtonGridCell2:
+  action:
+    character: ；
+  foregroundStyle: cnCommaButtonGridCell2Label
+cnCommaButtonGridCell2Label:
+  buttonStyleType: text
+  text: ；
+  fontSize: 20
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+cnCommaButtonGridCell3:
+  action:
+    character: 。
+  foregroundStyle: cnCommaButtonGridCell3Label
+cnCommaButtonGridCell3Label:
+  buttonStyleType: text
+  text: 。
+  fontSize: 20
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+cnCommaButtonGridCell4:
+  action:
+    character: ：
+  foregroundStyle: cnCommaButtonGridCell4Label
+cnCommaButtonGridCell4Label:
+  buttonStyleType: text
+  text: ：
+  fontSize: 20
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+cnCommaButtonGridCell5:
+  action:
+    character: “
+  foregroundStyle: cnCommaButtonGridCell5Label
+cnCommaButtonGridCell5Label:
+  buttonStyleType: text
+  text: “
+  fontSize: 20
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+cnCommaButtonGridCell6:
+  action:
+    character: ”
+  foregroundStyle: cnCommaButtonGridCell6Label
+cnCommaButtonGridCell6Label:
+  buttonStyleType: text
+  text: ”
+  fontSize: 20
+  fontWeight: medium
+  normalColor: '#23493B'
+  highlightColor: '#FFFFFF'
+cnCommaButtonGrid:
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintSelectedBg
+  size:
+    width: 36
+    height: 40
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  offset:
+    x: 0
+    y: -4
+  moveStep:
+    horizontal: 22
+    vertical: 45
+  moveThreshold: 8
+  selected:
+    row: 0
+    col: 3
+  symbolRows:
+  - - cnCommaButtonGridCell0
+    - cnCommaButtonGridCell1
+    - cnCommaButtonGridCell2
+    - cnCommaButtonGridCell3
+    - cnCommaButtonGridCell4
+    - cnCommaButtonGridCell5
+    - cnCommaButtonGridCell6
+cnCommaButton:
+  size:
+    width: 101.25/1125
+  zPosition: 0
+  pressedZPosition: 20
+  backgroundStyle: funcCapBg
+  foregroundStyle:
+  - capsuleHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - commaPeriodGlyphFg
+  hintSymbolsGridStyle: cnCommaButtonGrid
+  action:
+    character: ','
+  swipeUpAction:
+    character: .
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - commaGlyphPopAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBunnyNW
+spacePreeditFg:
+  buttonStyleType: text
+  text: 选定
+  fontSize: 13.0
+  fontWeight: semibold
+  center:
+    x: 0.58
+    y: 0.51
+  normalColor: '#047857'
+  highlightColor: '#047857'
+spaceButton:
+  size:
+    width: 450/1125
+  zPosition: 0
+  pressedZPosition: 20
+  backgroundStyle: spaceCapBg
+  foregroundStyle:
+  - spaceBowHaloFx
+  - capsuleHaloUnderlay
+  - spaceGlazeFg
+  - spaceBunnyAvatarFg
+  action: space
+  swipeUpAction:
+    shortcut: '#次选上屏'
+  animation:
+  - spacePillowSquashAnim
+  - glazeSweepAnim
+  - spaceBunnyJumpAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - spaceBowHaloDetachedAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - spacePetFanLeft
+  - spacePetFanCenter
+  - spacePetFanRight
+  preediting:
+    foregroundStyle:
+    - spaceBowHaloFx
+    - capsuleHaloUnderlay
+    - spaceGlazeFg
+    - spaceBunnyPreeditAvatarFg
+    - spacePreeditFg
+langZhFg:
+  buttonStyleType: text
+  text: 中
+  center:
+    x: 0.58
+    y: 0.58
+  fontSize: 13.0
+  fontWeight: semibold
+  normalColor: '#23493B'
+  highlightColor: '#047857'
+langEnFg:
+  buttonStyleType: text
+  text: 英
+  center:
+    x: 0.58
+    y: 0.58
+  fontSize: 13.0
+  fontWeight: semibold
+  normalColor: '#047857'
+  highlightColor: '#047857'
+langSecondFg:
+  buttonStyleType: text
+  text: 次
+  center:
+    x: 0.58
+    y: 0.58
+  fontSize: 13.0
+  fontWeight: semibold
+  normalColor: '#047857'
+  highlightColor: '#047857'
+asciiModeButton:
+  size:
+    width: 112.5/1125
+  zPosition: 0
+  pressedZPosition: 20
+  backgroundStyle: funcCapBg
+  foregroundStyle:
+  - capsuleHaloUnderlay
+  - jellyGlazeFg
+  - confettiRingFx
+  - langChickAvatarFg
+  - langZhFg
+  action:
+    shortcut: '#中英切换'
+  animation:
+  - jellySquashAnim
+  - glazeSweepAnim
+  - funcAvatarHopAnim
+  - haloRippleAnim
+  - keyJellyBreatheAnim
+  - confettiRingBurstAnim
+  - confettiStreamNW
+  - confettiStreamNE
+  - confettiStreamSW
+  - confettiStreamSE
+  - petPopBearNW
+  states:
+  - when:
+      rimeOption: ascii_mode
+    foregroundStyle:
+    - capsuleHaloUnderlay
+    - jellyGlazeFg
+    - confettiRingFx
+    - langChickAvatarFg
+    - langEnFg
+  preediting:
+    action:
+      shortcut: '#次选上屏'
+    foregroundStyle:
+    - capsuleHaloUnderlay
+    - jellyGlazeFg
+    - confettiRingFx
+    - langChickAvatarFg
+    - langSecondFg
+enterButton:
+  size:
+    width: 225/1125
+  zPosition: 0
+  pressedZPosition: 20
+  foregroundStyle:
+  - enterRainbowFx
+  - enterPawGlowFg
+  - confettiRingFx
+  - enterCatClawCapFg
+  action: enter
+  swipeUpAction:
+    symbol: "\r\n"
+  animation:
+  - enterHeartBeatAnim
+  - enterPawBreatheAnim
+  - confettiRingBurstAnim
+  - enterRainbowDetachedAnim
+  - enterRibbonSpray
+  - enterPetFanA
+  - enterPetFanB
+  - enterPetFanC
+  states:
+  - when:
+      returnKeyEnabled: false
+    disabled: true
+    foregroundStyle: enterCatClawDisabledFg
+    animation: null
+keyboardLayout:
+- HStack:
+    subviews:
+    - Cell: d1Button
+    - Cell: d2Button
+    - Cell: d3Button
+    - Cell: d4Button
+    - Cell: d5Button
+    - Cell: d6Button
+    - Cell: d7Button
+    - Cell: d8Button
+    - Cell: d9Button
+    - Cell: d0Button
+- HStack:
+    subviews:
+    - Cell: dashButton
+    - Cell: slashButton
+    - Cell: colonButton
+    - Cell: semiButton
+    - Cell: lparenButton
+    - Cell: rparenButton
+    - Cell: yenButton
+    - Cell: atButton
+    - Cell: dquoteButton
+- HStack:
+    subviews:
+    - Cell: leftRow3Button
+    - Cell: dotButton
+    - Cell: commaButton
+    - Cell: qmarkButton
+    - Cell: bangButton
+    - Cell: squoteButton
+    - Cell: ampButton
+    - Cell: plusButton
+    - Cell: backspaceButton
+- HStack:
+    subviews:
+    - Cell: switchModeButton
+    - Cell: emojiButton
+    - Cell: cnCommaButton
+    - Cell: spaceButton
+    - Cell: asciiModeButton
+    - Cell: enterButton
