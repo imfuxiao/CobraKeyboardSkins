@@ -2437,15 +2437,15 @@ roundBezelGrooveRow0:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#0A0804'
-  - '#4A391B'
-  - '#C9AD6E'
-  - '#FFF6D8'
+  - '#3B2C14'
+  - '#7A6136'
+  - '#D8BE82'
+  - '#FFF6DC'
   highlightColor:
-  - '#060402'
-  - '#32250F'
-  - '#9E844E'
-  - '#D8C58F'
+  - '#291E0D'
+  - '#5C4826'
+  - '#B39A63'
+  - '#E0CFA0'
   colorLocation:
   - 0.0
   - 0.38
@@ -2472,13 +2472,13 @@ roundDishFaceRow0:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#181B21'
-  - '#22262E'
-  - '#2B303A'
+  - '#CFC4AE'
+  - '#E2D8C5'
+  - '#EFE7D6'
   highlightColor:
-  - '#0E1014'
-  - '#16191F'
-  - '#1E222A'
+  - '#B8AD98'
+  - '#CCC2AF'
+  - '#DBD1BE'
   colorLocation:
   - 0.0
   - 0.48
@@ -2501,15 +2501,15 @@ roundInsetShadeRow0:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#0000008C'
-  - '#00000028'
-  - '#00000000'
-  - '#FFF2D01A'
+  - '#362A1934'
+  - '#362A190E'
+  - '#FFF8EA00'
+  - '#FFF9EB58'
   highlightColor:
-  - '#000000C0'
-  - '#00000044'
-  - '#00000000'
-  - '#FFF2D00C'
+  - '#2B201256'
+  - '#2B20121A'
+  - '#FFF8EA00'
+  - '#FFF9EB36'
   colorLocation:
   - 0.0
   - 0.22
@@ -2523,8 +2523,8 @@ roundInsetShadeRow0:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.55
-  normalBorderColor: '#00000038'
-  highlightBorderColor: '#00000060'
+  normalBorderColor: '#362A191A'
+  highlightBorderColor: '#2B201230'
   aspectRatio: 1.0
 roundGlassGlintRow0:
   buttonStyleType: geometry
@@ -2536,17 +2536,17 @@ roundGlassGlintRow0:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF4E'
-  - '#FFFFFF16'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D01C'
+  - '#FFFDF79E'
+  - '#FFFDF730'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E63C'
   highlightColor:
-  - '#FFFFFF26'
-  - '#FFFFFF0A'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D00D'
+  - '#FFFDF74E'
+  - '#FFFDF714'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E61E'
   colorLocation:
   - 0.0
   - 0.16
@@ -2561,8 +2561,8 @@ roundGlassGlintRow0:
     y: 0.98
   colorGradientType: axial
   borderSize: 0.5
-  normalBorderColor: '#FFF8E836'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF75C'
+  highlightBorderColor: '#FFFDF722'
   aspectRatio: 1.0
 roundAmbientShadowRow1:
   buttonStyleType: geometry
@@ -2714,15 +2714,15 @@ roundBezelGrooveRow1:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#090704'
-  - '#473619'
-  - '#C3A768'
-  - '#FBF0CA'
+  - '#382A13'
+  - '#755D33'
+  - '#D2B87C'
+  - '#FBF0D0'
   highlightColor:
-  - '#060402'
-  - '#32250F'
-  - '#9E844E'
-  - '#D8C58F'
+  - '#271C0C'
+  - '#584424'
+  - '#AD955E'
+  - '#DBC99A'
   colorLocation:
   - 0.0
   - 0.38
@@ -2749,13 +2749,13 @@ roundDishFaceRow1:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#15181E'
-  - '#1E2229'
-  - '#272B34'
+  - '#CDC2AC'
+  - '#E0D6C3'
+  - '#EDE5D4'
   highlightColor:
-  - '#0C0E11'
-  - '#13161B'
-  - '#1B1E25'
+  - '#B6AB96'
+  - '#CABFAD'
+  - '#D9CFBC'
   colorLocation:
   - 0.0
   - 0.48
@@ -2778,15 +2778,15 @@ roundInsetShadeRow1:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#00000094'
-  - '#0000002C'
-  - '#00000000'
-  - '#FFF2D018'
+  - '#362A1938'
+  - '#362A190F'
+  - '#FFF8EA00'
+  - '#FFF9EB54'
   highlightColor:
-  - '#000000C0'
-  - '#00000044'
-  - '#00000000'
-  - '#FFF2D00C'
+  - '#2B20125A'
+  - '#2B20121C'
+  - '#FFF8EA00'
+  - '#FFF9EB34'
   colorLocation:
   - 0.0
   - 0.22
@@ -2800,8 +2800,8 @@ roundInsetShadeRow1:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.55
-  normalBorderColor: '#00000038'
-  highlightBorderColor: '#00000060'
+  normalBorderColor: '#362A191C'
+  highlightBorderColor: '#2B201232'
   aspectRatio: 1.0
 roundGlassGlintRow1:
   buttonStyleType: geometry
@@ -2813,17 +2813,17 @@ roundGlassGlintRow1:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF40'
-  - '#FFFFFF12'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D018'
+  - '#FFFDF78C'
+  - '#FFFDF728'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E636'
   highlightColor:
-  - '#FFFFFF20'
-  - '#FFFFFF08'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D00B'
+  - '#FFFDF746'
+  - '#FFFDF712'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E61B'
   colorLocation:
   - 0.0
   - 0.15
@@ -2838,8 +2838,8 @@ roundGlassGlintRow1:
     y: 0.96
   colorGradientType: axial
   borderSize: 0.45
-  normalBorderColor: '#FFF8E82C'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF752'
+  highlightBorderColor: '#FFFDF720'
   aspectRatio: 1.0
 roundAmbientShadowRow2:
   buttonStyleType: geometry
@@ -2991,15 +2991,15 @@ roundBezelGrooveRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#090703'
-  - '#433317'
-  - '#BE9F63'
-  - '#F8E9BB'
+  - '#352711'
+  - '#705830'
+  - '#CCB276'
+  - '#F8EAC4'
   highlightColor:
-  - '#060402'
-  - '#32250F'
-  - '#9E844E'
-  - '#D8C58F'
+  - '#251B0B'
+  - '#544122'
+  - '#A8905A'
+  - '#D6C494'
   colorLocation:
   - 0.0
   - 0.38
@@ -3026,13 +3026,13 @@ roundDishFaceRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#13151B'
-  - '#1B1E25'
-  - '#22272F'
+  - '#CABFA9'
+  - '#DDD3C0'
+  - '#EBE3D2'
   highlightColor:
-  - '#0A0B0F'
-  - '#111318'
-  - '#181B21'
+  - '#B3A893'
+  - '#C7BDAA'
+  - '#D6CCBA'
   colorLocation:
   - 0.0
   - 0.48
@@ -3055,15 +3055,15 @@ roundInsetShadeRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#0000009C'
-  - '#00000030'
-  - '#00000000'
-  - '#FFF2D016'
+  - '#362A193C'
+  - '#362A1910'
+  - '#FFF8EA00'
+  - '#FFF9EB50'
   highlightColor:
-  - '#000000C0'
-  - '#00000044'
-  - '#00000000'
-  - '#FFF2D00C'
+  - '#2B20125E'
+  - '#2B20121E'
+  - '#FFF8EA00'
+  - '#FFF9EB32'
   colorLocation:
   - 0.0
   - 0.22
@@ -3077,8 +3077,8 @@ roundInsetShadeRow2:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.55
-  normalBorderColor: '#00000038'
-  highlightBorderColor: '#00000060'
+  normalBorderColor: '#362A191E'
+  highlightBorderColor: '#2B201234'
   aspectRatio: 1.0
 roundGlassGlintRow2:
   buttonStyleType: geometry
@@ -3090,17 +3090,17 @@ roundGlassGlintRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF34'
-  - '#FFFFFF0E'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D015'
+  - '#FFFDF77A'
+  - '#FFFDF722'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E630'
   highlightColor:
-  - '#FFFFFF1A'
-  - '#FFFFFF06'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D009'
+  - '#FFFDF73E'
+  - '#FFFDF710'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E618'
   colorLocation:
   - 0.0
   - 0.14
@@ -3115,8 +3115,8 @@ roundGlassGlintRow2:
     y: 0.94
   colorGradientType: axial
   borderSize: 0.42
-  normalBorderColor: '#FFF8E824'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF748'
+  highlightBorderColor: '#FFFDF71C'
   aspectRatio: 1.0
 roundAmbientShadowRow3:
   buttonStyleType: geometry
@@ -3268,15 +3268,15 @@ roundBezelGrooveRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#080603'
-  - '#403015'
-  - '#B89B5E'
-  - '#F5E2AC'
+  - '#322510'
+  - '#6B542D'
+  - '#C6AC70'
+  - '#F5E3B8'
   highlightColor:
-  - '#060402'
-  - '#32250F'
-  - '#9E844E'
-  - '#D8C58F'
+  - '#23190A'
+  - '#503E20'
+  - '#A28A55'
+  - '#D0BE8E'
   colorLocation:
   - 0.0
   - 0.38
@@ -3303,13 +3303,13 @@ roundDishFaceRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#101217'
-  - '#171A20'
-  - '#1E2229'
+  - '#C8BDA7'
+  - '#DBD1BE'
+  - '#EAE1CF'
   highlightColor:
-  - '#08090C'
-  - '#0E1014'
-  - '#14171D'
+  - '#B1A691'
+  - '#C5BBA8'
+  - '#D4CAB8'
   colorLocation:
   - 0.0
   - 0.48
@@ -3332,15 +3332,15 @@ roundInsetShadeRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#000000A4'
-  - '#00000034'
-  - '#00000000'
-  - '#FFF2D014'
+  - '#362A1940'
+  - '#362A1912'
+  - '#FFF8EA00'
+  - '#FFF9EB4C'
   highlightColor:
-  - '#000000C0'
-  - '#00000044'
-  - '#00000000'
-  - '#FFF2D00C'
+  - '#2B201262'
+  - '#2B201220'
+  - '#FFF8EA00'
+  - '#FFF9EB30'
   colorLocation:
   - 0.0
   - 0.22
@@ -3354,8 +3354,8 @@ roundInsetShadeRow3:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.55
-  normalBorderColor: '#00000038'
-  highlightBorderColor: '#00000060'
+  normalBorderColor: '#362A1920'
+  highlightBorderColor: '#2B201236'
   aspectRatio: 1.0
 roundGlassGlintRow3:
   buttonStyleType: geometry
@@ -3367,17 +3367,17 @@ roundGlassGlintRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF2A'
-  - '#FFFFFF0A'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D012'
+  - '#FFFDF768'
+  - '#FFFDF71C'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E62A'
   highlightColor:
-  - '#FFFFFF14'
-  - '#FFFFFF05'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D008'
+  - '#FFFDF734'
+  - '#FFFDF70D'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E615'
   colorLocation:
   - 0.0
   - 0.13
@@ -3392,8 +3392,8 @@ roundGlassGlintRow3:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.4
-  normalBorderColor: '#FFF8E81D'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF740'
+  highlightBorderColor: '#FFFDF71A'
   aspectRatio: 1.0
 capsuleAmbientShadowRow2:
   buttonStyleType: geometry
@@ -3541,15 +3541,15 @@ capsuleBezelGrooveRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#090703'
-  - '#433317'
-  - '#BE9F63'
-  - '#F8E9BB'
+  - '#352711'
+  - '#705830'
+  - '#CCB276'
+  - '#F8EAC4'
   highlightColor:
-  - '#060402'
-  - '#32250F'
-  - '#9E844E'
-  - '#D8C58F'
+  - '#251B0B'
+  - '#544122'
+  - '#A8905A'
+  - '#D6C494'
   colorLocation:
   - 0.0
   - 0.38
@@ -3575,13 +3575,13 @@ capsuleDishFaceRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#13151B'
-  - '#1B1E25'
-  - '#22272F'
+  - '#CABFA9'
+  - '#DDD3C0'
+  - '#EBE3D2'
   highlightColor:
-  - '#0A0B0F'
-  - '#111318'
-  - '#181B21'
+  - '#B3A893'
+  - '#C7BDAA'
+  - '#D6CCBA'
   colorLocation:
   - 0.0
   - 0.48
@@ -3603,15 +3603,15 @@ capsuleInsetShadeRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#0000009C'
-  - '#00000030'
-  - '#00000000'
-  - '#FFF2D016'
+  - '#362A193C'
+  - '#362A1910'
+  - '#FFF8EA00'
+  - '#FFF9EB50'
   highlightColor:
-  - '#000000C0'
-  - '#00000044'
-  - '#00000000'
-  - '#FFF2D00C'
+  - '#2B20125E'
+  - '#2B20121E'
+  - '#FFF8EA00'
+  - '#FFF9EB32'
   colorLocation:
   - 0.0
   - 0.22
@@ -3625,8 +3625,8 @@ capsuleInsetShadeRow2:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.55
-  normalBorderColor: '#00000038'
-  highlightBorderColor: '#00000060'
+  normalBorderColor: '#362A191E'
+  highlightBorderColor: '#2B201234'
 capsuleGlassGlintRow2:
   buttonStyleType: geometry
   insets:
@@ -3637,17 +3637,17 @@ capsuleGlassGlintRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF34'
-  - '#FFFFFF0E'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D015'
+  - '#FFFDF77A'
+  - '#FFFDF722'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E630'
   highlightColor:
-  - '#FFFFFF1A'
-  - '#FFFFFF06'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D009'
+  - '#FFFDF73E'
+  - '#FFFDF710'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E618'
   colorLocation:
   - 0.0
   - 0.14
@@ -3662,8 +3662,8 @@ capsuleGlassGlintRow2:
     y: 0.94
   colorGradientType: axial
   borderSize: 0.42
-  normalBorderColor: '#FFF8E824'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF748'
+  highlightBorderColor: '#FFFDF71C'
 capsuleAmbientShadowRow3:
   buttonStyleType: geometry
   placement: underlay
@@ -3810,15 +3810,15 @@ capsuleBezelGrooveRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#080603'
-  - '#403015'
-  - '#B89B5E'
-  - '#F5E2AC'
+  - '#322510'
+  - '#6B542D'
+  - '#C6AC70'
+  - '#F5E3B8'
   highlightColor:
-  - '#060402'
-  - '#32250F'
-  - '#9E844E'
-  - '#D8C58F'
+  - '#23190A'
+  - '#503E20'
+  - '#A28A55'
+  - '#D0BE8E'
   colorLocation:
   - 0.0
   - 0.38
@@ -3844,13 +3844,13 @@ capsuleDishFaceRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#101217'
-  - '#171A20'
-  - '#1E2229'
+  - '#C8BDA7'
+  - '#DBD1BE'
+  - '#EAE1CF'
   highlightColor:
-  - '#08090C'
-  - '#0E1014'
-  - '#14171D'
+  - '#B1A691'
+  - '#C5BBA8'
+  - '#D4CAB8'
   colorLocation:
   - 0.0
   - 0.48
@@ -3872,15 +3872,15 @@ capsuleInsetShadeRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#000000A4'
-  - '#00000034'
-  - '#00000000'
-  - '#FFF2D014'
+  - '#362A1940'
+  - '#362A1912'
+  - '#FFF8EA00'
+  - '#FFF9EB4C'
   highlightColor:
-  - '#000000C0'
-  - '#00000044'
-  - '#00000000'
-  - '#FFF2D00C'
+  - '#2B201262'
+  - '#2B201220'
+  - '#FFF8EA00'
+  - '#FFF9EB30'
   colorLocation:
   - 0.0
   - 0.22
@@ -3894,8 +3894,8 @@ capsuleInsetShadeRow3:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.55
-  normalBorderColor: '#00000038'
-  highlightBorderColor: '#00000060'
+  normalBorderColor: '#362A1920'
+  highlightBorderColor: '#2B201236'
 capsuleGlassGlintRow3:
   buttonStyleType: geometry
   insets:
@@ -3906,17 +3906,17 @@ capsuleGlassGlintRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF2A'
-  - '#FFFFFF0A'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D012'
+  - '#FFFDF768'
+  - '#FFFDF71C'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E62A'
   highlightColor:
-  - '#FFFFFF14'
-  - '#FFFFFF05'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D008'
+  - '#FFFDF734'
+  - '#FFFDF70D'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E615'
   colorLocation:
   - 0.0
   - 0.13
@@ -3931,8 +3931,8 @@ capsuleGlassGlintRow3:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.4
-  normalBorderColor: '#FFF8E81D'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF740'
+  highlightBorderColor: '#FFFDF71A'
 capsuleDisabledShadow:
   buttonStyleType: geometry
   placement: underlay
@@ -3964,15 +3964,15 @@ capsuleDisabledCup:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#6B6150'
-  - '#4A4337'
-  - '#5C5344'
-  - '#302B23'
+  - '#7A6E5A'
+  - '#584F40'
+  - '#695E4D'
+  - '#3A3329'
   highlightColor:
-  - '#6B6150'
-  - '#4A4337'
-  - '#5C5344'
-  - '#302B23'
+  - '#7A6E5A'
+  - '#584F40'
+  - '#695E4D'
+  - '#3A3329'
   colorLocation:
   - 0.0
   - 0.34
@@ -4001,13 +4001,13 @@ spaceDishFace:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#101217'
-  - '#171A20'
-  - '#1E2229'
+  - '#C8BDA7'
+  - '#DBD1BE'
+  - '#EAE1CF'
   highlightColor:
-  - '#08090C'
-  - '#0E1014'
-  - '#14171D'
+  - '#B1A691'
+  - '#C5BBA8'
+  - '#D4CAB8'
   colorLocation:
   - 0.0
   - 0.48
@@ -4057,13 +4057,13 @@ shiftActiveFace:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#4A391C'
-  - '#664F28'
-  - '#826635'
+  - '#D4B57C'
+  - '#E6CB98'
+  - '#F4DFB4'
   highlightColor:
-  - '#362913'
-  - '#4D3B1D'
-  - '#634D27'
+  - '#BEA068'
+  - '#D1B683'
+  - '#E0C99B'
   colorLocation:
   - 0.0
   - 0.52
@@ -4113,13 +4113,13 @@ enterDisabledFace:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#17181B'
-  - '#1E1F23'
-  - '#24252A'
+  - '#9E9585'
+  - '#ABA292'
+  - '#B7AE9E'
   highlightColor:
-  - '#17181B'
-  - '#1E1F23'
-  - '#24252A'
+  - '#9E9585'
+  - '#ABA292'
+  - '#B7AE9E'
   colorLocation:
   - 0.0
   - 0.52
@@ -4212,17 +4212,17 @@ enterGlassGlint:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF2A'
-  - '#FFFFFF0A'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D012'
+  - '#FFFDF768'
+  - '#FFFDF71C'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E62A'
   highlightColor:
-  - '#FFFFFF14'
-  - '#FFFFFF05'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D008'
+  - '#FFFDF734'
+  - '#FFFDF70D'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E615'
   colorLocation:
   - 0.0
   - 0.13
@@ -4237,8 +4237,8 @@ enterGlassGlint:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.4
-  normalBorderColor: '#FFF8E81D'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF740'
+  highlightBorderColor: '#FFFDF71A'
 enterAccentGlint:
   buttonStyleType: geometry
   insets:
@@ -4286,17 +4286,17 @@ spaceGlassGlint:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF2A'
-  - '#FFFFFF0A'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D012'
+  - '#FFFDF768'
+  - '#FFFDF71C'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E62A'
   highlightColor:
-  - '#FFFFFF14'
-  - '#FFFFFF05'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D008'
+  - '#FFFDF734'
+  - '#FFFDF70D'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E615'
   colorLocation:
   - 0.0
   - 0.13
@@ -4311,8 +4311,8 @@ spaceGlassGlint:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.4
-  normalBorderColor: '#FFF8E81D'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF740'
+  highlightBorderColor: '#FFFDF71A'
 bellcrankLeft:
   buttonStyleType: fileImage
   placement: underlay
@@ -5113,11 +5113,11 @@ hintGridBackgroundStyle:
   cornerRadius: 11
   cornerCurve: continuous
   normalColor:
-  - '#202125FA'
-  - '#131417F8'
+  - '#EFE7D6FA'
+  - '#DFD5C0F8'
   highlightColor:
-  - '#202125FA'
-  - '#131417F8'
+  - '#EFE7D6FA'
+  - '#DFD5C0F8'
   colorLocation:
   - 0.0
   - 1.0
@@ -5129,10 +5129,10 @@ hintGridBackgroundStyle:
     y: 1.0
   colorGradientType: axial
   borderSize: 1.0
-  normalBorderColor: '#D4AE5C96'
-  highlightBorderColor: '#D4AE5C96'
-  normalLowerEdgeColor: '#080602CC'
-  highlightLowerEdgeColor: '#080602CC'
+  normalBorderColor: '#B89448C4'
+  highlightBorderColor: '#B89448C4'
+  normalLowerEdgeColor: '#4A361499'
+  highlightLowerEdgeColor: '#4A361499'
   lowerEdgeHeight: 1.2
   shadowPathMode: bounds
   normalShadowColor: '#000000CC'
@@ -5270,7 +5270,7 @@ qButtonGridCell0Label:
   text: '1'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 qButtonGridCell1:
   action:
@@ -5281,7 +5281,7 @@ qButtonGridCell1Label:
   text: q
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 qButtonGridCell2:
   action:
@@ -5292,7 +5292,7 @@ qButtonGridCell2Label:
   text: Q
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 qButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -5457,7 +5457,7 @@ wButtonGridCell0Label:
   text: '2'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 wButtonGridCell1:
   action:
@@ -5468,7 +5468,7 @@ wButtonGridCell1Label:
   text: w
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 wButtonGridCell2:
   action:
@@ -5479,7 +5479,7 @@ wButtonGridCell2Label:
   text: W
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 wButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -5644,7 +5644,7 @@ eButtonGridCell0Label:
   text: E
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 eButtonGridCell1:
   action:
@@ -5655,7 +5655,7 @@ eButtonGridCell1Label:
   text: '3'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 eButtonGridCell2:
   action:
@@ -5666,7 +5666,7 @@ eButtonGridCell2Label:
   text: e
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 eButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -5831,7 +5831,7 @@ rButtonGridCell0Label:
   text: R
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 rButtonGridCell1:
   action:
@@ -5842,7 +5842,7 @@ rButtonGridCell1Label:
   text: '4'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 rButtonGridCell2:
   action:
@@ -5853,7 +5853,7 @@ rButtonGridCell2Label:
   text: r
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 rButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -6018,7 +6018,7 @@ tButtonGridCell0Label:
   text: T
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 tButtonGridCell1:
   action:
@@ -6029,7 +6029,7 @@ tButtonGridCell1Label:
   text: '5'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 tButtonGridCell2:
   action:
@@ -6040,7 +6040,7 @@ tButtonGridCell2Label:
   text: t
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 tButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -6205,7 +6205,7 @@ yButtonGridCell0Label:
   text: Y
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 yButtonGridCell1:
   action:
@@ -6216,7 +6216,7 @@ yButtonGridCell1Label:
   text: '6'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 yButtonGridCell2:
   action:
@@ -6227,7 +6227,7 @@ yButtonGridCell2Label:
   text: y
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 yButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -6392,7 +6392,7 @@ uButtonGridCell0Label:
   text: U
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 uButtonGridCell1:
   action:
@@ -6403,7 +6403,7 @@ uButtonGridCell1Label:
   text: '7'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 uButtonGridCell2:
   action:
@@ -6414,7 +6414,7 @@ uButtonGridCell2Label:
   text: u
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 uButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -6579,7 +6579,7 @@ iButtonGridCell0Label:
   text: I
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 iButtonGridCell1:
   action:
@@ -6590,7 +6590,7 @@ iButtonGridCell1Label:
   text: '8'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 iButtonGridCell2:
   action:
@@ -6601,7 +6601,7 @@ iButtonGridCell2Label:
   text: i
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 iButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -6766,7 +6766,7 @@ oButtonGridCell0Label:
   text: O
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 oButtonGridCell1:
   action:
@@ -6777,7 +6777,7 @@ oButtonGridCell1Label:
   text: o
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 oButtonGridCell2:
   action:
@@ -6788,7 +6788,7 @@ oButtonGridCell2Label:
   text: '9'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 oButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -6953,7 +6953,7 @@ pButtonGridCell0Label:
   text: P
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 pButtonGridCell1:
   action:
@@ -6964,7 +6964,7 @@ pButtonGridCell1Label:
   text: p
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 pButtonGridCell2:
   action:
@@ -6975,7 +6975,7 @@ pButtonGridCell2Label:
   text: '0'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 pButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -7140,7 +7140,7 @@ aButtonGridCell0Label:
   text: '`'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 aButtonGridCell1:
   action:
@@ -7151,7 +7151,7 @@ aButtonGridCell1Label:
   text: a
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 aButtonGridCell2:
   action:
@@ -7162,7 +7162,7 @@ aButtonGridCell2Label:
   text: A
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 aButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -7275,7 +7275,7 @@ sButtonGridCell0Label:
   text: S
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 sButtonGridCell1:
   action:
@@ -7286,7 +7286,7 @@ sButtonGridCell1Label:
   text: /
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 sButtonGridCell2:
   action:
@@ -7297,7 +7297,7 @@ sButtonGridCell2Label:
   text: s
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 sButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -7462,7 +7462,7 @@ dButtonGridCell0Label:
   text: D
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 dButtonGridCell1:
   action:
@@ -7473,7 +7473,7 @@ dButtonGridCell1Label:
   text: ':'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 dButtonGridCell2:
   action:
@@ -7484,7 +7484,7 @@ dButtonGridCell2Label:
   text: d
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 dButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -7594,7 +7594,7 @@ fButtonGridCell0Label:
   text: F
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 fButtonGridCell1:
   action:
@@ -7605,7 +7605,7 @@ fButtonGridCell1Label:
   text: ;
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 fButtonGridCell2:
   action:
@@ -7616,7 +7616,7 @@ fButtonGridCell2Label:
   text: f
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 fButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -7781,7 +7781,7 @@ gButtonGridCell0Label:
   text: G
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 gButtonGridCell1:
   action:
@@ -7792,7 +7792,7 @@ gButtonGridCell1Label:
   text: (
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 gButtonGridCell2:
   action:
@@ -7803,7 +7803,7 @@ gButtonGridCell2Label:
   text: g
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 gButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -7914,7 +7914,7 @@ hButtonGridCell0Label:
   text: H
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 hButtonGridCell1:
   action:
@@ -7925,7 +7925,7 @@ hButtonGridCell1Label:
   text: )
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 hButtonGridCell2:
   action:
@@ -7936,7 +7936,7 @@ hButtonGridCell2Label:
   text: h
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 hButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -8046,7 +8046,7 @@ jButtonGridCell0Label:
   text: J
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 jButtonGridCell1:
   action:
@@ -8057,7 +8057,7 @@ jButtonGridCell1Label:
   text: '~'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 jButtonGridCell2:
   action:
@@ -8068,7 +8068,7 @@ jButtonGridCell2Label:
   text: j
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 jButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -8178,7 +8178,7 @@ kButtonGridCell0Label:
   text: K
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 kButtonGridCell1:
   action:
@@ -8189,7 +8189,7 @@ kButtonGridCell1Label:
   text: “
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 kButtonGridCell2:
   action:
@@ -8200,7 +8200,7 @@ kButtonGridCell2Label:
   text: k
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 kButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -8310,7 +8310,7 @@ lButtonGridCell0Label:
   text: L
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 lButtonGridCell1:
   action:
@@ -8321,7 +8321,7 @@ lButtonGridCell1Label:
   text: l
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 lButtonGridCell2:
   action:
@@ -8332,7 +8332,7 @@ lButtonGridCell2Label:
   text: ”
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 lButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -8710,7 +8710,7 @@ zButtonGridCell0Label:
   text: Z
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 zButtonGridCell1:
   action:
@@ -8721,7 +8721,7 @@ zButtonGridCell1Label:
   text: '@'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 zButtonGridCell2:
   action:
@@ -8732,7 +8732,7 @@ zButtonGridCell2Label:
   text: z
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 zButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -8842,7 +8842,7 @@ xButtonGridCell0Label:
   text: X
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 xButtonGridCell1:
   action:
@@ -8853,7 +8853,7 @@ xButtonGridCell1Label:
   text: ''''
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 xButtonGridCell2:
   action:
@@ -8864,7 +8864,7 @@ xButtonGridCell2Label:
   text: x
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 xButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -8974,7 +8974,7 @@ cButtonGridCell0Label:
   text: C
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cButtonGridCell1:
   action:
@@ -8985,7 +8985,7 @@ cButtonGridCell1Label:
   text: '#'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cButtonGridCell2:
   action:
@@ -8996,7 +8996,7 @@ cButtonGridCell2Label:
   text: c
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -9106,7 +9106,7 @@ vButtonGridCell0Label:
   text: V
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 vButtonGridCell1:
   action:
@@ -9117,7 +9117,7 @@ vButtonGridCell1Label:
   text: 、
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 vButtonGridCell2:
   action:
@@ -9128,7 +9128,7 @@ vButtonGridCell2Label:
   text: v
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 vButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -9239,7 +9239,7 @@ bButtonGridCell0Label:
   text: B
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 bButtonGridCell1:
   action:
@@ -9250,7 +9250,7 @@ bButtonGridCell1Label:
   text: '?'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 bButtonGridCell2:
   action:
@@ -9261,7 +9261,7 @@ bButtonGridCell2Label:
   text: b
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 bButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -9371,7 +9371,7 @@ nButtonGridCell0Label:
   text: N
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 nButtonGridCell1:
   action:
@@ -9382,7 +9382,7 @@ nButtonGridCell1Label:
   text: '!'
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 nButtonGridCell2:
   action:
@@ -9393,7 +9393,7 @@ nButtonGridCell2Label:
   text: n
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 nButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -9558,7 +9558,7 @@ mButtonGridCell0Label:
   text: M
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 mButtonGridCell1:
   action:
@@ -9569,7 +9569,7 @@ mButtonGridCell1Label:
   text: …
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 mButtonGridCell2:
   action:
@@ -9580,7 +9580,7 @@ mButtonGridCell2Label:
   text: m
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 mButtonGrid:
   backgroundStyle: hintGridBackgroundStyle
@@ -10012,7 +10012,7 @@ cnCommaButtonGridCell0Label:
   text: ，
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGridCell1:
   action:
@@ -10023,7 +10023,7 @@ cnCommaButtonGridCell1Label:
   text: 、
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGridCell2:
   action:
@@ -10034,7 +10034,7 @@ cnCommaButtonGridCell2Label:
   text: ；
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGridCell3:
   action:
@@ -10045,7 +10045,7 @@ cnCommaButtonGridCell3Label:
   text: 。
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGridCell4:
   action:
@@ -10056,7 +10056,7 @@ cnCommaButtonGridCell4Label:
   text: ：
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGridCell5:
   action:
@@ -10067,7 +10067,7 @@ cnCommaButtonGridCell5Label:
   text: “
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGridCell6:
   action:
@@ -10078,7 +10078,7 @@ cnCommaButtonGridCell6Label:
   text: ”
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGrid:
   backgroundStyle: hintGridBackgroundStyle

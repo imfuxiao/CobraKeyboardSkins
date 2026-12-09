@@ -2433,15 +2433,15 @@ roundBezelGrooveRow0:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#0A0804'
-  - '#4A391B'
-  - '#C9AD6E'
-  - '#FFF6D8'
+  - '#3B2C14'
+  - '#7A6136'
+  - '#D8BE82'
+  - '#FFF6DC'
   highlightColor:
-  - '#060402'
-  - '#32250F'
-  - '#9E844E'
-  - '#D8C58F'
+  - '#291E0D'
+  - '#5C4826'
+  - '#B39A63'
+  - '#E0CFA0'
   colorLocation:
   - 0.0
   - 0.38
@@ -2467,13 +2467,13 @@ roundDishFaceRow0:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#181B21'
-  - '#22262E'
-  - '#2B303A'
+  - '#CFC4AE'
+  - '#E2D8C5'
+  - '#EFE7D6'
   highlightColor:
-  - '#0E1014'
-  - '#16191F'
-  - '#1E222A'
+  - '#B8AD98'
+  - '#CCC2AF'
+  - '#DBD1BE'
   colorLocation:
   - 0.0
   - 0.48
@@ -2495,15 +2495,15 @@ roundInsetShadeRow0:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#0000008C'
-  - '#00000028'
-  - '#00000000'
-  - '#FFF2D01A'
+  - '#362A1934'
+  - '#362A190E'
+  - '#FFF8EA00'
+  - '#FFF9EB58'
   highlightColor:
-  - '#000000C0'
-  - '#00000044'
-  - '#00000000'
-  - '#FFF2D00C'
+  - '#2B201256'
+  - '#2B20121A'
+  - '#FFF8EA00'
+  - '#FFF9EB36'
   colorLocation:
   - 0.0
   - 0.22
@@ -2517,8 +2517,8 @@ roundInsetShadeRow0:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.55
-  normalBorderColor: '#00000038'
-  highlightBorderColor: '#00000060'
+  normalBorderColor: '#362A191A'
+  highlightBorderColor: '#2B201230'
 roundGlassGlintRow0:
   buttonStyleType: geometry
   insets:
@@ -2529,17 +2529,17 @@ roundGlassGlintRow0:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF4E'
-  - '#FFFFFF16'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D01C'
+  - '#FFFDF79E'
+  - '#FFFDF730'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E63C'
   highlightColor:
-  - '#FFFFFF26'
-  - '#FFFFFF0A'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D00D'
+  - '#FFFDF74E'
+  - '#FFFDF714'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E61E'
   colorLocation:
   - 0.0
   - 0.16
@@ -2554,8 +2554,8 @@ roundGlassGlintRow0:
     y: 0.98
   colorGradientType: axial
   borderSize: 0.5
-  normalBorderColor: '#FFF8E836'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF75C'
+  highlightBorderColor: '#FFFDF722'
 roundAmbientShadowRow1:
   buttonStyleType: geometry
   placement: underlay
@@ -2702,15 +2702,15 @@ roundBezelGrooveRow1:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#090704'
-  - '#473619'
-  - '#C3A768'
-  - '#FBF0CA'
+  - '#382A13'
+  - '#755D33'
+  - '#D2B87C'
+  - '#FBF0D0'
   highlightColor:
-  - '#060402'
-  - '#32250F'
-  - '#9E844E'
-  - '#D8C58F'
+  - '#271C0C'
+  - '#584424'
+  - '#AD955E'
+  - '#DBC99A'
   colorLocation:
   - 0.0
   - 0.38
@@ -2736,13 +2736,13 @@ roundDishFaceRow1:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#15181E'
-  - '#1E2229'
-  - '#272B34'
+  - '#CDC2AC'
+  - '#E0D6C3'
+  - '#EDE5D4'
   highlightColor:
-  - '#0C0E11'
-  - '#13161B'
-  - '#1B1E25'
+  - '#B6AB96'
+  - '#CABFAD'
+  - '#D9CFBC'
   colorLocation:
   - 0.0
   - 0.48
@@ -2764,15 +2764,15 @@ roundInsetShadeRow1:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#00000094'
-  - '#0000002C'
-  - '#00000000'
-  - '#FFF2D018'
+  - '#362A1938'
+  - '#362A190F'
+  - '#FFF8EA00'
+  - '#FFF9EB54'
   highlightColor:
-  - '#000000C0'
-  - '#00000044'
-  - '#00000000'
-  - '#FFF2D00C'
+  - '#2B20125A'
+  - '#2B20121C'
+  - '#FFF8EA00'
+  - '#FFF9EB34'
   colorLocation:
   - 0.0
   - 0.22
@@ -2786,8 +2786,8 @@ roundInsetShadeRow1:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.55
-  normalBorderColor: '#00000038'
-  highlightBorderColor: '#00000060'
+  normalBorderColor: '#362A191C'
+  highlightBorderColor: '#2B201232'
 roundGlassGlintRow1:
   buttonStyleType: geometry
   insets:
@@ -2798,17 +2798,17 @@ roundGlassGlintRow1:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF40'
-  - '#FFFFFF12'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D018'
+  - '#FFFDF78C'
+  - '#FFFDF728'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E636'
   highlightColor:
-  - '#FFFFFF20'
-  - '#FFFFFF08'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D00B'
+  - '#FFFDF746'
+  - '#FFFDF712'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E61B'
   colorLocation:
   - 0.0
   - 0.15
@@ -2823,8 +2823,8 @@ roundGlassGlintRow1:
     y: 0.96
   colorGradientType: axial
   borderSize: 0.45
-  normalBorderColor: '#FFF8E82C'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF752'
+  highlightBorderColor: '#FFFDF720'
 roundAmbientShadowRow2:
   buttonStyleType: geometry
   placement: underlay
@@ -2971,15 +2971,15 @@ roundBezelGrooveRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#090703'
-  - '#433317'
-  - '#BE9F63'
-  - '#F8E9BB'
+  - '#352711'
+  - '#705830'
+  - '#CCB276'
+  - '#F8EAC4'
   highlightColor:
-  - '#060402'
-  - '#32250F'
-  - '#9E844E'
-  - '#D8C58F'
+  - '#251B0B'
+  - '#544122'
+  - '#A8905A'
+  - '#D6C494'
   colorLocation:
   - 0.0
   - 0.38
@@ -3005,13 +3005,13 @@ roundDishFaceRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#13151B'
-  - '#1B1E25'
-  - '#22272F'
+  - '#CABFA9'
+  - '#DDD3C0'
+  - '#EBE3D2'
   highlightColor:
-  - '#0A0B0F'
-  - '#111318'
-  - '#181B21'
+  - '#B3A893'
+  - '#C7BDAA'
+  - '#D6CCBA'
   colorLocation:
   - 0.0
   - 0.48
@@ -3033,15 +3033,15 @@ roundInsetShadeRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#0000009C'
-  - '#00000030'
-  - '#00000000'
-  - '#FFF2D016'
+  - '#362A193C'
+  - '#362A1910'
+  - '#FFF8EA00'
+  - '#FFF9EB50'
   highlightColor:
-  - '#000000C0'
-  - '#00000044'
-  - '#00000000'
-  - '#FFF2D00C'
+  - '#2B20125E'
+  - '#2B20121E'
+  - '#FFF8EA00'
+  - '#FFF9EB32'
   colorLocation:
   - 0.0
   - 0.22
@@ -3055,8 +3055,8 @@ roundInsetShadeRow2:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.55
-  normalBorderColor: '#00000038'
-  highlightBorderColor: '#00000060'
+  normalBorderColor: '#362A191E'
+  highlightBorderColor: '#2B201234'
 roundGlassGlintRow2:
   buttonStyleType: geometry
   insets:
@@ -3067,17 +3067,17 @@ roundGlassGlintRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF34'
-  - '#FFFFFF0E'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D015'
+  - '#FFFDF77A'
+  - '#FFFDF722'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E630'
   highlightColor:
-  - '#FFFFFF1A'
-  - '#FFFFFF06'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D009'
+  - '#FFFDF73E'
+  - '#FFFDF710'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E618'
   colorLocation:
   - 0.0
   - 0.14
@@ -3092,8 +3092,8 @@ roundGlassGlintRow2:
     y: 0.94
   colorGradientType: axial
   borderSize: 0.42
-  normalBorderColor: '#FFF8E824'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF748'
+  highlightBorderColor: '#FFFDF71C'
 roundAmbientShadowRow3:
   buttonStyleType: geometry
   placement: underlay
@@ -3240,15 +3240,15 @@ roundBezelGrooveRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#080603'
-  - '#403015'
-  - '#B89B5E'
-  - '#F5E2AC'
+  - '#322510'
+  - '#6B542D'
+  - '#C6AC70'
+  - '#F5E3B8'
   highlightColor:
-  - '#060402'
-  - '#32250F'
-  - '#9E844E'
-  - '#D8C58F'
+  - '#23190A'
+  - '#503E20'
+  - '#A28A55'
+  - '#D0BE8E'
   colorLocation:
   - 0.0
   - 0.38
@@ -3274,13 +3274,13 @@ roundDishFaceRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#101217'
-  - '#171A20'
-  - '#1E2229'
+  - '#C8BDA7'
+  - '#DBD1BE'
+  - '#EAE1CF'
   highlightColor:
-  - '#08090C'
-  - '#0E1014'
-  - '#14171D'
+  - '#B1A691'
+  - '#C5BBA8'
+  - '#D4CAB8'
   colorLocation:
   - 0.0
   - 0.48
@@ -3302,15 +3302,15 @@ roundInsetShadeRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#000000A4'
-  - '#00000034'
-  - '#00000000'
-  - '#FFF2D014'
+  - '#362A1940'
+  - '#362A1912'
+  - '#FFF8EA00'
+  - '#FFF9EB4C'
   highlightColor:
-  - '#000000C0'
-  - '#00000044'
-  - '#00000000'
-  - '#FFF2D00C'
+  - '#2B201262'
+  - '#2B201220'
+  - '#FFF8EA00'
+  - '#FFF9EB30'
   colorLocation:
   - 0.0
   - 0.22
@@ -3324,8 +3324,8 @@ roundInsetShadeRow3:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.55
-  normalBorderColor: '#00000038'
-  highlightBorderColor: '#00000060'
+  normalBorderColor: '#362A1920'
+  highlightBorderColor: '#2B201236'
 roundGlassGlintRow3:
   buttonStyleType: geometry
   insets:
@@ -3336,17 +3336,17 @@ roundGlassGlintRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF2A'
-  - '#FFFFFF0A'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D012'
+  - '#FFFDF768'
+  - '#FFFDF71C'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E62A'
   highlightColor:
-  - '#FFFFFF14'
-  - '#FFFFFF05'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D008'
+  - '#FFFDF734'
+  - '#FFFDF70D'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E615'
   colorLocation:
   - 0.0
   - 0.13
@@ -3361,8 +3361,8 @@ roundGlassGlintRow3:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.4
-  normalBorderColor: '#FFF8E81D'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF740'
+  highlightBorderColor: '#FFFDF71A'
 capsuleAmbientShadowRow2:
   buttonStyleType: geometry
   placement: underlay
@@ -3509,15 +3509,15 @@ capsuleBezelGrooveRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#090703'
-  - '#433317'
-  - '#BE9F63'
-  - '#F8E9BB'
+  - '#352711'
+  - '#705830'
+  - '#CCB276'
+  - '#F8EAC4'
   highlightColor:
-  - '#060402'
-  - '#32250F'
-  - '#9E844E'
-  - '#D8C58F'
+  - '#251B0B'
+  - '#544122'
+  - '#A8905A'
+  - '#D6C494'
   colorLocation:
   - 0.0
   - 0.38
@@ -3543,13 +3543,13 @@ capsuleDishFaceRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#13151B'
-  - '#1B1E25'
-  - '#22272F'
+  - '#CABFA9'
+  - '#DDD3C0'
+  - '#EBE3D2'
   highlightColor:
-  - '#0A0B0F'
-  - '#111318'
-  - '#181B21'
+  - '#B3A893'
+  - '#C7BDAA'
+  - '#D6CCBA'
   colorLocation:
   - 0.0
   - 0.48
@@ -3571,15 +3571,15 @@ capsuleInsetShadeRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#0000009C'
-  - '#00000030'
-  - '#00000000'
-  - '#FFF2D016'
+  - '#362A193C'
+  - '#362A1910'
+  - '#FFF8EA00'
+  - '#FFF9EB50'
   highlightColor:
-  - '#000000C0'
-  - '#00000044'
-  - '#00000000'
-  - '#FFF2D00C'
+  - '#2B20125E'
+  - '#2B20121E'
+  - '#FFF8EA00'
+  - '#FFF9EB32'
   colorLocation:
   - 0.0
   - 0.22
@@ -3593,8 +3593,8 @@ capsuleInsetShadeRow2:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.55
-  normalBorderColor: '#00000038'
-  highlightBorderColor: '#00000060'
+  normalBorderColor: '#362A191E'
+  highlightBorderColor: '#2B201234'
 capsuleGlassGlintRow2:
   buttonStyleType: geometry
   insets:
@@ -3605,17 +3605,17 @@ capsuleGlassGlintRow2:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF34'
-  - '#FFFFFF0E'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D015'
+  - '#FFFDF77A'
+  - '#FFFDF722'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E630'
   highlightColor:
-  - '#FFFFFF1A'
-  - '#FFFFFF06'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D009'
+  - '#FFFDF73E'
+  - '#FFFDF710'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E618'
   colorLocation:
   - 0.0
   - 0.14
@@ -3630,8 +3630,8 @@ capsuleGlassGlintRow2:
     y: 0.94
   colorGradientType: axial
   borderSize: 0.42
-  normalBorderColor: '#FFF8E824'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF748'
+  highlightBorderColor: '#FFFDF71C'
 capsuleAmbientShadowRow3:
   buttonStyleType: geometry
   placement: underlay
@@ -3778,15 +3778,15 @@ capsuleBezelGrooveRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#080603'
-  - '#403015'
-  - '#B89B5E'
-  - '#F5E2AC'
+  - '#322510'
+  - '#6B542D'
+  - '#C6AC70'
+  - '#F5E3B8'
   highlightColor:
-  - '#060402'
-  - '#32250F'
-  - '#9E844E'
-  - '#D8C58F'
+  - '#23190A'
+  - '#503E20'
+  - '#A28A55'
+  - '#D0BE8E'
   colorLocation:
   - 0.0
   - 0.38
@@ -3812,13 +3812,13 @@ capsuleDishFaceRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#101217'
-  - '#171A20'
-  - '#1E2229'
+  - '#C8BDA7'
+  - '#DBD1BE'
+  - '#EAE1CF'
   highlightColor:
-  - '#08090C'
-  - '#0E1014'
-  - '#14171D'
+  - '#B1A691'
+  - '#C5BBA8'
+  - '#D4CAB8'
   colorLocation:
   - 0.0
   - 0.48
@@ -3840,15 +3840,15 @@ capsuleInsetShadeRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#000000A4'
-  - '#00000034'
-  - '#00000000'
-  - '#FFF2D014'
+  - '#362A1940'
+  - '#362A1912'
+  - '#FFF8EA00'
+  - '#FFF9EB4C'
   highlightColor:
-  - '#000000C0'
-  - '#00000044'
-  - '#00000000'
-  - '#FFF2D00C'
+  - '#2B201262'
+  - '#2B201220'
+  - '#FFF8EA00'
+  - '#FFF9EB30'
   colorLocation:
   - 0.0
   - 0.22
@@ -3862,8 +3862,8 @@ capsuleInsetShadeRow3:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.55
-  normalBorderColor: '#00000038'
-  highlightBorderColor: '#00000060'
+  normalBorderColor: '#362A1920'
+  highlightBorderColor: '#2B201236'
 capsuleGlassGlintRow3:
   buttonStyleType: geometry
   insets:
@@ -3874,17 +3874,17 @@ capsuleGlassGlintRow3:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF2A'
-  - '#FFFFFF0A'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D012'
+  - '#FFFDF768'
+  - '#FFFDF71C'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E62A'
   highlightColor:
-  - '#FFFFFF14'
-  - '#FFFFFF05'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D008'
+  - '#FFFDF734'
+  - '#FFFDF70D'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E615'
   colorLocation:
   - 0.0
   - 0.13
@@ -3899,8 +3899,8 @@ capsuleGlassGlintRow3:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.4
-  normalBorderColor: '#FFF8E81D'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF740'
+  highlightBorderColor: '#FFFDF71A'
 capsuleDisabledShadow:
   buttonStyleType: geometry
   placement: underlay
@@ -3932,15 +3932,15 @@ capsuleDisabledCup:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#6B6150'
-  - '#4A4337'
-  - '#5C5344'
-  - '#302B23'
+  - '#7A6E5A'
+  - '#584F40'
+  - '#695E4D'
+  - '#3A3329'
   highlightColor:
-  - '#6B6150'
-  - '#4A4337'
-  - '#5C5344'
-  - '#302B23'
+  - '#7A6E5A'
+  - '#584F40'
+  - '#695E4D'
+  - '#3A3329'
   colorLocation:
   - 0.0
   - 0.34
@@ -3969,13 +3969,13 @@ spaceDishFace:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#101217'
-  - '#171A20'
-  - '#1E2229'
+  - '#C8BDA7'
+  - '#DBD1BE'
+  - '#EAE1CF'
   highlightColor:
-  - '#08090C'
-  - '#0E1014'
-  - '#14171D'
+  - '#B1A691'
+  - '#C5BBA8'
+  - '#D4CAB8'
   colorLocation:
   - 0.0
   - 0.48
@@ -4053,13 +4053,13 @@ enterDisabledFace:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#17181B'
-  - '#1E1F23'
-  - '#24252A'
+  - '#9E9585'
+  - '#ABA292'
+  - '#B7AE9E'
   highlightColor:
-  - '#17181B'
-  - '#1E1F23'
-  - '#24252A'
+  - '#9E9585'
+  - '#ABA292'
+  - '#B7AE9E'
   colorLocation:
   - 0.0
   - 0.52
@@ -4152,17 +4152,17 @@ enterGlassGlint:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF2A'
-  - '#FFFFFF0A'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D012'
+  - '#FFFDF768'
+  - '#FFFDF71C'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E62A'
   highlightColor:
-  - '#FFFFFF14'
-  - '#FFFFFF05'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D008'
+  - '#FFFDF734'
+  - '#FFFDF70D'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E615'
   colorLocation:
   - 0.0
   - 0.13
@@ -4177,8 +4177,8 @@ enterGlassGlint:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.4
-  normalBorderColor: '#FFF8E81D'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF740'
+  highlightBorderColor: '#FFFDF71A'
 enterAccentGlint:
   buttonStyleType: geometry
   insets:
@@ -4226,17 +4226,17 @@ spaceGlassGlint:
   cornerRadius: half
   cornerCurve: circular
   normalColor:
-  - '#FFFFFF2A'
-  - '#FFFFFF0A'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D012'
+  - '#FFFDF768'
+  - '#FFFDF71C'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E62A'
   highlightColor:
-  - '#FFFFFF14'
-  - '#FFFFFF05'
-  - '#FFFFFF00'
-  - '#FFFFFF00'
-  - '#FFF2D008'
+  - '#FFFDF734'
+  - '#FFFDF70D'
+  - '#FFFDF700'
+  - '#FFFDF700'
+  - '#FFF8E615'
   colorLocation:
   - 0.0
   - 0.13
@@ -4251,8 +4251,8 @@ spaceGlassGlint:
     y: 0.92
   colorGradientType: axial
   borderSize: 0.4
-  normalBorderColor: '#FFF8E81D'
-  highlightBorderColor: '#FFF8E812'
+  normalBorderColor: '#FFFDF740'
+  highlightBorderColor: '#FFFDF71A'
 bellcrankLeft:
   buttonStyleType: fileImage
   placement: underlay
@@ -5053,11 +5053,11 @@ hintGridBackgroundStyle:
   cornerRadius: 11
   cornerCurve: continuous
   normalColor:
-  - '#202125FA'
-  - '#131417F8'
+  - '#EFE7D6FA'
+  - '#DFD5C0F8'
   highlightColor:
-  - '#202125FA'
-  - '#131417F8'
+  - '#EFE7D6FA'
+  - '#DFD5C0F8'
   colorLocation:
   - 0.0
   - 1.0
@@ -5069,10 +5069,10 @@ hintGridBackgroundStyle:
     y: 1.0
   colorGradientType: axial
   borderSize: 1.0
-  normalBorderColor: '#D4AE5C96'
-  highlightBorderColor: '#D4AE5C96'
-  normalLowerEdgeColor: '#080602CC'
-  highlightLowerEdgeColor: '#080602CC'
+  normalBorderColor: '#B89448C4'
+  highlightBorderColor: '#B89448C4'
+  normalLowerEdgeColor: '#4A361499'
+  highlightLowerEdgeColor: '#4A361499'
   lowerEdgeHeight: 1.2
   shadowPathMode: bounds
   normalShadowColor: '#000000CC'
@@ -8266,7 +8266,7 @@ cnCommaButtonGridCell0Label:
   text: ，
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGridCell1:
   action:
@@ -8277,7 +8277,7 @@ cnCommaButtonGridCell1Label:
   text: 、
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGridCell2:
   action:
@@ -8288,7 +8288,7 @@ cnCommaButtonGridCell2Label:
   text: ；
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGridCell3:
   action:
@@ -8299,7 +8299,7 @@ cnCommaButtonGridCell3Label:
   text: 。
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGridCell4:
   action:
@@ -8310,7 +8310,7 @@ cnCommaButtonGridCell4Label:
   text: ：
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGridCell5:
   action:
@@ -8321,7 +8321,7 @@ cnCommaButtonGridCell5Label:
   text: “
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGridCell6:
   action:
@@ -8332,7 +8332,7 @@ cnCommaButtonGridCell6Label:
   text: ”
   fontSize: 20
   fontWeight: medium
-  normalColor: '#F3F2EE'
+  normalColor: '#231F1B'
   highlightColor: '#FFFDF8'
 cnCommaButtonGrid:
   backgroundStyle: hintGridBackgroundStyle

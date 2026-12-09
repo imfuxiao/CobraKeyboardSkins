@@ -82,501 +82,501 @@ icon_capslock_p:
     y: 3
     width: 50
     height: 52
-sym_dollar_n:
+icon_shift_n:
   rect:
     x: 557
     y: 3
+    width: 54
+    height: 52
+icon_shift_p:
+  rect:
+    x: 3
+    y: 66
+    width: 54
+    height: 52
+sym_dollar_n:
+  rect:
+    x: 60
+    y: 66
     width: 33
     height: 52
 sym_dollar_p:
   rect:
-    x: 593
-    y: 3
+    x: 96
+    y: 66
     width: 33
     height: 52
 sym_lparen_n:
   rect:
-    x: 3
+    x: 132
     y: 66
     width: 18
     height: 52
 sym_lparen_p:
   rect:
-    x: 24
+    x: 153
     y: 66
     width: 18
     height: 52
 sym_rparen_n:
   rect:
-    x: 45
+    x: 174
     y: 66
     width: 19
     height: 52
 sym_rparen_p:
   rect:
-    x: 67
+    x: 196
     y: 66
     width: 19
     height: 52
-icon_shift_n:
+icon_emoji_n:
   rect:
-    x: 89
+    x: 218
     y: 66
-    width: 54
+    width: 50
     height: 51
-icon_shift_p:
+icon_emoji_p:
   rect:
-    x: 146
+    x: 271
     y: 66
-    width: 54
+    width: 50
     height: 51
 sym_lbrace_n:
   rect:
-    x: 203
+    x: 324
     y: 66
     width: 26
     height: 51
 sym_lbrace_p:
   rect:
-    x: 232
+    x: 353
     y: 66
     width: 26
     height: 51
 sym_lbrack_n:
   rect:
-    x: 261
+    x: 382
     y: 66
     width: 20
     height: 51
 sym_lbrack_p:
   rect:
-    x: 284
+    x: 405
     y: 66
     width: 20
     height: 51
 sym_rbrace_n:
   rect:
-    x: 307
+    x: 428
     y: 66
     width: 26
     height: 51
 sym_rbrace_p:
   rect:
-    x: 336
+    x: 457
     y: 66
     width: 26
     height: 51
 sym_rbrack_n:
   rect:
-    x: 365
+    x: 486
     y: 66
     width: 20
     height: 51
 sym_rbrack_p:
   rect:
-    x: 388
+    x: 509
     y: 66
     width: 20
     height: 51
-icon_emoji_n:
-  rect:
-    x: 411
-    y: 66
-    width: 50
-    height: 50
-icon_emoji_p:
-  rect:
-    x: 464
-    y: 66
-    width: 50
-    height: 50
 icon_shift_up_n:
   rect:
-    x: 517
+    x: 532
     y: 66
-    width: 52
+    width: 53
     height: 50
 icon_shift_up_p:
   rect:
-    x: 572
-    y: 66
-    width: 52
+    x: 3
+    y: 121
+    width: 53
     height: 50
 upper_Q_n:
   rect:
-    x: 3
+    x: 59
     y: 121
     width: 42
     height: 50
 upper_Q_p:
   rect:
-    x: 48
+    x: 104
     y: 121
     width: 42
     height: 50
 icon_backspace_n:
   rect:
-    x: 93
+    x: 149
     y: 121
     width: 64
     height: 45
 icon_backspace_p:
   rect:
-    x: 160
+    x: 216
     y: 121
     width: 64
     height: 45
 num_0_n:
   rect:
-    x: 227
+    x: 283
     y: 121
     width: 36
     height: 45
 num_0_p:
   rect:
-    x: 266
+    x: 322
     y: 121
     width: 36
     height: 45
 num_1_n:
   rect:
-    x: 305
+    x: 361
     y: 121
     width: 24
     height: 45
 num_1_p:
   rect:
-    x: 332
+    x: 388
     y: 121
     width: 24
     height: 45
 num_2_n:
   rect:
-    x: 359
+    x: 415
     y: 121
     width: 33
     height: 45
 num_2_p:
   rect:
-    x: 395
+    x: 451
     y: 121
     width: 33
     height: 45
 num_3_n:
   rect:
-    x: 431
+    x: 487
     y: 121
     width: 34
     height: 45
 num_3_p:
   rect:
-    x: 468
+    x: 524
     y: 121
     width: 34
     height: 45
 num_4_n:
   rect:
-    x: 505
+    x: 561
     y: 121
     width: 37
     height: 45
 num_4_p:
   rect:
-    x: 545
-    y: 121
+    x: 3
+    y: 174
     width: 37
     height: 45
 num_5_n:
   rect:
-    x: 585
-    y: 121
+    x: 43
+    y: 174
     width: 34
     height: 45
 num_5_p:
   rect:
-    x: 3
+    x: 80
     y: 174
     width: 34
     height: 45
 num_6_n:
   rect:
-    x: 40
+    x: 117
     y: 174
     width: 36
     height: 45
 num_6_p:
   rect:
-    x: 79
+    x: 156
     y: 174
     width: 36
     height: 45
 num_7_n:
   rect:
-    x: 118
+    x: 195
     y: 174
     width: 33
     height: 45
 num_7_p:
   rect:
-    x: 154
+    x: 231
     y: 174
     width: 33
     height: 45
 num_8_n:
   rect:
-    x: 190
+    x: 267
     y: 174
     width: 36
     height: 45
 num_8_p:
   rect:
-    x: 229
+    x: 306
     y: 174
     width: 36
     height: 45
 num_9_n:
   rect:
-    x: 268
+    x: 345
     y: 174
     width: 35
     height: 45
 num_9_p:
   rect:
-    x: 306
+    x: 383
     y: 174
     width: 35
     height: 45
 sym_amp_n:
   rect:
-    x: 344
+    x: 421
     y: 174
     width: 38
     height: 45
 sym_amp_p:
   rect:
-    x: 385
+    x: 462
     y: 174
     width: 38
     height: 45
 sym_hash_n:
   rect:
-    x: 426
+    x: 503
     y: 174
     width: 39
     height: 45
 sym_hash_p:
   rect:
-    x: 468
+    x: 545
     y: 174
     width: 39
     height: 45
 sym_pct_n:
   rect:
-    x: 510
+    x: 587
     y: 174
     width: 48
     height: 45
 sym_pct_p:
   rect:
-    x: 561
-    y: 174
+    x: 3
+    y: 222
     width: 48
     height: 45
 upper_C_n:
   rect:
-    x: 3
+    x: 54
     y: 222
     width: 39
     height: 45
 upper_C_p:
   rect:
-    x: 45
+    x: 96
     y: 222
     width: 39
     height: 45
 upper_G_n:
   rect:
-    x: 87
+    x: 138
     y: 222
     width: 40
     height: 45
 upper_G_p:
   rect:
-    x: 130
+    x: 181
     y: 222
     width: 40
     height: 45
 upper_J_n:
   rect:
-    x: 173
+    x: 224
     y: 222
     width: 30
     height: 45
 upper_J_p:
   rect:
-    x: 206
+    x: 257
     y: 222
     width: 30
     height: 45
 upper_O_n:
   rect:
-    x: 239
+    x: 290
     y: 222
     width: 42
     height: 45
 upper_O_p:
   rect:
-    x: 284
+    x: 335
     y: 222
     width: 42
     height: 45
 upper_S_n:
   rect:
-    x: 329
+    x: 380
     y: 222
     width: 35
     height: 45
 upper_S_p:
   rect:
-    x: 367
+    x: 418
     y: 222
     width: 35
     height: 45
 upper_U_n:
   rect:
-    x: 405
+    x: 456
     y: 222
     width: 37
     height: 45
 upper_U_p:
   rect:
-    x: 445
+    x: 496
     y: 222
     width: 37
     height: 45
 lbl_ci_n:
   rect:
-    x: 485
+    x: 536
     y: 222
     width: 45
     height: 44
 lbl_ci_p:
   rect:
-    x: 533
+    x: 584
     y: 222
     width: 45
     height: 44
 sym_bang_n:
   rect:
-    x: 581
-    y: 222
+    x: 3
+    y: 270
     width: 14
     height: 44
 sym_bang_p:
   rect:
-    x: 598
-    y: 222
+    x: 20
+    y: 270
     width: 14
     height: 44
 sym_qmark_n:
   rect:
-    x: 3
+    x: 37
     y: 270
     width: 30
     height: 44
 sym_qmark_p:
   rect:
-    x: 36
+    x: 70
     y: 270
     width: 30
     height: 44
 sym_yen_n:
   rect:
-    x: 69
+    x: 103
     y: 270
     width: 36
     height: 44
 sym_yen_p:
   rect:
-    x: 108
+    x: 142
     y: 270
     width: 36
     height: 44
 upper_A_n:
   rect:
-    x: 147
+    x: 181
     y: 270
     width: 39
     height: 44
 upper_A_p:
   rect:
-    x: 189
+    x: 223
     y: 270
     width: 39
     height: 44
 upper_F_n:
   rect:
-    x: 231
+    x: 265
     y: 270
     width: 31
     height: 44
 upper_F_p:
   rect:
-    x: 265
+    x: 299
     y: 270
     width: 31
     height: 44
 upper_H_n:
   rect:
-    x: 299
+    x: 333
     y: 270
     width: 38
     height: 44
 upper_H_p:
   rect:
-    x: 340
+    x: 374
     y: 270
     width: 38
     height: 44
 upper_I_n:
   rect:
-    x: 381
+    x: 415
     y: 270
     width: 13
     height: 44
 upper_I_p:
   rect:
-    x: 397
+    x: 431
     y: 270
     width: 13
     height: 44
 upper_K_n:
   rect:
-    x: 413
+    x: 447
     y: 270
     width: 35
     height: 44
 upper_K_p:
   rect:
-    x: 451
+    x: 485
     y: 270
     width: 35
     height: 44
 upper_L_n:
   rect:
-    x: 489
+    x: 523
     y: 270
     width: 30
     height: 44
 upper_L_p:
   rect:
-    x: 522
+    x: 556
     y: 270
     width: 30
     height: 44
 upper_M_n:
   rect:
-    x: 555
+    x: 589
     y: 270
     width: 45
     height: 44
@@ -783,31 +783,31 @@ icon_return_n:
     x: 163
     y: 411
     width: 58
-    height: 39
+    height: 40
 icon_return_p:
   rect:
     x: 224
     y: 411
     width: 58
+    height: 40
+icon_return_disabled:
+  rect:
+    x: 285
+    y: 411
+    width: 58
     height: 39
 sym_semi_n:
   rect:
-    x: 285
+    x: 346
     y: 411
     width: 16
     height: 39
 sym_semi_p:
   rect:
-    x: 304
+    x: 365
     y: 411
     width: 16
     height: 39
-icon_return_disabled:
-  rect:
-    x: 323
-    y: 411
-    width: 58
-    height: 38
 lbl_123_n:
   rect:
     x: 384
