@@ -1,0 +1,12 @@
+icon_cn_comma_n:
+  rect:
+    x: 3
+    y: 3
+    width: 30
+    height: 60
+icon_cn_comma_p:
+  rect:
+    x: 37
+    y: 3
+    width: 30
+    height: 60

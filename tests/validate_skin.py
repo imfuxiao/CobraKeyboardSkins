@@ -126,6 +126,9 @@ ALIGNMENTS = [
 
 CONTENT_MODES = ["scaleToFill", "scaleAspectFit", "scaleAspectFill", "center"]
 GRADIENT_TYPES = ["axial", "conic", "radial"]
+PLACEMENTS = ["button", "underlay", "overlay"]
+CORNER_CURVES = ["continuous", "circular"]
+SHADOW_PATH_MODES = ["underEdge", "bounds"]
 FONT_WEIGHTS = [
     "ultraLight",
     "thin",
@@ -139,16 +142,49 @@ FONT_WEIGHTS = [
 ]
 NOTIFICATION_TYPES = ["rime", "keyboardAction", "returnKeyType", "preeditChanged"]
 RIME_NOTIFICATION_TYPES = ["optionChanged", "schemaChanged"]
-ANIMATION_TYPES = ["scale", "cartoon", "physics", "transform"]
+ANIMATION_TYPES = ["scale", "cartoon", "physics", "transform", "marquee", "breathe"]
 ANIMATION_TRIGGERS = ["press", "release", "both"]
 TIMING_FUNCTIONS = ["linear", "easeIn", "easeOut", "easeInEaseOut", "default"]
 POSITION_UNITS = ["point", "layer", "button"]
+AMBIENT_PHASE_MODES = [
+    "uniform",
+    "horizontalWave",
+    "verticalWave",
+    "diagonalWave",
+    "radialWave",
+    "angularWave",
+    "spiralWave",
+    "random",
+]
+MARQUEE_DIRECTIONS = ["forward", "reverse", "alternate"]
+BREATHE_TIMINGS = ["easeInEaseOut", "linear"]
+AMBIENT_FPS_TIERS = [15, 20, 24, 30, 60]
+
+BACKDROP_THEMES = [
+    "none",
+    "staticImage",
+    "diffuseAurora",
+    "bokeh",
+    "bubbles",
+    "caustics",
+    "circuit",
+    "macintosh",
+    "matrixRain",
+    "ribbons",
+    "starfield",
+    "synthwaveGrid",
+    "rippleSonar",
+    "topographic",
+    "fireflies",
+]
+BACKDROP_SUPPORTED_FPS = [15, 20, 24, 30, 60]
 
 # 根节点中的结构性 Key（其余值为映射的根 Key 都是样式名）
 STRUCTURAL_KEYS = [
     "preeditHeight",
     "toolbarHeight",
     "keyboardHeight",
+    "backdropStyle",
     "preeditStyle",
     "toolbarStyle",
     "toolbarLayout",
@@ -190,6 +226,7 @@ STYLE_REF_KEYS = [
     "animation",
     "notification",
     "symbolStyles",
+    "decorations",
 ]
 
 STATE_OVERRIDE_KEYS = ("uppercased", "capsLocked", "preediting")
@@ -761,6 +798,62 @@ class SkinValidator(object):
         ):
             if node.get(k):
                 self.collect_refs(node[k], referenced)
+                if isinstance(node[k], dict) and node[k].get("decorations") is not None:
+                    decos = node[k].get("decorations")
+                    if k in ("toolbarStyle", "keyboardStyle"):
+                        valid_single = isinstance(decos, str) and bool(decos)
+                        valid_list = isinstance(decos, list) and all(
+                            isinstance(item, str) and bool(item) for item in decos
+                        )
+                        if not valid_single and not valid_list:
+                            self.r.error(
+                                "%s/%s/decorations" % (rel, k),
+                                "必须是样式名字符串或样式名字符串数组",
+                            )
+                    else:
+                        self.r.warn(
+                            "%s/%s/decorations" % (rel, k),
+                            "decorations 仅作用于 keyboardStyle 与 toolbarStyle，写在该区域样式上不会生效",
+                        )
+                if isinstance(node[k], dict) and node[k].get("animation") is not None:
+                    area_anims = node[k].get("animation")
+                    if k in ("toolbarStyle", "keyboardStyle"):
+                        if not isinstance(area_anims, list) or any(
+                            not isinstance(item, str) or not item for item in area_anims
+                        ):
+                            self.r.error(
+                                "%s/%s/animation" % (rel, k),
+                                "必须是常驻动画样式名数组（animationType 为 marquee 或 breathe）",
+                            )
+                        else:
+                            for anim_name in area_anims:
+                                anim_def = node.get(anim_name)
+                                if isinstance(anim_def, dict):
+                                    atype = anim_def.get("animationType")
+                                    if atype is not None and atype not in ("marquee", "breathe"):
+                                        self.r.warn(
+                                            "%s/%s/animation" % (rel, k),
+                                            "区域样式 animation 仅支持 marquee / breathe，`%s`（%s）将被忽略"
+                                            % (anim_name, atype),
+                                        )
+                    else:
+                        self.r.warn(
+                            "%s/%s/animation" % (rel, k),
+                            "区域 animation 仅作用于 keyboardStyle 与 toolbarStyle 的 decorations，写在该区域样式上不会生效",
+                        )
+                if isinstance(node[k], dict) and node[k].get("states") is not None:
+                    if k in ("toolbarStyle", "keyboardStyle"):
+                        self.validate_states(
+                            "%s/%s" % (rel, k),
+                            node[k],
+                            is_substyle=True,
+                            cell_type="button",
+                        )
+                    else:
+                        self.r.warn(
+                            "%s/%s/states" % (rel, k),
+                            "区域 states 仅作用于 keyboardStyle 与 toolbarStyle",
+                        )
 
         for i, item in enumerate(as_list(node.get("candidateContextMenu"))):
             where = "%s/candidateContextMenu[%d]" % (rel, i)
@@ -779,6 +872,12 @@ class SkinValidator(object):
                 "%s/candidateFilterPanelStyle" % rel, node["candidateFilterPanelStyle"]
             )
 
+        backdrop_ref_styles = set()
+        if "backdropStyle" in node and node["backdropStyle"] is not None:
+            side = rel.replace("\\", "/").split("/", 1)[0]
+            self.validate_backdrop_style(rel, node, backdrop_ref_styles, side)
+            referenced.update(backdrop_ref_styles)
+
         horizontal_candidate_styles = set()
         for value in node.values():
             if isinstance(value, dict) and value.get("type") == "horizontalCandidates":
@@ -787,9 +886,11 @@ class SkinValidator(object):
                     horizontal_candidate_styles.add(cs)
 
         for name, value in node.items():
-            if name in STRUCTURAL_KEYS or not isinstance(value, dict):
+            if name in STRUCTURAL_KEYS or name in backdrop_ref_styles or not isinstance(value, dict):
                 continue
-            self.validate_style_node(rel, name, value, referenced, name in preedit_fg)
+            self.validate_style_node(
+                rel, name, value, referenced, name in preedit_fg, root_node=node
+            )
 
         for cs in sorted(horizontal_candidate_styles):
             style_node = node.get(cs)
@@ -987,7 +1088,9 @@ class SkinValidator(object):
                     "disabled 仅作用于普通按键（type: button），对集合视图及单元格（CellButton）不生效",
                 )
 
-    def validate_style_node(self, rel, name, node, referenced, is_preedit_fg=False):
+    def validate_style_node(
+        self, rel, name, node, referenced, is_preedit_fg=False, root_node=None
+    ):
         where = "%s/%s" % (rel, name)
         self.collect_refs(node, referenced)
         self.check_v2_disallowed(where, node)
@@ -1010,6 +1113,9 @@ class SkinValidator(object):
         self.validate_enum(where, node, "type", CELL_TYPES)
         self.validate_enum(where, node, "contentMode", CONTENT_MODES)
         self.validate_enum(where, node, "colorGradientType", GRADIENT_TYPES)
+        self.validate_enum(where, node, "placement", PLACEMENTS)
+        self.validate_enum(where, node, "cornerCurve", CORNER_CURVES)
+        self.validate_enum(where, node, "shadowPathMode", SHADOW_PATH_MODES)
         self.validate_enum(where, node, "fontWeight", FONT_WEIGHTS)
         self.validate_enum(where, node, "notificationType", NOTIFICATION_TYPES)
         self.validate_enum(where, node, "rimeNotificationType", RIME_NOTIFICATION_TYPES)
@@ -1020,9 +1126,12 @@ class SkinValidator(object):
             )
 
         self.validate_button_style_type(where, node, is_preedit_fg)
+        self.validate_appearance_primitives(
+            where, node, is_animation=node.get("animationType") is not None
+        )
         self.validate_colors(where, node)
         self.validate_notification(where, node)
-        self.validate_animation(where, node, referenced)
+        self.validate_animation(where, node, referenced, root_node=root_node)
         self.validate_hint_symbols(where, node)
         is_substyle = node.get("buttonStyleType") is not None
         cell_type = node.get("type") or "button"
@@ -1039,6 +1148,7 @@ class SkinValidator(object):
                 split_node = node["split"]
                 self.check_v2_disallowed(swhere, split_node)
                 self.validate_colors(swhere, split_node)
+                self.validate_z_position_fields(swhere, split_node)
                 self.validate_disabled(
                     swhere,
                     split_node,
@@ -1085,15 +1195,10 @@ class SkinValidator(object):
         if not isinstance(states, list):
             self.r.error(swhere, "必须是数组")
             return
-        if is_substyle:
+        if not is_substyle and cell_type != "button":
             self.r.warn(
                 swhere,
-                "states 仅作用于按键样式节点，写在 buttonStyleType 子样式节点上不会生效",
-            )
-        elif cell_type != "button":
-            self.r.warn(
-                swhere,
-                "states 仅作用于普通按键（type: button），写在集合视图节点上不会生效",
+                "states 仅作用于普通按键（type: button）、子样式与区域样式，写在集合视图节点上不会生效",
             )
         for idx, item in enumerate(states):
             iwhere = "%s[%d]" % (swhere, idx)
@@ -1114,6 +1219,7 @@ class SkinValidator(object):
                         "该 Key 在 states 覆盖规则中会被忽略",
                     )
             self.validate_colors(iwhere, item)
+            self.validate_z_position_fields(iwhere, item)
             self.validate_disabled(iwhere, item, in_override=True)
             for k in ACTION_KEYS:
                 if k in item and item[k] is not None:
@@ -1262,6 +1368,7 @@ class SkinValidator(object):
                     "该 Key 在状态覆盖块中会被忽略（状态切换只原地刷新图层，不重算布局）",
                 )
         self.validate_colors(where, block)
+        self.validate_z_position_fields(where, block)
         self.validate_disabled(where, block, in_override=True)
         for k in ACTION_KEYS:
             if k in block and block[k] is not None:
@@ -1302,6 +1409,63 @@ class SkinValidator(object):
                 "%s/%s" % (where, key),
                 "值 `%s` 不是合法枚举，可选：%s" % (v, " / ".join(allowed)),
             )
+
+    def validate_z_position_fields(self, where, node):
+        for zk in ("zPosition", "pressedZPosition"):
+            if zk in node and node[zk] is not None and not is_number(node[zk]):
+                self.r.error("%s/%s" % (where, zk), "必须是数值（或 ~ 清空）")
+
+    def validate_appearance_primitives(self, where, node, is_animation=False):
+        if not is_animation:
+            self.validate_z_position_fields(where, node)
+        if "rotation" in node and node["rotation"] is not None:
+            if not is_number(node["rotation"]):
+                self.r.error("%s/rotation" % where, "必须是数值（角度，顺时针为正）")
+        if "masksToBounds" in node and node["masksToBounds"] is not None:
+            if not isinstance(node["masksToBounds"], bool):
+                self.r.error("%s/masksToBounds" % where, "必须是布尔值 true 或 false")
+        if "aspectRatio" in node and node["aspectRatio"] is not None:
+            if not is_number(node["aspectRatio"]) or node["aspectRatio"] <= 0:
+                self.r.error("%s/aspectRatio" % where, "必须是大于 0 的数值")
+        if "lowerEdgeHeight" in node and node["lowerEdgeHeight"] is not None:
+            if not is_number(node["lowerEdgeHeight"]) or node["lowerEdgeHeight"] < 0:
+                self.r.error("%s/lowerEdgeHeight" % where, "必须是非负数值")
+        if "anchorPoint" in node and node["anchorPoint"] is not None:
+            ap = node["anchorPoint"]
+            if not isinstance(ap, dict) or any(
+                k in ap and ap[k] is not None and not is_number(ap[k]) for k in ("x", "y")
+            ):
+                self.r.error("%s/anchorPoint" % where, "必须形如 { x: Float, y: Float }")
+        if "cornerRadius" in node and node["cornerRadius"] is not None:
+            cr = node["cornerRadius"]
+            if isinstance(cr, str):
+                if cr not in ("half", "50%"):
+                    try:
+                        if float(cr) < 0:
+                            raise ValueError()
+                    except ValueError:
+                        self.r.error(
+                            "%s/cornerRadius" % where,
+                            "值 `%s` 无效，应为非负数值或 'half' / '50%%'" % cr,
+                        )
+            elif not is_number(cr) or cr < 0:
+                self.r.error(
+                    "%s/cornerRadius" % where,
+                    "值 `%r` 无效，应为非负数值或 'half' / '50%%'" % (cr,),
+                )
+        if "highlightShadowRadius" in node and node["highlightShadowRadius"] is not None:
+            if not is_number(node["highlightShadowRadius"]) or node["highlightShadowRadius"] < 0:
+                self.r.error("%s/highlightShadowRadius" % where, "必须是非负数值")
+        if "highlightShadowOpacity" in node and node["highlightShadowOpacity"] is not None:
+            op = node["highlightShadowOpacity"]
+            if not is_number(op) or op < 0 or op > 1:
+                self.r.error("%s/highlightShadowOpacity" % where, "必须是 0.0~1.0 的数值")
+        if "highlightShadowOffset" in node and node["highlightShadowOffset"] is not None:
+            off = node["highlightShadowOffset"]
+            if not isinstance(off, dict) or any(
+                k in off and off[k] is not None and not is_number(off[k]) for k in ("x", "y")
+            ):
+                self.r.error("%s/highlightShadowOffset" % where, "必须形如 { x: Float, y: Float }")
 
     def validate_button_style_type(self, where, node, is_preedit_fg=False):
         t = node.get("buttonStyleType")
@@ -1398,12 +1562,174 @@ class SkinValidator(object):
             if pk in panel and panel[pk] is not None:
                 check_part("%s/%s" % (where, pk), panel[pk], is_top=False)
 
+    def validate_backdrop_style(self, rel, root_node, backdrop_ref_styles, side):
+        raw = root_node.get("backdropStyle")
+        where = "%s/backdropStyle" % rel
+        if raw is None:
+            return
+        if isinstance(raw, str):
+            ref_name = raw.strip()
+            if not ref_name:
+                self.r.error(where, "引用的背景样式名不能为空")
+                return
+            if ref_name == "backdropStyle":
+                self.r.error(where, "禁止自引用 `backdropStyle`")
+                return
+            if ref_name not in root_node:
+                self.r.error(where, "引用的背景样式 `%s` 不存在" % ref_name)
+                return
+            target = root_node[ref_name]
+            if target is None:
+                self.r.error(where, "引用的背景样式 `%s` 为空值" % ref_name)
+                return
+            if isinstance(target, str):
+                self.r.error(
+                    where,
+                    "引用的背景样式 `%s` 为标量字符串，仅支持 1 层引用（禁止 2 层链式引用）"
+                    % ref_name,
+                )
+                return
+            if not isinstance(target, dict):
+                self.r.error(where, "引用的背景样式 `%s` 必须是映射" % ref_name)
+                return
+            backdrop_ref_styles.add(ref_name)
+            self._validate_backdrop_block(
+                "%s/%s" % (rel, ref_name), target, side, allow_partial=False
+            )
+        elif isinstance(raw, dict):
+            self._validate_backdrop_block(where, raw, side, allow_partial=False)
+        else:
+            self.r.error(where, "必须是映射或顶层背景样式名字符串")
+
+    def _validate_backdrop_block(self, where, block, side, allow_partial=False):
+        theme_param_keys = set(BACKDROP_THEMES) - {"none"}
+        control_keys = {"theme", "overlayColor", "preferredFPS", "pauseInLowPowerMode"}
+        allowed_keys = control_keys | theme_param_keys
+        if not allow_partial:
+            allowed_keys = allowed_keys | {"split"}
+
+        for k in block:
+            if k == "split" and allow_partial:
+                self.r.error("%s/split" % where, "split 块内禁止再嵌套 split")
+            elif k not in allowed_keys:
+                self.r.warn("%s/%s" % (where, k), "未知的背景配置 Key")
+
+        theme = block.get("theme")
+        if theme is None:
+            if not allow_partial:
+                self.r.error("%s/theme" % where, "缺少必填字段 theme")
+        elif not isinstance(theme, str) or theme not in BACKDROP_THEMES:
+            self.r.error(
+                "%s/theme" % where,
+                "值 `%r` 不是合法背景主题，可选：%s" % (theme, " / ".join(BACKDROP_THEMES)),
+            )
+
+        if "overlayColor" in block and block["overlayColor"] is not None:
+            ov = block["overlayColor"]
+            if not isinstance(ov, str) or not COLOR_RE.match(ov):
+                self.r.error(
+                    "%s/overlayColor" % where,
+                    "颜色 `%r` 格式非法，应为 #RRGGBB 或 #RRGGBBAA" % (ov,),
+                )
+
+        if "preferredFPS" in block and block["preferredFPS"] is not None:
+            fps = block["preferredFPS"]
+            if (
+                isinstance(fps, bool)
+                or not isinstance(fps, int)
+                or fps not in BACKDROP_SUPPORTED_FPS
+            ):
+                self.r.error(
+                    "%s/preferredFPS" % where,
+                    "值 `%r` 无效，仅支持：%s"
+                    % (fps, " / ".join(str(x) for x in BACKDROP_SUPPORTED_FPS)),
+                )
+
+        if "pauseInLowPowerMode" in block and block["pauseInLowPowerMode"] is not None:
+            if not isinstance(block["pauseInLowPowerMode"], bool):
+                self.r.error(
+                    "%s/pauseInLowPowerMode" % where, "必须是布尔值 true 或 false"
+                )
+
+        for tk in sorted(theme_param_keys):
+            if tk not in block or block[tk] is None:
+                continue
+            sub = block[tk]
+            swhere = "%s/%s" % (where, tk)
+            if not isinstance(sub, dict):
+                self.r.error(swhere, "主题参数子字典必须是映射")
+                continue
+            self._validate_backdrop_theme_params(swhere, tk, sub, side)
+
+        if not allow_partial and "split" in block and block["split"] is not None:
+            sp = block["split"]
+            swhere = "%s/split" % where
+            if not isinstance(sp, dict):
+                self.r.error(swhere, "split 覆盖块必须是映射")
+            else:
+                self._validate_backdrop_block(swhere, sp, side, allow_partial=True)
+
+    def _validate_backdrop_theme_params(self, where, theme_name, params, side):
+        for ck in ("color", "traceColor", "backgroundColor"):
+            if ck in params and params[ck] is not None:
+                val = params[ck]
+                if not isinstance(val, str) or not COLOR_RE.match(val):
+                    self.r.error(
+                        "%s/%s" % (where, ck),
+                        "颜色 `%r` 格式非法，应为 #RRGGBB 或 #RRGGBBAA" % (val,),
+                    )
+
+        if "colors" in params and params["colors"] is not None:
+            cols = params["colors"]
+            if not isinstance(cols, list) or not cols:
+                self.r.error("%s/colors" % where, "必须是非空颜色字符串数组")
+            else:
+                for idx, c in enumerate(cols):
+                    if not isinstance(c, str) or not COLOR_RE.match(c):
+                        self.r.error(
+                            "%s/colors[%d]" % (where, idx),
+                            "颜色 `%r` 格式非法，应为 #RRGGBB 或 #RRGGBBAA" % (c,),
+                        )
+
+        if theme_name == "diffuseAurora":
+            shape = params.get("shape")
+            if shape is not None and (
+                not isinstance(shape, str) or shape not in ("orbs", "curtain")
+            ):
+                self.r.error(
+                    "%s/shape" % where,
+                    "值 `%r` 无效，可选：orbs / curtain" % (shape,),
+                )
+        elif theme_name == "staticImage":
+            mode = params.get("contentMode")
+            if mode is not None and (
+                not isinstance(mode, str)
+                or mode not in ("aspectFill", "aspectFit", "scaleToFill", "tile")
+            ):
+                self.r.error(
+                    "%s/contentMode" % where,
+                    "值 `%r` 无效，可选：aspectFill / aspectFit / scaleToFill / tile" % (mode,),
+                )
+            if "file" in params and params["file"] is not None:
+                fname = params["file"]
+                if not isinstance(fname, str):
+                    self.r.error("%s/file" % where, "必须是图片文件名字符串")
+                elif fname.strip() and side in ("light", "dark"):
+                    res_path = os.path.join(self.root, side, "resources", fname.strip())
+                    if not os.path.isfile(res_path):
+                        self.r.error(
+                            "%s/file" % where,
+                            "背景图片不存在：%s/resources/%s" % (side, fname.strip()),
+                        )
+
     def validate_colors(self, where, node):
         for k, v in node.items():
             if not isinstance(k, str):
                 continue
             if not (
-                k.lower().endswith("color") or k in ("normalColor", "highlightColor")
+                k.lower().endswith("color")
+                or k.lower().endswith("colors")
+                or k in ("normalColor", "highlightColor")
             ):
                 continue
             for c in as_list(v):
@@ -1476,7 +1802,7 @@ class SkinValidator(object):
         ):
             self.r.warn(where, "通知节点没有定义任何样式，命中后按键会显示为空白")
 
-    def validate_animation(self, where, node, referenced):
+    def validate_animation(self, where, node, referenced, root_node=None):
         t = node.get("animationType")
         if t is None:
             return
@@ -1486,30 +1812,48 @@ class SkinValidator(object):
                 self.r.error(
                     where, "animationType 为 %s，但 images 为空，动画不会播放" % t
                 )
-        if "zPosition" in node and str(node["zPosition"]) not in ("above", "below"):
-            self.r.error(
-                "%s/zPosition" % where,
-                "值 `%s` 无效，应为 above 或 below" % node["zPosition"],
-            )
+        if "zPosition" in node and node["zPosition"] is not None:
+            zp = node["zPosition"]
+            if not is_number(zp) and str(zp) not in ("above", "below"):
+                self.r.error(
+                    "%s/zPosition" % where,
+                    "值 `%s` 无效，应为数值、above 或 below" % zp,
+                )
         if t == "transform":
             self.validate_enum(where, node, "trigger", ANIMATION_TRIGGERS)
             self.validate_enum(where, node, "positionUnit", POSITION_UNITS)
-            # timing 既可以是预设枚举，也可以是四个数的三次贝塞尔控制点
-            timing = node.get("timing")
-            if isinstance(timing, list):
-                if len(timing) != 4 or not all(
-                    isinstance(v, (int, float)) for v in timing
-                ):
-                    self.r.error(
-                        "%s/timing" % where,
-                        "写成数组时必须是 4 个数的三次贝塞尔控制点，如 [0.34, 1.56, 0.64, 1]",
+            for tkey in ("timing", "releaseTiming"):
+                timing = node.get(tkey)
+                if isinstance(timing, list):
+                    if len(timing) != 4 or not all(is_number(v) for v in timing):
+                        self.r.error(
+                            "%s/%s" % (where, tkey),
+                            "写成数组时必须是 4 个数的三次贝塞尔控制点，如 [0.34, 1.56, 0.64, 1]",
+                        )
+                elif timing is not None:
+                    self.validate_enum(where, node, tkey, TIMING_FUNCTIONS)
+            if "completePressOnTap" in node and node["completePressOnTap"] is not None:
+                if not isinstance(node["completePressOnTap"], bool):
+                    self.r.error("%s/completePressOnTap" % where, "必须是布尔值 true 或 false")
+                elif node["completePressOnTap"] and not node.get("holdUntilRelease"):
+                    self.r.warn(
+                        "%s/completePressOnTap" % where,
+                        "completePressOnTap 仅在 holdUntilRelease: true 时生效",
                     )
-            elif timing is not None:
-                self.validate_enum(where, node, "timing", TIMING_FUNCTIONS)
-            # target 指向按键内的某个样式名，样式必须存在
             target = node.get("target")
-            if isinstance(target, str):
-                referenced.add(target)
+            if target is not None:
+                if isinstance(target, str):
+                    if target:
+                        referenced.add(target)
+                    else:
+                        self.r.error("%s/target" % where, "样式名不能为空")
+                elif isinstance(target, list):
+                    if not target or any(not isinstance(item, str) or not item for item in target):
+                        self.r.error("%s/target" % where, "写成数组时必须是非空字符串列表")
+                    else:
+                        referenced.update(target)
+                else:
+                    self.r.error("%s/target" % where, "必须是样式名字符串或字符串数组")
             moved = any(
                 node.get(k) is not None
                 for k in ("startPosition", "endPosition", "startScale", "endScale")
@@ -1548,6 +1892,177 @@ class SkinValidator(object):
                 elif not isinstance(v, (int, float)) or v <= 0:
                     self.r.error(
                         "%s/%s" % (where, key), "必须是大于 0 的数值，或 { x:, y: }"
+                    )
+        elif t in ("marquee", "breathe"):
+            target = node.get("target")
+            target_names = []
+            if target is None:
+                self.r.error(
+                    "%s/target" % where,
+                    "animationType 为 %s 时必须显式指定 target 子层样式名" % t,
+                )
+            elif isinstance(target, str):
+                if target:
+                    target_names = [target]
+                    referenced.add(target)
+                else:
+                    self.r.error("%s/target" % where, "样式名不能为空")
+            elif isinstance(target, list):
+                if not target or any(not isinstance(item, str) or not item for item in target):
+                    self.r.error("%s/target" % where, "写成数组时必须是非空字符串列表")
+                else:
+                    target_names = list(target)
+                    referenced.update(target)
+            else:
+                self.r.error("%s/target" % where, "必须是样式名字符串或字符串数组")
+
+            self.validate_enum(where, node, "phaseMode", AMBIENT_PHASE_MODES)
+            if "duration" in node and node["duration"] is not None:
+                d = node["duration"]
+                if not is_number(d):
+                    self.r.error("%s/duration" % where, "必须是数值（毫秒）")
+                elif d < 300 or d > 30000:
+                    self.r.warn("%s/duration" % where, "建议设置在 300~30000ms，超出范围将自动钳位")
+            if "preferredFPS" in node and node["preferredFPS"] is not None:
+                fps = node["preferredFPS"]
+                if not isinstance(fps, int) or isinstance(fps, bool) or fps not in AMBIENT_FPS_TIERS:
+                    self.r.warn(
+                        "%s/preferredFPS" % where,
+                        "仅支持 %s 档位，其余值将回落默认 20fps"
+                        % " / ".join(str(x) for x in AMBIENT_FPS_TIERS),
+                    )
+            if "phaseSpread" in node and node["phaseSpread"] is not None:
+                ps = node["phaseSpread"]
+                if not is_number(ps):
+                    self.r.error("%s/phaseSpread" % where, "必须是数值（-3.0~3.0）")
+                elif ps < -3.0 or ps > 3.0:
+                    self.r.warn("%s/phaseSpread" % where, "超出 -3.0~3.0，将自动钳位")
+            if "phaseOrigin" in node and node["phaseOrigin"] is not None:
+                po = node["phaseOrigin"]
+                if not isinstance(po, dict) or not is_number(po.get("x")) or not is_number(po.get("y")):
+                    self.r.error("%s/phaseOrigin" % where, "必须形如 { x: Float, y: Float }")
+            if "phaseOffset" in node and node["phaseOffset"] is not None:
+                if not is_number(node["phaseOffset"]):
+                    self.r.error("%s/phaseOffset" % where, "必须是数值（毫秒）")
+            for bk in ("pauseWhileHighlighted", "pauseInLowPowerMode"):
+                if bk in node and node[bk] is not None and not isinstance(node[bk], bool):
+                    self.r.error("%s/%s" % (where, bk), "必须是布尔值 true 或 false")
+
+            if t == "marquee":
+                self.validate_enum(where, node, "direction", MARQUEE_DIRECTIONS)
+                wl = node.get("wavelength", 1.0)
+                if "wavelength" in node and node["wavelength"] is not None:
+                    if not is_number(wl):
+                        self.r.error("%s/wavelength" % where, "必须是数值（0.25~3.0）")
+                        wl = 1.0
+                    elif wl < 0.25 or wl > 3.0:
+                        self.r.warn("%s/wavelength" % where, "超出 0.25~3.0，将自动钳位")
+                colors = node.get("colors")
+                color_count = None
+                if colors is not None:
+                    if not isinstance(colors, list) or len(colors) < 2:
+                        self.r.error("%s/colors" % where, "marquee 显式指定 colors 时至少需要 2 个颜色")
+                    else:
+                        color_count = len(colors)
+                if "visibleStops" in node and node["visibleStops"] is not None:
+                    vs = node["visibleStops"]
+                    if not isinstance(vs, int) or isinstance(vs, bool):
+                        self.r.error("%s/visibleStops" % where, "必须是整数（5~25）")
+                    elif vs < 5 or vs > 25:
+                        self.r.warn("%s/visibleStops" % where, "超出 5~25，将自动钳位")
+                if isinstance(root_node, dict):
+                    for tname in target_names:
+                        tdef = root_node.get(tname)
+                        if not isinstance(tdef, dict):
+                            continue
+                        if tdef.get("buttonStyleType") != "geometry":
+                            self.r.warn(
+                                "%s/target" % where,
+                                "marquee 目标 `%s` 不是 geometry 子层，将被静默跳过" % tname,
+                            )
+                            continue
+                        eff_wl = wl
+                        if tdef.get("colorGradientType") == "conic":
+                            if is_number(wl) and (wl < 1.0 or abs(wl - round(wl)) > 1e-6):
+                                self.r.warn(
+                                    "%s/wavelength" % where,
+                                    "目标 `%s` 为 conic 锥形渐变，非整数 wavelength（%r）将自动取整为正整数以保证 0°/360° 无缝闭合"
+                                    % (tname, wl),
+                                )
+                            eff_wl = max(1.0, round(wl)) if is_number(wl) else 1.0
+                        eff_colors = color_count
+                        if eff_colors is None:
+                            nc = tdef.get("normalColor")
+                            eff_colors = len(nc) if isinstance(nc, list) else 0
+                        if eff_colors < 2:
+                            self.r.warn(
+                                "%s/colors" % where,
+                                "marquee 未配置 colors 且目标 `%s` 的 normalColor 不足 2 色，动画将被跳过"
+                                % tname,
+                            )
+                        elif (
+                            "visibleStops" in node
+                            and isinstance(node["visibleStops"], int)
+                            and not isinstance(node["visibleStops"], bool)
+                        ):
+                            import math
+
+                            min_stops = min(
+                                max(int(math.ceil(2.0 * eff_colors * eff_wl)) + 1, 5), 25
+                            )
+                            if node["visibleStops"] < min_stops:
+                                self.r.warn(
+                                    "%s/visibleStops" % where,
+                                    "visibleStops（%d）低于推荐抗混叠下限 %d（%d 色 × wavelength %.2f），平移时可能出现混叠闪烁"
+                                    % (node["visibleStops"], min_stops, eff_colors, eff_wl),
+                                )
+            else:
+                self.validate_enum(where, node, "timing", BREATHE_TIMINGS)
+                if "dutyCycle" in node and node["dutyCycle"] is not None:
+                    dc = node["dutyCycle"]
+                    if not is_number(dc):
+                        self.r.error("%s/dutyCycle" % where, "必须是数值（0.05~1.0）")
+                    elif dc < 0.05 or dc > 1.0:
+                        self.r.warn("%s/dutyCycle" % where, "超出 0.05~1.0，将自动钳位")
+                for opk in ("minOpacity", "maxOpacity", "minShadowOpacity", "maxShadowOpacity"):
+                    if opk in node and node[opk] is not None:
+                        v = node[opk]
+                        if not is_number(v):
+                            self.r.error("%s/%s" % (where, opk), "必须是 0.0~1.0 的数值")
+                        elif v < 0.0 or v > 1.0:
+                            self.r.warn("%s/%s" % (where, opk), "超出 0.0~1.0，将自动钳位")
+                for sk in ("minScale", "maxScale"):
+                    v = node.get(sk)
+                    if v is None:
+                        continue
+                    if isinstance(v, dict):
+                        bad = [
+                            ax
+                            for ax in ("x", "y")
+                            if ax in v and not is_number(v[ax])
+                        ]
+                        if bad:
+                            self.r.error("%s/%s" % (where, sk), "x / y 必须是数值（0.5~1.5）")
+                    elif not is_number(v):
+                        self.r.error("%s/%s" % (where, sk), "必须是数值（0.5~1.5），或 { x:, y: }")
+                has_channel = any(
+                    node.get(ck) is not None
+                    for ck in (
+                        "minOpacity",
+                        "maxOpacity",
+                        "minScale",
+                        "maxScale",
+                        "minShadowOpacity",
+                        "maxShadowOpacity",
+                    )
+                ) or any(
+                    isinstance(node.get(ck), list) and len(node[ck]) >= 2
+                    for ck in ("colors", "borderColors")
+                )
+                if not has_channel:
+                    self.r.warn(
+                        where,
+                        "breathe 动画未配置任何有效通道（opacity / scale / colors / borderColors / shadowOpacity），不会产生效果",
                     )
 
     def validate_hint_symbols(self, where, node):

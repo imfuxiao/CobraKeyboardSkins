@@ -2,10 +2,24 @@
 preeditHeight: 26
 toolbarHeight: 44
 keyboardHeight: 370
+backdropStyle:
+  theme: diffuseAurora
+  preferredFPS: 30
+  pauseInLowPowerMode: true
+  diffuseAurora:
+    shape: curtain
+    speed: 1.1
+    intensity: 0.58
+    spread: 1.04
+    colors:
+    - '#4C6494'
+    - '#705180'
+    - '#396A7A'
+    - '#555985'
 transparentBackgroundStyle:
   buttonStyleType: geometry
-  normalColor: "#16192201"
-  highlightColor: "#16192201"
+  normalColor: '#16192201'
+  highlightColor: '#16192201'
 preeditStyle:
   backgroundStyle: transparentBackgroundStyle
   foregroundStyle: preeditForegroundStyle
@@ -18,7 +32,7 @@ preeditForegroundStyle:
   buttonStyleType: text
   fontSize: 15
   fontWeight: medium
-  textColor: "#82C4F5"
+  textColor: '#82C4F5'
 toolbarStyle:
   backgroundStyle: transparentBackgroundStyle
   insets:
@@ -34,28 +48,32 @@ toolbarMenuButton:
   size:
     width: 44
   action:
-    shortcut: "#keyboardMenu"
+    shortcut: '#keyboardMenu'
   foregroundStyle: toolbarMenuButtonIcon
+  animation:
+  - toolbarTapAnim
 toolbarMenuButtonIcon:
   buttonStyleType: systemImage
   systemImageName: command
   fontSize: 17
   fontWeight: regular
-  normalColor: "#D4E6FFCC"
-  highlightColor: "#82C4F5"
+  normalColor: '#D4E6FFCC'
+  highlightColor: '#82C4F5'
 toolbarSpacer: {}
 toolbarDismissButton:
   size:
     width: 44
   action: dismissKeyboard
   foregroundStyle: toolbarDismissButtonIcon
+  animation:
+  - toolbarTapAnim
 toolbarDismissButtonIcon:
   buttonStyleType: systemImage
   systemImageName: keyboard.chevron.compact.down
   fontSize: 18
   fontWeight: regular
-  normalColor: "#D4E6FFCC"
-  highlightColor: "#82C4F5"
+  normalColor: '#D4E6FFCC'
+  highlightColor: '#82C4F5'
 horizontalCandidatesStyle:
   backgroundStyle: transparentBackgroundStyle
   insets:
@@ -76,41 +94,43 @@ candidatesExpandButton:
   size:
     width: 44
   action:
-    shortcut: "#candidateFilterPanelToggle"
+    shortcut: '#candidateFilterPanelToggle'
   foregroundStyle: candidatesExpandButtonIcon
+  animation:
+  - toolbarTapAnim
 candidatesExpandButtonIcon:
   buttonStyleType: systemImage
   systemImageName: chevron.down
   fontSize: 15
   fontWeight: medium
-  normalColor: "#D4E6FFCC"
-  highlightColor: "#82C4F5"
+  normalColor: '#D4E6FFCC'
+  highlightColor: '#82C4F5'
 candidateFilterPanelStyle:
-  textColor: "#EEF4FFEB"
+  textColor: '#EEF4FFEB'
   selected:
-    textColor: "#E6F4FF"
-    backgroundColor: "#5CAEEB3D"
+    textColor: '#E6F4FF'
+    backgroundColor: '#5CAEEB3D'
   pressed:
-    textColor: "#E6F4FF"
-    backgroundColor: "#5CAEEB54"
+    textColor: '#E6F4FF'
+    backgroundColor: '#5CAEEB54'
   stroke:
-    textColor: "#D4E6FFCC"
+    textColor: '#D4E6FFCC'
     selected:
-      textColor: "#0D1520"
-      backgroundColor: "#5CAEEB"
+      textColor: '#0D1520'
+      backgroundColor: '#5CAEEB'
     pressed:
-      textColor: "#E6F4FF"
-      backgroundColor: "#5CAEEB54"
+      textColor: '#E6F4FF'
+      backgroundColor: '#5CAEEB54'
   tool:
-    textColor: "#D4E6FFCC"
+    textColor: '#D4E6FFCC'
     selected:
-      textColor: "#0D1520"
-      backgroundColor: "#5CAEEB"
+      textColor: '#0D1520'
+      backgroundColor: '#5CAEEB'
     pressed:
-      textColor: "#82C4F5"
-      backgroundColor: "#5CAEEB3D"
+      textColor: '#82C4F5'
+      backgroundColor: '#5CAEEB3D'
   heading:
-    textColor: "#9BB4D4B8"
+    textColor: '#9BB4D4B8'
 candidateCellStyle:
   insets:
     top: 3
@@ -121,230 +141,329 @@ candidateCellStyle:
   textFontSize: 19
   commentFontSize: 12
   indexFontSize: 11
-  textColor: "#EEF4FFEB"
-  commentColor: "#9BB4D4B8"
-  indexColor: "#8FA9C99E"
-  preferredBackgroundColor: "#5CAEEB3D"
-  preferredTextColor: "#E6F4FF"
-  preferredCommentColor: "#CBE6FFCC"
-  preferredIndexColor: "#CBE6FFB8"
-  highlightBackgroundColor: "#5CAEEB54"
+  textColor: '#EEF4FFEB'
+  commentColor: '#B0C8E8CC'
+  indexColor: '#8FA9C99E'
+  preferredBackgroundColor: '#5CAEEB3D'
+  preferredTextColor: '#E6F4FF'
+  preferredCommentColor: '#CBE6FFCC'
+  preferredIndexColor: '#CBE6FFB8'
+  highlightBackgroundColor: '#5CAEEB54'
 candidateContextMenu:
 - name: 复制
   action:
-    shortcut: "#copy"
+    shortcut: '#copy'
 keyboardStyle:
   backgroundStyle: transparentBackgroundStyle
-keyPressScale:
-  animationType: scale
-  scale: 0.94
-  pressDuration: 45
-  releaseDuration: 95
-  isAutoReverse: false
 letterKeyBackground:
   buttonStyleType: geometry
-  insets: &id002
+  insets:
     top: 4
     left: 4
     bottom: 4
     right: 4
-  cornerRadius: 11
+  cornerRadius: 11.5
+  cornerCurve: continuous
   normalColor:
-  - "#DCE8FA2E"
-  - "#8EA4C81F"
+  - '#E2EEFF3D'
+  - '#94B0D824'
+  - '#58709638'
   highlightColor:
-  - "#5CAEEB54"
-  - "#4C649442"
+  - '#74C4FA66'
+  - '#4F88C84A'
+  - '#3A5A885E'
   colorLocation:
-  - 0
-  - 1
+  - 0.0
+  - 0.38
+  - 1.0
   colorStartPoint:
     x: 0.5
-    "y": 0
+    y: 0.0
   colorEndPoint:
     x: 0.5
-    "y": 1
+    y: 1.0
   colorGradientType: axial
-  borderSize: 0.5
-  normalBorderColor: "#DCEBFF38"
-  highlightBorderColor: "#82C4F58A"
-  normalShadowColor: "#06091248"
-  highlightShadowColor: "#06091248"
-  shadowOpacity: 0.45
-  shadowRadius: 2.2
+  borderSize: 0.7
+  normalBorderColor: '#DCEEFF4C'
+  highlightBorderColor: '#9ED8FFB8'
+  normalLowerEdgeColor: '#14203488'
+  highlightLowerEdgeColor: '#5CAEEB94'
+  lowerEdgeHeight: 1.2
+  shadowPathMode: bounds
+  normalShadowColor: '#0408126E'
+  highlightShadowColor: '#5CAEEB98'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 3.0
+  highlightShadowRadius: 5.2
   shadowOffset:
     x: 0
-    "y": 1.5
+    y: 1.8
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
 spaceKeyBackground:
   buttonStyleType: geometry
-  insets: *id002
-  cornerRadius: 11
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 11.5
+  cornerCurve: continuous
   normalColor:
-  - "#DCE8FA28"
-  - "#8EA4C81A"
+  - '#DCEBFF38'
+  - '#8BA8D020'
+  - '#50688C34'
   highlightColor:
-  - "#5CAEEB4A"
-  - "#4C64943A"
+  - '#6EC0FA5C'
+  - '#4A82C242'
+  - '#34548056'
   colorLocation:
-  - 0
-  - 1
+  - 0.0
+  - 0.38
+  - 1.0
   colorStartPoint:
     x: 0.5
-    "y": 0
+    y: 0.0
   colorEndPoint:
     x: 0.5
-    "y": 1
+    y: 1.0
   colorGradientType: axial
-  borderSize: 0.5
-  normalBorderColor: "#DCEBFF34"
-  highlightBorderColor: "#82C4F580"
-  normalShadowColor: "#06091248"
-  highlightShadowColor: "#06091248"
-  shadowOpacity: 0.45
-  shadowRadius: 2.2
+  borderSize: 0.7
+  normalBorderColor: '#D6E8FF46'
+  highlightBorderColor: '#96D4FFB0'
+  normalLowerEdgeColor: '#14203484'
+  highlightLowerEdgeColor: '#5CAEEB8C'
+  lowerEdgeHeight: 1.2
+  shadowPathMode: bounds
+  normalShadowColor: '#0408126B'
+  highlightShadowColor: '#5CAEEB90'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 3.0
+  highlightShadowRadius: 5.2
   shadowOffset:
     x: 0
-    "y": 1.5
+    y: 1.8
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
 functionalKeyBackground:
   buttonStyleType: geometry
-  insets: *id002
-  cornerRadius: 11
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 11.5
+  cornerCurve: continuous
   normalColor:
-  - "#5D6E9640"
-  - "#4A436B33"
+  - '#748BB84A'
+  - '#4C588030'
+  - '#38365A46'
   highlightColor:
-  - "#6F86BA60"
-  - "#5CAEEB48"
+  - '#7AA8DE6E'
+  - '#5A84BC54'
+  - '#46588864'
   colorLocation:
-  - 0
-  - 1
+  - 0.0
+  - 0.38
+  - 1.0
   colorStartPoint:
     x: 0.5
-    "y": 0
+    y: 0.0
   colorEndPoint:
     x: 0.5
-    "y": 1
+    y: 1.0
   colorGradientType: axial
-  borderSize: 0.5
-  normalBorderColor: "#B8CCF030"
-  highlightBorderColor: "#82C4F578"
-  normalShadowColor: "#06091248"
-  highlightShadowColor: "#06091248"
-  shadowOpacity: 0.45
-  shadowRadius: 2.2
+  borderSize: 0.7
+  normalBorderColor: '#C4DAFC42'
+  highlightBorderColor: '#9ED8FFB0'
+  normalLowerEdgeColor: '#0E15268C'
+  highlightLowerEdgeColor: '#5CAEEB8C'
+  lowerEdgeHeight: 1.2
+  shadowPathMode: bounds
+  normalShadowColor: '#04081270'
+  highlightShadowColor: '#62B8F88C'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 3.0
+  highlightShadowRadius: 5.2
   shadowOffset:
     x: 0
-    "y": 1.5
+    y: 1.8
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
 enterKeyBackground:
   buttonStyleType: geometry
-  insets: *id002
-  cornerRadius: 11
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 11.5
+  cornerCurve: continuous
   normalColor:
-  - "#5CAEEB4A"
-  - "#396A7A3E"
+  - '#6CC0F854'
+  - '#427A9C3A'
+  - '#2C526E4E'
   highlightColor:
-  - "#6EC0FA6E"
-  - "#4C8AA858"
+  - '#82D0FF76'
+  - '#5496BC5C'
+  - '#3A6A8E6E'
   colorLocation:
-  - 0
-  - 1
+  - 0.0
+  - 0.38
+  - 1.0
   colorStartPoint:
     x: 0.5
-    "y": 0
+    y: 0.0
   colorEndPoint:
     x: 0.5
-    "y": 1
+    y: 1.0
   colorGradientType: axial
-  borderSize: 0.5
-  normalBorderColor: "#82C4F55C"
-  highlightBorderColor: "#A6D9FF8C"
-  normalShadowColor: "#06091248"
-  highlightShadowColor: "#06091248"
-  shadowOpacity: 0.45
-  shadowRadius: 2.2
+  borderSize: 0.7
+  normalBorderColor: '#98D4FF6E'
+  highlightBorderColor: '#BEE6FFC4'
+  normalLowerEdgeColor: '#122A3E90'
+  highlightLowerEdgeColor: '#6EC8FF9E'
+  lowerEdgeHeight: 1.2
+  shadowPathMode: bounds
+  normalShadowColor: '#06101E72'
+  highlightShadowColor: '#5CAEEBA0'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 3.0
+  highlightShadowRadius: 5.2
   shadowOffset:
     x: 0
-    "y": 1.5
+    y: 1.8
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
 enterAccentKeyBackground:
   buttonStyleType: geometry
-  insets: *id002
-  cornerRadius: 11
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 11.5
+  cornerCurve: continuous
   normalColor:
-  - "#6EC0FAEB"
-  - "#4B9CE0E0"
+  - '#8ED4FFF2'
+  - '#5CAEEBE8'
+  - '#3B84C8F0'
   highlightColor:
-  - "#82C4F5F5"
-  - "#5CAEEBF0"
+  - '#A8E0FFFA'
+  - '#74C0F5F2'
+  - '#4B96DAF6'
   colorLocation:
-  - 0
-  - 1
+  - 0.0
+  - 0.38
+  - 1.0
   colorStartPoint:
     x: 0.5
-    "y": 0
+    y: 0.0
   colorEndPoint:
     x: 0.5
-    "y": 1
+    y: 1.0
   colorGradientType: axial
-  borderSize: 0.5
-  normalBorderColor: "#CBE8FF85"
-  highlightBorderColor: "#E0F4FFA8"
-  normalShadowColor: "#06091248"
-  highlightShadowColor: "#06091248"
-  shadowOpacity: 0.45
-  shadowRadius: 2.2
+  borderSize: 0.7
+  normalBorderColor: '#E0F4FFA8'
+  highlightBorderColor: '#F4FBFFD8'
+  normalLowerEdgeColor: '#1E4C7ACC'
+  highlightLowerEdgeColor: '#28629CE0'
+  lowerEdgeHeight: 1.2
+  shadowPathMode: bounds
+  normalShadowColor: '#5CAEEBA8'
+  highlightShadowColor: '#82D0FFD0'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 5.2
+  highlightShadowRadius: 6.8
   shadowOffset:
     x: 0
-    "y": 1.5
+    y: 1.8
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
 hintBackgroundStyle:
   buttonStyleType: geometry
-  cornerRadius: 12
-  normalColor: &id003
-  - "#283045F2"
-  - "#1B2133F7"
-  highlightColor: *id003
+  cornerRadius: 12.5
+  cornerCurve: continuous
+  normalColor:
+  - '#2D3A54F4'
+  - '#1F283DF2'
+  - '#161D2EF8'
+  highlightColor:
+  - '#2D3A54F4'
+  - '#1F283DF2'
+  - '#161D2EF8'
   colorLocation:
-  - 0
-  - 1
+  - 0.0
+  - 0.42
+  - 1.0
   colorStartPoint:
     x: 0.5
-    "y": 0
+    y: 0.0
   colorEndPoint:
     x: 0.5
-    "y": 1
+    y: 1.0
   colorGradientType: axial
-  borderSize: 0.75
-  normalBorderColor: "#B8D6F852"
-  highlightBorderColor: "#B8D6F852"
-  normalShadowColor: "#04071080"
-  shadowOpacity: 0.7
-  shadowRadius: 6
+  borderSize: 0.8
+  normalBorderColor: '#B8DAFF66'
+  highlightBorderColor: '#B8DAFF66'
+  normalLowerEdgeColor: '#070C18E8'
+  highlightLowerEdgeColor: '#070C18E8'
+  lowerEdgeHeight: 1.6
+  shadowPathMode: bounds
+  normalShadowColor: '#04081496'
+  highlightShadowColor: '#04081496'
+  shadowOpacity: 1.0
+  shadowRadius: 7.5
   shadowOffset:
     x: 0
-    "y": 3
+    y: 3.5
 hintGridBackgroundStyle:
   buttonStyleType: geometry
-  cornerRadius: 11
-  normalColor: *id003
-  highlightColor: *id003
+  cornerRadius: 12.0
+  cornerCurve: continuous
+  normalColor:
+  - '#28344DF4'
+  - '#1D263BF2'
+  - '#141B2AF8'
+  highlightColor:
+  - '#28344DF4'
+  - '#1D263BF2'
+  - '#141B2AF8'
   colorLocation:
-  - 0
-  - 1
+  - 0.0
+  - 0.42
+  - 1.0
   colorStartPoint:
     x: 0.5
-    "y": 0
+    y: 0.0
   colorEndPoint:
     x: 0.5
-    "y": 1
+    y: 1.0
   colorGradientType: axial
-  borderSize: 0.75
-  normalBorderColor: "#B8D6F852"
-  highlightBorderColor: "#B8D6F852"
-  normalShadowColor: "#04071080"
-  shadowOpacity: 0.75
-  shadowRadius: 8
+  borderSize: 0.8
+  normalBorderColor: '#B8DAFF5C'
+  highlightBorderColor: '#B8DAFF5C'
+  normalLowerEdgeColor: '#070C18E0'
+  highlightLowerEdgeColor: '#070C18E0'
+  lowerEdgeHeight: 1.8
+  shadowPathMode: bounds
+  normalShadowColor: '#0408149A'
+  highlightShadowColor: '#0408149A'
+  shadowOpacity: 1.0
+  shadowRadius: 9.0
   shadowOffset:
     x: 0
-    "y": 4
+    y: 4.2
 hintGridSelectedBackgroundStyle:
   buttonStyleType: geometry
   insets:
@@ -352,9 +471,38 @@ hintGridSelectedBackgroundStyle:
     left: 3
     bottom: 3
     right: 3
-  cornerRadius: 7
-  normalColor: "#5CAEEBE0"
-  highlightColor: "#5CAEEBE0"
+  cornerRadius: 8.0
+  cornerCurve: continuous
+  normalColor:
+  - '#7CCCF8F2'
+  - '#5CAEEBEC'
+  - '#3D88CDF4'
+  highlightColor:
+  - '#7CCCF8F2'
+  - '#5CAEEBEC'
+  - '#3D88CDF4'
+  colorLocation:
+  - 0.0
+  - 0.45
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.6
+  normalBorderColor: '#D8F0FF90'
+  highlightBorderColor: '#D8F0FF90'
+  shadowPathMode: bounds
+  normalShadowColor: '#5CAEEB88'
+  highlightShadowColor: '#5CAEEB88'
+  shadowOpacity: 0.9
+  shadowRadius: 4.2
+  shadowOffset:
+    x: 0
+    y: 1.2
 firstRowStyle:
   size:
     height: 64
@@ -430,412 +578,789 @@ keyboardLayout:
     - Cell: dismissButton
 graveButton:
   action:
-    character: "`"
+    character: '`'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - graveLabel
   - graveBadge
   swipeUpAction:
-    character: "~"
+    character: '~'
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 graveLabel:
   buttonStyleType: text
-  text: "`"
+  text: '`'
   fontSize: 20.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 graveBadge:
   buttonStyleType: text
-  text: "~"
+  text: '~'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 oneButton:
   action:
     character: '1'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - oneLabel
   - oneBadge
   swipeUpAction:
-    character: "!"
+    character: '!'
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 oneLabel:
   buttonStyleType: text
   text: '1'
   fontSize: 21.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 oneBadge:
   buttonStyleType: text
-  text: "!"
+  text: '!'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 twoButton:
   action:
     character: '2'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - twoLabel
   - twoBadge
   swipeUpAction:
-    character: "@"
+    character: '@'
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 twoLabel:
   buttonStyleType: text
   text: '2'
   fontSize: 21.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 twoBadge:
   buttonStyleType: text
-  text: "@"
+  text: '@'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 threeButton:
   action:
     character: '3'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - threeLabel
   - threeBadge
   swipeUpAction:
-    character: "#"
+    character: '#'
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 threeLabel:
   buttonStyleType: text
   text: '3'
   fontSize: 21.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 threeBadge:
   buttonStyleType: text
-  text: "#"
+  text: '#'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 fourButton:
   action:
     character: '4'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - fourLabel
   - fourBadge
   swipeUpAction:
-    character: "$"
+    character: $
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 fourLabel:
   buttonStyleType: text
   text: '4'
   fontSize: 21.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 fourBadge:
   buttonStyleType: text
-  text: "$"
+  text: $
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 fiveButton:
   action:
     character: '5'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - fiveLabel
   - fiveBadge
   swipeUpAction:
-    character: "%"
+    character: '%'
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 fiveLabel:
   buttonStyleType: text
   text: '5'
   fontSize: 21.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 fiveBadge:
   buttonStyleType: text
-  text: "%"
+  text: '%'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 sixButton:
   action:
     character: '6'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - sixLabel
   - sixBadge
   swipeUpAction:
     character: ^
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 sixLabel:
   buttonStyleType: text
   text: '6'
   fontSize: 21.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 sixBadge:
   buttonStyleType: text
   text: ^
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 sevenButton:
   action:
     character: '7'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - sevenLabel
   - sevenBadge
   swipeUpAction:
-    character: "&"
+    character: '&'
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 sevenLabel:
   buttonStyleType: text
   text: '7'
   fontSize: 21.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 sevenBadge:
   buttonStyleType: text
-  text: "&"
+  text: '&'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 eightButton:
   action:
     character: '8'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - eightLabel
   - eightBadge
   swipeUpAction:
-    character: "*"
+    character: '*'
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 eightLabel:
   buttonStyleType: text
   text: '8'
   fontSize: 21.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 eightBadge:
   buttonStyleType: text
-  text: "*"
+  text: '*'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 nineButton:
   action:
     character: '9'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - nineLabel
   - nineBadge
   swipeUpAction:
     character: (
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 nineLabel:
   buttonStyleType: text
   text: '9'
   fontSize: 21.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 nineBadge:
   buttonStyleType: text
   text: (
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 zeroButton:
   action:
     character: '0'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - zeroLabel
   - zeroBadge
   swipeUpAction:
     character: )
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 zeroLabel:
   buttonStyleType: text
   text: '0'
   fontSize: 21.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 zeroBadge:
   buttonStyleType: text
   text: )
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 hyphenButton:
   action:
-    character: "-"
+    character: '-'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - hyphenLabel
   - hyphenBadge
   swipeUpAction:
     character: _
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 hyphenLabel:
   buttonStyleType: text
-  text: "-"
+  text: '-'
   fontSize: 21.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 hyphenBadge:
   buttonStyleType: text
   text: _
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 equalButton:
   action:
     character: '='
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - equalLabel
   - equalBadge
   swipeUpAction:
     character: +
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 equalLabel:
   buttonStyleType: text
   text: '='
   fontSize: 21.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 equalBadge:
   buttonStyleType: text
   text: +
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 backspaceButton:
   size:
-    width: "103/1000"
+    width: 103/1000
   action: backspace
   repeatAction: backspace
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientFuncPrism
   backgroundStyle: functionalKeyBackground
-  foregroundStyle: backspaceIcon
+  foregroundStyle:
+  - functionalPrismRim
+  - functionalGlassCrest
+  - tapRefractRing
+  - backspaceIcon
+  pressedZPosition: 16
 backspaceIcon:
   buttonStyleType: systemImage
   systemImageName: delete.left
   highlightSystemImageName: delete.left.fill
   fontSize: 20
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
+  normalColor: '#E0F1FF'
+  highlightColor: '#FFFFFF'
 tabButton:
   size:
-    width: "103/1000"
+    width: 103/1000
   action: tab
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientFuncPrism
   backgroundStyle: functionalKeyBackground
-  foregroundStyle: tabLabel
+  foregroundStyle:
+  - functionalPrismRim
+  - functionalGlassCrest
+  - tapRefractRing
+  - tabLabel
+  pressedZPosition: 16
 tabLabel:
   buttonStyleType: text
   text: tab
   fontSize: 16.5
   fontWeight: medium
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
+  normalColor: '#E0F1FF'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 qButton:
   action:
     character: q
@@ -843,67 +1368,131 @@ qButton:
     action:
       character: Q
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - qUpperLabel
     - qBadge
   swipeUpAction:
     character: '1'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - qLabel
   - qBadge
   hintStyle: qHint
   hintSymbolsGridStyle: qGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 qLabel:
   buttonStyleType: text
   text: q
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 qUpperLabel:
   buttonStyleType: text
   text: Q
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 qBadge:
   buttonStyleType: text
   text: '1'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 qHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: qHintLabel
-  swipeUpForegroundStyle: qHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - qHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - qHintSwipeUpLabel
 qHintLabel:
   buttonStyleType: text
   text: Q
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 qHintSwipeUpLabel:
   buttonStyleType: text
   text: '1'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 qGridCell0:
   action:
     character: Q
@@ -912,8 +1501,18 @@ qGridCell0Label:
   buttonStyleType: text
   text: Q
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 qGridCell1:
   action:
     character: '1'
@@ -922,8 +1521,18 @@ qGridCell1Label:
   buttonStyleType: text
   text: '1'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 qGridCell2:
   action:
     character: q
@@ -932,8 +1541,18 @@ qGridCell2Label:
   buttonStyleType: text
   text: q
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 qGrid:
   size:
     width: 36
@@ -954,7 +1573,7 @@ qGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -969,67 +1588,131 @@ wButton:
     action:
       character: W
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - wUpperLabel
     - wBadge
   swipeUpAction:
     character: '2'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - wLabel
   - wBadge
   hintStyle: wHint
   hintSymbolsGridStyle: wGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 wLabel:
   buttonStyleType: text
   text: w
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 wUpperLabel:
   buttonStyleType: text
   text: W
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 wBadge:
   buttonStyleType: text
   text: '2'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 wHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: wHintLabel
-  swipeUpForegroundStyle: wHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - wHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - wHintSwipeUpLabel
 wHintLabel:
   buttonStyleType: text
   text: W
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 wHintSwipeUpLabel:
   buttonStyleType: text
   text: '2'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 wGridCell0:
   action:
     character: W
@@ -1038,8 +1721,18 @@ wGridCell0Label:
   buttonStyleType: text
   text: W
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 wGridCell1:
   action:
     character: '2'
@@ -1048,8 +1741,18 @@ wGridCell1Label:
   buttonStyleType: text
   text: '2'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 wGridCell2:
   action:
     character: w
@@ -1058,8 +1761,18 @@ wGridCell2Label:
   buttonStyleType: text
   text: w
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 wGrid:
   size:
     width: 36
@@ -1080,7 +1793,7 @@ wGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -1095,67 +1808,131 @@ eButton:
     action:
       character: E
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - eUpperLabel
     - eBadge
   swipeUpAction:
     character: '3'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - eLabel
   - eBadge
   hintStyle: eHint
   hintSymbolsGridStyle: eGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 eLabel:
   buttonStyleType: text
   text: e
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 eUpperLabel:
   buttonStyleType: text
   text: E
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 eBadge:
   buttonStyleType: text
   text: '3'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 eHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: eHintLabel
-  swipeUpForegroundStyle: eHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - eHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - eHintSwipeUpLabel
 eHintLabel:
   buttonStyleType: text
   text: E
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 eHintSwipeUpLabel:
   buttonStyleType: text
   text: '3'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 eGridCell0:
   action:
     character: E
@@ -1164,8 +1941,18 @@ eGridCell0Label:
   buttonStyleType: text
   text: E
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 eGridCell1:
   action:
     character: '3'
@@ -1174,8 +1961,18 @@ eGridCell1Label:
   buttonStyleType: text
   text: '3'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 eGridCell2:
   action:
     character: e
@@ -1184,8 +1981,18 @@ eGridCell2Label:
   buttonStyleType: text
   text: e
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 eGrid:
   size:
     width: 36
@@ -1206,7 +2013,7 @@ eGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -1221,67 +2028,131 @@ rButton:
     action:
       character: R
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - rUpperLabel
     - rBadge
   swipeUpAction:
     character: '4'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - rLabel
   - rBadge
   hintStyle: rHint
   hintSymbolsGridStyle: rGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 rLabel:
   buttonStyleType: text
   text: r
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 rUpperLabel:
   buttonStyleType: text
   text: R
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 rBadge:
   buttonStyleType: text
   text: '4'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 rHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: rHintLabel
-  swipeUpForegroundStyle: rHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - rHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - rHintSwipeUpLabel
 rHintLabel:
   buttonStyleType: text
   text: R
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 rHintSwipeUpLabel:
   buttonStyleType: text
   text: '4'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 rGridCell0:
   action:
     character: R
@@ -1290,8 +2161,18 @@ rGridCell0Label:
   buttonStyleType: text
   text: R
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 rGridCell1:
   action:
     character: '4'
@@ -1300,8 +2181,18 @@ rGridCell1Label:
   buttonStyleType: text
   text: '4'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 rGridCell2:
   action:
     character: r
@@ -1310,8 +2201,18 @@ rGridCell2Label:
   buttonStyleType: text
   text: r
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 rGrid:
   size:
     width: 36
@@ -1332,7 +2233,7 @@ rGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -1347,67 +2248,131 @@ tButton:
     action:
       character: T
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - tUpperLabel
     - tBadge
   swipeUpAction:
     character: '5'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - tLabel
   - tBadge
   hintStyle: tHint
   hintSymbolsGridStyle: tGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 tLabel:
   buttonStyleType: text
   text: t
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 tUpperLabel:
   buttonStyleType: text
   text: T
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 tBadge:
   buttonStyleType: text
   text: '5'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 tHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: tHintLabel
-  swipeUpForegroundStyle: tHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - tHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - tHintSwipeUpLabel
 tHintLabel:
   buttonStyleType: text
   text: T
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 tHintSwipeUpLabel:
   buttonStyleType: text
   text: '5'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 tGridCell0:
   action:
     character: T
@@ -1416,8 +2381,18 @@ tGridCell0Label:
   buttonStyleType: text
   text: T
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 tGridCell1:
   action:
     character: '5'
@@ -1426,8 +2401,18 @@ tGridCell1Label:
   buttonStyleType: text
   text: '5'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 tGridCell2:
   action:
     character: t
@@ -1436,8 +2421,18 @@ tGridCell2Label:
   buttonStyleType: text
   text: t
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 tGrid:
   size:
     width: 36
@@ -1458,7 +2453,7 @@ tGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -1468,82 +2463,156 @@ tGrid:
     - tGridCell2
 yButton:
   action:
-    character: "y"
+    character: y
   uppercased:
     action:
-      character: "Y"
+      character: Y
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - yUpperLabel
     - yBadge
   swipeUpAction:
     character: '6'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - yLabel
   - yBadge
   hintStyle: yHint
   hintSymbolsGridStyle: yGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 yLabel:
   buttonStyleType: text
-  text: "y"
+  text: y
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 yUpperLabel:
   buttonStyleType: text
-  text: "Y"
+  text: Y
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 yBadge:
   buttonStyleType: text
   text: '6'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 yHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: yHintLabel
-  swipeUpForegroundStyle: yHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - yHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - yHintSwipeUpLabel
 yHintLabel:
   buttonStyleType: text
-  text: "Y"
+  text: Y
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 yHintSwipeUpLabel:
   buttonStyleType: text
   text: '6'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 yGridCell0:
   action:
-    character: "Y"
+    character: Y
   foregroundStyle: yGridCell0Label
 yGridCell0Label:
   buttonStyleType: text
-  text: "Y"
+  text: Y
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 yGridCell1:
   action:
     character: '6'
@@ -1552,18 +2621,38 @@ yGridCell1Label:
   buttonStyleType: text
   text: '6'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 yGridCell2:
   action:
-    character: "y"
+    character: y
   foregroundStyle: yGridCell2Label
 yGridCell2Label:
   buttonStyleType: text
-  text: "y"
+  text: y
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 yGrid:
   size:
     width: 36
@@ -1584,7 +2673,7 @@ yGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -1599,67 +2688,131 @@ uButton:
     action:
       character: U
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - uUpperLabel
     - uBadge
   swipeUpAction:
     character: '7'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - uLabel
   - uBadge
   hintStyle: uHint
   hintSymbolsGridStyle: uGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 uLabel:
   buttonStyleType: text
   text: u
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 uUpperLabel:
   buttonStyleType: text
   text: U
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 uBadge:
   buttonStyleType: text
   text: '7'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 uHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: uHintLabel
-  swipeUpForegroundStyle: uHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - uHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - uHintSwipeUpLabel
 uHintLabel:
   buttonStyleType: text
   text: U
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 uHintSwipeUpLabel:
   buttonStyleType: text
   text: '7'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 uGridCell0:
   action:
     character: U
@@ -1668,8 +2821,18 @@ uGridCell0Label:
   buttonStyleType: text
   text: U
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 uGridCell1:
   action:
     character: '7'
@@ -1678,8 +2841,18 @@ uGridCell1Label:
   buttonStyleType: text
   text: '7'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 uGridCell2:
   action:
     character: u
@@ -1688,8 +2861,18 @@ uGridCell2Label:
   buttonStyleType: text
   text: u
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 uGrid:
   size:
     width: 36
@@ -1710,7 +2893,7 @@ uGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -1725,67 +2908,131 @@ iButton:
     action:
       character: I
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - iUpperLabel
     - iBadge
   swipeUpAction:
     character: '8'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - iLabel
   - iBadge
   hintStyle: iHint
   hintSymbolsGridStyle: iGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 iLabel:
   buttonStyleType: text
   text: i
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 iUpperLabel:
   buttonStyleType: text
   text: I
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 iBadge:
   buttonStyleType: text
   text: '8'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 iHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: iHintLabel
-  swipeUpForegroundStyle: iHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - iHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - iHintSwipeUpLabel
 iHintLabel:
   buttonStyleType: text
   text: I
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 iHintSwipeUpLabel:
   buttonStyleType: text
   text: '8'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 iGridCell0:
   action:
     character: I
@@ -1794,8 +3041,18 @@ iGridCell0Label:
   buttonStyleType: text
   text: I
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 iGridCell1:
   action:
     character: '8'
@@ -1804,8 +3061,18 @@ iGridCell1Label:
   buttonStyleType: text
   text: '8'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 iGridCell2:
   action:
     character: i
@@ -1814,8 +3081,18 @@ iGridCell2Label:
   buttonStyleType: text
   text: i
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 iGrid:
   size:
     width: 36
@@ -1836,7 +3113,7 @@ iGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -1851,67 +3128,131 @@ oButton:
     action:
       character: O
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - oUpperLabel
     - oBadge
   swipeUpAction:
     character: '9'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - oLabel
   - oBadge
   hintStyle: oHint
   hintSymbolsGridStyle: oGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 oLabel:
   buttonStyleType: text
   text: o
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 oUpperLabel:
   buttonStyleType: text
   text: O
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 oBadge:
   buttonStyleType: text
   text: '9'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 oHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: oHintLabel
-  swipeUpForegroundStyle: oHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - oHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - oHintSwipeUpLabel
 oHintLabel:
   buttonStyleType: text
   text: O
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 oHintSwipeUpLabel:
   buttonStyleType: text
   text: '9'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 oGridCell0:
   action:
     character: O
@@ -1920,8 +3261,18 @@ oGridCell0Label:
   buttonStyleType: text
   text: O
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 oGridCell1:
   action:
     character: '9'
@@ -1930,8 +3281,18 @@ oGridCell1Label:
   buttonStyleType: text
   text: '9'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 oGridCell2:
   action:
     character: o
@@ -1940,8 +3301,18 @@ oGridCell2Label:
   buttonStyleType: text
   text: o
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 oGrid:
   size:
     width: 36
@@ -1962,7 +3333,7 @@ oGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -1977,67 +3348,131 @@ pButton:
     action:
       character: P
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - pUpperLabel
     - pBadge
   swipeUpAction:
     character: '0'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - pLabel
   - pBadge
   hintStyle: pHint
   hintSymbolsGridStyle: pGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 pLabel:
   buttonStyleType: text
   text: p
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 pUpperLabel:
   buttonStyleType: text
   text: P
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 pBadge:
   buttonStyleType: text
   text: '0'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 pHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: pHintLabel
-  swipeUpForegroundStyle: pHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - pHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - pHintSwipeUpLabel
 pHintLabel:
   buttonStyleType: text
   text: P
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 pHintSwipeUpLabel:
   buttonStyleType: text
   text: '0'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 pGridCell0:
   action:
     character: P
@@ -2046,8 +3481,18 @@ pGridCell0Label:
   buttonStyleType: text
   text: P
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 pGridCell1:
   action:
     character: '0'
@@ -2056,8 +3501,18 @@ pGridCell1Label:
   buttonStyleType: text
   text: '0'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 pGridCell2:
   action:
     character: p
@@ -2066,8 +3521,18 @@ pGridCell2Label:
   buttonStyleType: text
   text: p
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 pGrid:
   size:
     width: 36
@@ -2088,7 +3553,7 @@ pGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -2098,129 +3563,256 @@ pGrid:
     - pGridCell2
 bracketLeftButton:
   action:
-    character: "["
+    character: '['
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - bracketLeftLabel
   - bracketLeftBadge
   swipeUpAction:
-    character: "{"
+    character: '{'
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 bracketLeftLabel:
   buttonStyleType: text
-  text: "["
+  text: '['
   fontSize: 20.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 bracketLeftBadge:
   buttonStyleType: text
-  text: "{"
+  text: '{'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 bracketRightButton:
   action:
-    character: "]"
+    character: ']'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - bracketRightLabel
   - bracketRightBadge
   swipeUpAction:
-    character: "}"
+    character: '}'
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 bracketRightLabel:
   buttonStyleType: text
-  text: "]"
+  text: ']'
   fontSize: 20.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 bracketRightBadge:
   buttonStyleType: text
-  text: "}"
+  text: '}'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 ideographicCommaButton:
   action:
     character: 、
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - ideographicCommaLabel
   - ideographicCommaBadge
   swipeUpAction:
     character: \
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 ideographicCommaLabel:
   buttonStyleType: text
   text: 、
   fontSize: 20.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 ideographicCommaBadge:
   buttonStyleType: text
   text: \
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 asciiModeButton:
   size:
-    width: "116/1000"
+    width: 116/1000
   action:
-    shortcut: "#中英切换"
+    shortcut: '#中英切换'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientFuncPrism
   backgroundStyle: functionalKeyBackground
-  foregroundStyle: asciiModeZhLabel
+  foregroundStyle:
+  - functionalPrismRim
+  - functionalGlassCrest
+  - tapRefractRing
+  - asciiModeZhLabel
   states:
   - when:
       rimeOption: ascii_mode
-    foregroundStyle: asciiModeEnLabel
+    foregroundStyle:
+    - functionalPrismRim
+    - functionalGlassCrest
+    - tapRefractRing
+    - asciiModeEnLabel
   preediting:
     action:
-      shortcut: "#次选上屏"
-    foregroundStyle: asciiModeSecondLabel
+      shortcut: '#次选上屏'
+    foregroundStyle:
+    - functionalPrismRim
+    - functionalGlassCrest
+    - tapRefractRing
+    - asciiModeSecondLabel
+  pressedZPosition: 16
 asciiModeZhLabel:
   buttonStyleType: text
   text: 中
   fontSize: 16.5
   fontWeight: medium
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
+  normalColor: '#E0F1FF'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 asciiModeEnLabel:
   buttonStyleType: text
   text: En
   fontSize: 16.0
   fontWeight: medium
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
+  normalColor: '#E0F1FF'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 asciiModeSecondLabel:
   buttonStyleType: text
   text: 次
   fontSize: 16.5
   fontWeight: medium
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
+  normalColor: '#E0F1FF'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 aButton:
   action:
     character: a
@@ -2228,67 +3820,131 @@ aButton:
     action:
       character: A
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - aUpperLabel
     - aBadge
   swipeUpAction:
-    character: "`"
+    character: '`'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - aLabel
   - aBadge
   hintStyle: aHint
   hintSymbolsGridStyle: aGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 aLabel:
   buttonStyleType: text
   text: a
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 aUpperLabel:
   buttonStyleType: text
   text: A
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 aBadge:
   buttonStyleType: text
-  text: "`"
+  text: '`'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 aHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: aHintLabel
-  swipeUpForegroundStyle: aHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - aHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - aHintSwipeUpLabel
 aHintLabel:
   buttonStyleType: text
   text: A
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 aHintSwipeUpLabel:
   buttonStyleType: text
-  text: "`"
+  text: '`'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 aGridCell0:
   action:
     character: A
@@ -2297,18 +3953,38 @@ aGridCell0Label:
   buttonStyleType: text
   text: A
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 aGridCell1:
   action:
-    character: "`"
+    character: '`'
   foregroundStyle: aGridCell1Label
 aGridCell1Label:
   buttonStyleType: text
-  text: "`"
+  text: '`'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 aGridCell2:
   action:
     character: a
@@ -2317,8 +3993,18 @@ aGridCell2Label:
   buttonStyleType: text
   text: a
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 aGrid:
   size:
     width: 36
@@ -2339,7 +4025,7 @@ aGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -2354,67 +4040,131 @@ sButton:
     action:
       character: S
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - sUpperLabel
     - sBadge
   swipeUpAction:
-    character: "@"
+    character: '@'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - sLabel
   - sBadge
   hintStyle: sHint
   hintSymbolsGridStyle: sGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 sLabel:
   buttonStyleType: text
   text: s
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 sUpperLabel:
   buttonStyleType: text
   text: S
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 sBadge:
   buttonStyleType: text
-  text: "@"
+  text: '@'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 sHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: sHintLabel
-  swipeUpForegroundStyle: sHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - sHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - sHintSwipeUpLabel
 sHintLabel:
   buttonStyleType: text
   text: S
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 sHintSwipeUpLabel:
   buttonStyleType: text
-  text: "@"
+  text: '@'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 sGridCell0:
   action:
     character: S
@@ -2423,18 +4173,38 @@ sGridCell0Label:
   buttonStyleType: text
   text: S
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 sGridCell1:
   action:
-    character: "@"
+    character: '@'
   foregroundStyle: sGridCell1Label
 sGridCell1Label:
   buttonStyleType: text
-  text: "@"
+  text: '@'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 sGridCell2:
   action:
     character: s
@@ -2443,8 +4213,18 @@ sGridCell2Label:
   buttonStyleType: text
   text: s
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 sGrid:
   size:
     width: 36
@@ -2465,7 +4245,7 @@ sGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -2480,67 +4260,131 @@ dButton:
     action:
       character: D
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - dUpperLabel
     - dBadge
   swipeUpAction:
-    character: ":"
+    character: ':'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - dLabel
   - dBadge
   hintStyle: dHint
   hintSymbolsGridStyle: dGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 dLabel:
   buttonStyleType: text
   text: d
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 dUpperLabel:
   buttonStyleType: text
   text: D
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 dBadge:
   buttonStyleType: text
-  text: ":"
+  text: ':'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 dHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: dHintLabel
-  swipeUpForegroundStyle: dHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - dHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - dHintSwipeUpLabel
 dHintLabel:
   buttonStyleType: text
   text: D
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 dHintSwipeUpLabel:
   buttonStyleType: text
-  text: ":"
+  text: ':'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 dGridCell0:
   action:
     character: D
@@ -2549,18 +4393,38 @@ dGridCell0Label:
   buttonStyleType: text
   text: D
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 dGridCell1:
   action:
-    character: ":"
+    character: ':'
   foregroundStyle: dGridCell1Label
 dGridCell1Label:
   buttonStyleType: text
-  text: ":"
+  text: ':'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 dGridCell2:
   action:
     character: d
@@ -2569,8 +4433,18 @@ dGridCell2Label:
   buttonStyleType: text
   text: d
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 dGrid:
   size:
     width: 36
@@ -2591,7 +4465,7 @@ dGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -2606,67 +4480,131 @@ fButton:
     action:
       character: F
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - fUpperLabel
     - fBadge
   swipeUpAction:
     character: ;
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - fLabel
   - fBadge
   hintStyle: fHint
   hintSymbolsGridStyle: fGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 fLabel:
   buttonStyleType: text
   text: f
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 fUpperLabel:
   buttonStyleType: text
   text: F
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 fBadge:
   buttonStyleType: text
   text: ;
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 fHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: fHintLabel
-  swipeUpForegroundStyle: fHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - fHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - fHintSwipeUpLabel
 fHintLabel:
   buttonStyleType: text
   text: F
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 fHintSwipeUpLabel:
   buttonStyleType: text
   text: ;
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 fGridCell0:
   action:
     character: F
@@ -2675,8 +4613,18 @@ fGridCell0Label:
   buttonStyleType: text
   text: F
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 fGridCell1:
   action:
     character: ;
@@ -2685,8 +4633,18 @@ fGridCell1Label:
   buttonStyleType: text
   text: ;
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 fGridCell2:
   action:
     character: f
@@ -2695,8 +4653,18 @@ fGridCell2Label:
   buttonStyleType: text
   text: f
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 fGrid:
   size:
     width: 36
@@ -2717,7 +4685,7 @@ fGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -2732,67 +4700,131 @@ gButton:
     action:
       character: G
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - gUpperLabel
     - gBadge
   swipeUpAction:
     character: (
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - gLabel
   - gBadge
   hintStyle: gHint
   hintSymbolsGridStyle: gGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 gLabel:
   buttonStyleType: text
   text: g
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 gUpperLabel:
   buttonStyleType: text
   text: G
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 gBadge:
   buttonStyleType: text
   text: (
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 gHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: gHintLabel
-  swipeUpForegroundStyle: gHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - gHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - gHintSwipeUpLabel
 gHintLabel:
   buttonStyleType: text
   text: G
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 gHintSwipeUpLabel:
   buttonStyleType: text
   text: (
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 gGridCell0:
   action:
     character: G
@@ -2801,8 +4833,18 @@ gGridCell0Label:
   buttonStyleType: text
   text: G
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 gGridCell1:
   action:
     character: (
@@ -2811,8 +4853,18 @@ gGridCell1Label:
   buttonStyleType: text
   text: (
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 gGridCell2:
   action:
     character: g
@@ -2821,8 +4873,18 @@ gGridCell2Label:
   buttonStyleType: text
   text: g
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 gGrid:
   size:
     width: 36
@@ -2843,7 +4905,7 @@ gGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -2858,67 +4920,131 @@ hButton:
     action:
       character: H
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - hUpperLabel
     - hBadge
   swipeUpAction:
     character: )
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - hLabel
   - hBadge
   hintStyle: hHint
   hintSymbolsGridStyle: hGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 hLabel:
   buttonStyleType: text
   text: h
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 hUpperLabel:
   buttonStyleType: text
   text: H
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 hBadge:
   buttonStyleType: text
   text: )
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 hHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: hHintLabel
-  swipeUpForegroundStyle: hHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - hHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - hHintSwipeUpLabel
 hHintLabel:
   buttonStyleType: text
   text: H
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 hHintSwipeUpLabel:
   buttonStyleType: text
   text: )
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 hGridCell0:
   action:
     character: H
@@ -2927,8 +5053,18 @@ hGridCell0Label:
   buttonStyleType: text
   text: H
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 hGridCell1:
   action:
     character: )
@@ -2937,8 +5073,18 @@ hGridCell1Label:
   buttonStyleType: text
   text: )
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 hGridCell2:
   action:
     character: h
@@ -2947,8 +5093,18 @@ hGridCell2Label:
   buttonStyleType: text
   text: h
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 hGrid:
   size:
     width: 36
@@ -2969,7 +5125,7 @@ hGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -2984,67 +5140,131 @@ jButton:
     action:
       character: J
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - jUpperLabel
     - jBadge
   swipeUpAction:
-    character: "~"
+    character: '~'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - jLabel
   - jBadge
   hintStyle: jHint
   hintSymbolsGridStyle: jGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 jLabel:
   buttonStyleType: text
   text: j
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 jUpperLabel:
   buttonStyleType: text
   text: J
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 jBadge:
   buttonStyleType: text
-  text: "~"
+  text: '~'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 jHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: jHintLabel
-  swipeUpForegroundStyle: jHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - jHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - jHintSwipeUpLabel
 jHintLabel:
   buttonStyleType: text
   text: J
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 jHintSwipeUpLabel:
   buttonStyleType: text
-  text: "~"
+  text: '~'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 jGridCell0:
   action:
     character: J
@@ -3053,18 +5273,38 @@ jGridCell0Label:
   buttonStyleType: text
   text: J
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 jGridCell1:
   action:
-    character: "~"
+    character: '~'
   foregroundStyle: jGridCell1Label
 jGridCell1Label:
   buttonStyleType: text
-  text: "~"
+  text: '~'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 jGridCell2:
   action:
     character: j
@@ -3073,8 +5313,18 @@ jGridCell2Label:
   buttonStyleType: text
   text: j
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 jGrid:
   size:
     width: 36
@@ -3095,7 +5345,7 @@ jGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -3110,67 +5360,131 @@ kButton:
     action:
       character: K
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - kUpperLabel
     - kBadge
   swipeUpAction:
     character: “
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - kLabel
   - kBadge
   hintStyle: kHint
   hintSymbolsGridStyle: kGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 kLabel:
   buttonStyleType: text
   text: k
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 kUpperLabel:
   buttonStyleType: text
   text: K
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 kBadge:
   buttonStyleType: text
   text: “
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 kHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: kHintLabel
-  swipeUpForegroundStyle: kHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - kHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - kHintSwipeUpLabel
 kHintLabel:
   buttonStyleType: text
   text: K
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 kHintSwipeUpLabel:
   buttonStyleType: text
   text: “
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 kGridCell0:
   action:
     character: K
@@ -3179,8 +5493,18 @@ kGridCell0Label:
   buttonStyleType: text
   text: K
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 kGridCell1:
   action:
     character: “
@@ -3189,8 +5513,18 @@ kGridCell1Label:
   buttonStyleType: text
   text: “
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 kGridCell2:
   action:
     character: k
@@ -3199,8 +5533,18 @@ kGridCell2Label:
   buttonStyleType: text
   text: k
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 kGrid:
   size:
     width: 36
@@ -3221,7 +5565,7 @@ kGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -3236,67 +5580,131 @@ lButton:
     action:
       character: L
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - lUpperLabel
     - lBadge
   swipeUpAction:
     character: ”
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - lLabel
   - lBadge
   hintStyle: lHint
   hintSymbolsGridStyle: lGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 lLabel:
   buttonStyleType: text
   text: l
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 lUpperLabel:
   buttonStyleType: text
   text: L
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 lBadge:
   buttonStyleType: text
   text: ”
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 lHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: lHintLabel
-  swipeUpForegroundStyle: lHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - lHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - lHintSwipeUpLabel
 lHintLabel:
   buttonStyleType: text
   text: L
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 lHintSwipeUpLabel:
   buttonStyleType: text
   text: ”
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 lGridCell0:
   action:
     character: L
@@ -3305,8 +5713,18 @@ lGridCell0Label:
   buttonStyleType: text
   text: L
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 lGridCell1:
   action:
     character: ”
@@ -3315,8 +5733,18 @@ lGridCell1Label:
   buttonStyleType: text
   text: ”
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 lGridCell2:
   action:
     character: l
@@ -3325,8 +5753,18 @@ lGridCell2Label:
   buttonStyleType: text
   text: l
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 lGrid:
   size:
     width: 36
@@ -3347,7 +5785,7 @@ lGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -3359,148 +5797,285 @@ semicolonButton:
   action:
     character: ;
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - semicolonLabel
   - semicolonBadge
   swipeUpAction:
-    character: ":"
+    character: ':'
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 semicolonLabel:
   buttonStyleType: text
   text: ;
   fontSize: 20.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 semicolonBadge:
   buttonStyleType: text
-  text: ":"
+  text: ':'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 quoteButton:
   action:
-    character: "'"
+    character: ''''
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - quoteLabel
   - quoteBadge
   swipeUpAction:
-    character: "\""
+    character: '"'
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 quoteLabel:
   buttonStyleType: text
-  text: "'"
+  text: ''''
   fontSize: 20.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 quoteBadge:
   buttonStyleType: text
-  text: "\""
+  text: '"'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 enterButton:
   action: enter
   swipeUpAction:
     symbol: "\r\n"
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientFuncPrism
   backgroundStyle: enterKeyBackground
-  foregroundStyle: enterButtonLabel
+  foregroundStyle:
+  - functionalPrismRim
+  - functionalGlassCrest
+  - tapRefractRing
+  - enterButtonLabel
   states:
   - when:
       returnKeyType:
       - 1
       - 4
+      - 6
       - 7
       - 9
       - 10
+      - 11
     backgroundStyle: enterAccentKeyBackground
-    foregroundStyle: enterButtonAccentLabel
+    foregroundStyle:
+    - enterAccentPrismRim
+    - enterAccentGlassCrest
+    - tapRefractRing
+    - enterButtonAccentLabel
+    animation:
+    - keyLiquidPress
+    - tapRefractWave
+    - tapRingRestHide
+    - enterAccentBreathe
+    - enterAccentRimBreathe
   - when:
       returnKeyEnabled: false
     disabled: true
-    backgroundStyle: functionalKeyBackground
-    foregroundStyle: enterButtonDisabledLabel
+    backgroundStyle: enterDisabledKeyBackground
+    foregroundStyle:
+    - enterDisabledGlassCrest
+    - enterButtonDisabledLabel
+    animation: null
   size:
-    width: "125/1000"
+    width: 125/1000
+  pressedZPosition: 16
 enterButtonLabel:
   buttonStyleType: text
-  text: "$returnKeyType"
+  text: $returnKeyType
   fontSize: 16.5
   fontWeight: medium
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
+  normalColor: '#E0F1FF'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 enterButtonAccentLabel:
   buttonStyleType: text
-  text: "$returnKeyType"
+  text: $returnKeyType
   fontSize: 16.5
   fontWeight: semibold
-  normalColor: "#0D1520"
-  highlightColor: "#091018"
+  normalColor: '#0D1520'
+  highlightColor: '#091018'
+  normalShadowColor: '#FFFFFF24'
+  highlightShadowColor: '#FFFFFF24'
+  shadowRadius: 1.0
+  highlightShadowRadius: 0.7
+  shadowOffset:
+    x: 0
+    y: 0.35
+  highlightShadowOffset:
+    x: 0
+    y: 0.15
 enterButtonDisabledLabel:
   buttonStyleType: text
-  text: "$returnKeyType"
+  text: $returnKeyType
   fontSize: 16.5
   fontWeight: medium
-  normalColor: "#9FB2CC6B"
-  highlightColor: "#9FB2CC6B"
+  normalColor: '#9FB2CC6B'
+  highlightColor: '#9FB2CC6B'
 leftShiftButton:
   size:
-    width: "155/1000"
+    width: 155/1000
   action: shift
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientFuncPrism
   backgroundStyle: functionalKeyBackground
-  foregroundStyle: shiftIcon
+  foregroundStyle:
+  - functionalPrismRim
+  - functionalGlassCrest
+  - tapRefractRing
+  - shiftIcon
   uppercased:
-    foregroundStyle: shiftUpperIcon
+    foregroundStyle:
+    - functionalPrismRim
+    - functionalGlassCrest
+    - tapRefractRing
+    - shiftUpperIcon
+    - shiftLedUpper
+    backgroundStyle: shiftActiveKeyBackground
   capsLocked:
-    foregroundStyle: shiftCapsIcon
+    foregroundStyle:
+    - functionalPrismRim
+    - functionalGlassCrest
+    - tapRefractRing
+    - shiftCapsIcon
+    - shiftLedCaps
+    backgroundStyle: shiftActiveKeyBackground
+  pressedZPosition: 16
 rightShiftButton:
   size:
-    width: "155/1000"
+    width: 155/1000
   action: shift
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientFuncPrism
   backgroundStyle: functionalKeyBackground
-  foregroundStyle: shiftIcon
+  foregroundStyle:
+  - functionalPrismRim
+  - functionalGlassCrest
+  - tapRefractRing
+  - shiftIcon
   uppercased:
-    foregroundStyle: shiftUpperIcon
+    foregroundStyle:
+    - functionalPrismRim
+    - functionalGlassCrest
+    - tapRefractRing
+    - shiftUpperIcon
+    - shiftLedUpper
+    backgroundStyle: shiftActiveKeyBackground
   capsLocked:
-    foregroundStyle: shiftCapsIcon
+    foregroundStyle:
+    - functionalPrismRim
+    - functionalGlassCrest
+    - tapRefractRing
+    - shiftCapsIcon
+    - shiftLedCaps
+    backgroundStyle: shiftActiveKeyBackground
+  pressedZPosition: 16
 shiftIcon:
   buttonStyleType: systemImage
   systemImageName: shift
   fontSize: 20
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
+  normalColor: '#E0F1FF'
+  highlightColor: '#FFFFFF'
 shiftUpperIcon:
   buttonStyleType: systemImage
   systemImageName: shift.fill
   fontSize: 20
-  normalColor: "#82C4F5"
-  highlightColor: "#FFFFFF"
+  normalColor: '#9CD6FF'
+  highlightColor: '#FFFFFF'
 shiftCapsIcon:
   buttonStyleType: systemImage
   systemImageName: capslock.fill
   fontSize: 20
-  normalColor: "#82C4F5"
-  highlightColor: "#FFFFFF"
+  normalColor: '#9CD6FF'
+  highlightColor: '#FFFFFF'
 zButton:
   action:
     character: z
@@ -3508,67 +6083,131 @@ zButton:
     action:
       character: Z
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - zUpperLabel
     - zBadge
   swipeUpAction:
-    character: "!"
+    character: '!'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - zLabel
   - zBadge
   hintStyle: zHint
   hintSymbolsGridStyle: zGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 zLabel:
   buttonStyleType: text
   text: z
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 zUpperLabel:
   buttonStyleType: text
   text: Z
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 zBadge:
   buttonStyleType: text
-  text: "!"
+  text: '!'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 zHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: zHintLabel
-  swipeUpForegroundStyle: zHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - zHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - zHintSwipeUpLabel
 zHintLabel:
   buttonStyleType: text
   text: Z
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 zHintSwipeUpLabel:
   buttonStyleType: text
-  text: "!"
+  text: '!'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 zGridCell0:
   action:
     character: Z
@@ -3577,18 +6216,38 @@ zGridCell0Label:
   buttonStyleType: text
   text: Z
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 zGridCell1:
   action:
-    character: "!"
+    character: '!'
   foregroundStyle: zGridCell1Label
 zGridCell1Label:
   buttonStyleType: text
-  text: "!"
+  text: '!'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 zGridCell2:
   action:
     character: z
@@ -3597,8 +6256,18 @@ zGridCell2Label:
   buttonStyleType: text
   text: z
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 zGrid:
   size:
     width: 36
@@ -3619,7 +6288,7 @@ zGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -3634,67 +6303,131 @@ xButton:
     action:
       character: X
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - xUpperLabel
     - xBadge
   swipeUpAction:
-    character: "-"
+    character: '-'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - xLabel
   - xBadge
   hintStyle: xHint
   hintSymbolsGridStyle: xGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 xLabel:
   buttonStyleType: text
   text: x
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 xUpperLabel:
   buttonStyleType: text
   text: X
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 xBadge:
   buttonStyleType: text
-  text: "-"
+  text: '-'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 xHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: xHintLabel
-  swipeUpForegroundStyle: xHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - xHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - xHintSwipeUpLabel
 xHintLabel:
   buttonStyleType: text
   text: X
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 xHintSwipeUpLabel:
   buttonStyleType: text
-  text: "-"
+  text: '-'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 xGridCell0:
   action:
     character: X
@@ -3703,18 +6436,38 @@ xGridCell0Label:
   buttonStyleType: text
   text: X
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 xGridCell1:
   action:
-    character: "-"
+    character: '-'
   foregroundStyle: xGridCell1Label
 xGridCell1Label:
   buttonStyleType: text
-  text: "-"
+  text: '-'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 xGridCell2:
   action:
     character: x
@@ -3723,8 +6476,18 @@ xGridCell2Label:
   buttonStyleType: text
   text: x
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 xGrid:
   size:
     width: 36
@@ -3745,7 +6508,7 @@ xGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -3760,67 +6523,131 @@ cButton:
     action:
       character: C
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - cUpperLabel
     - cBadge
   swipeUpAction:
-    character: "#"
+    character: '#'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - cLabel
   - cBadge
   hintStyle: cHint
   hintSymbolsGridStyle: cGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 cLabel:
   buttonStyleType: text
   text: c
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 cUpperLabel:
   buttonStyleType: text
   text: C
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 cBadge:
   buttonStyleType: text
-  text: "#"
+  text: '#'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 cHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: cHintLabel
-  swipeUpForegroundStyle: cHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - cHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - cHintSwipeUpLabel
 cHintLabel:
   buttonStyleType: text
   text: C
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 cHintSwipeUpLabel:
   buttonStyleType: text
-  text: "#"
+  text: '#'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 cGridCell0:
   action:
     character: C
@@ -3829,18 +6656,38 @@ cGridCell0Label:
   buttonStyleType: text
   text: C
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 cGridCell1:
   action:
-    character: "#"
+    character: '#'
   foregroundStyle: cGridCell1Label
 cGridCell1Label:
   buttonStyleType: text
-  text: "#"
+  text: '#'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 cGridCell2:
   action:
     character: c
@@ -3849,8 +6696,18 @@ cGridCell2Label:
   buttonStyleType: text
   text: c
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 cGrid:
   size:
     width: 36
@@ -3871,7 +6728,7 @@ cGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -3886,67 +6743,131 @@ vButton:
     action:
       character: V
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - vUpperLabel
     - vBadge
   swipeUpAction:
-    character: "/"
+    character: /
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - vLabel
   - vBadge
   hintStyle: vHint
   hintSymbolsGridStyle: vGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 vLabel:
   buttonStyleType: text
   text: v
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 vUpperLabel:
   buttonStyleType: text
   text: V
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 vBadge:
   buttonStyleType: text
-  text: "/"
+  text: /
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 vHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: vHintLabel
-  swipeUpForegroundStyle: vHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - vHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - vHintSwipeUpLabel
 vHintLabel:
   buttonStyleType: text
   text: V
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 vHintSwipeUpLabel:
   buttonStyleType: text
-  text: "/"
+  text: /
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 vGridCell0:
   action:
     character: V
@@ -3955,18 +6876,38 @@ vGridCell0Label:
   buttonStyleType: text
   text: V
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 vGridCell1:
   action:
-    character: "/"
+    character: /
   foregroundStyle: vGridCell1Label
 vGridCell1Label:
   buttonStyleType: text
-  text: "/"
+  text: /
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 vGridCell2:
   action:
     character: v
@@ -3975,8 +6916,18 @@ vGridCell2Label:
   buttonStyleType: text
   text: v
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 vGrid:
   size:
     width: 36
@@ -3997,7 +6948,7 @@ vGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -4012,67 +6963,131 @@ bButton:
     action:
       character: B
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - bUpperLabel
     - bBadge
   swipeUpAction:
-    character: "?"
+    character: '?'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - bLabel
   - bBadge
   hintStyle: bHint
   hintSymbolsGridStyle: bGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 bLabel:
   buttonStyleType: text
   text: b
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 bUpperLabel:
   buttonStyleType: text
   text: B
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 bBadge:
   buttonStyleType: text
-  text: "?"
+  text: '?'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 bHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: bHintLabel
-  swipeUpForegroundStyle: bHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - bHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - bHintSwipeUpLabel
 bHintLabel:
   buttonStyleType: text
   text: B
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 bHintSwipeUpLabel:
   buttonStyleType: text
-  text: "?"
+  text: '?'
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 bGridCell0:
   action:
     character: B
@@ -4081,18 +7096,38 @@ bGridCell0Label:
   buttonStyleType: text
   text: B
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 bGridCell1:
   action:
-    character: "?"
+    character: '?'
   foregroundStyle: bGridCell1Label
 bGridCell1Label:
   buttonStyleType: text
-  text: "?"
+  text: '?'
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 bGridCell2:
   action:
     character: b
@@ -4101,8 +7136,18 @@ bGridCell2Label:
   buttonStyleType: text
   text: b
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 bGrid:
   size:
     width: 36
@@ -4123,7 +7168,7 @@ bGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -4133,82 +7178,156 @@ bGrid:
     - bGridCell2
 nButton:
   action:
-    character: "n"
+    character: n
   uppercased:
     action:
-      character: "N"
+      character: N
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - nUpperLabel
     - nBadge
   swipeUpAction:
     character: ！
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - nLabel
   - nBadge
   hintStyle: nHint
   hintSymbolsGridStyle: nGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 nLabel:
   buttonStyleType: text
-  text: "n"
+  text: n
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 nUpperLabel:
   buttonStyleType: text
-  text: "N"
+  text: N
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 nBadge:
   buttonStyleType: text
   text: ！
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 nHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: nHintLabel
-  swipeUpForegroundStyle: nHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - nHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - nHintSwipeUpLabel
 nHintLabel:
   buttonStyleType: text
-  text: "N"
+  text: N
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 nHintSwipeUpLabel:
   buttonStyleType: text
   text: ！
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 nGridCell0:
   action:
-    character: "N"
+    character: N
   foregroundStyle: nGridCell0Label
 nGridCell0Label:
   buttonStyleType: text
-  text: "N"
+  text: N
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 nGridCell1:
   action:
     character: ！
@@ -4217,18 +7336,38 @@ nGridCell1Label:
   buttonStyleType: text
   text: ！
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 nGridCell2:
   action:
-    character: "n"
+    character: n
   foregroundStyle: nGridCell2Label
 nGridCell2Label:
   buttonStyleType: text
-  text: "n"
+  text: n
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 nGrid:
   size:
     width: 36
@@ -4249,7 +7388,7 @@ nGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -4264,67 +7403,131 @@ mButton:
     action:
       character: M
     foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
     - mUpperLabel
     - mBadge
   swipeUpAction:
     character: …
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - mLabel
   - mBadge
   hintStyle: mHint
   hintSymbolsGridStyle: mGrid
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 mLabel:
   buttonStyleType: text
   text: m
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 mUpperLabel:
   buttonStyleType: text
   text: M
   fontSize: 22.0
   fontWeight: regular
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 mBadge:
   buttonStyleType: text
   text: …
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 mHint:
   size:
     width: 48
     height: 48
   backgroundStyle: hintBackgroundStyle
-  foregroundStyle: mHintLabel
-  swipeUpForegroundStyle: mHintSwipeUpLabel
+  foregroundStyle:
+  - hintGlassCrest
+  - mHintLabel
+  swipeUpForegroundStyle:
+  - hintGlassCrest
+  - mHintSwipeUpLabel
 mHintLabel:
   buttonStyleType: text
   text: M
   fontSize: 26
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 mHintSwipeUpLabel:
   buttonStyleType: text
   text: …
   fontSize: 24
   fontWeight: regular
-  normalColor: "#F4F8FF"
-  highlightColor: "#F4F8FF"
+  normalColor: '#F4F8FF'
+  highlightColor: '#F4F8FF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 mGridCell0:
   action:
     character: M
@@ -4333,8 +7536,18 @@ mGridCell0Label:
   buttonStyleType: text
   text: M
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 mGridCell1:
   action:
     character: …
@@ -4343,8 +7556,18 @@ mGridCell1Label:
   buttonStyleType: text
   text: …
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 mGridCell2:
   action:
     character: m
@@ -4353,8 +7576,18 @@ mGridCell2Label:
   buttonStyleType: text
   text: m
   fontSize: 19
-  normalColor: "#F4F8FF"
-  highlightColor: "#0D1520"
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 mGrid:
   size:
     width: 36
@@ -4375,7 +7608,7 @@ mGrid:
     col: 1
   offset:
     x: 0
-    "y": -54
+    y: -54
   moveThreshold: 8
   backgroundStyle: hintGridBackgroundStyle
   selectedBackgroundStyle: hintGridSelectedBackgroundStyle
@@ -4385,165 +7618,1031 @@ mGrid:
     - mGridCell2
 commaButton:
   action:
-    character: ","
+    character: ','
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - commaLabel
   - commaBadge
   swipeUpAction:
     character: <
   size:
-    width: "69/1000"
+    width: 69/1000
+  hintSymbolsGridStyle: commaGrid
+  pressedZPosition: 16
 commaLabel:
   buttonStyleType: text
-  text: ","
+  text: ','
   fontSize: 20.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 commaBadge:
   buttonStyleType: text
   text: <
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 periodButton:
   action:
     character: .
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - periodLabel
   - periodBadge
   swipeUpAction:
     character: '>'
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 periodLabel:
   buttonStyleType: text
   text: .
   fontSize: 20.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 periodBadge:
   buttonStyleType: text
   text: '>'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 slashButton:
   action:
-    character: "/"
+    character: /
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
   backgroundStyle: letterKeyBackground
   foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
   - slashLabel
   - slashBadge
   swipeUpAction:
-    character: "?"
+    character: '?'
   size:
-    width: "69/1000"
+    width: 69/1000
+  pressedZPosition: 16
 slashLabel:
   buttonStyleType: text
-  text: "/"
+  text: /
   fontSize: 20.0
   center:
-    "y": 0.56
-  normalColor: "#F2F7FFEB"
-  highlightColor: "#FFFFFF"
+    y: 0.56
+  normalColor: '#F2F7FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 slashBadge:
   buttonStyleType: text
-  text: "?"
+  text: '?'
   fontSize: 10.0
   center:
-    "y": 0.21
-  normalColor: "#A6C0E0A8"
-  highlightColor: "#A6C0E0A8"
+    y: 0.21
+  normalColor: '#A6C0E0A8'
+  highlightColor: '#A6C0E0A8'
+  normalShadowColor: '#060D1A48'
+  highlightShadowColor: '#060D1A48'
+  shadowRadius: 0.91
+  highlightShadowRadius: 0.59
+  shadowOffset:
+    x: 0
+    y: 0.25
+  highlightShadowOffset:
+    x: 0
+    y: 0.12
 globeButton:
   size:
-    width: "95/1000"
+    width: 95/1000
   action: nextKeyboard
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientFuncPrism
   backgroundStyle: functionalKeyBackground
-  foregroundStyle: globeIcon
+  foregroundStyle:
+  - functionalPrismRim
+  - functionalGlassCrest
+  - tapRefractRing
+  - globeIcon
+  pressedZPosition: 16
 globeIcon:
   buttonStyleType: systemImage
   systemImageName: globe
   fontSize: 20
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
+  normalColor: '#E0F1FF'
+  highlightColor: '#FFFFFF'
 numericButton:
   size:
-    width: "95/1000"
+    width: 95/1000
   action:
     keyboardType: numeric
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientFuncPrism
   backgroundStyle: functionalKeyBackground
-  foregroundStyle: numericButtonLabel
+  foregroundStyle:
+  - functionalPrismRim
+  - functionalGlassCrest
+  - tapRefractRing
+  - numericButtonLabel
+  pressedZPosition: 16
 numericRightButton:
   size:
-    width: "95/1000"
+    width: 95/1000
   action:
     keyboardType: numeric
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientFuncPrism
   backgroundStyle: functionalKeyBackground
-  foregroundStyle: numericButtonLabel
+  foregroundStyle:
+  - functionalPrismRim
+  - functionalGlassCrest
+  - tapRefractRing
+  - numericButtonLabel
+  pressedZPosition: 16
 numericButtonLabel:
   buttonStyleType: text
   text: '123'
   fontSize: 16.5
   fontWeight: medium
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
+  normalColor: '#E0F1FF'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 spaceButton:
   action: space
   swipeUpAction:
-    shortcut: "#次选上屏"
+    shortcut: '#次选上屏'
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientLetterPrism
+  - spaceBarAmbient
   backgroundStyle: spaceKeyBackground
-  foregroundStyle: spaceButtonLabel
+  foregroundStyle:
+  - letterPrismRim
+  - letterGlassCrest
+  - tapRefractRing
+  - spaceButtonLabel
+  - spacePrismBar
   preediting:
-    foregroundStyle: spaceButtonCommitLabel
+    foregroundStyle:
+    - letterPrismRim
+    - letterGlassCrest
+    - tapRefractRing
+    - spaceButtonCommitLabel
+    animation:
+    - keyLiquidPress
+    - tapRefractWave
+    - tapRingRestHide
+    - ambientLetterPrism
+  pressedZPosition: 16
 spaceButtonLabel:
   buttonStyleType: text
-  text: "$rimeSchemaName"
+  text: $rimeSchemaName
   fontSize: 15
   fontWeight: regular
-  normalColor: "#D4E4F8CC"
-  highlightColor: "#FFFFFF"
+  normalColor: '#E6F2FFEB'
+  highlightColor: '#FFFFFF'
+  center:
+    y: 0.44
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 spaceButtonCommitLabel:
   buttonStyleType: text
   text: 选定
   fontSize: 15.5
   fontWeight: medium
-  normalColor: "#D4E4F8CC"
-  highlightColor: "#FFFFFF"
+  normalColor: '#E6F2FFEB'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
 dismissButton:
   size:
-    width: "95/1000"
+    width: 95/1000
   action: dismissKeyboard
   animation:
-  - keyPressScale
+  - keyLiquidPress
+  - tapRefractWave
+  - tapRingRestHide
+  - ambientFuncPrism
   backgroundStyle: functionalKeyBackground
-  foregroundStyle: dismissIcon
+  foregroundStyle:
+  - functionalPrismRim
+  - functionalGlassCrest
+  - tapRefractRing
+  - dismissIcon
+  pressedZPosition: 16
 dismissIcon:
   buttonStyleType: systemImage
   systemImageName: keyboard.chevron.compact.down
   fontSize: 20
-  normalColor: "#E0F1FF"
-  highlightColor: "#FFFFFF"
+  normalColor: '#E0F1FF'
+  highlightColor: '#FFFFFF'
+toolbarTapAnim:
+  animationType: scale
+  scale: 0.9
+  pressDuration: 40
+  releaseDuration: 115
+  isAutoReverse: true
+enterDisabledKeyBackground:
+  buttonStyleType: geometry
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 11.5
+  cornerCurve: continuous
+  normalColor:
+  - '#4E5E7C36'
+  - '#36425A2C'
+  - '#2A33483A'
+  highlightColor:
+  - '#4E5E7C36'
+  - '#36425A2C'
+  - '#2A33483A'
+  colorLocation:
+  - 0.0
+  - 0.38
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.56
+  normalBorderColor: '#9AB0CC22'
+  highlightBorderColor: '#9AB0CC22'
+  normalLowerEdgeColor: '#0B111E48'
+  highlightLowerEdgeColor: '#0B111E48'
+  lowerEdgeHeight: 0.96
+  shadowPathMode: bounds
+  normalShadowColor: '#04081238'
+  highlightShadowColor: '#04081238'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.8
+  highlightShadowRadius: 1.8
+  shadowOffset:
+    x: 0
+    y: 1.0
+  highlightShadowOffset:
+    x: 0
+    y: 1.0
+shiftActiveKeyBackground:
+  buttonStyleType: geometry
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 11.5
+  cornerCurve: continuous
+  normalColor:
+  - '#78CAFA6E'
+  - '#4A8CC852'
+  - '#345E9664'
+  highlightColor:
+  - '#94DAFF84'
+  - '#5EA0DC68'
+  - '#4270AE78'
+  colorLocation:
+  - 0.0
+  - 0.38
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.7
+  normalBorderColor: '#B6E2FFA8'
+  highlightBorderColor: '#DCF2FFD4'
+  normalLowerEdgeColor: '#16355698'
+  highlightLowerEdgeColor: '#7CD4FFB0'
+  lowerEdgeHeight: 1.2
+  shadowPathMode: bounds
+  normalShadowColor: '#5CAEEB8A'
+  highlightShadowColor: '#7CD4FFAA'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 4.2
+  highlightShadowRadius: 5.8
+  shadowOffset:
+    x: 0
+    y: 1.8
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
+letterGlassCrest:
+  buttonStyleType: geometry
+  insets:
+    top: 4.8
+    left: 4.9
+    bottom: 4.8
+    right: 4.9
+  size:
+    width: 92/100
+    height: 38/100
+  center:
+    x: 0.5
+    y: 0.24
+  cornerRadius: 9.1
+  cornerCurve: continuous
+  normalColor:
+  - '#F0F8FF36'
+  - '#F0F8FF00'
+  highlightColor:
+  - '#FFFFFF54'
+  - '#FFFFFF00'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+functionalGlassCrest:
+  buttonStyleType: geometry
+  insets:
+    top: 4.8
+    left: 4.9
+    bottom: 4.8
+    right: 4.9
+  size:
+    width: 92/100
+    height: 38/100
+  center:
+    x: 0.5
+    y: 0.24
+  cornerRadius: 9.1
+  cornerCurve: continuous
+  normalColor:
+  - '#DCEBFF2B'
+  - '#DCEBFF00'
+  highlightColor:
+  - '#F4FAFF48'
+  - '#F4FAFF00'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+enterAccentGlassCrest:
+  buttonStyleType: geometry
+  insets:
+    top: 4.8
+    left: 4.9
+    bottom: 4.8
+    right: 4.9
+  size:
+    width: 92/100
+    height: 38/100
+  center:
+    x: 0.5
+    y: 0.24
+  cornerRadius: 9.1
+  cornerCurve: continuous
+  normalColor:
+  - '#FFFFFF52'
+  - '#FFFFFF00'
+  highlightColor:
+  - '#FFFFFF6E'
+  - '#FFFFFF00'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+enterDisabledGlassCrest:
+  buttonStyleType: geometry
+  insets:
+    top: 4.8
+    left: 4.9
+    bottom: 4.8
+    right: 4.9
+  size:
+    width: 92/100
+    height: 38/100
+  center:
+    x: 0.5
+    y: 0.24
+  cornerRadius: 9.1
+  cornerCurve: continuous
+  normalColor:
+  - '#DCEBFF16'
+  - '#DCEBFF00'
+  highlightColor:
+  - '#DCEBFF16'
+  - '#DCEBFF00'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+letterPrismRim:
+  buttonStyleType: geometry
+  zPosition: -1
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 11.5
+  cornerCurve: continuous
+  normalColor: '#00000000'
+  highlightColor: '#00000000'
+  borderSize: 0.95
+  normalBorderColor: '#5CAEEB48'
+  highlightBorderColor: '#9ED8FFA8'
+functionalPrismRim:
+  buttonStyleType: geometry
+  zPosition: -1
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 11.5
+  cornerCurve: continuous
+  normalColor: '#00000000'
+  highlightColor: '#00000000'
+  borderSize: 0.95
+  normalBorderColor: '#7E94D844'
+  highlightBorderColor: '#A6D6FFA0'
+enterAccentPrismRim:
+  buttonStyleType: geometry
+  zPosition: -1
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 11.5
+  cornerCurve: continuous
+  normalColor: '#00000000'
+  highlightColor: '#00000000'
+  borderSize: 1.0
+  normalBorderColor: '#A8DCFF78'
+  highlightBorderColor: '#A8DCFF78'
+tapRefractRing:
+  buttonStyleType: geometry
+  insets:
+    top: 5.0
+    left: 5.0
+    bottom: 5.0
+    right: 5.0
+  aspectRatio: 1.0
+  cornerRadius: half
+  cornerCurve: circular
+  normalColor:
+  - '#8CE4FF00'
+  - '#6CD4FA24'
+  - '#A8EEFFBA'
+  - '#5CAEEB00'
+  highlightColor:
+  - '#8CE4FF00'
+  - '#6CD4FA24'
+  - '#A8EEFFBA'
+  - '#5CAEEB00'
+  colorLocation:
+  - 0.0
+  - 0.42
+  - 0.78
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.5
+  colorEndPoint:
+    x: 1.0
+    y: 1.0
+  colorGradientType: radial
+spacePrismBar:
+  buttonStyleType: geometry
+  size:
+    width: 50
+    height: 2.0
+  center:
+    x: 0.5
+    y: 0.8
+  cornerRadius: half
+  cornerCurve: continuous
+  normalColor:
+  - '#62E6ECC4'
+  - '#D8F4FFF2'
+  - '#5CAEEBC4'
+  highlightColor:
+  - '#62E6ECC4'
+  - '#D8F4FFF2'
+  - '#5CAEEBC4'
+  colorLocation:
+  - 0.0
+  - 0.5
+  - 1.0
+  colorStartPoint:
+    x: 0.0
+    y: 0.5
+  colorEndPoint:
+    x: 1.0
+    y: 0.5
+  colorGradientType: axial
+  shadowPathMode: bounds
+  normalShadowColor: '#5CAEEBC8'
+  highlightShadowColor: '#5CAEEBC8'
+  shadowOpacity: 0.9
+  highlightShadowOpacity: 1.0
+  shadowRadius: 3.8
+  highlightShadowRadius: 5.2
+  shadowOffset:
+    x: 0
+    y: 0
+  highlightShadowOffset:
+    x: 0
+    y: 0
+shiftLedUpper:
+  buttonStyleType: geometry
+  size:
+    width: 11.0
+    height: 2.0
+  center:
+    x: 0.5
+    y: 0.19
+  cornerRadius: half
+  normalColor: '#7CE4FF'
+  highlightColor: '#7CE4FF'
+  shadowPathMode: bounds
+  normalShadowColor: '#62D8FF'
+  highlightShadowColor: '#62D8FF'
+  shadowOpacity: 0.9
+  shadowRadius: 3.2
+  shadowOffset:
+    x: 0
+    y: 0
+shiftLedCaps:
+  buttonStyleType: geometry
+  size:
+    width: 14.0
+    height: 2.2
+  center:
+    x: 0.5
+    y: 0.19
+  cornerRadius: half
+  normalColor: '#FFFFFF'
+  highlightColor: '#FFFFFF'
+  shadowPathMode: bounds
+  normalShadowColor: '#62D8FF'
+  highlightShadowColor: '#62D8FF'
+  shadowOpacity: 1.0
+  shadowRadius: 3.8
+  shadowOffset:
+    x: 0
+    y: 0
+keyLiquidPress:
+  animationType: transform
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 38
+  releaseDuration: 130
+  timing:
+  - 0.16
+  - 0.88
+  - 0.3
+  - 1.0
+  releaseTiming:
+  - 0.22
+  - 1.2
+  - 0.36
+  - 1.0
+  endPosition:
+    x: 0
+    y: 1.05
+  endScale: 0.96
+tapRefractWave:
+  animationType: transform
+  target: tapRefractRing
+  duration: 320
+  timing:
+  - 0.14
+  - 0.88
+  - 0.26
+  - 1.0
+  restoreOnFinish: true
+  startScale: 0.22
+  endScale: 1.34
+  useOpacity: true
+  startOpacity: 0.9
+  endOpacity: 0.0
+ambientLetterPrism:
+  animationType: breathe
+  target: letterPrismRim
+  duration: 3800
+  preferredFPS: 24
+  borderColors:
+  - '#5CAEEB24'
+  - '#62E6EC74'
+  - '#90B4FF60'
+  - '#E0F4FF82'
+  - '#5CAEEB24'
+  minOpacity: 0.26
+  maxOpacity: 0.96
+  phaseMode: radialWave
+  phaseSpread: 0.85
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+ambientFuncPrism:
+  animationType: breathe
+  target: functionalPrismRim
+  duration: 3800
+  preferredFPS: 24
+  borderColors:
+  - '#6C86C422'
+  - '#5CAEEB66'
+  - '#9E82D65A'
+  - '#BCE4FF74'
+  - '#6C86C422'
+  minOpacity: 0.24
+  maxOpacity: 0.9
+  phaseMode: radialWave
+  phaseSpread: 0.85
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+spaceBarAmbient:
+  animationType: breathe
+  target: spacePrismBar
+  duration: 3400
+  preferredFPS: 24
+  minOpacity: 0.52
+  maxOpacity: 0.98
+  minShadowOpacity: 0.28
+  maxShadowOpacity: 1.0
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+tapRingRestHide:
+  animationType: breathe
+  target: tapRefractRing
+  minOpacity: 0.0
+  maxOpacity: 0.0
+  pauseWhileHighlighted: false
+  pauseInLowPowerMode: false
+enterAccentBreathe:
+  animationType: breathe
+  target: enterAccentKeyBackground
+  duration: 3200
+  preferredFPS: 24
+  minShadowOpacity: 0.36
+  maxShadowOpacity: 0.98
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+enterAccentRimBreathe:
+  animationType: breathe
+  target: enterAccentPrismRim
+  duration: 3200
+  preferredFPS: 24
+  borderColors:
+  - '#A8DCFF48'
+  - '#FFFFFFC8'
+  - '#74E8F89C'
+  - '#A8DCFF48'
+  minOpacity: 0.32
+  maxOpacity: 0.96
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+hintGlassCrest:
+  buttonStyleType: geometry
+  insets:
+    top: 1.2
+    left: 1.4
+    bottom: 1.2
+    right: 1.4
+  size:
+    width: 90/100
+    height: 40/100
+  center:
+    x: 0.5
+    y: 0.24
+  cornerRadius: 9.8
+  cornerCurve: continuous
+  normalColor:
+  - '#F0F8FF3E'
+  - '#F0F8FF00'
+  highlightColor:
+  - '#F0F8FF3E'
+  - '#F0F8FF00'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+commaGridCell0:
+  action:
+    character: ，
+  foregroundStyle: commaGridCell0Label
+commaGridCell0Label:
+  buttonStyleType: text
+  text: ，
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
+commaGridCell1:
+  action:
+    character: 、
+  foregroundStyle: commaGridCell1Label
+commaGridCell1Label:
+  buttonStyleType: text
+  text: 、
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
+commaGridCell2:
+  action:
+    character: ；
+  foregroundStyle: commaGridCell2Label
+commaGridCell2Label:
+  buttonStyleType: text
+  text: ；
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
+commaGridCell3:
+  action:
+    character: 。
+  foregroundStyle: commaGridCell3Label
+commaGridCell3Label:
+  buttonStyleType: text
+  text: 。
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
+commaGridCell4:
+  action:
+    character: ：
+  foregroundStyle: commaGridCell4Label
+commaGridCell4Label:
+  buttonStyleType: text
+  text: ：
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
+commaGridCell5:
+  action:
+    character: “
+  foregroundStyle: commaGridCell5Label
+commaGridCell5Label:
+  buttonStyleType: text
+  text: “
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
+commaGridCell6:
+  action:
+    character: ”
+  foregroundStyle: commaGridCell6Label
+commaGridCell6Label:
+  buttonStyleType: text
+  text: ”
+  fontSize: 22
+  fontWeight: medium
+  normalColor: '#F4F8FF'
+  highlightColor: '#0D1520'
+  normalShadowColor: '#060D1A70'
+  highlightShadowColor: '#04091450'
+  shadowRadius: 1.3
+  highlightShadowRadius: 0.85
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.18
+commaGrid:
+  backgroundStyle: hintGridBackgroundStyle
+  selectedBackgroundStyle: hintGridSelectedBackgroundStyle
+  size:
+    width: 40
+    height: 46
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  offset:
+    x: 0
+    y: -4
+  moveStep:
+    horizontal: 24
+    vertical: 49
+  moveThreshold: 8
+  selected:
+    row: 0
+    col: 3
+  symbolRows:
+  - - commaGridCell0
+    - commaGridCell1
+    - commaGridCell2
+    - commaGridCell3
+    - commaGridCell4
+    - commaGridCell5
+    - commaGridCell6

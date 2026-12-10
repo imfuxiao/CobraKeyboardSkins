@@ -1,0 +1,253 @@
+"""backdropStyle 校验器与暮紫玻璃弥散背景回归测试。"""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+TESTS_DIR = Path(__file__).resolve().parent
+SKINS_ROOT = TESTS_DIR.parent
+
+sys.path.insert(0, str(TESTS_DIR))
+import validate_skin  # noqa: E402
+
+
+MINIMAL_CONFIG = """\
+schemaVersion: 2
+pinyin:
+  phone:
+    portrait: pinyinPortrait
+    landscape: pinyinPortrait
+"""
+
+MINIMAL_LAYOUT_BODY = """\
+preeditHeight: 26
+toolbarHeight: 44
+keyboardHeight: 216
+transparentBg:
+  buttonStyleType: geometry
+  normalColor: "#17182501"
+  highlightColor: "#17182501"
+preeditStyle:
+  backgroundStyle: transparentBg
+toolbarStyle:
+  backgroundStyle: transparentBg
+toolbarLayout: []
+keyboardStyle:
+  backgroundStyle: transparentBg
+keyboardLayout: []
+"""
+
+
+def run_validator_on_yaml(light_extra: str, dark_extra: str = ""):
+    with tempfile.TemporaryDirectory(prefix="backdrop-test-") as tmp:
+        root = Path(tmp)
+        (root / "config.yaml").write_text(MINIMAL_CONFIG, encoding="utf-8")
+        (root / "demo.png").write_bytes(b"png")
+        for side, extra in (("light", light_extra), ("dark", dark_extra or light_extra)):
+            sdir = root / side
+            sdir.mkdir(parents=True, exist_ok=True)
+            (sdir / "pinyinPortrait.yaml").write_text(
+                MINIMAL_LAYOUT_BODY + extra, encoding="utf-8"
+            )
+        report = validate_skin.Report()
+        validate_skin.SkinValidator(str(root), report).validate()
+        return report
+
+
+class BackdropStyleValidatorTest(unittest.TestCase):
+    def _assert_glass_aurora_skin(
+        self,
+        skin_name: str,
+        expected_shape: str,
+        expected_speed: float,
+        expected_spread: float,
+        dark_intensity: float,
+        dark_colors,
+        light_intensity: float,
+        light_colors,
+        expected_phase_mode: str,
+        expect_dusk_bokeh: bool,
+    ):
+        skin_dir = SKINS_ROOT / skin_name
+        report = validate_skin.Report()
+        validate_skin.SkinValidator(str(skin_dir), report).validate()
+        self.assertEqual(report.errors, [], "\n".join(report.errors))
+        self.assertEqual(report.warnings, [], "\n".join(report.warnings))
+
+        removed_keys = (
+            "stagePrismBar",
+            "stagePrismGlow",
+            "stagePrismMarquee",
+            "stageGlowBreathe",
+            "glacierWingTrackL",
+            "glacierWingTrackR",
+            "glacierWingCoreL",
+            "glacierWingCoreR",
+            "duskDewHaloL",
+            "duskDewHaloR",
+            "duskDewGemL",
+            "duskDewGemR",
+        )
+        checked = 0
+        for side, expected_intensity, expected_colors in (
+            ("dark", dark_intensity, dark_colors),
+            ("light", light_intensity, light_colors),
+        ):
+            files = sorted((skin_dir / side).glob("*.yaml"))
+            self.assertEqual(len(files), 8, f"{skin_name}/{side} 应包含 8 份布局文件")
+            for fp in files:
+                doc = validate_skin.load_yaml(str(fp))
+                bs = doc.get("backdropStyle")
+                self.assertIsInstance(bs, dict, f"{skin_name}/{side}/{fp.name} 缺少 backdropStyle")
+                self.assertEqual(bs.get("theme"), "diffuseAurora")
+                self.assertEqual(bs.get("preferredFPS"), 30)
+                self.assertIs(bs.get("pauseInLowPowerMode"), True)
+                self.assertNotIn("overlayColor", bs)
+                da = bs.get("diffuseAurora")
+                self.assertIsInstance(da, dict)
+                self.assertEqual(da.get("shape"), expected_shape)
+                self.assertEqual(da.get("speed"), expected_speed)
+                self.assertEqual(da.get("intensity"), expected_intensity)
+                self.assertEqual(da.get("spread"), expected_spread)
+                self.assertEqual(da.get("colors"), expected_colors)
+                self.assertNotIn("backgroundColor", da)
+
+                # 校验已彻底移除顶部滚动灯带与 A/L 两侧灯带，并按主题保留舞台散景
+                kb_style = doc.get("keyboardStyle", {})
+                kb_decos = kb_style.get("decorations", [])
+                for removed in removed_keys:
+                    self.assertNotIn(removed, doc, f"{skin_name}/{side}/{fp.name} 不应残留 {removed}")
+                    self.assertNotIn(removed, kb_decos)
+                if expect_dusk_bokeh:
+                    self.assertIn("duskBokeh1", kb_decos)
+                    self.assertIn("duskBokehShimmer", kb_style.get("animation", []))
+                else:
+                    self.assertNotIn("decorations", kb_style)
+                    self.assertNotIn("animation", kb_style)
+
+                self.assertEqual(
+                    doc["ambientLetterPrism"].get("phaseMode"), expected_phase_mode
+                )
+                # 工具栏保持极简 3 单元格（菜单 + 留白 + 收起）
+                tb_cells = [c["Cell"] for c in doc["toolbarLayout"][0]["HStack"]["subviews"]]
+                self.assertEqual(
+                    tb_cells, ["toolbarMenuButton", "toolbarSpacer", "toolbarDismissButton"]
+                )
+                # 回车键最后一条规则为空框禁用并关闭动画
+                enter_states = doc["enterButton"]["states"]
+                self.assertEqual(enter_states[-1]["when"], {"returnKeyEnabled": False})
+                self.assertIs(enter_states[-1]["disabled"], True)
+                self.assertIsNone(enter_states[-1].get("animation"))
+
+                # 校验参考拾光的句逗键样式与 7 项长按标点列表配置
+                if "pinyin" in fp.name.lower():
+                    comma_btn = doc["commaButton"]
+                    self.assertEqual(comma_btn.get("hintSymbolsGridStyle"), "commaGrid")
+                    if not fp.name.startswith("iPad"):
+                        self.assertIn("commaGlyph", comma_btn.get("foregroundStyle", []))
+                        self.assertEqual(doc["commaGlyph"].get("buttonStyleType"), "fileImage")
+                        self.assertNotIn("commaLabel", doc)
+                        self.assertNotIn("commaBadge", doc)
+                        self.assertEqual(comma_btn.get("action"), {"character": ","})
+                        self.assertEqual(comma_btn.get("swipeUpAction"), {"character": "."})
+                    cgrid = doc["commaGrid"]
+                    self.assertEqual(cgrid.get("selected"), {"row": 0, "col": 3})
+                    self.assertEqual(cgrid.get("offset"), {"x": 0, "y": -4})
+                    self.assertNotIn("anchor", cgrid)
+                    self.assertIsInstance(cgrid.get("moveStep"), dict)
+                    row_cells = cgrid["symbolRows"][0]
+                    chars = [doc[cn]["action"]["character"] for cn in row_cells]
+                    self.assertEqual(chars, ["，", "、", "；", "。", "：", "“", "”"])
+                checked += 1
+        self.assertEqual(checked, 16)
+
+    def test_glass_dusk_passes_with_zero_errors_and_warnings(self):
+        self._assert_glass_aurora_skin(
+            "暮紫玻璃",
+            "orbs",
+            0.95,
+            1.02,
+            0.60,
+            ["#983950", "#7A468F", "#3C59A0", "#75356B"],
+            0.72,
+            ["#F084A6", "#B88EFA", "#80AEFA", "#E090DC"],
+            "diagonalWave",
+            True,
+        )
+
+    def test_glass_slate_passes_with_zero_errors_and_warnings(self):
+        self._assert_glass_aurora_skin(
+            "石墨玻璃",
+            "curtain",
+            1.1,
+            1.04,
+            0.58,
+            ["#4C6494", "#705180", "#396A7A", "#555985"],
+            0.70,
+            ["#76B5F5", "#B896EB", "#6AC8D6", "#8FA8EE"],
+            "radialWave",
+            False,
+        )
+
+    def test_single_level_string_reference_succeeds_without_warnings(self):
+        extra = """\
+backdropStyle: sharedAuroraStyle
+sharedAuroraStyle:
+  theme: diffuseAurora
+  preferredFPS: 15
+  pauseInLowPowerMode: true
+  diffuseAurora:
+    shape: orbs
+    colors: ["#6E2438", "#572E6B", "#293F78", "#54234E"]
+"""
+        report = run_validator_on_yaml(extra)
+        self.assertEqual(report.errors, [], "\n".join(report.errors))
+        self.assertEqual(report.warnings, [], "\n".join(report.warnings))
+
+    def test_two_hop_reference_and_self_cycle_report_errors(self):
+        two_hop = """\
+backdropStyle: aliasOne
+aliasOne: aliasTwo
+aliasTwo:
+  theme: diffuseAurora
+"""
+        r1 = run_validator_on_yaml(two_hop)
+        self.assertTrue(
+            any("1 层引用" in msg for msg in r1.errors),
+            f"期望 2 层链式引用报错，实际：{r1.errors}",
+        )
+
+        self_cycle = "backdropStyle: backdropStyle\n"
+        r2 = run_validator_on_yaml(self_cycle)
+        self.assertTrue(
+            any("自引用" in msg for msg in r2.errors),
+            f"期望自环引用报错，实际：{r2.errors}",
+        )
+
+    def test_invalid_theme_fps_and_colors_report_errors(self):
+        invalid = """\
+backdropStyle:
+  theme: unknownTheme
+  overlayColor: "not-a-color"
+  preferredFPS: 45
+  pauseInLowPowerMode: "yes"
+  diffuseAurora:
+    shape: wave
+    colors: ["#GGGGGG"]
+  split:
+    split:
+      theme: none
+"""
+        report = run_validator_on_yaml(invalid)
+        joined = "\n".join(report.errors)
+        self.assertIn("不是合法背景主题", joined)
+        self.assertIn("overlayColor", joined)
+        self.assertIn("preferredFPS", joined)
+        self.assertIn("pauseInLowPowerMode", joined)
+        self.assertIn("diffuseAurora/shape", joined)
+        self.assertIn("colors[0]", joined)
+        self.assertIn("禁止再嵌套 split", joined)
+
+
+if __name__ == "__main__":
+    unittest.main()
