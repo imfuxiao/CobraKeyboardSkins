@@ -1,68 +1,82 @@
 enter_paw_strawberry_glow:
-  rect: { x: 2, y: 16, width: 111, height: 74 }
+  rect: { x: 14, y: 11, width: 87, height: 67 }
 enter_paw_matcha_glow:
-  rect: { x: 118, y: 16, width: 111, height: 74 }
+  rect: { x: 128, y: 11, width: 87, height: 67 }
 enter_paw_starlight_glow:
-  rect: { x: 234, y: 16, width: 111, height: 74 }
+  rect: { x: 242, y: 11, width: 87, height: 67 }
 mini_paw_stamp:
-  rect: { x: 350, y: 16, width: 52, height: 54 }
+  rect: { x: 345, y: 16, width: 52, height: 54 }
 comma_pinyin_idle:
-  rect: { x: 422, y: 2, width: 26, height: 52 }
+  rect: { x: 420, y: 4, width: 18, height: 47 }
 comma_pinyin_happy:
-  rect: { x: 452, y: 2, width: 26, height: 52 }
+  rect: { x: 452, y: 4, width: 18, height: 47 }
 comma_numeric_idle:
-  rect: { x: 482, y: 2, width: 26, height: 52 }
+  rect: { x: 484, y: 4, width: 18, height: 47 }
 comma_numeric_happy:
-  rect: { x: 422, y: 56, width: 26, height: 52 }
+  rect: { x: 420, y: 56, width: 18, height: 47 }
 comma_symbolic_idle:
-  rect: { x: 452, y: 56, width: 26, height: 52 }
+  rect: { x: 452, y: 56, width: 18, height: 47 }
 comma_symbolic_happy:
-  rect: { x: 482, y: 56, width: 26, height: 52 }
+  rect: { x: 484, y: 56, width: 18, height: 47 }
 bunny_idle:
-  rect: { x: 2, y: 112, width: 82, height: 82 }
-kitty_idle:
-  rect: { x: 86, y: 112, width: 82, height: 82 }
-bear_idle:
-  rect: { x: 170, y: 112, width: 82, height: 82 }
-chick_idle:
-  rect: { x: 254, y: 112, width: 82, height: 82 }
-star_idle:
-  rect: { x: 338, y: 112, width: 82, height: 82 }
-cloud_idle:
-  rect: { x: 422, y: 112, width: 82, height: 82 }
+  rect: { x: 2, y: 112, width: 82, height: 78 }
 bunny_happy:
-  rect: { x: 2, y: 198, width: 82, height: 82 }
+  rect: { x: 2, y: 196, width: 82, height: 78 }
+kitty_idle:
+  rect: { x: 86, y: 109, width: 82, height: 81 }
 kitty_happy:
-  rect: { x: 86, y: 198, width: 82, height: 82 }
+  rect: { x: 86, y: 193, width: 82, height: 81 }
+bear_idle:
+  rect: { x: 170, y: 108, width: 82, height: 82 }
 bear_happy:
-  rect: { x: 170, y: 198, width: 82, height: 82 }
+  rect: { x: 170, y: 192, width: 82, height: 82 }
+chick_idle:
+  rect: { x: 254, y: 113, width: 82, height: 77 }
 chick_happy:
-  rect: { x: 254, y: 198, width: 82, height: 82 }
+  rect: { x: 254, y: 197, width: 82, height: 77 }
+star_idle:
+  rect: { x: 338, y: 110, width: 82, height: 80 }
 star_happy:
-  rect: { x: 338, y: 198, width: 82, height: 82 }
+  rect: { x: 338, y: 194, width: 82, height: 80 }
+cloud_idle:
+  rect: { x: 422, y: 110, width: 82, height: 80 }
 cloud_happy:
-  rect: { x: 422, y: 198, width: 82, height: 82 }
+  rect: { x: 422, y: 194, width: 82, height: 80 }
 confetti_ribbon_ring:
-  rect: { x: 2, y: 284, width: 148, height: 148 }
+  rect: { x: 7, y: 283, width: 138, height: 138 }
 bow_heart_halo:
-  rect: { x: 154, y: 284, width: 121, height: 121 }
+  rect: { x: 154, y: 278, width: 121, height: 121 }
 sweet_rainbow_arc:
-  rect: { x: 288, y: 284, width: 210, height: 112 }
+  rect: { x: 282, y: 278, width: 210, height: 112 }
 enter_paw_disabled:
-  rect: { x: 2, y: 438, width: 148, height: 98 }
+  rect: { x: 8, y: 430, width: 136, height: 98 }
 puff_cloud_duo:
-  rect: { x: 156, y: 436, width: 89, height: 73 }
+  rect: { x: 154, y: 403, width: 89, height: 73 }
+magic_claw_grabber:
+  rect: { x: 256, y: 403, width: 100, height: 85 }
+tb_menu_idle:
+  rect: { x: 371, y: 396, width: 62, height: 61 }
+tb_menu_happy:
+  rect: { x: 441, y: 396, width: 62, height: 61 }
+tb_dismiss_idle:
+  rect: { x: 371, y: 462, width: 62, height: 64 }
+tb_dismiss_happy:
+  rect: { x: 441, y: 462, width: 62, height: 64 }
 marshmallow_cloud_a:
-  rect: { x: 278, y: 456, width: 194, height: 53 }
+  rect: { x: 154, y: 495, width: 194, height: 53 }
 enter_paw_strawberry_idle:
-  rect: { x: 2, y: 542, width: 148, height: 98 }
-enter_paw_strawberry_happy:
-  rect: { x: 2, y: 644, width: 148, height: 98 }
+  rect: { x: 8, y: 554, width: 136, height: 98 }
 enter_paw_matcha_idle:
-  rect: { x: 154, y: 542, width: 148, height: 98 }
-enter_paw_matcha_happy:
-  rect: { x: 154, y: 644, width: 148, height: 98 }
+  rect: { x: 160, y: 554, width: 136, height: 98 }
 enter_paw_starlight_idle:
-  rect: { x: 306, y: 542, width: 148, height: 98 }
+  rect: { x: 312, y: 554, width: 136, height: 98 }
+enter_paw_strawberry_happy:
+  rect: { x: 8, y: 656, width: 136, height: 98 }
+enter_paw_matcha_happy:
+  rect: { x: 160, y: 656, width: 136, height: 98 }
 enter_paw_starlight_happy:
-  rect: { x: 306, y: 644, width: 148, height: 98 }
+  rect: { x: 312, y: 656, width: 136, height: 98 }
+tb_expand_idle:
+  rect: { x: 458, y: 555, width: 52, height: 47 }
+tb_expand_happy:
+  rect: { x: 458, y: 613, width: 52, height: 47 }
