@@ -1,0 +1,1516 @@
+_kuB: &kuB {buttonStyleType: geometry, zPosition: -1, insets: {top: 2.8, bottom: 2.6, left: 2.1, right: 2.1}, cornerRadius: 9.6, cornerCurve: continuous, borderSize: 0.9, shadowPathMode: bounds, shadowRadius: 2.3, highlightShadowRadius: 3.8, shadowOffset: {x: 0, y: 0.4}, highlightShadowOffset: {x: 0, y: 0.2}}
+_gsB: &gsB {buttonStyleType: geometry, insets: {top: 2.8, bottom: 2.6, left: 2.1, right: 2.1}, cornerRadius: 9.6, cornerCurve: continuous, colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial}
+_gdB: &gdB {buttonStyleType: geometry, insets: {top: 3.7, bottom: 5.0, left: 3.1, right: 3.1}, cornerRadius: 8.2, cornerCurve: continuous, colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial}
+_gcB: &gcB {buttonStyleType: geometry, insets: {top: 3.7, bottom: 5.0, left: 3.1, right: 3.1}, cornerRadius: half, cornerCurve: circular, colorLocation: [0.0, 0.38, 0.72, 1.0], colorStartPoint: {x: 0.5, y: 0.5}, colorEndPoint: {x: 1.0, y: 1.0}, colorGradientType: radial, aspectRatio: 1.0}
+_tsB: &tsB {buttonStyleType: geometry, insets: {top: 2.8, bottom: 2.6, left: 2.1, right: 2.1}, cornerRadius: 9.6, cornerCurve: continuous, colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 8.0, highlightShadowRadius: 8.0, shadowOffset: {x: 0, y: 0.4}, highlightShadowOffset: {x: 0, y: 0.4}}
+_tcB: &tcB {buttonStyleType: geometry, insets: {top: 3.7, bottom: 5.0, left: 3.1, right: 3.1}, cornerRadius: half, cornerCurve: circular, colorLocation: [0.0, 0.38, 0.72, 1.0], colorStartPoint: {x: 0.5, y: 0.5}, colorEndPoint: {x: 1.0, y: 1.0}, colorGradientType: radial, aspectRatio: 1.0}
+_w_az: &w_az {skinState: rgb, value: [breath_azure, wave_azure, single_azure, ripple_azure, cross_azure]}
+_w_vi: &w_vi {skinState: rgb, value: [breath_violet, wave_violet, single_violet, ripple_violet, cross_violet]}
+_w_sa: &w_sa {skinState: rgb, value: [breath_sakura, wave_sakura, single_sakura, ripple_sakura, cross_sakura]}
+_w_am: &w_am {skinState: rgb, value: [breath_amber, wave_amber, single_amber, ripple_amber, cross_amber]}
+_w_wav_mb: &w_wav_mb {skinState: rgb, value: wave_moonbow}
+_w_wav4: &w_wav4 {skinState: rgb, value: [wave_azure, wave_violet, wave_sakura, wave_amber]}
+_w_sng5: &w_sng5 {skinState: rgb, value: [single_moonbow, single_azure, single_violet, single_sakura, single_amber]}
+_w_rip5: &w_rip5 {skinState: rgb, value: [ripple_moonbow, ripple_azure, ripple_violet, ripple_sakura, ripple_amber]}
+_w_crs5: &w_crs5 {skinState: rgb, value: [cross_moonbow, cross_azure, cross_violet, cross_sakura, cross_amber]}
+_w_mute5: &w_mute5 {skinState: rgb, value: [mute_moonbow, mute_azure, mute_violet, mute_sakura, mute_amber]}
+_w_rc10: &w_rc10 {skinState: rgb, value: [ripple_moonbow, ripple_azure, ripple_violet, ripple_sakura, ripple_amber, cross_moonbow, cross_azure, cross_violet, cross_sakura, cross_amber]}
+_w_tap15: &w_tap15 {skinState: rgb, value: [single_moonbow, single_azure, single_violet, single_sakura, single_amber, ripple_moonbow, ripple_azure, ripple_violet, ripple_sakura, ripple_amber, cross_moonbow, cross_azure, cross_violet, cross_sakura, cross_amber]}
+_w_bw9: &w_bw9 {skinState: rgb, value: ['', breath_azure, breath_violet, breath_sakura, breath_amber, wave_azure, wave_violet, wave_sakura, wave_amber]}
+_ku_z: &ku_z {normalColor: '#3680F820', highlightColor: '#3680F820', normalBorderColor: '#6AAEFF96', highlightBorderColor: '#6AAEFF54', normalShadowColor: '#3680F886', highlightShadowColor: '#3680F8A8'}
+_ku_v: &ku_v {normalColor: '#8B54F620', highlightColor: '#8B54F620', normalBorderColor: '#BA8CFF96', highlightBorderColor: '#BA8CFF54', normalShadowColor: '#8B54F686', highlightShadowColor: '#8B54F6A8'}
+_ku_s: &ku_s {normalColor: '#F2448C20', highlightColor: '#F2448C20', normalBorderColor: '#FF7CB496', highlightBorderColor: '#FF7CB454', normalShadowColor: '#F2448C86', highlightShadowColor: '#F2448CA8'}
+_ku_a: &ku_a {normalColor: '#FA643420', highlightColor: '#FA643420', normalBorderColor: '#FF987096', highlightBorderColor: '#FF987054', normalShadowColor: '#FA643486', highlightShadowColor: '#FA6434A8'}
+_ku_st: &ku_st [{when: *w_az, <<: *ku_z}, {when: *w_vi, <<: *ku_v}, {when: *w_sa, <<: *ku_s}, {when: *w_am, <<: *ku_a}]
+_gs_z: &gs_z {normalColor: ['#9DCAFFEA', '#123269F4'], highlightColor: ['#9DCAFFEA', '#123269F4']}
+_gs_v: &gs_v {normalColor: ['#D1B3FFEA', '#371E67F4'], highlightColor: ['#D1B3FFEA', '#371E67F4']}
+_gs_s: &gs_s {normalColor: ['#FFA9CEEA', '#631737F4'], highlightColor: ['#FFA9CEEA', '#631737F4']}
+_gs_a: &gs_a {normalColor: ['#FFBBA1EA', '#67240FF4'], highlightColor: ['#FFBBA1EA', '#67240FF4']}
+_gs_st: &gs_st [{when: *w_az, <<: *gs_z}, {when: *w_vi, <<: *gs_v}, {when: *w_sa, <<: *gs_s}, {when: *w_am, <<: *gs_a}]
+_gd_z: &gd_z {normalColor: ['#2B66C6EA', '#67A3FBF0'], highlightColor: ['#497BCEF4', '#7CB0FCF8']}
+_gd_v: &gd_v {normalColor: ['#6F43C5EA', '#AE7EFBF0'], highlightColor: ['#835DCDF4', '#B990FCF8']}
+_gd_s: &gd_s {normalColor: ['#C23670EA', '#FB71AAF0'], highlightColor: ['#CB5284F4', '#FC85B6F8']}
+_gd_a: &gd_a {normalColor: ['#C8502AEA', '#FF8C64F0'], highlightColor: ['#D06848F4', '#FF9C7AF8']}
+_gd_st: &gd_st [{when: *w_az, <<: *gd_z}, {when: *w_vi, <<: *gd_v}, {when: *w_sa, <<: *gd_s}, {when: *w_am, <<: *gd_a}]
+_gc_z: &gc_z {normalColor: ['#85BDFF90', '#6AAEFF54', '#4A92FA1C', '#4A92FA00'], highlightColor: ['#85BDFF90', '#6AAEFF54', '#4A92FA1C', '#4A92FA00']}
+_gc_v: &gc_v {normalColor: ['#C6A1FF90', '#BA8CFF54', '#9E66FA1C', '#9E66FA00'], highlightColor: ['#C6A1FF90', '#BA8CFF54', '#9E66FA1C', '#9E66FA00']}
+_gc_s: &gc_s {normalColor: ['#FF94C290', '#FF7CB454', '#FA569A1C', '#FA569A00'], highlightColor: ['#FF94C290', '#FF7CB454', '#FA569A1C', '#FA569A00']}
+_gc_a: &gc_a {normalColor: ['#FFAB8A90', '#FF987054', '#FF76461C', '#FF764600'], highlightColor: ['#FFAB8A90', '#FF987054', '#FF76461C', '#FF764600']}
+_gc_st: &gc_st [{when: *w_az, <<: *gc_z}, {when: *w_vi, <<: *gc_v}, {when: *w_sa, <<: *gc_s}, {when: *w_am, <<: *gc_a}]
+_ts_z: &ts_z {normalColor: ['#9DCAFFEA', '#123269F4'], highlightColor: ['#9DCAFFEA', '#123269F4'], normalShadowColor: '#3680F8F2', highlightShadowColor: '#3680F8F2'}
+_ts_v: &ts_v {normalColor: ['#D1B3FFEA', '#371E67F4'], highlightColor: ['#D1B3FFEA', '#371E67F4'], normalShadowColor: '#8B54F6F2', highlightShadowColor: '#8B54F6F2'}
+_ts_s: &ts_s {normalColor: ['#FFA9CEEA', '#631737F4'], highlightColor: ['#FFA9CEEA', '#631737F4'], normalShadowColor: '#F2448CF2', highlightShadowColor: '#F2448CF2'}
+_ts_a: &ts_a {normalColor: ['#FFBBA1EA', '#67240FF4'], highlightColor: ['#FFBBA1EA', '#67240FF4'], normalShadowColor: '#FA6434F2', highlightShadowColor: '#FA6434F2'}
+_ts_st: &ts_st [{when: *w_az, <<: *ts_z}, {when: *w_vi, <<: *ts_v}, {when: *w_sa, <<: *ts_s}, {when: *w_am, <<: *ts_a}]
+_tc_z: &tc_z {normalColor: ['#88BEFFEC', '#6AAEFFAC', '#4A92FA3C', '#3680F800'], highlightColor: ['#88BEFFEC', '#6AAEFFAC', '#4A92FA3C', '#3680F800']}
+_tc_v: &tc_v {normalColor: ['#C8A3FFEC', '#BA8CFFAC', '#9E66FA3C', '#8B54F600'], highlightColor: ['#C8A3FFEC', '#BA8CFFAC', '#9E66FA3C', '#8B54F600']}
+_tc_s: &tc_s {normalColor: ['#FF96C3EC', '#FF7CB4AC', '#FA569A3C', '#F2448C00'], highlightColor: ['#FF96C3EC', '#FF7CB4AC', '#FA569A3C', '#F2448C00']}
+_tc_a: &tc_a {normalColor: ['#FFAD8DEC', '#FF9870AC', '#FF76463C', '#FA643400'], highlightColor: ['#FFAD8DEC', '#FF9870AC', '#FF76463C', '#FA643400']}
+_tc_st: &tc_st [{when: *w_az, <<: *tc_z}, {when: *w_vi, <<: *tc_v}, {when: *w_sa, <<: *tc_s}, {when: *w_am, <<: *tc_a}]
+preeditHeight: 24
+toolbarHeight: 38
+keyboardHeight: 216
+fusedAreaBg: {buttonStyleType: geometry, normalColor: '#14192301', highlightColor: '#14192301'}
+preeditStyle: {backgroundStyle: fusedAreaBg, foregroundStyle: preeditFg, insets: {top: 2, left: 12, bottom: 1, right: 12}}
+_tx1: &tx1 {buttonStyleType: text, fontSize: 10.8, fontWeight: semibold, center: {x: 0.62, y: 0.5}, normalColor: '#64748B88', highlightColor: '#64748B88', size: {width: 31, height: 16}}
+_tx6: &tx6 {buttonStyleType: text, fontSize: 10.8, fontWeight: semibold, center: {x: 0.35, y: 0.35}, normalColor: '#E2ECF8', highlightColor: '#E2ECF8', size: {width: 31, height: 16}}
+_tx13: &tx13 {buttonStyleType: text, fontSize: 13.0, fontWeight: semibold, center: {x: 0.5, y: 0.42}, normalColor: '#FFFFFF', highlightColor: '#FFFFFF', size: {width: 45, height: 27}, normalShadowColor: '#050A1428', highlightShadowColor: '#04081020', shadowRadius: 1.4, shadowOffset: {x: 0, y: 0.35}, highlightShadowRadius: 0.95, highlightShadowOffset: {x: 0, y: 0.18}}
+_tx14: &tx14 {buttonStyleType: text, fontSize: 7.0, fontWeight: semibold, center: {x: 0.5, y: 0.72}, normalColor: '#F6FAFFEB', highlightColor: '#FFFFFF', size: {width: 38, height: 17}, normalShadowColor: '#050A1418', highlightShadowColor: '#04081012', shadowRadius: 0.95, shadowOffset: {x: 0, y: 0.2}, highlightShadowRadius: 0.65, highlightShadowOffset: {x: 0, y: 0.1}}
+_tx15: &tx15 {buttonStyleType: text, fontSize: 13.0, fontWeight: semibold, center: {x: 0.5, y: 0.42}, normalColor: '#E2ECF6EB', highlightColor: '#FFFFFF', size: {width: 45, height: 27}, normalShadowColor: '#050A1428', highlightShadowColor: '#04081020', shadowRadius: 1.4, shadowOffset: {x: 0, y: 0.35}, highlightShadowRadius: 0.95, highlightShadowOffset: {x: 0, y: 0.18}}
+_tx16: &tx16 {buttonStyleType: text, fontSize: 7.0, fontWeight: semibold, center: {x: 0.5, y: 0.72}, normalColor: '#C4D3E4DC', highlightColor: '#FFFFFF', size: {width: 38, height: 17}, normalShadowColor: '#050A1418', highlightShadowColor: '#04081012', shadowRadius: 0.95, shadowOffset: {x: 0, y: 0.2}, highlightShadowRadius: 0.65, highlightShadowOffset: {x: 0, y: 0.1}}
+_tx17: &tx17 {buttonStyleType: text, fontSize: 18.0, fontWeight: medium, center: {x: 0.5, y: 0.47}, normalColor: '#EAF2FCF2', highlightColor: '#FFFFFF', size: {width: 34, height: 31}, normalShadowColor: '#050A1428', highlightShadowColor: '#5A140232', shadowRadius: 1.35, shadowOffset: {x: 0, y: 0.35}}
+_tx20: &tx20 {buttonStyleType: text, fontSize: 13.5, fontWeight: medium, center: {x: 0.5, y: 0.42}, normalColor: '#FFFFFF', highlightColor: '#FFFFFF', size: {width: '92/100', height: 27}, normalShadowColor: '#050A1428', highlightShadowColor: '#04081020', shadowRadius: 1.4, shadowOffset: {x: 0, y: 0.35}, highlightShadowRadius: 0.95, highlightShadowOffset: {x: 0, y: 0.18}}
+_tx22: &tx22 {buttonStyleType: text, fontSize: 13.5, fontWeight: medium, center: {x: 0.5, y: 0.42}, normalColor: '#E2ECF6EB', highlightColor: '#FFFFFF', size: {width: '92/100', height: 27}, normalShadowColor: '#050A1428', highlightShadowColor: '#04081020', shadowRadius: 1.4, shadowOffset: {x: 0, y: 0.35}, highlightShadowRadius: 0.95, highlightShadowOffset: {x: 0, y: 0.18}}
+_tx24: &tx24 {buttonStyleType: text, fontSize: 17.5, fontWeight: semibold, center: {x: 0.5, y: 0.485}, normalColor: '#FFFFFF', highlightColor: '#FFFFFF', size: {width: 35, height: 34}, normalShadowColor: '#050A1428', highlightShadowColor: '#04081020', shadowRadius: 1.4, shadowOffset: {x: 0, y: 0.35}, highlightShadowRadius: 0.95, highlightShadowOffset: {x: 0, y: 0.18}}
+_tx25: &tx25 {buttonStyleType: text, fontSize: 8.2, fontWeight: semibold, center: {x: 0.75, y: 0.22}, normalColor: '#F6FAFFEB', highlightColor: '#FFFFFF', size: {width: 19, height: 19}, normalShadowColor: '#050A1418', highlightShadowColor: '#04081012', shadowRadius: 0.95, shadowOffset: {x: 0, y: 0.2}, highlightShadowRadius: 0.65, highlightShadowOffset: {x: 0, y: 0.1}}
+_tx26: &tx26 {buttonStyleType: text, fontSize: 17.5, fontWeight: semibold, center: {x: 0.5, y: 0.485}, normalColor: '#E2ECF6EB', highlightColor: '#FFFFFF', size: {width: 35, height: 34}, normalShadowColor: '#050A1428', highlightShadowColor: '#04081020', shadowRadius: 1.4, shadowOffset: {x: 0, y: 0.35}, highlightShadowRadius: 0.95, highlightShadowOffset: {x: 0, y: 0.18}}
+_tx27: &tx27 {buttonStyleType: text, fontSize: 8.2, fontWeight: semibold, center: {x: 0.75, y: 0.22}, normalColor: '#C4D3E4DC', highlightColor: '#FFFFFF', size: {width: 19, height: 19}, normalShadowColor: '#050A1418', highlightShadowColor: '#04081012', shadowRadius: 0.95, shadowOffset: {x: 0, y: 0.2}, highlightShadowRadius: 0.65, highlightShadowOffset: {x: 0, y: 0.1}}
+preeditFg: {buttonStyleType: text, fontSize: 13.5, fontWeight: medium, textColor: '#F1F5F9'}
+toolbarStyle: {backgroundStyle: fusedAreaBg, insets: {top: 0, left: 6, bottom: 0, right: 6}}
+toolbarLayout:
+- HStack:
+    subviews:
+    - {Cell: tbMenuButton}
+    - {Cell: tbSpacer}
+    - {Cell: tbColorButton}
+    - {Cell: tbLightKnobButton}
+    - {Cell: tbDismissButton}
+tbSpacer: {}
+tbTapScaleAnim: {animationType: scale, scale: 0.92, pressDuration: 40, releaseDuration: 110, isAutoReverse: true}
+tbMenuIcon: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: icon_grid_3x3}, highlightImage: {file: moonbow_atlas, image: icon_grid_3x3_pressed}, size: {width: 19.5, height: 19.5}}
+tbMenuButton: {size: {width: 38}, foregroundStyle: tbMenuIcon, action: {shortcut: '#keyboardMenu'}, animation: [tbTapScaleAnim]}
+tbPillBg_moonbow: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#32243ED8', '#1E283ACC'], highlightColor: ['#32243ED8', '#1E283ACC'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#C080FAC4', highlightShadowColor: '#C080FAC4', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 5.6, highlightShadowRadius: 7.0, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.3}}
+tbPillLed_moonbow: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: pill_led_6seg_moonbow}, highlightImage: {file: moonbow_atlas, image: pill_led_6seg_moonbow}, size: {width: 27.0, height: 6.8}, center: {x: 0.35, y: 0.72}}
+tbPillGlow_moonbow: {animationType: breathe, target: tbPillBg_moonbow, duration: 3000, preferredFPS: 30, minShadowOpacity: 0.22, maxShadowOpacity: 1.0, pauseWhileHighlighted: true, pauseInLowPowerMode: true}
+tbPillBg_azure: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#1A2C46D8', '#121F34CC'], highlightColor: ['#1A2C46D8', '#121F34CC'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#5298FAC4', highlightShadowColor: '#5298FAC4', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 5.6, highlightShadowRadius: 7.0, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.3}}
+tbPillLed_azure: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: pill_led_6seg_azure}, highlightImage: {file: moonbow_atlas, image: pill_led_6seg_azure}, size: {width: 27.0, height: 6.8}, center: {x: 0.35, y: 0.72}}
+tbPillGlow_azure: {animationType: breathe, target: tbPillBg_azure, duration: 3000, preferredFPS: 30, minShadowOpacity: 0.22, maxShadowOpacity: 1.0, pauseWhileHighlighted: true, pauseInLowPowerMode: true}
+tbPillBg_violet: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#2C2044D8', '#1E1630CC'], highlightColor: ['#2C2044D8', '#1E1630CC'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#A468FAC4', highlightShadowColor: '#A468FAC4', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 5.6, highlightShadowRadius: 7.0, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.3}}
+tbPillLed_violet: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: pill_led_6seg_violet}, highlightImage: {file: moonbow_atlas, image: pill_led_6seg_violet}, size: {width: 27.0, height: 6.8}, center: {x: 0.35, y: 0.72}}
+tbPillGlow_violet: {animationType: breathe, target: tbPillBg_violet, duration: 3000, preferredFPS: 30, minShadowOpacity: 0.22, maxShadowOpacity: 1.0, pauseWhileHighlighted: true, pauseInLowPowerMode: true}
+tbPillBg_sakura: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#401E34D8', '#2B1424CC'], highlightColor: ['#401E34D8', '#2B1424CC'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#F8589CC4', highlightShadowColor: '#F8589CC4', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 5.6, highlightShadowRadius: 7.0, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.3}}
+tbPillLed_sakura: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: pill_led_6seg_sakura}, highlightImage: {file: moonbow_atlas, image: pill_led_6seg_sakura}, size: {width: 27.0, height: 6.8}, center: {x: 0.35, y: 0.72}}
+tbPillGlow_sakura: {animationType: breathe, target: tbPillBg_sakura, duration: 3000, preferredFPS: 30, minShadowOpacity: 0.22, maxShadowOpacity: 1.0, pauseWhileHighlighted: true, pauseInLowPowerMode: true}
+tbPillBg_amber: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#44261ED8', '#2E1914CC'], highlightColor: ['#44261ED8', '#2E1914CC'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#FF7244C4', highlightShadowColor: '#FF7244C4', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 5.6, highlightShadowRadius: 7.0, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.3}}
+tbPillLed_amber: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: pill_led_6seg_amber}, highlightImage: {file: moonbow_atlas, image: pill_led_6seg_amber}, size: {width: 27.0, height: 6.8}, center: {x: 0.35, y: 0.72}}
+tbPillGlow_amber: {animationType: breathe, target: tbPillBg_amber, duration: 3000, preferredFPS: 30, minShadowOpacity: 0.22, maxShadowOpacity: 1.0, pauseWhileHighlighted: true, pauseInLowPowerMode: true}
+tbPillBg_mute: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#262F3CC4', '#1B222DB8'], highlightColor: ['#262F3CC4', '#1B222DB8'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#00000048', highlightShadowColor: '#00000048', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 1.8, highlightShadowRadius: 1.4, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.4}}
+tbPillLed_mute: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: pill_led_6seg_mute}, highlightImage: {file: moonbow_atlas, image: pill_led_6seg_mute}, size: {width: 27.0, height: 6.8}, center: {x: 0.35, y: 0.72}}
+tbPillBg_disabled: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#202836B0', '#171E2AA6'], highlightColor: ['#202836B0', '#171E2AA6'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#00000030', highlightShadowColor: '#00000030', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 1.8, highlightShadowRadius: 1.4, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.4}}
+tbColSwatch_disabled: {buttonStyleType: geometry, size: {width: 15.0, height: 15.0}, aspectRatio: 1.0, center: {x: 0.25, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#47556998', '#33415598'], highlightColor: ['#47556998', '#33415598'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial}
+tbColSwatch_moonbow: {buttonStyleType: geometry, size: {width: 15.0, height: 15.0}, aspectRatio: 1.0, center: {x: 0.25, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#FF8664', '#F45E9A', '#A268F8', '#5496FA', '#38C8F2', '#FF8664'], highlightColor: ['#FF8664', '#F45E9A', '#A268F8', '#5496FA', '#38C8F2', '#FF8664'], colorLocation: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0], colorStartPoint: {x: 0.5, y: 0.5}, colorEndPoint: {x: 0.5, y: 0.0}, colorGradientType: conic, shadowPathMode: bounds, normalShadowColor: '#C080FAC4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
+tbColLbl_moonbow: {buttonStyleType: text, text: 月虹, fontSize: 10.8, fontWeight: semibold, center: {x: 0.62, y: 0.5}, normalColor: '#F0ABFC', highlightColor: '#F0ABFC', size: {width: 31, height: 16}}
+tbColLbl_dis_moonbow: {<<: *tx1, text: 月虹}
+tbColSwatch_azure: {buttonStyleType: geometry, size: {width: 15.0, height: 15.0}, aspectRatio: 1.0, center: {x: 0.25, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#94C2FF', '#3678EE'], highlightColor: ['#94C2FF', '#3678EE'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#5298FAC4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
+tbColLbl_azure: {buttonStyleType: text, text: 星蓝, fontSize: 10.8, fontWeight: semibold, center: {x: 0.62, y: 0.5}, normalColor: '#93C5FD', highlightColor: '#93C5FD', size: {width: 31, height: 16}}
+tbColLbl_dis_azure: {<<: *tx1, text: 星蓝}
+tbColSwatch_violet: {buttonStyleType: geometry, size: {width: 15.0, height: 15.0}, aspectRatio: 1.0, center: {x: 0.25, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#CBA8FF', '#8446EC'], highlightColor: ['#CBA8FF', '#8446EC'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#A468FAC4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
+tbColLbl_violet: {buttonStyleType: text, text: 星紫, fontSize: 10.8, fontWeight: semibold, center: {x: 0.62, y: 0.5}, normalColor: '#C4B5FD', highlightColor: '#C4B5FD', size: {width: 31, height: 16}}
+tbColLbl_dis_violet: {<<: *tx1, text: 星紫}
+tbColSwatch_sakura: {buttonStyleType: geometry, size: {width: 15.0, height: 15.0}, aspectRatio: 1.0, center: {x: 0.25, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#FFA8CC', '#E64086'], highlightColor: ['#FFA8CC', '#E64086'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#F8589CC4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
+tbColLbl_sakura: {buttonStyleType: text, text: 樱霞, fontSize: 10.8, fontWeight: semibold, center: {x: 0.62, y: 0.5}, normalColor: '#FF8EC0', highlightColor: '#FF8EC0', size: {width: 31, height: 16}}
+tbColLbl_dis_sakura: {<<: *tx1, text: 樱霞}
+tbColSwatch_amber: {buttonStyleType: geometry, size: {width: 15.0, height: 15.0}, aspectRatio: 1.0, center: {x: 0.25, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#FFB880', '#F2562A'], highlightColor: ['#FFB880', '#F2562A'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#FF7244C4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
+tbColLbl_amber: {buttonStyleType: text, text: 暖珀, fontSize: 10.8, fontWeight: semibold, center: {x: 0.62, y: 0.5}, normalColor: '#FF9872', highlightColor: '#FF9872', size: {width: 31, height: 16}}
+tbColLbl_dis_amber: {<<: *tx1, text: 暖珀}
+tbPillPressAnim: {animationType: transform, holdUntilRelease: true, completePressOnTap: true, duration: 40, releaseDuration: 115, timing: [0.16, 0.86, 0.3, 1.0], releaseTiming: [0.22, 1.08, 0.36, 1.0], endPosition: {x: 0, y: 0.8}, endScale: 0.968}
+tbColorButton:
+  size: {width: 82}
+  pressedZPosition: 24
+  backgroundStyle: tbPillBg_moonbow
+  foregroundStyle: [tbColSwatch_moonbow, tbColLbl_moonbow]
+  action: {toggleSkinState: {key: rgb, values: ['', breath_azure, breath_violet, breath_sakura, breath_amber]}}
+  animation: [tbPillPressAnim, tbPillGlow_moonbow]
+  states:
+  - {when: *w_az, backgroundStyle: tbPillBg_azure, foregroundStyle: [tbColSwatch_azure, tbColLbl_azure], animation: [tbPillPressAnim, tbPillGlow_azure]}
+  - {when: *w_vi, backgroundStyle: tbPillBg_violet, foregroundStyle: [tbColSwatch_violet, tbColLbl_violet], animation: [tbPillPressAnim, tbPillGlow_violet]}
+  - {when: *w_sa, backgroundStyle: tbPillBg_sakura, foregroundStyle: [tbColSwatch_sakura, tbColLbl_sakura], animation: [tbPillPressAnim, tbPillGlow_sakura]}
+  - {when: *w_am, backgroundStyle: tbPillBg_amber, foregroundStyle: [tbColSwatch_amber, tbColLbl_amber], animation: [tbPillPressAnim, tbPillGlow_amber]}
+  - {when: {skinState: rgb, value: [wave_moonbow, wave_azure, wave_violet, wave_sakura, wave_amber]}, action: {toggleSkinState: {key: rgb, values: [wave_moonbow, wave_azure, wave_violet, wave_sakura, wave_amber]}}}
+  - {when: *w_sng5, action: {toggleSkinState: {key: rgb, values: [single_moonbow, single_azure, single_violet, single_sakura, single_amber]}}}
+  - {when: *w_rip5, action: {toggleSkinState: {key: rgb, values: [ripple_moonbow, ripple_azure, ripple_violet, ripple_sakura, ripple_amber]}}}
+  - {when: *w_crs5, action: {toggleSkinState: {key: rgb, values: [cross_moonbow, cross_azure, cross_violet, cross_sakura, cross_amber]}}}
+  - {when: {skinState: rgb, value: mute_moonbow}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColSwatch_disabled, tbColLbl_dis_moonbow], animation: ~}
+  - {when: {skinState: rgb, value: mute_azure}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColSwatch_disabled, tbColLbl_dis_azure], animation: ~}
+  - {when: {skinState: rgb, value: mute_violet}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColSwatch_disabled, tbColLbl_dis_violet], animation: ~}
+  - {when: {skinState: rgb, value: mute_sakura}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColSwatch_disabled, tbColLbl_dis_sakura], animation: ~}
+  - {when: {skinState: rgb, value: mute_amber}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColSwatch_disabled, tbColLbl_dis_amber], animation: ~}
+tbKnobFg: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: knob_idle}, highlightImage: {file: moonbow_atlas, image: knob_pressed}, size: {width: 19.5, height: 19.5}, center: {x: 0.79, y: 0.5}}
+tbKnobRotateAnim: {animationType: transform, target: tbKnobFg, holdUntilRelease: true, completePressOnTap: true, duration: 65, releaseDuration: 150, timing: easeOut, releaseTiming: [0.24, 1.16, 0.4, 1.0], useRotation: true, startAngle: 0, endAngle: 45, endScale: 0.968}
+tbModeLbl_breath: {<<: *tx6, text: 呼吸}
+tbModeLbl_wave: {<<: *tx6, text: 流光}
+tbModeLbl_single: {<<: *tx6, text: 单点}
+tbModeLbl_ripple: {<<: *tx6, text: 涟漪}
+tbModeLbl_cross: {<<: *tx6, text: 十字}
+tbModeLbl_mute: {buttonStyleType: text, text: 关灯, fontSize: 10.8, fontWeight: semibold, center: {x: 0.35, y: 0.35}, normalColor: '#94A3B8', highlightColor: '#94A3B8', size: {width: 31, height: 16}}
+tbLightKnobButton:
+  size: {width: 82}
+  pressedZPosition: 24
+  backgroundStyle: tbPillBg_moonbow
+  foregroundStyle: [tbModeLbl_breath, tbPillLed_moonbow, tbKnobFg]
+  action: {toggleSkinState: {key: rgb, values: ['', wave_moonbow, single_moonbow, ripple_moonbow, cross_moonbow, mute_moonbow]}}
+  animation: [tbKnobRotateAnim, tbPillPressAnim, tbPillGlow_moonbow]
+  states:
+  - {when: {skinState: rgb, value: [breath_azure, wave_azure, single_azure, ripple_azure, cross_azure, mute_azure]}, backgroundStyle: tbPillBg_azure, action: {toggleSkinState: {key: rgb, values: [breath_azure, wave_azure, single_azure, ripple_azure, cross_azure, mute_azure]}}, animation: [tbKnobRotateAnim, tbPillPressAnim, tbPillGlow_azure]}
+  - {when: {skinState: rgb, value: [breath_violet, wave_violet, single_violet, ripple_violet, cross_violet, mute_violet]}, backgroundStyle: tbPillBg_violet, action: {toggleSkinState: {key: rgb, values: [breath_violet, wave_violet, single_violet, ripple_violet, cross_violet, mute_violet]}}, animation: [tbKnobRotateAnim, tbPillPressAnim, tbPillGlow_violet]}
+  - {when: {skinState: rgb, value: [breath_sakura, wave_sakura, single_sakura, ripple_sakura, cross_sakura, mute_sakura]}, backgroundStyle: tbPillBg_sakura, action: {toggleSkinState: {key: rgb, values: [breath_sakura, wave_sakura, single_sakura, ripple_sakura, cross_sakura, mute_sakura]}}, animation: [tbKnobRotateAnim, tbPillPressAnim, tbPillGlow_sakura]}
+  - {when: {skinState: rgb, value: [breath_amber, wave_amber, single_amber, ripple_amber, cross_amber, mute_amber]}, backgroundStyle: tbPillBg_amber, action: {toggleSkinState: {key: rgb, values: [breath_amber, wave_amber, single_amber, ripple_amber, cross_amber, mute_amber]}}, animation: [tbKnobRotateAnim, tbPillPressAnim, tbPillGlow_amber]}
+  - {when: {skinState: rgb, value: breath_azure}, foregroundStyle: [tbModeLbl_breath, tbPillLed_azure, tbKnobFg]}
+  - {when: {skinState: rgb, value: breath_violet}, foregroundStyle: [tbModeLbl_breath, tbPillLed_violet, tbKnobFg]}
+  - {when: {skinState: rgb, value: breath_sakura}, foregroundStyle: [tbModeLbl_breath, tbPillLed_sakura, tbKnobFg]}
+  - {when: {skinState: rgb, value: breath_amber}, foregroundStyle: [tbModeLbl_breath, tbPillLed_amber, tbKnobFg]}
+  - {when: *w_wav_mb, foregroundStyle: [tbModeLbl_wave, tbPillLed_moonbow, tbKnobFg]}
+  - {when: {skinState: rgb, value: wave_azure}, foregroundStyle: [tbModeLbl_wave, tbPillLed_azure, tbKnobFg]}
+  - {when: {skinState: rgb, value: wave_violet}, foregroundStyle: [tbModeLbl_wave, tbPillLed_violet, tbKnobFg]}
+  - {when: {skinState: rgb, value: wave_sakura}, foregroundStyle: [tbModeLbl_wave, tbPillLed_sakura, tbKnobFg]}
+  - {when: {skinState: rgb, value: wave_amber}, foregroundStyle: [tbModeLbl_wave, tbPillLed_amber, tbKnobFg]}
+  - {when: {skinState: rgb, value: single_moonbow}, foregroundStyle: [tbModeLbl_single, tbPillLed_moonbow, tbKnobFg]}
+  - {when: {skinState: rgb, value: single_azure}, foregroundStyle: [tbModeLbl_single, tbPillLed_azure, tbKnobFg]}
+  - {when: {skinState: rgb, value: single_violet}, foregroundStyle: [tbModeLbl_single, tbPillLed_violet, tbKnobFg]}
+  - {when: {skinState: rgb, value: single_sakura}, foregroundStyle: [tbModeLbl_single, tbPillLed_sakura, tbKnobFg]}
+  - {when: {skinState: rgb, value: single_amber}, foregroundStyle: [tbModeLbl_single, tbPillLed_amber, tbKnobFg]}
+  - {when: {skinState: rgb, value: ripple_moonbow}, foregroundStyle: [tbModeLbl_ripple, tbPillLed_moonbow, tbKnobFg]}
+  - {when: {skinState: rgb, value: ripple_azure}, foregroundStyle: [tbModeLbl_ripple, tbPillLed_azure, tbKnobFg]}
+  - {when: {skinState: rgb, value: ripple_violet}, foregroundStyle: [tbModeLbl_ripple, tbPillLed_violet, tbKnobFg]}
+  - {when: {skinState: rgb, value: ripple_sakura}, foregroundStyle: [tbModeLbl_ripple, tbPillLed_sakura, tbKnobFg]}
+  - {when: {skinState: rgb, value: ripple_amber}, foregroundStyle: [tbModeLbl_ripple, tbPillLed_amber, tbKnobFg]}
+  - {when: {skinState: rgb, value: cross_moonbow}, foregroundStyle: [tbModeLbl_cross, tbPillLed_moonbow, tbKnobFg]}
+  - {when: {skinState: rgb, value: cross_azure}, foregroundStyle: [tbModeLbl_cross, tbPillLed_azure, tbKnobFg]}
+  - {when: {skinState: rgb, value: cross_violet}, foregroundStyle: [tbModeLbl_cross, tbPillLed_violet, tbKnobFg]}
+  - {when: {skinState: rgb, value: cross_sakura}, foregroundStyle: [tbModeLbl_cross, tbPillLed_sakura, tbKnobFg]}
+  - {when: {skinState: rgb, value: cross_amber}, foregroundStyle: [tbModeLbl_cross, tbPillLed_amber, tbKnobFg]}
+  - {when: *w_mute5, backgroundStyle: tbPillBg_mute, foregroundStyle: [tbModeLbl_mute, tbPillLed_mute, tbKnobFg], animation: [tbKnobRotateAnim, tbPillPressAnim]}
+tbDismissIcon: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: icon_wave_dismiss}, highlightImage: {file: moonbow_atlas, image: icon_wave_dismiss_pressed}, size: {width: 19.5, height: 19.5}}
+tbDismissButton: {size: {width: 38}, foregroundStyle: tbDismissIcon, action: dismissKeyboard, animation: [tbTapScaleAnim]}
+horizontalCandidatesStyle: {backgroundStyle: fusedAreaBg, insets: {top: 2, left: 8, bottom: 2, right: 6}}
+horizontalCandidatesLayout:
+- HStack:
+    subviews:
+    - {Cell: horizontalCandidatesCell}
+    - {Cell: candidatesExpandButton}
+horizontalCandidatesCell: {type: horizontalCandidates, maxColumns: 7, interCellSpacing: 6, candidateStyle: candidateCellStyle}
+candidatesExpandIcon: {buttonStyleType: systemImage, systemImageName: {ios: chevron.down, android: expand_more}, fontSize: 15.0, fontWeight: semibold, center: {x: 0.5, y: 0.5}, normalColor: '#E2ECF8', highlightColor: '#FF6B42'}
+candidatesExpandButton:
+  size: {width: 40}
+  foregroundStyle: [candidatesExpandIcon]
+  action: {shortcut: '#candidateFilterPanelToggle'}
+  animation: [tbTapScaleAnim]
+candidateCellStyle: {insets: {top: 3, left: 0, bottom: 3, right: 0}, backgroundCornerRadius: 10, textFontSize: 17, commentFontSize: 12, indexFontSize: 11, textColor: '#F1F5F9', commentColor: '#94A3B8', indexColor: '#7C90A6', preferredBackgroundColor: '#FF6B4230', preferredTextColor: '#FFA07A', preferredCommentColor: '#FFA07A', preferredIndexColor: '#FFA07A', highlightBackgroundColor: '#FF6B4248'}
+candidateFilterPanelStyle: {textColor: '#F1F5F9', selected: {textColor: '#FFA07A', backgroundColor: '#FF6B4230'}, pressed: {textColor: '#FFA07A', backgroundColor: '#FF6B4248'}, stroke: {textColor: '#CBD5E1', selected: {textColor: '#FFFFFF', backgroundColor: '#F25429'}, pressed: {textColor: '#FFA07A', backgroundColor: '#FF6B4248'}}, tool: {textColor: '#CBD5E1', selected: {textColor: '#FFFFFF', backgroundColor: '#F25429'}, pressed: {textColor: '#FFA07A', backgroundColor: '#FF6B4248'}}, heading: {textColor: '#94A3B8'}}
+candidateContextMenu: [{name: 复制, action: {shortcut: '#copy'}}]
+bzTubeL: {buttonStyleType: geometry, zPosition: -6, insets: {top: 2.0, bottom: 2.0, left: 2.0, right: 2.0}, size: {width: 5.8, height: 34.0}, center: {x: 0.025, y: 0.375}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#0A101CB4', '#1E293B92'], highlightColor: ['#0A101CB4', '#1E293B92'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial}
+bzML: {buttonStyleType: geometry, zPosition: -5, insets: {top: 2.0, bottom: 2.0, left: 2.0, right: 2.0}, size: {width: 3.8, height: 31.0}, center: {x: 0.025, y: 0.375}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#FFFFFFFA', '#3AC4F4F4', '#9E68F8EE', '#F4649CE6'], highlightColor: ['#FFFFFFFA', '#3AC4F4F4', '#9E68F8EE', '#F4649CE6'], colorLocation: [0.0, 0.333333, 0.666667, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#AE78FCE4', shadowOpacity: 0.92, shadowRadius: 4.0, shadowOffset: {x: 0, y: 0}, states: [{when: *w_az, normalColor: ['#F4F9FFFF', '#90BCFFF4', '#4A8CF8EC', '#2866DCE0'], highlightColor: ['#F4F9FFFF', '#90BCFFF4', '#4A8CF8EC', '#2866DCE0'], normalShadowColor: '#4E92FAE4'}, {when: *w_vi, normalColor: ['#F8F2FFFF', '#C498FCF4', '#9658F6EC', '#7034DAE0'], highlightColor: ['#F8F2FFFF', '#C498FCF4', '#9658F6EC', '#7034DAE0'], normalShadowColor: '#9E62F8E4'}, {when: *w_sa, normalColor: ['#FFF4FAFF', '#FF9AC8F4', '#F44E96EC', '#C82876E0'], highlightColor: ['#FFF4FAFF', '#FF9AC8F4', '#F44E96EC', '#C82876E0'], normalShadowColor: '#F44E92E4'}, {when: *w_am, normalColor: ['#FFF4E4FF', '#FFB680F4', '#FF7040EC', '#DC441AE0'], highlightColor: ['#FFF4E4FF', '#FFB680F4', '#FF7040EC', '#DC441AE0'], normalShadowColor: '#FF6A38E4'}]}
+bzTubeR: {buttonStyleType: geometry, zPosition: -6, insets: {top: 2.0, bottom: 2.0, left: 2.0, right: 2.0}, size: {width: 5.8, height: 34.0}, center: {x: 0.975, y: 0.375}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#0A101CB4', '#1E293B92'], highlightColor: ['#0A101CB4', '#1E293B92'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial}
+bzMR: {buttonStyleType: geometry, zPosition: -5, insets: {top: 2.0, bottom: 2.0, left: 2.0, right: 2.0}, size: {width: 3.8, height: 31.0}, center: {x: 0.975, y: 0.375}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#FFFFFFFA', '#3AC4F4F4', '#9E68F8EE', '#F4649CE6'], highlightColor: ['#FFFFFFFA', '#3AC4F4F4', '#9E68F8EE', '#F4649CE6'], colorLocation: [0.0, 0.333333, 0.666667, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#AE78FCE4', shadowOpacity: 0.92, shadowRadius: 4.0, shadowOffset: {x: 0, y: 0}, states: [{when: *w_az, normalColor: ['#F4F9FFFF', '#90BCFFF4', '#4A8CF8EC', '#2866DCE0'], highlightColor: ['#F4F9FFFF', '#90BCFFF4', '#4A8CF8EC', '#2866DCE0'], normalShadowColor: '#4E92FAE4'}, {when: *w_vi, normalColor: ['#F8F2FFFF', '#C498FCF4', '#9658F6EC', '#7034DAE0'], highlightColor: ['#F8F2FFFF', '#C498FCF4', '#9658F6EC', '#7034DAE0'], normalShadowColor: '#9E62F8E4'}, {when: *w_sa, normalColor: ['#FFF4FAFF', '#FF9AC8F4', '#F44E96EC', '#C82876E0'], highlightColor: ['#FFF4FAFF', '#FF9AC8F4', '#F44E96EC', '#C82876E0'], normalShadowColor: '#F44E92E4'}, {when: *w_am, normalColor: ['#FFF4E4FF', '#FFB680F4', '#FF7040EC', '#DC441AE0'], highlightColor: ['#FFF4E4FF', '#FFB680F4', '#FF7040EC', '#DC441AE0'], normalShadowColor: '#FF6A38E4'}]}
+decoRestHiddenAnim: {animationType: breathe, target: [bzML, bzMR, k_0, k_1, k_2, k_3, k_4, k_5, k_6, k_7, k_8, k_9, k_10, k_11, k_12, k_13, k_14, k_15, k_16, k_17, k_18, k_19, k_20, k_21, k_22, k_23, k_24, k_25, k_26, k_27, k_28, k_29, k_30, k_31, k_32, k_33], minOpacity: 0.0, maxOpacity: 0.0, pauseWhileHighlighted: false, pauseInLowPowerMode: false}
+keyboardStyle:
+  backgroundStyle: fusedAreaBg
+  insets: {top: 2.0, bottom: 2.0, left: 2.0, right: 2.0}
+  decorations: [bzTubeL, bzML, bzTubeR, bzMR]
+  animation: [decoRestHiddenAnim]
+  states:
+  - {when: *w_mute5, decorations: [bzTubeL, bzTubeR], animation: ~}
+  - {when: *w_rc10, decorations: [bzTubeL, bzML, bzTubeR, bzMR, k_0, k_1, k_2, k_3, k_4, k_5, k_6, k_7, k_8, k_9, k_10, k_11, k_12, k_13, k_14, k_15, k_16, k_17, k_18, k_19, k_20, k_21, k_22, k_23, k_24, k_25, k_26, k_27, k_28, k_29, k_30, k_31, k_32, k_33]}
+kB: {buttonStyleType: geometry, insets: {top: 2.8, bottom: 2.6, left: 2.1, right: 2.1}, cornerRadius: 9.6, cornerCurve: continuous, normalColor: ['#C2D4E882', '#62768E6C', '#1E2939DC'], highlightColor: ['#D4E4F696', '#768CA67E', '#2A384CE8'], colorLocation: [0.0, 0.28, 1.0], colorStartPoint: {x: 0.5, y: 0}, colorEndPoint: {x: 0.5, y: 1}, colorGradientType: axial, normalLowerEdgeColor: '#060B14E6', highlightLowerEdgeColor: '#060B14E6', lowerEdgeHeight: 1.5, shadowPathMode: bounds, normalShadowColor: '#0000007E', highlightShadowColor: '#00000040', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 3.0, highlightShadowRadius: 0.9, shadowOffset: {x: 0, y: 2.2}, highlightShadowOffset: {x: 0, y: 0.4}}
+kFB: {buttonStyleType: geometry, insets: {top: 2.8, bottom: 2.6, left: 2.1, right: 2.1}, cornerRadius: 9.6, cornerCurve: continuous, normalColor: ['#B0C2D87A', '#54688066', '#182230DE'], highlightColor: ['#C2D4EA8E', '#687E9878', '#233042EA'], colorLocation: [0.0, 0.28, 1.0], colorStartPoint: {x: 0.5, y: 0}, colorEndPoint: {x: 0.5, y: 1}, colorGradientType: axial, normalLowerEdgeColor: '#060B14E6', highlightLowerEdgeColor: '#060B14E6', lowerEdgeHeight: 1.5, shadowPathMode: bounds, normalShadowColor: '#0000007E', highlightShadowColor: '#00000040', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 3.0, highlightShadowRadius: 0.9, shadowOffset: {x: 0, y: 2.2}, highlightShadowOffset: {x: 0, y: 0.4}}
+kTop: {buttonStyleType: geometry, insets: {top: 3.7, bottom: 5.0, left: 3.1, right: 3.1}, cornerRadius: 8.2, cornerCurve: continuous, normalColor: ['#38485CD4', '#45576ECC', '#586D88D8'], highlightColor: ['#465870DA', '#546882D4', '#687E9CE0'], colorLocation: [0.0, 0.52, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial}
+kFTop: {buttonStyleType: geometry, insets: {top: 3.7, bottom: 5.0, left: 3.1, right: 3.1}, cornerRadius: 8.2, cornerCurve: continuous, normalColor: ['#303E52D8', '#3C4D64D0', '#4E627CDC'], highlightColor: ['#3E4F66DE', '#4B5E78D8', '#5E7492E4'], colorLocation: [0.0, 0.52, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial}
+enterAccentBodyBg: {buttonStyleType: geometry, insets: {top: 2.8, bottom: 2.6, left: 2.1, right: 2.1}, cornerRadius: 9.6, cornerCurve: continuous, normalColor: ['#FFB8A0F2', '#E6451AE6', '#7A1802F6'], highlightColor: ['#FFB498F4', '#F65628EE', '#A42608F6'], colorLocation: [0.0, 0.28, 1.0], colorStartPoint: {x: 0.5, y: 0}, colorEndPoint: {x: 0.5, y: 1}, colorGradientType: axial, normalLowerEdgeColor: '#420B01E0', highlightLowerEdgeColor: '#420B01E0', lowerEdgeHeight: 1.5, shadowPathMode: bounds, normalShadowColor: '#0000007E', highlightShadowColor: '#00000040', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 3.0, highlightShadowRadius: 0.9, shadowOffset: {x: 0, y: 2.2}, highlightShadowOffset: {x: 0, y: 0.4}}
+entTop: {buttonStyleType: geometry, insets: {top: 3.7, bottom: 5.0, left: 3.1, right: 3.1}, cornerRadius: 8.2, cornerCurve: continuous, normalColor: ['#CC3810F2', '#EC4E22F0', '#FF7A52F6'], highlightColor: ['#EE5226F6', '#FF663AF4', '#FF8864F8'], colorLocation: [0.0, 0.52, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial}
+enterDisabledBodyBg: {buttonStyleType: geometry, insets: {top: 2.8, bottom: 2.6, left: 2.1, right: 2.1}, cornerRadius: 9.6, cornerCurve: continuous, normalColor: ['#33415555', '#1E293B5C'], highlightColor: ['#33415555', '#1E293B5C'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial}
+hintPanelBg: {buttonStyleType: geometry, insets: {top: 0, left: 0, bottom: 2.2, right: 0}, cornerRadius: 13.5, cornerCurve: continuous, normalColor: ['#3A4A60FA', '#253142F8', '#17202EFC'], highlightColor: ['#3A4A60FA', '#253142F8', '#17202EFC'], colorLocation: [0.0, 0.35, 1.0], colorStartPoint: {x: 0.5, y: 0}, colorEndPoint: {x: 0.5, y: 1}, colorGradientType: axial, borderSize: 1.0, normalBorderColor: '#8CA6C650', highlightBorderColor: '#8CA6C650', normalLowerEdgeColor: '#090F19F5', highlightLowerEdgeColor: '#090F19F5', lowerEdgeHeight: 2.2, shadowPathMode: bounds, normalShadowColor: '#00000096', highlightShadowColor: '#00000096', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 10.0, highlightShadowRadius: 10.0, shadowOffset: {x: 0, y: 4.5}, highlightShadowOffset: {x: 0, y: 4.5}}
+hintSelectedBg: {buttonStyleType: geometry, insets: {top: 1.4, bottom: 2.8, left: 1.4, right: 1.4}, cornerRadius: 8.6, cornerCurve: continuous, normalColor: ['#FFC4B0FC', '#F04E22F6', '#8E1E04FC'], highlightColor: ['#FFC4B0FC', '#F04E22F6', '#8E1E04FC'], colorLocation: [0.0, 0.28, 1.0], colorStartPoint: {x: 0.5, y: 0}, colorEndPoint: {x: 0.5, y: 1}, colorGradientType: axial, normalLowerEdgeColor: '#5C1001EC', highlightLowerEdgeColor: '#5C1001EC', lowerEdgeHeight: 1.6, shadowPathMode: bounds, normalShadowColor: '#F24D207A', highlightShadowColor: '#F24D207A', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 4.6, highlightShadowRadius: 4.6, shadowOffset: {x: 0, y: 1.6}, highlightShadowOffset: {x: 0, y: 1.6}}
+hintKeyBg: {buttonStyleType: geometry, insets: {top: 1.4, bottom: 2.8, left: 1.4, right: 1.4}, cornerRadius: 8.6, cornerCurve: continuous, normalColor: ['#586C86F4', '#38485CF2', '#1F2A3AF8'], highlightColor: '#00000000', colorLocation: [0.0, 0.3, 1.0], colorStartPoint: {x: 0.5, y: 0}, colorEndPoint: {x: 0.5, y: 1}, colorGradientType: axial, borderSize: 0.6, normalBorderColor: '#8EA8C83C', highlightBorderColor: '#00000000', normalLowerEdgeColor: '#0D1522EE', highlightLowerEdgeColor: '#00000000', lowerEdgeHeight: 1.5, shadowPathMode: bounds, normalShadowColor: '#00000058', highlightShadowColor: '#00000000', shadowOpacity: 1.0, highlightShadowOpacity: 0.0, shadowRadius: 2.2, highlightShadowRadius: 0.0, shadowOffset: {x: 0, y: 1.3}, highlightShadowOffset: {x: 0, y: 0}}
+hintKeyTop: {buttonStyleType: geometry, insets: {top: 2.3, bottom: 4.9, left: 2.3, right: 2.3}, cornerRadius: 7.4, cornerCurve: continuous, normalColor: ['#344458F4', '#41536AF0', '#536882F6'], highlightColor: ['#CC3810F8', '#EC4E22F6', '#FF7A52FA'], colorLocation: [0.0, 0.52, 1.0], colorStartPoint: {x: 0.5, y: 0}, colorEndPoint: {x: 0.5, y: 1}, colorGradientType: axial}
+bkspArrowFg: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: icon_bksp_arrow}, highlightImage: {file: moonbow_atlas, image: icon_bksp_arrow_pressed}, size: {width: 16.5, height: 6.5}, center: {x: 0.5, y: 0.35}}
+ku_m8: {<<: *kuB, normalColor: '#F8526620', highlightColor: '#F8526620', normalBorderColor: '#FF8A9896', highlightBorderColor: '#FF8A9854', normalShadowColor: '#F8526686', highlightShadowColor: '#F85266A8', states: *ku_st}
+gs_m8: {<<: *gsB, normalColor: ['#FFB2BBEA', '#661C25F4'], highlightColor: ['#FFB2BBEA', '#661C25F4'], states: *gs_st}
+gd_m8: {<<: *gdB, normalColor: ['#C64252EA', '#FF7E8EF0'], highlightColor: ['#CE5C6AF4', '#FF909EF8'], states: *gd_st}
+gc_m8: {<<: *gcB, normalColor: ['#FF9FAB90', '#FF8A9854', '#FF66781C', '#FF667800'], highlightColor: ['#FF9FAB90', '#FF8A9854', '#FF66781C', '#FF667800'], states: *gc_st}
+ts_m8: {<<: *tsB, normalColor: ['#FFB2BBEA', '#661C25F4'], highlightColor: ['#FFB2BBEA', '#661C25F4'], normalShadowColor: '#F85266F2', highlightShadowColor: '#F85266F2', states: *ts_st}
+tc_m8: {<<: *tcB, normalColor: ['#FFA1ADEC', '#FF8A98AC', '#FF66783C', '#F8526600'], highlightColor: ['#FFA1ADEC', '#FF8A98AC', '#FF66783C', '#F8526600'], states: *tc_st}
+kuw: {buttonStyleType: geometry, zPosition: -1, insets: {top: 2.8, bottom: 2.6, left: 2.1, right: 2.1}, cornerRadius: 9.6, cornerCurve: continuous, normalColor: '#1CBCEB20', highlightColor: '#1CBCEB20', borderSize: 1.1, normalBorderColor: '#32CEFFA4', highlightBorderColor: '#32CEFFA4', shadowPathMode: bounds, normalShadowColor: '#8B54F664', shadowOpacity: 1.0, shadowRadius: 2.21, shadowOffset: {x: 0, y: 0.4}, highlightShadowColor: '#8B54F696', highlightShadowOpacity: 1.0, highlightShadowRadius: 3.8, highlightShadowOffset: {x: 0, y: 0.2}}
+kgws: {buttonStyleType: geometry, insets: {top: 2.8, bottom: 2.6, left: 2.1, right: 2.1}, cornerRadius: 9.6, cornerCurve: continuous, normalColor: '#0D566CD4', highlightColor: '#0D566CD4'}
+kgwd: {buttonStyleType: geometry, insets: {top: 3.7, bottom: 5.0, left: 3.1, right: 3.1}, cornerRadius: 8.2, cornerCurve: continuous, normalColor: '#1CBCEBE8', highlightColor: '#1CBCEBE8'}
+backspaceButton:
+  size: {width: '168.75/1125'}
+  bounds: {alignment: right, width: '152/168.75'}
+  pressedZPosition: 20
+  backgroundStyle: kFB
+  foregroundStyle: [ku_m8, kFTop, gs_m8, gd_m8, gc_m8, bkspArrowFg, l_bkspF]
+  action: backspace
+  repeatAction: backspace
+  swipeUpAction: {shortcut: '#deleteTextBeforeCursor'}
+  swipeDownAction: {shortcut: '#undo'}
+  animation: [kp, bL_2, bR_2, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kFTop, ts_m8, gd_m8, tc_m8, bkspArrowFg, l_bkspF]}
+  - {when: *w_mute5, foregroundStyle: [kFTop, bkspArrowFg, l_bkspFm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_2, bR_2, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kFTop, kgws, kgwd, bkspArrowFg, l_bkspF]}
+  - {when: *w_sng5, animation: [kp, bL_2, bR_2, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk339_1, rk340_2, rk341_3, rk140_4, rk342_5, rk343_6, rk344_7, rk345_8, rk136_9]}
+  - {when: *w_crs5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk346_1, rk347_2, rk282_3, rk255_4, rk348_5, rk349_6, rk350_7, rk351_8]}
+  - {when: *w_wav4, animation: [kp, bL_2, bR_2, awG, awF, awU]}
+ku_m2: {<<: *kuB, normalColor: '#3680F820', highlightColor: '#3680F820', normalBorderColor: '#6AAEFF96', highlightBorderColor: '#6AAEFF54', normalShadowColor: '#3680F886', highlightShadowColor: '#3680F8A8', states: *ku_st}
+gs_m2: {<<: *gsB, normalColor: ['#9DCAFFEA', '#123269F4'], highlightColor: ['#9DCAFFEA', '#123269F4'], states: *gs_st}
+gd_m2: {<<: *gdB, normalColor: ['#2B66C6EA', '#67A3FBF0'], highlightColor: ['#497BCEF4', '#7CB0FCF8'], states: *gd_st}
+gc_m2: {<<: *gcB, normalColor: ['#85BDFF90', '#6AAEFF54', '#4A92FA1C', '#4A92FA00'], highlightColor: ['#85BDFF90', '#6AAEFF54', '#4A92FA1C', '#4A92FA00'], states: *gc_st}
+ts_m2: {<<: *tsB, normalColor: ['#9DCAFFEA', '#123269F4'], highlightColor: ['#9DCAFFEA', '#123269F4'], normalShadowColor: '#3680F8F2', highlightShadowColor: '#3680F8F2', states: *ts_st}
+tc_m2: {<<: *tcB, normalColor: ['#88BEFFEC', '#6AAEFFAC', '#4A92FA3C', '#3680F800'], highlightColor: ['#88BEFFEC', '#6AAEFFAC', '#4A92FA3C', '#3680F800'], states: *tc_st}
+switchModeButton:
+  size: {width: '145/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kFB
+  foregroundStyle: [ku_m2, kFTop, gs_m2, gd_m2, gc_m2, l_swModeF, l_swModeSl]
+  action: {keyboardType: pinyin}
+  animation: [kp, bL_0, bR_0, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kFTop, ts_m2, gd_m2, tc_m2, l_swModeF, l_swModeSl]}
+  - {when: *w_mute5, foregroundStyle: [kFTop, l_swModeFm, l_swModeSm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_0, bR_0, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kFTop, kgws, kgwd, l_swModeF, l_swModeSl]}
+  - {when: *w_sng5, animation: [kp, bL_0, bR_0, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk352_1, rk353_2, rk354_3, rk355_4, rk356_5, rk357_6, rk358_7, rk251_8, rk16_9]}
+  - {when: *w_crs5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk359_1, rk360_2, rk361_3, rk362_4, rk363_5]}
+  - {when: *w_wav4, animation: [kp, bL_0, bR_0, awG, awF, awU]}
+ku_m3: {<<: *kuB, normalColor: '#626AF820', highlightColor: '#626AF820', normalBorderColor: '#969CFF96', highlightBorderColor: '#969CFF54', normalShadowColor: '#626AF886', highlightShadowColor: '#626AF8A8', states: *ku_st}
+gs_m3: {<<: *gsB, normalColor: ['#BABEFFEA', '#242866F4'], highlightColor: ['#BABEFFEA', '#242866F4'], states: *gs_st}
+gd_m3: {<<: *gdB, normalColor: ['#4E55C6EA', '#8C93FBF0'], highlightColor: ['#676DCEF4', '#9CA2FCF8'], states: *gd_st}
+gc_m3: {<<: *gcB, normalColor: ['#A9AEFF90', '#969CFF54', '#767EFA1C', '#767EFA00'], highlightColor: ['#A9AEFF90', '#969CFF54', '#767EFA1C', '#767EFA00'], states: *gc_st}
+emF: {buttonStyleType: systemImage, systemImageName: {ios: face.smiling, android: sentiment_satisfied}, fontSize: 16.5, fontWeight: medium, center: {x: 0.5, y: 0.5}, normalColor: '#FFFFFF', highlightColor: '#FFFFFF'}
+ts_m3: {<<: *tsB, normalColor: ['#BABEFFEA', '#242866F4'], highlightColor: ['#BABEFFEA', '#242866F4'], normalShadowColor: '#626AF8F2', highlightShadowColor: '#626AF8F2', states: *ts_st}
+tc_m3: {<<: *tcB, normalColor: ['#ABB0FFEC', '#969CFFAC', '#767EFA3C', '#626AF800'], highlightColor: ['#ABB0FFEC', '#969CFFAC', '#767EFA3C', '#626AF800'], states: *tc_st}
+emFm: {buttonStyleType: systemImage, systemImageName: {ios: face.smiling, android: sentiment_satisfied}, fontSize: 16.5, fontWeight: medium, center: {x: 0.5, y: 0.5}, normalColor: '#E2ECF6EB', highlightColor: '#FFFFFF'}
+emojiButton:
+  size: {width: '110/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kFB
+  foregroundStyle: [ku_m3, kFTop, gs_m3, gd_m3, gc_m3, emF]
+  action: {keyboardType: emojis}
+  animation: [kp, bL_0, bR_0, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kFTop, ts_m3, gd_m3, tc_m3, emF]}
+  - {when: *w_mute5, foregroundStyle: [kFTop, emFm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_0, bR_0, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kFTop, kgws, kgwd, emF]}
+  - {when: *w_sng5, animation: [kp, bL_0, bR_0, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk364_1, rk365_2, rk366_3, rk367_4, rk368_5, rk369_6, rk266_7, rk32_8]}
+  - {when: *w_crs5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk370_1, rk371_2, rk372_3, rk373_4]}
+  - {when: *w_wav4, animation: [kp, bL_0, bR_0, awG, awF, awU]}
+commaPeriodFg: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: icon_comma_period}, highlightImage: {file: moonbow_atlas, image: icon_comma_period_pressed}, size: {width: 11.31, height: 19.5}, center: {x: 0.5, y: 0.48}}
+cmGC0: {backgroundStyle: hintKeyBg, foregroundStyle: [hintKeyTop, cmGF0], action: {character: ，}}
+cmGC1: {backgroundStyle: hintKeyBg, foregroundStyle: [hintKeyTop, cmGF1], action: {character: 、}}
+cmGC2: {backgroundStyle: hintKeyBg, foregroundStyle: [hintKeyTop, cmGF2], action: {character: ；}}
+cmGC3: {backgroundStyle: hintKeyBg, foregroundStyle: [hintKeyTop, cmGF3], action: {character: 。}}
+cmGC4: {backgroundStyle: hintKeyBg, foregroundStyle: [hintKeyTop, cmGF4], action: {character: ：}}
+cmGC5: {backgroundStyle: hintKeyBg, foregroundStyle: [hintKeyTop, cmGF5], action: {character: “}}
+cmGC6: {backgroundStyle: hintKeyBg, foregroundStyle: [hintKeyTop, cmGF6], action: {character: ”}}
+commaButtonGrid: {size: {width: 38, height: 44}, spacing: {horizontal: 2, vertical: 2}, insets: {top: 6, left: 6, bottom: 8, right: 6}, anchor: {row: 0, col: 2}, selected: {row: 0, col: 3}, offset: {x: 0, y: -56}, backgroundStyle: hintPanelBg, selectedBackgroundStyle: hintSelectedBg, symbolRows: [[cmGC0, cmGC1, cmGC2, cmGC3, cmGC4, cmGC5, cmGC6]], moveThreshold: 8}
+ku_m4: {<<: *kuB, normalColor: '#8B54F620', highlightColor: '#8B54F620', normalBorderColor: '#BA8CFF96', highlightBorderColor: '#BA8CFF54', normalShadowColor: '#8B54F686', highlightShadowColor: '#8B54F6A8', states: *ku_st}
+gs_m4: {<<: *gsB, normalColor: ['#D1B3FFEA', '#371E67F4'], highlightColor: ['#D1B3FFEA', '#371E67F4'], states: *gs_st}
+gd_m4: {<<: *gdB, normalColor: ['#6F43C5EA', '#AE7EFBF0'], highlightColor: ['#835DCDF4', '#B990FCF8'], states: *gd_st}
+gc_m4: {<<: *gcB, normalColor: ['#C6A1FF90', '#BA8CFF54', '#9E66FA1C', '#9E66FA00'], highlightColor: ['#C6A1FF90', '#BA8CFF54', '#9E66FA1C', '#9E66FA00'], states: *gc_st}
+ts_m4: {<<: *tsB, normalColor: ['#D1B3FFEA', '#371E67F4'], highlightColor: ['#D1B3FFEA', '#371E67F4'], normalShadowColor: '#8B54F6F2', highlightShadowColor: '#8B54F6F2', states: *ts_st}
+tc_m4: {<<: *tcB, normalColor: ['#C8A3FFEC', '#BA8CFFAC', '#9E66FA3C', '#8B54F600'], highlightColor: ['#C8A3FFEC', '#BA8CFFAC', '#9E66FA3C', '#8B54F600'], states: *tc_st}
+commaButton:
+  size: {width: '110/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kFB
+  foregroundStyle: [ku_m4, kFTop, gs_m4, gd_m4, gc_m4, commaPeriodFg]
+  hintSymbolsGridStyle: commaButtonGrid
+  action: {character: ','}
+  swipeUpAction: {character: '.'}
+  animation: [kp, bL_0, bR_0, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kFTop, ts_m4, gd_m4, tc_m4, commaPeriodFg]}
+  - {when: *w_mute5, foregroundStyle: [kFTop, commaPeriodFg], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_0, bR_0, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kFTop, kgws, kgwd, commaPeriodFg]}
+  - {when: *w_sng5, animation: [kp, bL_0, bR_0, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk374_1, rk375_2, rk376_3, rk377_4, rk378_5, rk379_6, rk46_7]}
+  - {when: *w_crs5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk380_1, rk381_2, rk382_3]}
+  - {when: *w_wav4, animation: [kp, bL_0, bR_0, awG, awF, awU]}
+ku_m6: {<<: *kuB, normalColor: '#E244B420', highlightColor: '#E244B420', normalBorderColor: '#FC7ED696', highlightBorderColor: '#FC7ED654', normalShadowColor: '#E244B486', highlightShadowColor: '#E244B4A8', states: *ku_st}
+gs_m6: {<<: *gsB, normalColor: ['#FDAAE4EA', '#5C1747F4'], highlightColor: ['#FDAAE4EA', '#5C1747F4'], states: *gs_st}
+gd_m6: {<<: *gdB, normalColor: ['#B53690EA', '#F271CDF0'], highlightColor: ['#BF52A0F4', '#F485D4F8'], states: *gd_st}
+gc_m6: {<<: *gcB, normalColor: ['#FD95DD90', '#FC7ED654', '#F056C41C', '#F056C400'], highlightColor: ['#FD95DD90', '#FC7ED654', '#F056C41C', '#F056C400'], states: *gc_st}
+ts_m6: {<<: *tsB, normalColor: ['#FDAAE4EA', '#5C1747F4'], highlightColor: ['#FDAAE4EA', '#5C1747F4'], normalShadowColor: '#E244B4F2', highlightShadowColor: '#E244B4F2', states: *ts_st}
+tc_m6: {<<: *tcB, normalColor: ['#FD98DEEC', '#FC7ED6AC', '#F056C43C', '#E244B400'], highlightColor: ['#FD98DEEC', '#FC7ED6AC', '#F056C43C', '#E244B400'], states: *tc_st}
+spaceButton:
+  size: {width: '410/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m6, kTop, gs_m6, gd_m6, gc_m6]
+  action: space
+  swipeUpAction: {shortcut: '#次选上屏'}
+  animation: [kp, bL_1, bR_1, abG, abF, abU]
+  preediting: {foregroundStyle: [ku_m6, kTop, gs_m6, gd_m6, gc_m6, l_spPreF]}
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m6, gd_m6, tc_m6], preediting: {foregroundStyle: [kTop, ts_m6, gd_m6, tc_m6, l_spPreF]}}
+  - {when: *w_mute5, foregroundStyle: [kTop], animation: [kp], preediting: {foregroundStyle: [kTop, l_spPreFm]}}
+  - {when: *w_wav_mb, animation: [kp, bL_1, bR_1, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd], preediting: {foregroundStyle: [kuw, kTop, kgws, kgwd, l_spPreF]}}
+  - {when: *w_sng5, animation: [kp, bL_1, bR_1, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk383_1, rk384_2, rk385_3, rk386_4, rk387_5]}
+  - {when: *w_crs5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk388_1, rk389_2, rk390_3]}
+  - {when: *w_wav4, animation: [kp, bL_1, bR_1, awG, awF, awU]}
+ts_m7: {<<: *tsB, normalColor: ['#FFA9CEEA', '#631737F4'], highlightColor: ['#FFA9CEEA', '#631737F4'], normalShadowColor: '#F2448CF2', highlightShadowColor: '#F2448CF2', states: *ts_st}
+gd_m7: {<<: *gdB, normalColor: ['#C23670EA', '#FB71AAF0'], highlightColor: ['#CB5284F4', '#FC85B6F8'], states: *gd_st}
+tc_m7: {<<: *tcB, normalColor: ['#FF96C3EC', '#FF7CB4AC', '#FA569A3C', '#F2448C00'], highlightColor: ['#FF96C3EC', '#FF7CB4AC', '#FA569A3C', '#F2448C00'], states: *tc_st}
+ku_m7: {<<: *kuB, normalColor: '#F2448C20', highlightColor: '#F2448C20', normalBorderColor: '#FF7CB496', highlightBorderColor: '#FF7CB454', normalShadowColor: '#F2448C86', highlightShadowColor: '#F2448CA8', states: *ku_st}
+gs_m7: {<<: *gsB, normalColor: ['#FFA9CEEA', '#631737F4'], highlightColor: ['#FFA9CEEA', '#631737F4'], states: *gs_st}
+gc_m7: {<<: *gcB, normalColor: ['#FF94C290', '#FF7CB454', '#FA569A1C', '#FA569A00'], highlightColor: ['#FF94C290', '#FF7CB454', '#FA569A1C', '#FA569A00'], states: *gc_st}
+asciiModeButton:
+  size: {width: '120/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kFB
+  foregroundStyle: [ku_m7, kFTop, gs_m7, gd_m7, gc_m7, l_langZhF, l_langZhSl]
+  action: {shortcut: '#中英切换'}
+  animation: [kp, bL_2, bR_2, abG, abF, abU]
+  preediting: {action: {shortcut: '#次选上屏'}, foregroundStyle: [ku_m7, kFTop, gs_m7, gd_m7, gc_m7, l_langSecF, l_langSecSl]}
+  states:
+  - {when: *w_tap15, foregroundStyle: [kFTop, ts_m7, gd_m7, tc_m7, l_langZhF, l_langZhSl], preediting: {action: {shortcut: '#次选上屏'}, foregroundStyle: [kFTop, ts_m7, gd_m7, tc_m7, l_langSecF, l_langSecSl]}}
+  - {when: *w_mute5, foregroundStyle: [kFTop, l_langZhFm, l_langZhSm], animation: [kp], preediting: {action: {shortcut: '#次选上屏'}, foregroundStyle: [kFTop, l_langSecFm, l_langSecSm]}}
+  - {when: *w_wav_mb, animation: [kp, bL_2, bR_2, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kFTop, kgws, kgwd, l_langZhF, l_langZhSl], preediting: {action: {shortcut: '#次选上屏'}, foregroundStyle: [kuw, kFTop, kgws, kgwd, l_langSecF, l_langSecSl]}}
+  - {when: *w_sng5, animation: [kp, bL_2, bR_2, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk391_1, rk392_2, rk393_3, rk394_4, rk395_5, rk396_6, rk397_7]}
+  - {when: *w_crs5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk398_1, rk399_2, rk400_3, rk401_4]}
+  - {when: *w_wav4, animation: [kp, bL_2, bR_2, awG, awF, awU]}
+  - {when: {rimeOption: {name: ascii_mode, value: true}, skinState: {key: rgb, value: ['', breath_azure, breath_violet, breath_sakura, breath_amber, wave_azure, wave_violet, wave_sakura, wave_amber]}}, foregroundStyle: [ku_m7, kFTop, gs_m7, gd_m7, gc_m7, l_langEnF, l_langEnSl], preediting: {action: {shortcut: '#次选上屏'}, foregroundStyle: [ku_m7, kFTop, gs_m7, gd_m7, gc_m7, l_langSecF, l_langSecSl]}}
+  - {when: {rimeOption: {name: ascii_mode, value: true}, skinState: {key: rgb, value: wave_moonbow}}, foregroundStyle: [kuw, kFTop, kgws, kgwd, l_langEnF, l_langEnSl], preediting: {action: {shortcut: '#次选上屏'}, foregroundStyle: [kuw, kFTop, kgws, kgwd, l_langSecF, l_langSecSl]}}
+  - {when: {rimeOption: {name: ascii_mode, value: true}, skinState: {key: rgb, value: [single_moonbow, single_azure, single_violet, single_sakura, single_amber, ripple_moonbow, ripple_azure, ripple_violet, ripple_sakura, ripple_amber, cross_moonbow, cross_azure, cross_violet, cross_sakura, cross_amber]}}, foregroundStyle: [kFTop, ts_m7, gd_m7, tc_m7, l_langEnF, l_langEnSl], preediting: {action: {shortcut: '#次选上屏'}, foregroundStyle: [kFTop, ts_m7, gd_m7, tc_m7, l_langSecF, l_langSecSl]}}
+  - {when: {rimeOption: {name: ascii_mode, value: true}, skinState: {key: rgb, value: [mute_moonbow, mute_azure, mute_violet, mute_sakura, mute_amber]}}, foregroundStyle: [kFTop, l_langEnFm, l_langEnSm], preediting: {action: {shortcut: '#次选上屏'}, foregroundStyle: [kFTop, l_langSecFm, l_langSecSm]}}
+entAccFg: {buttonStyleType: text, text: '$returnKeyType', fontSize: 13.5, fontWeight: semibold, center: {x: 0.5, y: 0.42}, normalColor: '#FFFFFF', highlightColor: '#FFFFFF', size: {width: '92/100', height: 27}, normalShadowColor: '#5A14022E', highlightShadowColor: '#4A100224', shadowRadius: 1.35, highlightShadowRadius: 0.95, shadowOffset: {x: 0, y: 0.35}, highlightShadowOffset: {x: 0, y: 0.18}}
+entAccSubFg: {buttonStyleType: text, text: ENTER, fontSize: 7.0, fontWeight: semibold, center: {x: 0.5, y: 0.72}, normalColor: '#FFE4D9', highlightColor: '#FFFFFF', size: {width: 36, height: 17}, normalShadowColor: '#5A14021A', highlightShadowColor: '#4A100214', shadowRadius: 0.9, highlightShadowRadius: 0.65, shadowOffset: {x: 0, y: 0.2}, highlightShadowOffset: {x: 0, y: 0.1}}
+entDisFg: {buttonStyleType: text, text: '$returnKeyType', fontSize: 13.5, fontWeight: medium, center: {x: 0.5, y: 0.48}, normalColor: '#64748B', highlightColor: '#64748B', size: {width: '92/100', height: 20}}
+enterButton:
+  size: {width: '230/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kFB
+  foregroundStyle: [ku_m8, kFTop, gs_m8, gd_m8, gc_m8, l_entNF, l_entNSl]
+  action: enter
+  swipeUpAction: {symbol: "\r\n"}
+  animation: [kp, bL_2, bR_2, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kFTop, ts_m8, gd_m8, tc_m8, l_entNF, l_entNSl]}
+  - {when: *w_mute5, foregroundStyle: [kFTop, l_entNFm, l_entNSm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_2, bR_2, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kFTop, kgws, kgwd, l_entNF, l_entNSl]}
+  - {when: *w_sng5, animation: [kp, bL_2, bR_2, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk402_1, rk403_2, rk404_3, rk405_4, rk406_5, rk343_6, rk344_7, rk345_8, rk136_9]}
+  - {when: *w_crs5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk407_1, rk408_2, rk409_3, rk410_4, rk193_5]}
+  - {when: *w_wav4, animation: [kp, bL_2, bR_2, awG, awF, awU]}
+  - {when: {returnKeyType: [1, 4, 6, 7, 9, 10, 11], skinState: {key: rgb, value: ['', breath_azure, breath_violet, breath_sakura, breath_amber, wave_azure, wave_violet, wave_sakura, wave_amber]}}, backgroundStyle: enterAccentBodyBg, foregroundStyle: [ku_m8, entTop, entAccFg, entAccSubFg]}
+  - {when: {returnKeyType: [1, 4, 6, 7, 9, 10, 11], skinState: {key: rgb, value: wave_moonbow}}, backgroundStyle: enterAccentBodyBg, foregroundStyle: [kuw, entTop, entAccFg, entAccSubFg]}
+  - {when: {returnKeyType: [1, 4, 6, 7, 9, 10, 11], skinState: {key: rgb, value: [single_moonbow, single_azure, single_violet, single_sakura, single_amber, ripple_moonbow, ripple_azure, ripple_violet, ripple_sakura, ripple_amber, cross_moonbow, cross_azure, cross_violet, cross_sakura, cross_amber, mute_moonbow, mute_azure, mute_violet, mute_sakura, mute_amber]}}, backgroundStyle: enterAccentBodyBg, foregroundStyle: [entTop, entAccFg, entAccSubFg]}
+  - {when: {returnKeyEnabled: false}, disabled: true, backgroundStyle: enterDisabledBodyBg, foregroundStyle: [entDisFg], animation: ~}
+toSymbolicButton:
+  size: {width: '168.75/1125'}
+  bounds: {alignment: left, width: '152/168.75'}
+  pressedZPosition: 20
+  backgroundStyle: kFB
+  foregroundStyle: [ku_m2, kFTop, gs_m2, gd_m2, gc_m2, l_r3TF, l_r3TSl]
+  action: {keyboardType: symbolic}
+  animation: [kp, bL_0, bR_0, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kFTop, ts_m2, gd_m2, tc_m2, l_r3TF, l_r3TSl]}
+  - {when: *w_mute5, foregroundStyle: [kFTop, l_r3TFm, l_r3TSm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_0, bR_0, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kFTop, kgws, kgwd, l_r3TF, l_r3TSl]}
+  - {when: *w_sng5, animation: [kp, bL_0, bR_0, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk245_1, rk246_2, rk247_3, rk234_4, rk248_5, rk249_6, rk250_7, rk251_8, rk16_9]}
+  - {when: *w_crs5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk252_1, rk253_2, rk254_3, rk255_4, rk256_5, rk257_6, rk258_7, rk259_8]}
+  - {when: *w_wav4, animation: [kp, bL_0, bR_0, awG, awF, awU]}
+ku_m0: {<<: *kuB, normalColor: '#1CBCEB20', highlightColor: '#1CBCEB20', normalBorderColor: '#5EDBFF96', highlightBorderColor: '#5EDBFF54', normalShadowColor: '#1CBCEB86', highlightShadowColor: '#1CBCEBA8', states: *ku_st}
+gs_m0: {<<: *gsB, normalColor: ['#95E7FFEA', '#084C62F4'], highlightColor: ['#95E7FFEA', '#084C62F4'], states: *gs_st}
+gd_m0: {<<: *gdB, normalColor: ['#1696BCEA', '#4FD2F6F0'], highlightColor: ['#37A5C5F4', '#68D8F7F8'], states: *gd_st}
+gc_m0: {<<: *gcB, normalColor: ['#7BE1FF90', '#5EDBFF54', '#2ECAF41C', '#2ECAF400'], highlightColor: ['#7BE1FF90', '#5EDBFF54', '#2ECAF41C', '#2ECAF400'], states: *gc_st}
+ts_m0: {<<: *tsB, normalColor: ['#95E7FFEA', '#084C62F4'], highlightColor: ['#95E7FFEA', '#084C62F4'], normalShadowColor: '#1CBCEBF2', highlightShadowColor: '#1CBCEBF2', states: *ts_st}
+tc_m0: {<<: *tcB, normalColor: ['#7EE2FFEC', '#5EDBFFAC', '#2ECAF43C', '#1CBCEB00'], highlightColor: ['#7EE2FFEC', '#5EDBFFAC', '#2ECAF43C', '#1CBCEB00'], states: *tc_st}
+d1Button:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m0, kTop, gs_m0, gd_m0, gc_m0, l_s0_0F, l_s0_0Sl]
+  action: {symbol: '1'}
+  swipeUpAction: {symbol: '!'}
+  animation: [kp, bL_0, bR_0, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m0, gd_m0, tc_m0, l_s0_0F, l_s0_0Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s0_0Fm, l_s0_0Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_0, bR_0, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s0_0F, l_s0_0Sl]}
+  - {when: *w_sng5, animation: [kp, bL_0, bR_0, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk0_1, rk1_2, rk2_3, rk3_4, rk4_5, rk5_6, rk6_7, rk7_8, rk8_9]}
+  - {when: *w_crs5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk0_1, rk9_2, rk10_3, rk11_4, rk12_5, rk13_6, rk14_7, rk15_8, rk16_9]}
+  - {when: *w_wav4, animation: [kp, bL_0, bR_0, awG, awF, awU]}
+ku_m1: {<<: *kuB, normalColor: '#2A9FF620', highlightColor: '#2A9FF620', normalBorderColor: '#68C6FF96', highlightBorderColor: '#68C6FF54', normalShadowColor: '#2A9FF686', highlightShadowColor: '#2A9FF6A8', states: *ku_st}
+gs_m1: {<<: *gsB, normalColor: ['#9BD9FFEA', '#0D3F67F4'], highlightColor: ['#9BD9FFEA', '#0D3F67F4'], states: *gs_st}
+gd_m1: {<<: *gdB, normalColor: ['#227FC5EA', '#5BBBF9F0'], highlightColor: ['#4191CDF4', '#72C5FAF8'], states: *gd_st}
+gc_m1: {<<: *gcB, normalColor: ['#83D0FF90', '#68C6FF54', '#3CAEF81C', '#3CAEF800'], highlightColor: ['#83D0FF90', '#68C6FF54', '#3CAEF81C', '#3CAEF800'], states: *gc_st}
+ts_m1: {<<: *tsB, normalColor: ['#9BD9FFEA', '#0D3F67F4'], highlightColor: ['#9BD9FFEA', '#0D3F67F4'], normalShadowColor: '#2A9FF6F2', highlightShadowColor: '#2A9FF6F2', states: *ts_st}
+tc_m1: {<<: *tcB, normalColor: ['#86D1FFEC', '#68C6FFAC', '#3CAEF83C', '#2A9FF600'], highlightColor: ['#86D1FFEC', '#68C6FFAC', '#3CAEF83C', '#2A9FF600'], states: *tc_st}
+d2Button:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m1, kTop, gs_m1, gd_m1, gc_m1, l_s0_1F, l_s0_1Sl]
+  action: {symbol: '2'}
+  swipeUpAction: {symbol: '@'}
+  animation: [kp, bL_0, bR_0, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m1, gd_m1, tc_m1, l_s0_1F, l_s0_1Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s0_1Fm, l_s0_1Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_0, bR_0, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s0_1F, l_s0_1Sl]}
+  - {when: *w_sng5, animation: [kp, bL_0, bR_0, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk17_1, rk18_2, rk19_3, rk20_4, rk21_5, rk22_6, rk23_7, rk24_8]}
+  - {when: *w_crs5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk25_1, rk26_2, rk27_3, rk28_4, rk29_5, rk30_6, rk31_7, rk32_8]}
+  - {when: *w_wav4, animation: [kp, bL_0, bR_0, awG, awF, awU]}
+d3Button:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m2, kTop, gs_m2, gd_m2, gc_m2, l_s0_2F, l_s0_2Sl]
+  action: {symbol: '3'}
+  swipeUpAction: {symbol: '#'}
+  animation: [kp, bL_0, bR_0, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m2, gd_m2, tc_m2, l_s0_2F, l_s0_2Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s0_2Fm, l_s0_2Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_0, bR_0, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s0_2F, l_s0_2Sl]}
+  - {when: *w_sng5, animation: [kp, bL_0, bR_0, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk33_1, rk34_2, rk35_3, rk36_4, rk37_5, rk38_6, rk39_7]}
+  - {when: *w_crs5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk40_1, rk41_2, rk42_3, rk43_4, rk44_5, rk45_6, rk46_7]}
+  - {when: *w_wav4, animation: [kp, bL_0, bR_0, awG, awF, awU]}
+d4Button:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m2, kTop, gs_m2, gd_m2, gc_m2, l_s0_3F, l_s0_3Sl]
+  action: {symbol: '4'}
+  swipeUpAction: {symbol: '$'}
+  animation: [kp, bL_0, bR_0, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m2, gd_m2, tc_m2, l_s0_3F, l_s0_3Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s0_3Fm, l_s0_3Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_0, bR_0, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s0_3F, l_s0_3Sl]}
+  - {when: *w_sng5, animation: [kp, bL_0, bR_0, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk47_1, rk48_2, rk49_3, rk50_4, rk51_5, rk52_6]}
+  - {when: *w_crs5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk53_1, rk54_2, rk55_3, rk56_4, rk57_5, rk58_6]}
+  - {when: *w_wav4, animation: [kp, bL_0, bR_0, awG, awF, awU]}
+d5Button:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m3, kTop, gs_m3, gd_m3, gc_m3, l_s0_4F, l_s0_4Sl]
+  action: {symbol: '5'}
+  swipeUpAction: {symbol: '%'}
+  animation: [kp, bL_1, bR_1, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m3, gd_m3, tc_m3, l_s0_4F, l_s0_4Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s0_4Fm, l_s0_4Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_1, bR_1, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s0_4F, l_s0_4Sl]}
+  - {when: *w_sng5, animation: [kp, bL_1, bR_1, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk59_1, rk60_2, rk61_3, rk62_4, rk63_5]}
+  - {when: *w_crs5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk64_1, rk65_2, rk66_3, rk67_4, rk68_5]}
+  - {when: *w_wav4, animation: [kp, bL_1, bR_1, awG, awF, awU]}
+d6Button:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m4, kTop, gs_m4, gd_m4, gc_m4, l_s0_5F, l_s0_5Sl]
+  action: {symbol: '6'}
+  swipeUpAction: {symbol: ^}
+  animation: [kp, bL_1, bR_1, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m4, gd_m4, tc_m4, l_s0_5F, l_s0_5Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s0_5Fm, l_s0_5Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_1, bR_1, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s0_5F, l_s0_5Sl]}
+  - {when: *w_sng5, animation: [kp, bL_1, bR_1, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk69_1, rk70_2, rk71_3, rk72_4, rk73_5, rk74_6]}
+  - {when: *w_crs5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk75_1, rk76_2, rk77_3, rk78_4, rk79_5]}
+  - {when: *w_wav4, animation: [kp, bL_1, bR_1, awG, awF, awU]}
+ku_m5: {<<: *kuB, normalColor: '#B84CF020', highlightColor: '#B84CF020', normalBorderColor: '#DF86FF96', highlightBorderColor: '#DF86FF54', normalShadowColor: '#B84CF086', highlightShadowColor: '#B84CF0A8', states: *ku_st}
+gs_m5: {<<: *gsB, normalColor: ['#EAAFFFEA', '#491A63F4'], highlightColor: ['#EAAFFFEA', '#491A63F4'], states: *gs_st}
+gd_m5: {<<: *gdB, normalColor: ['#933DC0EA', '#D278F7F0'], highlightColor: ['#A258C9F4', '#D88BF8F8'], states: *gd_st}
+gc_m5: {<<: *gcB, normalColor: ['#E59CFF90', '#DF86FF54', '#CA5EF61C', '#CA5EF600'], highlightColor: ['#E59CFF90', '#DF86FF54', '#CA5EF61C', '#CA5EF600'], states: *gc_st}
+ts_m5: {<<: *tsB, normalColor: ['#EAAFFFEA', '#491A63F4'], highlightColor: ['#EAAFFFEA', '#491A63F4'], normalShadowColor: '#B84CF0F2', highlightShadowColor: '#B84CF0F2', states: *ts_st}
+tc_m5: {<<: *tcB, normalColor: ['#E59EFFEC', '#DF86FFAC', '#CA5EF63C', '#B84CF000'], highlightColor: ['#E59EFFEC', '#DF86FFAC', '#CA5EF63C', '#B84CF000'], states: *tc_st}
+d7Button:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m5, kTop, gs_m5, gd_m5, gc_m5, l_s0_6F, l_s0_6Sl]
+  action: {symbol: '7'}
+  swipeUpAction: {symbol: '&'}
+  animation: [kp, bL_2, bR_2, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m5, gd_m5, tc_m5, l_s0_6F, l_s0_6Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s0_6Fm, l_s0_6Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_2, bR_2, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s0_6F, l_s0_6Sl]}
+  - {when: *w_sng5, animation: [kp, bL_2, bR_2, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk80_1, rk81_2, rk82_3, rk83_4, rk84_5, rk85_6]}
+  - {when: *w_crs5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk86_1, rk87_2, rk88_3, rk89_4, rk90_5, rk91_6]}
+  - {when: *w_wav4, animation: [kp, bL_2, bR_2, awG, awF, awU]}
+d8Button:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m5, kTop, gs_m5, gd_m5, gc_m5, l_s0_7F, l_s0_7Sl]
+  action: {symbol: '8'}
+  swipeUpAction: {symbol: '*'}
+  animation: [kp, bL_2, bR_2, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m5, gd_m5, tc_m5, l_s0_7F, l_s0_7Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s0_7Fm, l_s0_7Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_2, bR_2, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s0_7F, l_s0_7Sl]}
+  - {when: *w_sng5, animation: [kp, bL_2, bR_2, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk92_1, rk93_2, rk94_3, rk95_4, rk96_5, rk97_6, rk98_7]}
+  - {when: *w_crs5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk99_1, rk100_2, rk101_3, rk102_4, rk103_5, rk104_6, rk105_7]}
+  - {when: *w_wav4, animation: [kp, bL_2, bR_2, awG, awF, awU]}
+d9Button:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m6, kTop, gs_m6, gd_m6, gc_m6, l_s0_8F, l_s0_8Sl]
+  action: {symbol: '9'}
+  swipeUpAction: {symbol: (}
+  animation: [kp, bL_2, bR_2, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m6, gd_m6, tc_m6, l_s0_8F, l_s0_8Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s0_8Fm, l_s0_8Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_2, bR_2, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s0_8F, l_s0_8Sl]}
+  - {when: *w_sng5, animation: [kp, bL_2, bR_2, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk106_1, rk107_2, rk108_3, rk109_4, rk110_5, rk111_6, rk112_7, rk113_8]}
+  - {when: *w_crs5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk114_1, rk115_2, rk116_3, rk11_4, rk117_5, rk118_6, rk119_7, rk120_8]}
+  - {when: *w_wav4, animation: [kp, bL_2, bR_2, awG, awF, awU]}
+d0Button:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m7, kTop, gs_m7, gd_m7, gc_m7, l_s0_9F, l_s0_9Sl]
+  action: {symbol: '0'}
+  swipeUpAction: {symbol: )}
+  animation: [kp, bL_2, bR_2, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m7, gd_m7, tc_m7, l_s0_9F, l_s0_9Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s0_9Fm, l_s0_9Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_2, bR_2, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s0_9F, l_s0_9Sl]}
+  - {when: *w_sng5, animation: [kp, bL_2, bR_2, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk121_1, rk122_2, rk123_3, rk124_4, rk125_5, rk126_6, rk127_7, rk128_8, rk129_9]}
+  - {when: *w_crs5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk121_1, rk130_2, rk131_3, rk28_4, rk132_5, rk133_6, rk134_7, rk135_8, rk136_9]}
+  - {when: *w_wav4, animation: [kp, bL_2, bR_2, awG, awF, awU]}
+dashButton:
+  size: {width: '168.75/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m1, kTop, gs_m1, gd_m1, gc_m1, l_s1_0F, l_s1_0Sl]
+  action: {symbol: '-'}
+  swipeUpAction: {symbol: ——}
+  animation: [kp, bL_0, bR_0, abG, abF, abU]
+  bounds: {alignment: right, width: '112.5/168.75'}
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m1, gd_m1, tc_m1, l_s1_0F, l_s1_0Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s1_0Fm, l_s1_0Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_0, bR_0, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s1_0F, l_s1_0Sl]}
+  - {when: *w_sng5, animation: [kp, bL_0, bR_0, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk137_1, rk138_2, rk139_3, rk140_4, rk141_5, rk142_6, rk143_7, rk144_8]}
+  - {when: *w_crs5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk145_1, rk146_2, rk147_3, rk148_4, rk149_5, rk150_6, rk151_7, rk152_8]}
+  - {when: *w_wav4, animation: [kp, bL_0, bR_0, awG, awF, awU]}
+slashButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m2, kTop, gs_m2, gd_m2, gc_m2, l_s1_1F, l_s1_1Sl]
+  action: {symbol: '/'}
+  swipeUpAction: {symbol: '?'}
+  animation: [kp, bL_0, bR_0, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m2, gd_m2, tc_m2, l_s1_1F, l_s1_1Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s1_1Fm, l_s1_1Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_0, bR_0, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s1_1F, l_s1_1Sl]}
+  - {when: *w_sng5, animation: [kp, bL_0, bR_0, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk153_1, rk154_2, rk155_3, rk156_4, rk157_5, rk158_6, rk159_7]}
+  - {when: *w_crs5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk160_1, rk161_2, rk162_3, rk163_4, rk164_5, rk165_6, rk166_7]}
+  - {when: *w_wav4, animation: [kp, bL_0, bR_0, awG, awF, awU]}
+colonButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m3, kTop, gs_m3, gd_m3, gc_m3, l_s1_2F, l_s1_2Sl]
+  action: {symbol: ':'}
+  swipeUpAction: {symbol: ：}
+  animation: [kp, bL_0, bR_0, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m3, gd_m3, tc_m3, l_s1_2F, l_s1_2Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s1_2Fm, l_s1_2Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_0, bR_0, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s1_2F, l_s1_2Sl]}
+  - {when: *w_sng5, animation: [kp, bL_0, bR_0, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk167_1, rk168_2, rk169_3, rk170_4, rk171_5, rk172_6]}
+  - {when: *w_crs5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk173_1, rk174_2, rk175_3, rk176_4, rk177_5, rk178_6]}
+  - {when: *w_wav4, animation: [kp, bL_0, bR_0, awG, awF, awU]}
+semiButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m3, kTop, gs_m3, gd_m3, gc_m3, l_s1_3F, l_s1_3Sl]
+  action: {symbol: ;}
+  swipeUpAction: {symbol: ；}
+  animation: [kp, bL_1, bR_1, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m3, gd_m3, tc_m3, l_s1_3F, l_s1_3Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s1_3Fm, l_s1_3Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_1, bR_1, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s1_3F, l_s1_3Sl]}
+  - {when: *w_sng5, animation: [kp, bL_1, bR_1, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk179_1, rk180_2, rk181_3, rk182_4, rk183_5]}
+  - {when: *w_crs5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk184_1, rk185_2, rk186_3, rk187_4, rk188_5]}
+  - {when: *w_wav4, animation: [kp, bL_1, bR_1, awG, awF, awU]}
+lparenButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m4, kTop, gs_m4, gd_m4, gc_m4, l_s1_4F, l_s1_4Sl]
+  action: {symbol: (}
+  swipeUpAction: {symbol: （}
+  animation: [kp, bL_1, bR_1, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m4, gd_m4, tc_m4, l_s1_4F, l_s1_4Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s1_4Fm, l_s1_4Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_1, bR_1, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s1_4F, l_s1_4Sl]}
+  - {when: *w_sng5, animation: [kp, bL_1, bR_1, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk189_1, rk190_2, rk191_3, rk192_4, rk193_5]}
+  - {when: *w_crs5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk194_1, rk195_2, rk196_3, rk197_4]}
+  - {when: *w_wav4, animation: [kp, bL_1, bR_1, awG, awF, awU]}
+rparenButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m5, kTop, gs_m5, gd_m5, gc_m5, l_s1_5F, l_s1_5Sl]
+  action: {symbol: )}
+  swipeUpAction: {symbol: ）}
+  animation: [kp, bL_1, bR_1, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m5, gd_m5, tc_m5, l_s1_5F, l_s1_5Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s1_5Fm, l_s1_5Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_1, bR_1, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s1_5F, l_s1_5Sl]}
+  - {when: *w_sng5, animation: [kp, bL_1, bR_1, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk198_1, rk199_2, rk200_3, rk201_4, rk202_5]}
+  - {when: *w_crs5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk203_1, rk204_2, rk205_3, rk206_4, rk207_5]}
+  - {when: *w_wav4, animation: [kp, bL_1, bR_1, awG, awF, awU]}
+yenButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m6, kTop, gs_m6, gd_m6, gc_m6, l_s1_6F, l_s0_3Sl]
+  action: {symbol: ¥}
+  swipeUpAction: {symbol: '$'}
+  animation: [kp, bL_2, bR_2, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m6, gd_m6, tc_m6, l_s1_6F, l_s0_3Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s1_6Fm, l_s0_3Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_2, bR_2, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s1_6F, l_s0_3Sl]}
+  - {when: *w_sng5, animation: [kp, bL_2, bR_2, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk208_1, rk209_2, rk210_3, rk211_4, rk212_5, rk213_6]}
+  - {when: *w_crs5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk214_1, rk215_2, rk147_3, rk216_4, rk217_5, rk218_6]}
+  - {when: *w_wav4, animation: [kp, bL_2, bR_2, awG, awF, awU]}
+atButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m6, kTop, gs_m6, gd_m6, gc_m6, l_s1_7F, l_s1_7Sl]
+  action: {symbol: '@'}
+  swipeUpAction: {symbol: ·}
+  animation: [kp, bL_2, bR_2, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m6, gd_m6, tc_m6, l_s1_7F, l_s1_7Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s1_7Fm, l_s1_7Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_2, bR_2, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s1_7F, l_s1_7Sl]}
+  - {when: *w_sng5, animation: [kp, bL_2, bR_2, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk219_1, rk220_2, rk155_3, rk221_4, rk222_5, rk223_6, rk224_7]}
+  - {when: *w_crs5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk225_1, rk226_2, rk162_3, rk227_4, rk228_5, rk229_6, rk230_7]}
+  - {when: *w_wav4, animation: [kp, bL_2, bR_2, awG, awF, awU]}
+dquoteButton:
+  size: {width: '168.75/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m7, kTop, gs_m7, gd_m7, gc_m7, l_s1_8F, l_s1_8Sl]
+  action: {symbol: “}
+  swipeUpAction: {symbol: ”}
+  animation: [kp, bL_2, bR_2, abG, abF, abU]
+  bounds: {alignment: left, width: '112.5/168.75'}
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m7, gd_m7, tc_m7, l_s1_8F, l_s1_8Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s1_8Fm, l_s1_8Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_2, bR_2, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s1_8F, l_s1_8Sl]}
+  - {when: *w_sng5, animation: [kp, bL_2, bR_2, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk231_1, rk232_2, rk233_3, rk234_4, rk235_5, rk236_6, rk237_7, rk238_8]}
+  - {when: *w_crs5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk239_1, rk240_2, rk175_3, rk148_4, rk241_5, rk242_6, rk243_7, rk244_8]}
+  - {when: *w_wav4, animation: [kp, bL_2, bR_2, awG, awF, awU]}
+dotButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m3, kTop, gs_m3, gd_m3, gc_m3, l_s2_0F, l_s2_0Sl]
+  action: {symbol: '.'}
+  swipeUpAction: {symbol: ','}
+  animation: [kp, bL_0, bR_0, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m3, gd_m3, tc_m3, l_s2_0F, l_s2_0Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s2_0Fm, l_s2_0Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_0, bR_0, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s2_0F, l_s2_0Sl]}
+  - {when: *w_sng5, animation: [kp, bL_0, bR_0, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk260_1, rk261_2, rk262_3, rk263_4, rk264_5, rk265_6, rk266_7, rk32_8]}
+  - {when: *w_crs5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk267_1, rk268_2, rk269_3, rk270_4, rk271_5, rk272_6, rk273_7]}
+  - {when: *w_wav4, animation: [kp, bL_0, bR_0, awG, awF, awU]}
+ncommaButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m3, kTop, gs_m3, gd_m3, gc_m3, l_s2_1F, l_s2_1Sl]
+  action: {symbol: ','}
+  swipeUpAction: {symbol: ，}
+  animation: [kp, bL_0, bR_0, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m3, gd_m3, tc_m3, l_s2_1F, l_s2_1Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s2_1Fm, l_s2_1Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_0, bR_0, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s2_1F, l_s2_1Sl]}
+  - {when: *w_sng5, animation: [kp, bL_0, bR_0, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk274_1, rk275_2, rk276_3, rk277_4, rk278_5, rk279_6, rk46_7]}
+  - {when: *w_crs5, animation: [kp, bL_0, bR_0, tapHide, originFill, originCone, rk280_1, rk281_2, rk282_3, rk283_4, rk284_5, rk285_6]}
+  - {when: *w_wav4, animation: [kp, bL_0, bR_0, awG, awF, awU]}
+qmarkButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m4, kTop, gs_m4, gd_m4, gc_m4, l_s2_2F, l_s2_2Sl]
+  action: {symbol: '?'}
+  swipeUpAction: {symbol: ？}
+  animation: [kp, bL_1, bR_1, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m4, gd_m4, tc_m4, l_s2_2F, l_s2_2Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s2_2Fm, l_s2_2Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_1, bR_1, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s2_2F, l_s2_2Sl]}
+  - {when: *w_sng5, animation: [kp, bL_1, bR_1, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk286_1, rk287_2, rk288_3, rk289_4, rk290_5, rk58_6]}
+  - {when: *w_crs5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk291_1, rk292_2, rk293_3, rk294_4, rk295_5]}
+  - {when: *w_wav4, animation: [kp, bL_1, bR_1, awG, awF, awU]}
+bangButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m5, kTop, gs_m5, gd_m5, gc_m5, l_s2_3F, l_s2_3Sl]
+  action: {symbol: '!'}
+  swipeUpAction: {symbol: ！}
+  animation: [kp, bL_1, bR_1, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m5, gd_m5, tc_m5, l_s2_3F, l_s2_3Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s2_3Fm, l_s2_3Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_1, bR_1, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s2_3F, l_s2_3Sl]}
+  - {when: *w_sng5, animation: [kp, bL_1, bR_1, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk296_1, rk297_2, rk298_3, rk299_4, rk300_5]}
+  - {when: *w_crs5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk301_1, rk302_2, rk303_3, rk304_4]}
+  - {when: *w_wav4, animation: [kp, bL_1, bR_1, awG, awF, awU]}
+squoteButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m6, kTop, gs_m6, gd_m6, gc_m6, l_s2_4F, l_s2_4Sl]
+  action: {symbol: "'"}
+  swipeUpAction: {symbol: '"'}
+  animation: [kp, bL_1, bR_1, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m6, gd_m6, tc_m6, l_s2_4F, l_s2_4Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s2_4Fm, l_s2_4Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_1, bR_1, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s2_4F, l_s2_4Sl]}
+  - {when: *w_sng5, animation: [kp, bL_1, bR_1, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk305_1, rk306_2, rk307_3, rk308_4, rk309_5, rk91_6]}
+  - {when: *w_crs5, animation: [kp, bL_1, bR_1, tapHide, originFill, originCone, rk310_1, rk311_2, rk312_3, rk313_4, rk314_5]}
+  - {when: *w_wav4, animation: [kp, bL_1, bR_1, awG, awF, awU]}
+ampButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m6, kTop, gs_m6, gd_m6, gc_m6, l_s2_5F, l_s2_5Sl]
+  action: {symbol: '&'}
+  swipeUpAction: {symbol: —}
+  animation: [kp, bL_2, bR_2, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m6, gd_m6, tc_m6, l_s2_5F, l_s2_5Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s2_5Fm, l_s2_5Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_2, bR_2, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s2_5F, l_s2_5Sl]}
+  - {when: *w_sng5, animation: [kp, bL_2, bR_2, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk315_1, rk316_2, rk317_3, rk318_4, rk319_5, rk320_6, rk105_7]}
+  - {when: *w_crs5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk321_1, rk322_2, rk254_3, rk323_4, rk324_5, rk325_6]}
+  - {when: *w_wav4, animation: [kp, bL_2, bR_2, awG, awF, awU]}
+plusButton:
+  size: {width: '112.5/1125'}
+  pressedZPosition: 20
+  backgroundStyle: kB
+  foregroundStyle: [ku_m7, kTop, gs_m7, gd_m7, gc_m7, l_s2_6F, l_s2_6Sl]
+  action: {symbol: '+'}
+  swipeUpAction: {symbol: '='}
+  animation: [kp, bL_2, bR_2, abG, abF, abU]
+  states:
+  - {when: *w_tap15, foregroundStyle: [kTop, ts_m7, gd_m7, tc_m7, l_s2_6F, l_s2_6Sl]}
+  - {when: *w_mute5, foregroundStyle: [kTop, l_s2_6Fm, l_s2_6Sm], animation: [kp]}
+  - {when: *w_wav_mb, animation: [kp, bL_2, bR_2, awU_mb, awS_mb, awF_mb], foregroundStyle: [kuw, kTop, kgws, kgwd, l_s2_6F, l_s2_6Sl]}
+  - {when: *w_sng5, animation: [kp, bL_2, bR_2, tapHide, tapFill, tapCone]}
+  - {when: *w_rip5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk326_1, rk327_2, rk328_3, rk329_4, rk330_5, rk331_6, rk332_7, rk120_8]}
+  - {when: *w_crs5, animation: [kp, bL_2, bR_2, tapHide, originFill, originCone, rk333_1, rk334_2, rk269_3, rk335_4, rk336_5, rk337_6, rk338_7]}
+  - {when: *w_wav4, animation: [kp, bL_2, bR_2, awG, awF, awU]}
+keyboardLayout:
+- HStack:
+    subviews:
+    - {Cell: d1Button}
+    - {Cell: d2Button}
+    - {Cell: d3Button}
+    - {Cell: d4Button}
+    - {Cell: d5Button}
+    - {Cell: d6Button}
+    - {Cell: d7Button}
+    - {Cell: d8Button}
+    - {Cell: d9Button}
+    - {Cell: d0Button}
+- HStack:
+    subviews:
+    - {Cell: dashButton}
+    - {Cell: slashButton}
+    - {Cell: colonButton}
+    - {Cell: semiButton}
+    - {Cell: lparenButton}
+    - {Cell: rparenButton}
+    - {Cell: yenButton}
+    - {Cell: atButton}
+    - {Cell: dquoteButton}
+- HStack:
+    subviews:
+    - {Cell: toSymbolicButton}
+    - {Cell: dotButton}
+    - {Cell: ncommaButton}
+    - {Cell: qmarkButton}
+    - {Cell: bangButton}
+    - {Cell: squoteButton}
+    - {Cell: ampButton}
+    - {Cell: plusButton}
+    - {Cell: backspaceButton}
+- HStack:
+    subviews:
+    - {Cell: switchModeButton}
+    - {Cell: emojiButton}
+    - {Cell: commaButton}
+    - {Cell: spaceButton}
+    - {Cell: asciiModeButton}
+    - {Cell: enterButton}
+kp: {animationType: transform, holdUntilRelease: true, completePressOnTap: true, duration: 36, releaseDuration: 110, timing: [0.16, 0.86, 0.3, 1.0], releaseTiming: [0.22, 1.08, 0.36, 1.0], endPosition: {x: 0, y: 1.5}, endScale: 0.976}
+tapHide: {animationType: breathe, target: [gd_m0, gd_m1, gd_m2, gd_m3, gd_m4, gd_m5, gd_m6, gd_m7, gd_m8, tc_m0, tc_m1, tc_m2, tc_m3, tc_m4, tc_m5, tc_m6, tc_m7, tc_m8, ts_m0, ts_m1, ts_m2, ts_m3, ts_m4, ts_m5, ts_m6, ts_m7, ts_m8], minOpacity: 0.0, maxOpacity: 0.0, pauseWhileHighlighted: false, pauseInLowPowerMode: false}
+tapCone: {animationType: transform, target: [tc_m0, tc_m1, tc_m2, tc_m3, tc_m4, tc_m5, tc_m6, tc_m7, tc_m8], holdUntilRelease: true, completePressOnTap: true, duration: 115, releaseDuration: 340, timing: [0.12, 0.9, 0.24, 1.0], releaseTiming: [0.22, 0.92, 0.34, 1.0], startScale: 0.14, endScale: 1.0, useOpacity: true, startOpacity: 0.14, endOpacity: 1.0}
+tapFill: {animationType: transform, target: [gd_m0, gd_m1, gd_m2, gd_m3, gd_m4, gd_m5, gd_m6, gd_m7, gd_m8, ts_m0, ts_m1, ts_m2, ts_m3, ts_m4, ts_m5, ts_m6, ts_m7, ts_m8], holdUntilRelease: true, completePressOnTap: true, duration: 145, releaseDuration: 380, timing: [0.42, 0.0, 0.22, 1.0], releaseTiming: [0.22, 0.92, 0.34, 1.0], startScale: 1.0, endScale: 1.0, useOpacity: true, startOpacity: 0.0, endOpacity: 1.0}
+originCone: {animationType: transform, target: [tc_m0, tc_m1, tc_m2, tc_m3, tc_m4, tc_m5, tc_m6, tc_m7, tc_m8], duration: 60, timing: [0.12, 0.9, 0.24, 1.0], autoreverses: true, restoreOnFinish: false, startScale: 0.14, endScale: 1.0, useOpacity: true, startOpacity: 0.0, endOpacity: 1.0}
+originFill: {animationType: transform, target: [gd_m0, gd_m1, gd_m2, gd_m3, gd_m4, gd_m5, gd_m6, gd_m7, gd_m8, ts_m0, ts_m1, ts_m2, ts_m3, ts_m4, ts_m5, ts_m6, ts_m7, ts_m8], duration: 60, timing: [0.48, 0.0, 0.24, 1.0], autoreverses: true, restoreOnFinish: false, startScale: 1.0, endScale: 1.0, useOpacity: true, startOpacity: 0.0, endOpacity: 1.0}
+abG: {animationType: breathe, target: [gc_m0, gc_m1, gc_m2, gc_m3, gc_m4, gc_m5, gc_m6, gc_m7, gc_m8], duration: 3600, preferredFPS: 60, minOpacity: 0.0, maxOpacity: 0.34, minScale: 0.28, maxScale: 1.0, phaseMode: uniform, pauseWhileHighlighted: false, pauseInLowPowerMode: true}
+abF: {animationType: breathe, target: [gd_m0, gd_m1, gd_m2, gd_m3, gd_m4, gd_m5, gd_m6, gd_m7, gd_m8, gs_m0, gs_m1, gs_m2, gs_m3, gs_m4, gs_m5, gs_m6, gs_m7, gs_m8], duration: 3600, preferredFPS: 60, minOpacity: 0.0, maxOpacity: 1.0, phaseMode: uniform, pauseWhileHighlighted: false, pauseInLowPowerMode: true}
+abU: {animationType: breathe, target: [ku_m0, ku_m1, ku_m2, ku_m3, ku_m4, ku_m5, ku_m6, ku_m7, ku_m8], duration: 3600, preferredFPS: 60, minOpacity: 0.0, maxOpacity: 1.0, phaseMode: uniform, pauseWhileHighlighted: false, pauseInLowPowerMode: true}
+awG: {animationType: breathe, target: [gc_m0, gc_m1, gc_m2, gc_m3, gc_m4, gc_m5, gc_m6, gc_m7, gc_m8], duration: 2400, preferredFPS: 60, minOpacity: 0.0, maxOpacity: 0.34, minScale: 0.3, maxScale: 1.0, dutyCycle: 0.78, phaseMode: diagonalWave, phaseSpread: 1.15, pauseWhileHighlighted: false, pauseInLowPowerMode: true}
+awF: {animationType: breathe, target: [gd_m0, gd_m1, gd_m2, gd_m3, gd_m4, gd_m5, gd_m6, gd_m7, gd_m8, gs_m0, gs_m1, gs_m2, gs_m3, gs_m4, gs_m5, gs_m6, gs_m7, gs_m8], duration: 2400, preferredFPS: 60, minOpacity: 0.03, maxOpacity: 1.0, dutyCycle: 0.78, phaseMode: diagonalWave, phaseSpread: 1.15, pauseWhileHighlighted: false, pauseInLowPowerMode: true}
+awU: {animationType: breathe, target: [ku_m0, ku_m1, ku_m2, ku_m3, ku_m4, ku_m5, ku_m6, ku_m7, ku_m8], duration: 2400, preferredFPS: 60, minOpacity: 0.03, maxOpacity: 1.0, dutyCycle: 0.78, phaseMode: diagonalWave, phaseSpread: 1.15, pauseWhileHighlighted: false, pauseInLowPowerMode: true}
+awU_mb: {animationType: breathe, target: kuw, duration: 4200, preferredFPS: 60, colors: ['#1CBCEB20', '#3680F820', '#8B54F620', '#F2448C20', '#FA643420', '#F2448C20', '#8B54F620', '#3680F820'], borderColors: ['#32CEFFA4', '#5496FFA4', '#A472FFA4', '#FF68A6A4', '#FF8458A4', '#FF68A6A4', '#A472FFA4', '#5496FFA4'], phaseMode: diagonalWave, phaseSpread: 1.0, pauseWhileHighlighted: false, pauseInLowPowerMode: true}
+awS_mb: {animationType: breathe, target: kgws, duration: 4200, preferredFPS: 60, colors: ['#0D566CD4', '#193B72D4', '#402771D4', '#6F1F40D4', '#732E18D4', '#6F1F40D4', '#402771D4', '#193B72D4'], phaseMode: diagonalWave, phaseSpread: 1.0, pauseWhileHighlighted: false, pauseInLowPowerMode: true}
+awF_mb: {animationType: breathe, target: kgwd, duration: 4200, preferredFPS: 60, colors: ['#1CBCEBE8', '#3680F8E8', '#8B54F6E8', '#F2448CE8', '#FA6434E8', '#F2448CE8', '#8B54F6E8', '#3680F8E8'], phaseMode: diagonalWave, phaseSpread: 1.0, pauseWhileHighlighted: false, pauseInLowPowerMode: true}
+l_bkspF: {buttonStyleType: text, text: BKSP, fontSize: 9.6, fontWeight: semibold, center: {x: 0.5, y: 0.64}, normalColor: '#FFFFFF', highlightColor: '#FFFFFF', size: {width: 43, height: 21}, normalShadowColor: '#050A1428', highlightShadowColor: '#04081020', shadowRadius: 1.4, shadowOffset: {x: 0, y: 0.35}, highlightShadowRadius: 0.95, highlightShadowOffset: {x: 0, y: 0.18}}
+l_bkspFm: {buttonStyleType: text, text: BKSP, fontSize: 9.6, fontWeight: semibold, center: {x: 0.5, y: 0.64}, normalColor: '#E2ECF6EB', highlightColor: '#FFFFFF', size: {width: 43, height: 21}, normalShadowColor: '#050A1428', highlightShadowColor: '#04081020', shadowRadius: 1.4, shadowOffset: {x: 0, y: 0.35}, highlightShadowRadius: 0.95, highlightShadowOffset: {x: 0, y: 0.18}}
+l_swModeF: {<<: *tx13, text: ABC}
+l_swModeSl: {<<: *tx14, text: FN}
+l_swModeFm: {<<: *tx15, text: ABC}
+l_swModeSm: {<<: *tx16, text: FN}
+cmGF0: {<<: *tx17, text: ，}
+cmGF1: {<<: *tx17, text: 、}
+cmGF2: {<<: *tx17, text: ；}
+cmGF3: {<<: *tx17, text: 。}
+cmGF4: {<<: *tx17, text: ：}
+cmGF5: {<<: *tx17, text: “}
+cmGF6: {<<: *tx17, text: ”}
+l_spPreF: {buttonStyleType: text, text: 选定, fontSize: 13.0, fontWeight: medium, center: {x: 0.5, y: 0.48}, normalColor: '#FFFFFF', highlightColor: '#FFFFFF', size: {width: 43, height: 27}, normalShadowColor: '#050A1428', highlightShadowColor: '#04081020', shadowRadius: 1.4, shadowOffset: {x: 0, y: 0.35}, highlightShadowRadius: 0.95, highlightShadowOffset: {x: 0, y: 0.18}}
+l_spPreFm: {buttonStyleType: text, text: 选定, fontSize: 13.0, fontWeight: medium, center: {x: 0.5, y: 0.48}, normalColor: '#E2ECF6EB', highlightColor: '#FFFFFF', size: {width: 43, height: 27}, normalShadowColor: '#050A1428', highlightShadowColor: '#04081020', shadowRadius: 1.4, shadowOffset: {x: 0, y: 0.35}, highlightShadowRadius: 0.95, highlightShadowOffset: {x: 0, y: 0.18}}
+l_langZhF: {<<: *tx20, text: 中}
+l_langZhSl: {<<: *tx14, text: CN}
+l_langSecF: {buttonStyleType: text, text: 次, fontSize: 13.5, fontWeight: semibold, center: {x: 0.5, y: 0.42}, normalColor: '#FFFFFF', highlightColor: '#FFFFFF', size: {width: 29, height: 27}, normalShadowColor: '#050A1428', highlightShadowColor: '#04081020', shadowRadius: 1.4, shadowOffset: {x: 0, y: 0.35}, highlightShadowRadius: 0.95, highlightShadowOffset: {x: 0, y: 0.18}}
+l_langSecSl: {<<: *tx14, text: '2ND'}
+l_langZhFm: {<<: *tx22, text: 中}
+l_langZhSm: {<<: *tx16, text: CN}
+l_langSecFm: {buttonStyleType: text, text: 次, fontSize: 13.5, fontWeight: semibold, center: {x: 0.5, y: 0.42}, normalColor: '#E2ECF6EB', highlightColor: '#FFFFFF', size: {width: 29, height: 27}, normalShadowColor: '#050A1428', highlightShadowColor: '#04081020', shadowRadius: 1.4, shadowOffset: {x: 0, y: 0.35}, highlightShadowRadius: 0.95, highlightShadowOffset: {x: 0, y: 0.18}}
+l_langSecSm: {<<: *tx16, text: '2ND'}
+l_langEnF: {<<: *tx13, text: EN}
+l_langEnSl: {<<: *tx14, text: US}
+l_langEnFm: {<<: *tx15, text: EN}
+l_langEnSm: {<<: *tx16, text: US}
+l_entNF: {<<: *tx20, text: '$returnKeyType'}
+l_entNSl: {<<: *tx14, text: ENTER}
+l_entNFm: {<<: *tx22, text: '$returnKeyType'}
+l_entNSm: {<<: *tx16, text: ENTER}
+l_r3TF: {<<: *tx13, text: '#+='}
+l_r3TSl: {<<: *tx14, text: SYM}
+l_r3TFm: {<<: *tx15, text: '#+='}
+l_r3TSm: {<<: *tx16, text: SYM}
+l_s0_0F: {<<: *tx24, text: '1'}
+l_s0_0Sl: {<<: *tx25, text: '!'}
+l_s0_0Fm: {<<: *tx26, text: '1'}
+l_s0_0Sm: {<<: *tx27, text: '!'}
+l_s0_1F: {<<: *tx24, text: '2'}
+l_s0_1Sl: {<<: *tx25, text: '@'}
+l_s0_1Fm: {<<: *tx26, text: '2'}
+l_s0_1Sm: {<<: *tx27, text: '@'}
+l_s0_2F: {<<: *tx24, text: '3'}
+l_s0_2Sl: {<<: *tx25, text: '#'}
+l_s0_2Fm: {<<: *tx26, text: '3'}
+l_s0_2Sm: {<<: *tx27, text: '#'}
+l_s0_3F: {<<: *tx24, text: '4'}
+l_s0_3Sl: {<<: *tx25, text: '$'}
+l_s0_3Fm: {<<: *tx26, text: '4'}
+l_s0_3Sm: {<<: *tx27, text: '$'}
+l_s0_4F: {<<: *tx24, text: '5'}
+l_s0_4Sl: {<<: *tx25, text: '%'}
+l_s0_4Fm: {<<: *tx26, text: '5'}
+l_s0_4Sm: {<<: *tx27, text: '%'}
+l_s0_5F: {<<: *tx24, text: '6'}
+l_s0_5Sl: {<<: *tx25, text: ^}
+l_s0_5Fm: {<<: *tx26, text: '6'}
+l_s0_5Sm: {<<: *tx27, text: ^}
+l_s0_6F: {<<: *tx24, text: '7'}
+l_s0_6Sl: {<<: *tx25, text: '&'}
+l_s0_6Fm: {<<: *tx26, text: '7'}
+l_s0_6Sm: {<<: *tx27, text: '&'}
+l_s0_7F: {<<: *tx24, text: '8'}
+l_s0_7Sl: {<<: *tx25, text: '*'}
+l_s0_7Fm: {<<: *tx26, text: '8'}
+l_s0_7Sm: {<<: *tx27, text: '*'}
+l_s0_8F: {<<: *tx24, text: '9'}
+l_s0_8Sl: {<<: *tx25, text: (}
+l_s0_8Fm: {<<: *tx26, text: '9'}
+l_s0_8Sm: {<<: *tx27, text: (}
+l_s0_9F: {<<: *tx24, text: '0'}
+l_s0_9Sl: {<<: *tx25, text: )}
+l_s0_9Fm: {<<: *tx26, text: '0'}
+l_s0_9Sm: {<<: *tx27, text: )}
+l_s1_0F: {<<: *tx24, text: '-'}
+l_s1_0Sl: {buttonStyleType: text, text: ——, fontSize: 7.6, fontWeight: semibold, center: {x: 0.75, y: 0.22}, normalColor: '#F6FAFFEB', highlightColor: '#FFFFFF', size: {width: 23, height: 18}, normalShadowColor: '#050A1418', highlightShadowColor: '#04081012', shadowRadius: 0.95, shadowOffset: {x: 0, y: 0.2}, highlightShadowRadius: 0.65, highlightShadowOffset: {x: 0, y: 0.1}}
+l_s1_0Fm: {<<: *tx26, text: '-'}
+l_s1_0Sm: {buttonStyleType: text, text: ——, fontSize: 7.6, fontWeight: semibold, center: {x: 0.75, y: 0.22}, normalColor: '#C4D3E4DC', highlightColor: '#FFFFFF', size: {width: 23, height: 18}, normalShadowColor: '#050A1418', highlightShadowColor: '#04081012', shadowRadius: 0.95, shadowOffset: {x: 0, y: 0.2}, highlightShadowRadius: 0.65, highlightShadowOffset: {x: 0, y: 0.1}}
+l_s1_1F: {<<: *tx24, text: '/'}
+l_s1_1Sl: {<<: *tx25, text: '?'}
+l_s1_1Fm: {<<: *tx26, text: '/'}
+l_s1_1Sm: {<<: *tx27, text: '?'}
+l_s1_2F: {<<: *tx24, text: ':'}
+l_s1_2Sl: {<<: *tx25, text: ：}
+l_s1_2Fm: {<<: *tx26, text: ':'}
+l_s1_2Sm: {<<: *tx27, text: ：}
+l_s1_3F: {<<: *tx24, text: ;}
+l_s1_3Sl: {<<: *tx25, text: ；}
+l_s1_3Fm: {<<: *tx26, text: ;}
+l_s1_3Sm: {<<: *tx27, text: ；}
+l_s1_4F: {<<: *tx24, text: (}
+l_s1_4Sl: {<<: *tx25, text: （}
+l_s1_4Fm: {<<: *tx26, text: (}
+l_s1_4Sm: {<<: *tx27, text: （}
+l_s1_5F: {<<: *tx24, text: )}
+l_s1_5Sl: {<<: *tx25, text: ）}
+l_s1_5Fm: {<<: *tx26, text: )}
+l_s1_5Sm: {<<: *tx27, text: ）}
+l_s1_6F: {<<: *tx24, text: ¥}
+l_s1_6Fm: {<<: *tx26, text: ¥}
+l_s1_7F: {<<: *tx24, text: '@'}
+l_s1_7Sl: {<<: *tx25, text: ·}
+l_s1_7Fm: {<<: *tx26, text: '@'}
+l_s1_7Sm: {<<: *tx27, text: ·}
+l_s1_8F: {<<: *tx24, text: “}
+l_s1_8Sl: {<<: *tx25, text: ”}
+l_s1_8Fm: {<<: *tx26, text: “}
+l_s1_8Sm: {<<: *tx27, text: ”}
+l_s2_0F: {<<: *tx24, text: '.'}
+l_s2_0Sl: {<<: *tx25, text: ','}
+l_s2_0Fm: {<<: *tx26, text: '.'}
+l_s2_0Sm: {<<: *tx27, text: ','}
+l_s2_1F: {<<: *tx24, text: ','}
+l_s2_1Sl: {<<: *tx25, text: ，}
+l_s2_1Fm: {<<: *tx26, text: ','}
+l_s2_1Sm: {<<: *tx27, text: ，}
+l_s2_2F: {<<: *tx24, text: '?'}
+l_s2_2Sl: {<<: *tx25, text: ？}
+l_s2_2Fm: {<<: *tx26, text: '?'}
+l_s2_2Sm: {<<: *tx27, text: ？}
+l_s2_3F: {<<: *tx24, text: '!'}
+l_s2_3Sl: {<<: *tx25, text: ！}
+l_s2_3Fm: {<<: *tx26, text: '!'}
+l_s2_3Sm: {<<: *tx27, text: ！}
+l_s2_4F: {<<: *tx24, text: "'"}
+l_s2_4Sl: {<<: *tx25, text: '"'}
+l_s2_4Fm: {<<: *tx26, text: "'"}
+l_s2_4Sm: {<<: *tx27, text: '"'}
+l_s2_5F: {<<: *tx24, text: '&'}
+l_s2_5Sl: {<<: *tx25, text: —}
+l_s2_5Fm: {<<: *tx26, text: '&'}
+l_s2_5Sm: {<<: *tx27, text: —}
+l_s2_6F: {<<: *tx24, text: '+'}
+l_s2_6Sl: {<<: *tx25, text: '='}
+l_s2_6Fm: {<<: *tx26, text: '+'}
+l_s2_6Sm: {<<: *tx27, text: '='}
+_bzLBase: &bzLBase {animationType: transform, duration: 220, timing: easeOut, autoreverses: true, restoreOnFinish: false, anchorPoint: {x: 0.5, y: 1.0}, startScale: {x: 1.0, y: 0.08}, useOpacity: true, startOpacity: 0.0, endOpacity: 1.0}
+_bzRBase: &bzRBase {animationType: transform, duration: 240, timing: easeOut, autoreverses: true, restoreOnFinish: false, anchorPoint: {x: 0.5, y: 1.0}, startScale: {x: 1.0, y: 0.08}, useOpacity: true, startOpacity: 0.0, endOpacity: 1.0}
+bL_0: {<<: *bzLBase, target: bzML, endScale: {x: 1.0, y: 1.0}}
+bL_1: {<<: *bzLBase, target: bzML, endScale: {x: 1.0, y: 0.86}}
+bL_2: {<<: *bzLBase, target: bzML, endScale: {x: 1.0, y: 0.6}}
+bR_0: {<<: *bzRBase, target: bzMR, endScale: {x: 1.0, y: 0.6}}
+bR_1: {<<: *bzRBase, target: bzMR, endScale: {x: 1.0, y: 0.86}}
+bR_2: {<<: *bzRBase, target: bzMR, endScale: {x: 1.0, y: 1.0}}
+_kd_c: &kd_c {buttonStyleType: geometry, zPosition: 5, insets: {top: 2.0, bottom: 2.0, left: 2.0, right: 2.0}, cornerRadius: 9.6, cornerCurve: continuous, normalColor: ['#2ECAF444', '#12ACDE5A'], borderSize: 1.4, normalBorderColor: '#5EDBFFF0', shadowPathMode: bounds, normalShadowColor: '#1CBCEB70', shadowRadius: 6.8, shadowOffset: {x: 0, y: 0.4}}
+_kd_z: &kd_z {buttonStyleType: geometry, zPosition: 5, insets: {top: 2.0, bottom: 2.0, left: 2.0, right: 2.0}, cornerRadius: 9.6, cornerCurve: continuous, normalColor: ['#4A92FA44', '#2A72EE5A'], borderSize: 1.4, normalBorderColor: '#6AAEFFF0', shadowPathMode: bounds, normalShadowColor: '#3680F870', shadowRadius: 6.8, shadowOffset: {x: 0, y: 0.4}}
+_kd_v: &kd_v {buttonStyleType: geometry, zPosition: 5, insets: {top: 2.0, bottom: 2.0, left: 2.0, right: 2.0}, cornerRadius: 9.6, cornerCurve: continuous, normalColor: ['#9E66FA44', '#7C44EA5A'], borderSize: 1.4, normalBorderColor: '#BA8CFFF0', shadowPathMode: bounds, normalShadowColor: '#8B54F670', shadowRadius: 6.8, shadowOffset: {x: 0, y: 0.4}}
+_kd_s: &kd_s {buttonStyleType: geometry, zPosition: 5, insets: {top: 2.0, bottom: 2.0, left: 2.0, right: 2.0}, cornerRadius: 9.6, cornerCurve: continuous, normalColor: ['#FA569A44', '#E2347C5A'], borderSize: 1.4, normalBorderColor: '#FF7CB4F0', shadowPathMode: bounds, normalShadowColor: '#F2448C70', shadowRadius: 6.8, shadowOffset: {x: 0, y: 0.4}}
+_kd_a: &kd_a {buttonStyleType: geometry, zPosition: 5, insets: {top: 2.0, bottom: 2.0, left: 2.0, right: 2.0}, cornerRadius: 9.6, cornerCurve: continuous, normalColor: ['#FF764644', '#EA52225A'], borderSize: 1.4, normalBorderColor: '#FF9870F0', shadowPathMode: bounds, normalShadowColor: '#FA643470', shadowRadius: 6.8, shadowOffset: {x: 0, y: 0.4}}
+_kd_st: &kd_st [{when: *w_az, <<: *kd_z}, {when: *w_vi, <<: *kd_v}, {when: *w_sa, <<: *kd_s}, {when: *w_am, <<: *kd_a}]
+k_0: {<<: *kd_c, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.05, y: 0.12547}, states: *kd_st}
+k_1: {<<: *kd_c, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.15, y: 0.12547}, states: *kd_st}
+k_2: {<<: *kd_z, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.25, y: 0.12547}, states: *kd_st}
+k_3: {<<: *kd_z, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.35, y: 0.12547}, states: *kd_st}
+k_4: {<<: *kd_z, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.45, y: 0.12547}, states: *kd_st}
+k_5: {<<: *kd_v, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.55, y: 0.12547}, states: *kd_st}
+k_6: {<<: *kd_v, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.65, y: 0.12547}, states: *kd_st}
+k_7: {<<: *kd_v, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.75, y: 0.12547}, states: *kd_st}
+k_8: {<<: *kd_s, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.85, y: 0.12547}, states: *kd_st}
+k_9: {<<: *kd_s, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.95, y: 0.12547}, states: *kd_st}
+k_10: {<<: *kd_c, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.1, y: 0.37547}, states: *kd_st}
+k_11: {<<: *kd_z, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.2, y: 0.37547}, states: *kd_st}
+k_12: {<<: *kd_z, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.3, y: 0.37547}, states: *kd_st}
+k_13: {<<: *kd_z, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.4, y: 0.37547}, states: *kd_st}
+k_14: {<<: *kd_v, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.5, y: 0.37547}, states: *kd_st}
+k_15: {<<: *kd_v, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.6, y: 0.37547}, states: *kd_st}
+k_16: {<<: *kd_s, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.7, y: 0.37547}, states: *kd_st}
+k_17: {<<: *kd_s, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.8, y: 0.37547}, states: *kd_st}
+k_18: {<<: *kd_s, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.9, y: 0.37547}, states: *kd_st}
+k_19: {<<: *kd_z, size: {width: '139.85/1125', height: 47.6}, center: {x: 0.06756, y: 0.62547}, states: *kd_st}
+k_20: {<<: *kd_z, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.2, y: 0.62547}, states: *kd_st}
+k_21: {<<: *kd_z, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.3, y: 0.62547}, states: *kd_st}
+k_22: {<<: *kd_v, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.4, y: 0.62547}, states: *kd_st}
+k_23: {<<: *kd_v, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.5, y: 0.62547}, states: *kd_st}
+k_24: {<<: *kd_s, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.6, y: 0.62547}, states: *kd_st}
+k_25: {<<: *kd_s, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.7, y: 0.62547}, states: *kd_st}
+k_26: {<<: *kd_s, size: {width: '100.35/1125', height: 47.6}, center: {x: 0.8, y: 0.62547}, states: *kd_st}
+k_27: {<<: *kd_a, size: {width: '139.85/1125', height: 47.6}, center: {x: 0.93244, y: 0.62547}, states: *kd_st}
+k_28: {<<: *kd_z, size: {width: '132.85/1125', height: 47.6}, center: {x: 0.06444, y: 0.87547}, states: *kd_st}
+k_29: {<<: *kd_z, size: {width: '97.85/1125', height: 47.6}, center: {x: 0.17778, y: 0.87547}, states: *kd_st}
+k_30: {<<: *kd_v, size: {width: '97.85/1125', height: 47.6}, center: {x: 0.27556, y: 0.87547}, states: *kd_st}
+k_31: {<<: *kd_s, size: {width: '397.85/1125', height: 47.6}, center: {x: 0.50667, y: 0.87547}, states: *kd_st}
+k_32: {<<: *kd_s, size: {width: '107.85/1125', height: 47.6}, center: {x: 0.74222, y: 0.87547}, states: *kd_st}
+k_33: {<<: *kd_a, size: {width: '217.85/1125', height: 47.6}, center: {x: 0.89778, y: 0.87547}, states: *kd_st}
+_rp1: &rp1 {animationType: transform, delay: 76, duration: 50, timing: easeOut, autoreverses: true, restoreOnFinish: false, startScale: 0.76, endScale: 1.0, useOpacity: true, startOpacity: 0.0, endOpacity: 1.0}
+_rp2: &rp2 {animationType: transform, delay: 152, duration: 50, timing: easeOut, autoreverses: true, restoreOnFinish: false, startScale: 0.76, endScale: 1.0, useOpacity: true, startOpacity: 0.0, endOpacity: 0.96}
+_rp3: &rp3 {animationType: transform, delay: 228, duration: 50, timing: easeOut, autoreverses: true, restoreOnFinish: false, startScale: 0.76, endScale: 1.0, useOpacity: true, startOpacity: 0.0, endOpacity: 0.93}
+_rp4: &rp4 {animationType: transform, delay: 304, duration: 50, timing: easeOut, autoreverses: true, restoreOnFinish: false, startScale: 0.76, endScale: 1.0, useOpacity: true, startOpacity: 0.0, endOpacity: 0.9}
+_rp5: &rp5 {animationType: transform, delay: 380, duration: 50, timing: easeOut, autoreverses: true, restoreOnFinish: false, startScale: 0.76, endScale: 1.0, useOpacity: true, startOpacity: 0.0, endOpacity: 0.86}
+_rp6: &rp6 {animationType: transform, delay: 456, duration: 50, timing: easeOut, autoreverses: true, restoreOnFinish: false, startScale: 0.76, endScale: 1.0, useOpacity: true, startOpacity: 0.0, endOpacity: 0.82}
+_rp7: &rp7 {animationType: transform, delay: 532, duration: 50, timing: easeOut, autoreverses: true, restoreOnFinish: false, startScale: 0.76, endScale: 1.0, useOpacity: true, startOpacity: 0.0, endOpacity: 0.79}
+_rp8: &rp8 {animationType: transform, delay: 608, duration: 50, timing: easeOut, autoreverses: true, restoreOnFinish: false, startScale: 0.76, endScale: 1.0, useOpacity: true, startOpacity: 0.0, endOpacity: 0.76}
+_rp9: &rp9 {animationType: transform, delay: 684, duration: 50, timing: easeOut, autoreverses: true, restoreOnFinish: false, startScale: 0.76, endScale: 1.0, useOpacity: true, startOpacity: 0.0, endOpacity: 0.72}
+rk0_1: {<<: *rp1, target: [k_1, k_10]}
+rk1_2: {<<: *rp2, target: [k_2, k_11, k_19]}
+rk2_3: {<<: *rp3, target: [k_3, k_12, k_13, k_20, k_21, k_28, k_29]}
+rk3_4: {<<: *rp4, target: [k_4, k_14, k_22, k_30, k_31]}
+rk4_5: {<<: *rp5, target: [k_5, k_15, k_23]}
+rk5_6: {<<: *rp6, target: [k_6, k_16, k_24]}
+rk6_7: {<<: *rp7, target: [k_7, k_17, k_25, k_32]}
+rk7_8: {<<: *rp8, target: [k_8, k_18, k_26, k_33]}
+rk8_9: {<<: *rp9, target: [k_9, k_27]}
+rk9_2: {<<: *rp2, target: [k_2, k_19]}
+rk10_3: {<<: *rp3, target: [k_3, k_28]}
+rk11_4: {<<: *rp4, target: k_4}
+rk12_5: {<<: *rp5, target: k_5}
+rk13_6: {<<: *rp6, target: k_6}
+rk14_7: {<<: *rp7, target: k_7}
+rk15_8: {<<: *rp8, target: k_8}
+rk16_9: {<<: *rp9, target: k_9}
+rk17_1: {<<: *rp1, target: [k_0, k_2, k_10, k_11]}
+rk18_2: {<<: *rp2, target: [k_3, k_12, k_19, k_20]}
+rk19_3: {<<: *rp3, target: [k_4, k_13, k_14, k_21, k_22, k_28, k_29, k_30]}
+rk20_4: {<<: *rp4, target: [k_5, k_15, k_23, k_31]}
+rk21_5: {<<: *rp5, target: [k_6, k_16, k_24]}
+rk22_6: {<<: *rp6, target: [k_7, k_17, k_25]}
+rk23_7: {<<: *rp7, target: [k_8, k_18, k_26, k_32]}
+rk24_8: {<<: *rp8, target: [k_9, k_27, k_33]}
+rk25_1: {<<: *rp1, target: [k_0, k_2, k_10]}
+rk26_2: {<<: *rp2, target: [k_3, k_20]}
+rk27_3: {<<: *rp3, target: [k_4, k_29]}
+rk28_4: {<<: *rp4, target: k_5}
+rk29_5: {<<: *rp5, target: k_6}
+rk30_6: {<<: *rp6, target: k_7}
+rk31_7: {<<: *rp7, target: k_8}
+rk32_8: {<<: *rp8, target: k_9}
+rk33_1: {<<: *rp1, target: [k_1, k_3, k_11, k_12]}
+rk34_2: {<<: *rp2, target: [k_0, k_4, k_10, k_13, k_20, k_21]}
+rk35_3: {<<: *rp3, target: [k_5, k_14, k_15, k_19, k_22, k_23, k_29, k_30, k_31]}
+rk36_4: {<<: *rp4, target: [k_6, k_16, k_24, k_28]}
+rk37_5: {<<: *rp5, target: [k_7, k_17, k_25]}
+rk38_6: {<<: *rp6, target: [k_8, k_18, k_26, k_32]}
+rk39_7: {<<: *rp7, target: [k_9, k_27, k_33]}
+rk40_1: {<<: *rp1, target: [k_1, k_3, k_11]}
+rk41_2: {<<: *rp2, target: [k_0, k_4, k_20]}
+rk42_3: {<<: *rp3, target: [k_5, k_30]}
+rk43_4: {<<: *rp4, target: k_6}
+rk44_5: {<<: *rp5, target: k_7}
+rk45_6: {<<: *rp6, target: k_8}
+rk46_7: {<<: *rp7, target: k_9}
+rk47_1: {<<: *rp1, target: [k_2, k_4, k_12, k_13]}
+rk48_2: {<<: *rp2, target: [k_1, k_5, k_11, k_14, k_21, k_22]}
+rk49_3: {<<: *rp3, target: [k_0, k_6, k_10, k_15, k_16, k_19, k_20, k_23, k_24, k_30, k_31]}
+rk50_4: {<<: *rp4, target: [k_7, k_17, k_25, k_28, k_29]}
+rk51_5: {<<: *rp5, target: [k_8, k_18, k_26, k_32]}
+rk52_6: {<<: *rp6, target: [k_9, k_27, k_33]}
+rk53_1: {<<: *rp1, target: [k_2, k_4, k_12]}
+rk54_2: {<<: *rp2, target: [k_1, k_5, k_21]}
+rk55_3: {<<: *rp3, target: [k_0, k_6, k_31]}
+rk56_4: {<<: *rp4, target: k_7}
+rk57_5: {<<: *rp5, target: k_8}
+rk58_6: {<<: *rp6, target: k_9}
+rk59_1: {<<: *rp1, target: [k_3, k_5, k_13, k_14]}
+rk60_2: {<<: *rp2, target: [k_2, k_6, k_12, k_15, k_22, k_23]}
+rk61_3: {<<: *rp3, target: [k_1, k_7, k_10, k_11, k_16, k_17, k_20, k_21, k_24, k_25, k_31]}
+rk62_4: {<<: *rp4, target: [k_0, k_8, k_18, k_19, k_26, k_29, k_30, k_32]}
+rk63_5: {<<: *rp5, target: [k_9, k_27, k_28, k_33]}
+rk64_1: {<<: *rp1, target: [k_3, k_5, k_13]}
+rk65_2: {<<: *rp2, target: [k_2, k_6, k_22]}
+rk66_3: {<<: *rp3, target: [k_1, k_7, k_31]}
+rk67_4: {<<: *rp4, target: [k_0, k_8]}
+rk68_5: {<<: *rp5, target: k_9}
+rk69_1: {<<: *rp1, target: [k_4, k_6, k_14, k_15]}
+rk70_2: {<<: *rp2, target: [k_3, k_7, k_13, k_16, k_23, k_24]}
+rk71_3: {<<: *rp3, target: [k_2, k_8, k_11, k_12, k_17, k_18, k_21, k_22, k_25, k_26, k_31]}
+rk72_4: {<<: *rp4, target: [k_1, k_9, k_10, k_20, k_27, k_30, k_32, k_33]}
+rk73_5: {<<: *rp5, target: [k_0, k_19, k_29]}
+rk74_6: {<<: *rp6, target: k_28}
+rk75_1: {<<: *rp1, target: [k_4, k_6, k_14]}
+rk76_2: {<<: *rp2, target: [k_3, k_7, k_23]}
+rk77_3: {<<: *rp3, target: [k_2, k_8, k_31]}
+rk78_4: {<<: *rp4, target: [k_1, k_9]}
+rk79_5: {<<: *rp5, target: k_0}
+rk80_1: {<<: *rp1, target: [k_5, k_7, k_15, k_16]}
+rk81_2: {<<: *rp2, target: [k_4, k_8, k_14, k_17, k_24, k_25]}
+rk82_3: {<<: *rp3, target: [k_3, k_9, k_12, k_13, k_18, k_22, k_23, k_26, k_27, k_31, k_32]}
+rk83_4: {<<: *rp4, target: [k_2, k_11, k_21, k_33]}
+rk84_5: {<<: *rp5, target: [k_1, k_10, k_20, k_30]}
+rk85_6: {<<: *rp6, target: [k_0, k_19, k_28, k_29]}
+rk86_1: {<<: *rp1, target: [k_5, k_7, k_15]}
+rk87_2: {<<: *rp2, target: [k_4, k_8, k_24]}
+rk88_3: {<<: *rp3, target: [k_3, k_9, k_31]}
+rk89_4: {<<: *rp4, target: k_2}
+rk90_5: {<<: *rp5, target: k_1}
+rk91_6: {<<: *rp6, target: k_0}
+rk92_1: {<<: *rp1, target: [k_6, k_8, k_16, k_17]}
+rk93_2: {<<: *rp2, target: [k_5, k_9, k_15, k_18, k_25, k_26]}
+rk94_3: {<<: *rp3, target: [k_4, k_13, k_14, k_23, k_24, k_27, k_31, k_32, k_33]}
+rk95_4: {<<: *rp4, target: [k_3, k_12, k_22]}
+rk96_5: {<<: *rp5, target: [k_2, k_11, k_21]}
+rk97_6: {<<: *rp6, target: [k_1, k_10, k_20, k_29, k_30]}
+rk98_7: {<<: *rp7, target: [k_0, k_19, k_28]}
+rk99_1: {<<: *rp1, target: [k_6, k_8, k_16]}
+rk100_2: {<<: *rp2, target: [k_5, k_9, k_25]}
+rk101_3: {<<: *rp3, target: [k_4, k_32]}
+rk102_4: {<<: *rp4, target: k_3}
+rk103_5: {<<: *rp5, target: k_2}
+rk104_6: {<<: *rp6, target: k_1}
+rk105_7: {<<: *rp7, target: k_0}
+rk106_1: {<<: *rp1, target: [k_7, k_9, k_17, k_18]}
+rk107_2: {<<: *rp2, target: [k_6, k_16, k_26, k_27]}
+rk108_3: {<<: *rp3, target: [k_5, k_14, k_15, k_24, k_25, k_32, k_33]}
+rk109_4: {<<: *rp4, target: [k_4, k_13, k_23, k_31]}
+rk110_5: {<<: *rp5, target: [k_3, k_12, k_22]}
+rk111_6: {<<: *rp6, target: [k_2, k_11, k_21, k_30]}
+rk112_7: {<<: *rp7, target: [k_1, k_10, k_20, k_29]}
+rk113_8: {<<: *rp8, target: [k_0, k_19, k_28]}
+rk114_1: {<<: *rp1, target: [k_7, k_9, k_17]}
+rk115_2: {<<: *rp2, target: [k_6, k_26]}
+rk116_3: {<<: *rp3, target: [k_5, k_33]}
+rk117_5: {<<: *rp5, target: k_3}
+rk118_6: {<<: *rp6, target: k_2}
+rk119_7: {<<: *rp7, target: k_1}
+rk120_8: {<<: *rp8, target: k_0}
+rk121_1: {<<: *rp1, target: [k_8, k_18]}
+rk122_2: {<<: *rp2, target: [k_7, k_17, k_27]}
+rk123_3: {<<: *rp3, target: [k_6, k_15, k_16, k_25, k_26, k_33]}
+rk124_4: {<<: *rp4, target: [k_5, k_14, k_24, k_31, k_32]}
+rk125_5: {<<: *rp5, target: [k_4, k_13, k_23]}
+rk126_6: {<<: *rp6, target: [k_3, k_12, k_22]}
+rk127_7: {<<: *rp7, target: [k_2, k_11, k_21, k_30]}
+rk128_8: {<<: *rp8, target: [k_1, k_10, k_20, k_29]}
+rk129_9: {<<: *rp9, target: [k_0, k_19, k_28]}
+rk130_2: {<<: *rp2, target: [k_7, k_27]}
+rk131_3: {<<: *rp3, target: [k_6, k_33]}
+rk132_5: {<<: *rp5, target: k_4}
+rk133_6: {<<: *rp6, target: k_3}
+rk134_7: {<<: *rp7, target: k_2}
+rk135_8: {<<: *rp8, target: k_1}
+rk136_9: {<<: *rp9, target: k_0}
+rk137_1: {<<: *rp1, target: [k_0, k_1, k_11, k_19, k_20]}
+rk138_2: {<<: *rp2, target: [k_2, k_12, k_21, k_28, k_29]}
+rk139_3: {<<: *rp3, target: [k_3, k_4, k_13, k_22, k_30, k_31]}
+rk140_4: {<<: *rp4, target: [k_5, k_14, k_23]}
+rk141_5: {<<: *rp5, target: [k_6, k_15, k_24]}
+rk142_6: {<<: *rp6, target: [k_7, k_16, k_25]}
+rk143_7: {<<: *rp7, target: [k_8, k_17, k_26, k_32]}
+rk144_8: {<<: *rp8, target: [k_9, k_18, k_27, k_33]}
+rk145_1: {<<: *rp1, target: [k_11, k_0, k_19]}
+rk146_2: {<<: *rp2, target: [k_12, k_28]}
+rk147_3: {<<: *rp3, target: k_13}
+rk148_4: {<<: *rp4, target: k_14}
+rk149_5: {<<: *rp5, target: k_15}
+rk150_6: {<<: *rp6, target: k_16}
+rk151_7: {<<: *rp7, target: k_17}
+rk152_8: {<<: *rp8, target: k_18}
+rk153_1: {<<: *rp1, target: [k_1, k_2, k_10, k_12, k_19, k_20, k_21]}
+rk154_2: {<<: *rp2, target: [k_0, k_3, k_13, k_22, k_28, k_29, k_30]}
+rk155_3: {<<: *rp3, target: [k_4, k_5, k_14, k_23, k_31]}
+rk156_4: {<<: *rp4, target: [k_6, k_15, k_24]}
+rk157_5: {<<: *rp5, target: [k_7, k_16, k_25]}
+rk158_6: {<<: *rp6, target: [k_8, k_17, k_26, k_32]}
+rk159_7: {<<: *rp7, target: [k_9, k_18, k_27, k_33]}
+rk160_1: {<<: *rp1, target: [k_10, k_12, k_1, k_20]}
+rk161_2: {<<: *rp2, target: [k_13, k_29]}
+rk162_3: {<<: *rp3, target: k_14}
+rk163_4: {<<: *rp4, target: k_15}
+rk164_5: {<<: *rp5, target: k_16}
+rk165_6: {<<: *rp6, target: k_17}
+rk166_7: {<<: *rp7, target: k_18}
+rk167_1: {<<: *rp1, target: [k_2, k_3, k_11, k_13, k_20, k_21, k_22]}
+rk168_2: {<<: *rp2, target: [k_1, k_4, k_10, k_14, k_19, k_23, k_29, k_30, k_31]}
+rk169_3: {<<: *rp3, target: [k_0, k_5, k_6, k_15, k_24, k_28]}
+rk170_4: {<<: *rp4, target: [k_7, k_16, k_25]}
+rk171_5: {<<: *rp5, target: [k_8, k_17, k_26, k_32]}
+rk172_6: {<<: *rp6, target: [k_9, k_18, k_27, k_33]}
+rk173_1: {<<: *rp1, target: [k_11, k_13, k_2, k_21]}
+rk174_2: {<<: *rp2, target: [k_10, k_14, k_30]}
+rk175_3: {<<: *rp3, target: k_15}
+rk176_4: {<<: *rp4, target: k_16}
+rk177_5: {<<: *rp5, target: k_17}
+rk178_6: {<<: *rp6, target: k_18}
+rk179_1: {<<: *rp1, target: [k_3, k_4, k_12, k_14, k_21, k_22, k_23]}
+rk180_2: {<<: *rp2, target: [k_2, k_5, k_11, k_15, k_20, k_24, k_30, k_31]}
+rk181_3: {<<: *rp3, target: [k_0, k_1, k_6, k_7, k_10, k_16, k_19, k_25, k_29]}
+rk182_4: {<<: *rp4, target: [k_8, k_17, k_26, k_28, k_32]}
+rk183_5: {<<: *rp5, target: [k_9, k_18, k_27, k_33]}
+rk184_1: {<<: *rp1, target: [k_12, k_14, k_3, k_22]}
+rk185_2: {<<: *rp2, target: [k_11, k_15, k_31]}
+rk186_3: {<<: *rp3, target: [k_10, k_16]}
+rk187_4: {<<: *rp4, target: k_17}
+rk188_5: {<<: *rp5, target: k_18}
+rk189_1: {<<: *rp1, target: [k_4, k_5, k_13, k_15, k_22, k_23, k_24]}
+rk190_2: {<<: *rp2, target: [k_3, k_6, k_12, k_16, k_21, k_25, k_31]}
+rk191_3: {<<: *rp3, target: [k_1, k_2, k_7, k_8, k_11, k_17, k_20, k_26, k_30, k_32]}
+rk192_4: {<<: *rp4, target: [k_0, k_9, k_10, k_18, k_19, k_27, k_29, k_33]}
+rk193_5: {<<: *rp5, target: k_28}
+rk194_1: {<<: *rp1, target: [k_13, k_15, k_4, k_23]}
+rk195_2: {<<: *rp2, target: [k_12, k_16, k_31]}
+rk196_3: {<<: *rp3, target: [k_11, k_17]}
+rk197_4: {<<: *rp4, target: [k_10, k_18]}
+rk198_1: {<<: *rp1, target: [k_5, k_6, k_14, k_16, k_23, k_24, k_25]}
+rk199_2: {<<: *rp2, target: [k_4, k_7, k_13, k_17, k_22, k_26, k_31, k_32]}
+rk200_3: {<<: *rp3, target: [k_2, k_3, k_8, k_9, k_12, k_18, k_21, k_27, k_33]}
+rk201_4: {<<: *rp4, target: [k_1, k_11, k_20, k_30]}
+rk202_5: {<<: *rp5, target: [k_0, k_10, k_19, k_28, k_29]}
+rk203_1: {<<: *rp1, target: [k_14, k_16, k_5, k_24]}
+rk204_2: {<<: *rp2, target: [k_13, k_17, k_31]}
+rk205_3: {<<: *rp3, target: [k_12, k_18]}
+rk206_4: {<<: *rp4, target: k_11}
+rk207_5: {<<: *rp5, target: k_10}
+rk208_1: {<<: *rp1, target: [k_6, k_7, k_15, k_17, k_24, k_25, k_26]}
+rk209_2: {<<: *rp2, target: [k_5, k_8, k_14, k_18, k_23, k_27, k_31, k_32]}
+rk210_3: {<<: *rp3, target: [k_3, k_4, k_9, k_13, k_22, k_33]}
+rk211_4: {<<: *rp4, target: [k_2, k_12, k_21]}
+rk212_5: {<<: *rp5, target: [k_1, k_11, k_20, k_29, k_30]}
+rk213_6: {<<: *rp6, target: [k_0, k_10, k_19, k_28]}
+rk214_1: {<<: *rp1, target: [k_15, k_17, k_6, k_25]}
+rk215_2: {<<: *rp2, target: [k_14, k_18, k_32]}
+rk216_4: {<<: *rp4, target: k_12}
+rk217_5: {<<: *rp5, target: k_11}
+rk218_6: {<<: *rp6, target: k_10}
+rk219_1: {<<: *rp1, target: [k_7, k_8, k_16, k_18, k_25, k_26, k_27]}
+rk220_2: {<<: *rp2, target: [k_6, k_9, k_15, k_24, k_32, k_33]}
+rk221_4: {<<: *rp4, target: [k_3, k_13, k_22]}
+rk222_5: {<<: *rp5, target: [k_2, k_12, k_21, k_30]}
+rk223_6: {<<: *rp6, target: [k_1, k_11, k_20, k_29]}
+rk224_7: {<<: *rp7, target: [k_0, k_10, k_19, k_28]}
+rk225_1: {<<: *rp1, target: [k_16, k_18, k_7, k_26]}
+rk226_2: {<<: *rp2, target: [k_15, k_33]}
+rk227_4: {<<: *rp4, target: k_13}
+rk228_5: {<<: *rp5, target: k_12}
+rk229_6: {<<: *rp6, target: k_11}
+rk230_7: {<<: *rp7, target: k_10}
+rk231_1: {<<: *rp1, target: [k_8, k_9, k_17, k_26, k_27]}
+rk232_2: {<<: *rp2, target: [k_7, k_16, k_25, k_33]}
+rk233_3: {<<: *rp3, target: [k_5, k_6, k_15, k_24, k_31, k_32]}
+rk234_4: {<<: *rp4, target: [k_4, k_14, k_23]}
+rk235_5: {<<: *rp5, target: [k_3, k_13, k_22]}
+rk236_6: {<<: *rp6, target: [k_2, k_12, k_21, k_30]}
+rk237_7: {<<: *rp7, target: [k_1, k_11, k_20, k_29]}
+rk238_8: {<<: *rp8, target: [k_0, k_10, k_19, k_28]}
+rk239_1: {<<: *rp1, target: [k_17, k_8, k_27]}
+rk240_2: {<<: *rp2, target: [k_16, k_33]}
+rk241_5: {<<: *rp5, target: k_13}
+rk242_6: {<<: *rp6, target: k_12}
+rk243_7: {<<: *rp7, target: k_11}
+rk244_8: {<<: *rp8, target: k_10}
+rk245_1: {<<: *rp1, target: [k_10, k_20, k_28, k_29]}
+rk246_2: {<<: *rp2, target: [k_0, k_1, k_11, k_12, k_21, k_30]}
+rk247_3: {<<: *rp3, target: [k_2, k_3, k_13, k_22, k_31]}
+rk248_5: {<<: *rp5, target: [k_5, k_15, k_24]}
+rk249_6: {<<: *rp6, target: [k_6, k_16, k_25]}
+rk250_7: {<<: *rp7, target: [k_7, k_17, k_26, k_32]}
+rk251_8: {<<: *rp8, target: [k_8, k_18, k_27, k_33]}
+rk252_1: {<<: *rp1, target: [k_20, k_10, k_28]}
+rk253_2: {<<: *rp2, target: [k_21, k_0]}
+rk254_3: {<<: *rp3, target: k_22}
+rk255_4: {<<: *rp4, target: k_23}
+rk256_5: {<<: *rp5, target: k_24}
+rk257_6: {<<: *rp6, target: k_25}
+rk258_7: {<<: *rp7, target: k_26}
+rk259_8: {<<: *rp8, target: k_27}
+rk260_1: {<<: *rp1, target: [k_10, k_11, k_12, k_19, k_21, k_28, k_29, k_30]}
+rk261_2: {<<: *rp2, target: [k_1, k_2, k_13, k_22, k_31]}
+rk262_3: {<<: *rp3, target: [k_0, k_3, k_4, k_14, k_23]}
+rk263_4: {<<: *rp4, target: [k_5, k_15, k_24]}
+rk264_5: {<<: *rp5, target: [k_6, k_16, k_25, k_32]}
+rk265_6: {<<: *rp6, target: [k_7, k_17, k_26, k_33]}
+rk266_7: {<<: *rp7, target: [k_8, k_18, k_27]}
+rk267_1: {<<: *rp1, target: [k_19, k_21, k_11, k_29]}
+rk268_2: {<<: *rp2, target: [k_22, k_1]}
+rk269_3: {<<: *rp3, target: k_23}
+rk270_4: {<<: *rp4, target: k_24}
+rk271_5: {<<: *rp5, target: k_25}
+rk272_6: {<<: *rp6, target: k_26}
+rk273_7: {<<: *rp7, target: k_27}
+rk274_1: {<<: *rp1, target: [k_11, k_12, k_13, k_20, k_22, k_29, k_30, k_31]}
+rk275_2: {<<: *rp2, target: [k_2, k_3, k_10, k_14, k_19, k_23, k_28]}
+rk276_3: {<<: *rp3, target: [k_0, k_1, k_4, k_5, k_15, k_24]}
+rk277_4: {<<: *rp4, target: [k_6, k_16, k_25, k_32]}
+rk278_5: {<<: *rp5, target: [k_7, k_17, k_26, k_33]}
+rk279_6: {<<: *rp6, target: [k_8, k_18, k_27]}
+rk280_1: {<<: *rp1, target: [k_20, k_22, k_12, k_30]}
+rk281_2: {<<: *rp2, target: [k_19, k_23, k_2]}
+rk282_3: {<<: *rp3, target: k_24}
+rk283_4: {<<: *rp4, target: k_25}
+rk284_5: {<<: *rp5, target: k_26}
+rk285_6: {<<: *rp6, target: k_27}
+rk286_1: {<<: *rp1, target: [k_12, k_13, k_14, k_21, k_23, k_31]}
+rk287_2: {<<: *rp2, target: [k_3, k_4, k_11, k_15, k_20, k_24, k_29, k_30]}
+rk288_3: {<<: *rp3, target: [k_1, k_2, k_5, k_6, k_10, k_16, k_19, k_25, k_28, k_32]}
+rk289_4: {<<: *rp4, target: [k_0, k_7, k_17, k_26, k_33]}
+rk290_5: {<<: *rp5, target: [k_8, k_18, k_27]}
+rk291_1: {<<: *rp1, target: [k_21, k_23, k_13, k_31]}
+rk292_2: {<<: *rp2, target: [k_20, k_24, k_3]}
+rk293_3: {<<: *rp3, target: [k_19, k_25]}
+rk294_4: {<<: *rp4, target: k_26}
+rk295_5: {<<: *rp5, target: k_27}
+rk296_1: {<<: *rp1, target: [k_13, k_14, k_15, k_22, k_24, k_31]}
+rk297_2: {<<: *rp2, target: [k_4, k_5, k_12, k_16, k_21, k_25, k_30, k_32]}
+rk298_3: {<<: *rp3, target: [k_2, k_3, k_6, k_7, k_11, k_17, k_20, k_26, k_29, k_33]}
+rk299_4: {<<: *rp4, target: [k_1, k_8, k_10, k_18, k_19, k_27, k_28]}
+rk300_5: {<<: *rp5, target: [k_0, k_9]}
+rk301_1: {<<: *rp1, target: [k_22, k_24, k_14, k_31]}
+rk302_2: {<<: *rp2, target: [k_21, k_25, k_4]}
+rk303_3: {<<: *rp3, target: [k_20, k_26]}
+rk304_4: {<<: *rp4, target: [k_19, k_27]}
+rk305_1: {<<: *rp1, target: [k_14, k_15, k_16, k_23, k_25, k_31]}
+rk306_2: {<<: *rp2, target: [k_5, k_6, k_13, k_17, k_22, k_26, k_32, k_33]}
+rk307_3: {<<: *rp3, target: [k_3, k_4, k_7, k_8, k_12, k_18, k_21, k_27, k_30]}
+rk308_4: {<<: *rp4, target: [k_2, k_9, k_11, k_20, k_29]}
+rk309_5: {<<: *rp5, target: [k_1, k_10, k_19, k_28]}
+rk310_1: {<<: *rp1, target: [k_23, k_25, k_15, k_31]}
+rk311_2: {<<: *rp2, target: [k_22, k_26, k_5]}
+rk312_3: {<<: *rp3, target: [k_21, k_27]}
+rk313_4: {<<: *rp4, target: k_20}
+rk314_5: {<<: *rp5, target: k_19}
+rk315_1: {<<: *rp1, target: [k_15, k_16, k_17, k_24, k_26, k_31, k_32]}
+rk316_2: {<<: *rp2, target: [k_6, k_7, k_14, k_18, k_23, k_27, k_33]}
+rk317_3: {<<: *rp3, target: [k_4, k_5, k_8, k_9, k_13, k_22]}
+rk318_4: {<<: *rp4, target: [k_3, k_12, k_21, k_30]}
+rk319_5: {<<: *rp5, target: [k_2, k_11, k_20, k_29]}
+rk320_6: {<<: *rp6, target: [k_1, k_10, k_19, k_28]}
+rk321_1: {<<: *rp1, target: [k_24, k_26, k_16, k_32]}
+rk322_2: {<<: *rp2, target: [k_23, k_27, k_6]}
+rk323_4: {<<: *rp4, target: k_21}
+rk324_5: {<<: *rp5, target: k_20}
+rk325_6: {<<: *rp6, target: k_19}
+rk326_1: {<<: *rp1, target: [k_16, k_17, k_18, k_25, k_27, k_32, k_33]}
+rk327_2: {<<: *rp2, target: [k_7, k_8, k_15, k_24, k_31]}
+rk328_3: {<<: *rp3, target: [k_5, k_6, k_9, k_14, k_23]}
+rk329_4: {<<: *rp4, target: [k_4, k_13, k_22]}
+rk330_5: {<<: *rp5, target: [k_3, k_12, k_21, k_30]}
+rk331_6: {<<: *rp6, target: [k_2, k_11, k_20, k_29]}
+rk332_7: {<<: *rp7, target: [k_1, k_10, k_19, k_28]}
+rk333_1: {<<: *rp1, target: [k_25, k_27, k_17, k_33]}
+rk334_2: {<<: *rp2, target: [k_24, k_7]}
+rk335_4: {<<: *rp4, target: k_22}
+rk336_5: {<<: *rp5, target: k_21}
+rk337_6: {<<: *rp6, target: k_20}
+rk338_7: {<<: *rp7, target: k_19}
+rk339_1: {<<: *rp1, target: [k_18, k_26, k_33]}
+rk340_2: {<<: *rp2, target: [k_8, k_9, k_16, k_17, k_25, k_32]}
+rk341_3: {<<: *rp3, target: [k_6, k_7, k_15, k_24, k_31]}
+rk342_5: {<<: *rp5, target: [k_4, k_13, k_22]}
+rk343_6: {<<: *rp6, target: [k_3, k_12, k_21, k_30]}
+rk344_7: {<<: *rp7, target: [k_2, k_11, k_20, k_29]}
+rk345_8: {<<: *rp8, target: [k_1, k_10, k_19, k_28]}
+rk346_1: {<<: *rp1, target: [k_26, k_18, k_33]}
+rk347_2: {<<: *rp2, target: [k_25, k_9]}
+rk348_5: {<<: *rp5, target: k_22}
+rk349_6: {<<: *rp6, target: k_21}
+rk350_7: {<<: *rp7, target: k_20}
+rk351_8: {<<: *rp8, target: k_19}
+rk352_1: {<<: *rp1, target: [k_19, k_29]}
+rk353_2: {<<: *rp2, target: [k_10, k_11, k_20, k_21, k_30]}
+rk354_3: {<<: *rp3, target: [k_0, k_1, k_12, k_22, k_31]}
+rk355_4: {<<: *rp4, target: [k_2, k_3, k_13, k_23]}
+rk356_5: {<<: *rp5, target: [k_4, k_14, k_24]}
+rk357_6: {<<: *rp6, target: [k_5, k_15, k_25]}
+rk358_7: {<<: *rp7, target: [k_6, k_7, k_16, k_17, k_26, k_32]}
+rk359_1: {<<: *rp1, target: [k_29, k_19]}
+rk360_2: {<<: *rp2, target: [k_30, k_10]}
+rk361_3: {<<: *rp3, target: [k_31, k_0]}
+rk362_4: {<<: *rp4, target: k_32}
+rk363_5: {<<: *rp5, target: k_33}
+rk364_1: {<<: *rp1, target: [k_19, k_20, k_21, k_28, k_30]}
+rk365_2: {<<: *rp2, target: [k_10, k_11, k_12, k_22, k_31]}
+rk366_3: {<<: *rp3, target: [k_0, k_1, k_2, k_13, k_23]}
+rk367_4: {<<: *rp4, target: [k_3, k_4, k_14, k_24]}
+rk368_5: {<<: *rp5, target: [k_5, k_15, k_16, k_25, k_32]}
+rk369_6: {<<: *rp6, target: [k_6, k_7, k_17, k_26, k_33]}
+rk370_1: {<<: *rp1, target: [k_28, k_30, k_20]}
+rk371_2: {<<: *rp2, target: [k_31, k_11]}
+rk372_3: {<<: *rp3, target: [k_32, k_1]}
+rk373_4: {<<: *rp4, target: k_33}
+rk374_1: {<<: *rp1, target: [k_20, k_21, k_22, k_29, k_31]}
+rk375_2: {<<: *rp2, target: [k_11, k_12, k_13, k_19, k_23, k_28]}
+rk376_3: {<<: *rp3, target: [k_1, k_2, k_3, k_10, k_14, k_24]}
+rk377_4: {<<: *rp4, target: [k_0, k_4, k_5, k_15, k_25, k_32]}
+rk378_5: {<<: *rp5, target: [k_6, k_16, k_17, k_26, k_33]}
+rk379_6: {<<: *rp6, target: [k_7, k_8, k_18, k_27]}
+rk380_1: {<<: *rp1, target: [k_29, k_31, k_21]}
+rk381_2: {<<: *rp2, target: [k_28, k_32, k_12]}
+rk382_3: {<<: *rp3, target: [k_33, k_2]}
+rk383_1: {<<: *rp1, target: [k_22, k_23, k_24]}
+rk384_2: {<<: *rp2, target: [k_13, k_14, k_15, k_21, k_25, k_30, k_32]}
+rk385_3: {<<: *rp3, target: [k_4, k_5, k_12, k_16, k_17, k_20, k_26, k_29, k_33]}
+rk386_4: {<<: *rp4, target: [k_2, k_3, k_6, k_7, k_10, k_11, k_18, k_19, k_27, k_28]}
+rk387_5: {<<: *rp5, target: [k_0, k_1, k_8, k_9]}
+rk388_1: {<<: *rp1, target: [k_30, k_32, k_23]}
+rk389_2: {<<: *rp2, target: [k_29, k_33, k_14]}
+rk390_3: {<<: *rp3, target: [k_28, k_5]}
+rk391_1: {<<: *rp1, target: [k_25, k_26, k_31, k_33]}
+rk392_2: {<<: *rp2, target: [k_16, k_17, k_23, k_24, k_27]}
+rk393_3: {<<: *rp3, target: [k_6, k_7, k_8, k_14, k_15, k_18, k_22]}
+rk394_4: {<<: *rp4, target: [k_4, k_5, k_9, k_13, k_21, k_30]}
+rk395_5: {<<: *rp5, target: [k_3, k_12, k_20, k_29]}
+rk396_6: {<<: *rp6, target: [k_2, k_11, k_19, k_28]}
+rk397_7: {<<: *rp7, target: [k_0, k_1, k_10]}
+rk398_1: {<<: *rp1, target: [k_31, k_33, k_25]}
+rk399_2: {<<: *rp2, target: [k_30, k_16]}
+rk400_3: {<<: *rp3, target: [k_29, k_7]}
+rk401_4: {<<: *rp4, target: k_28}
+rk402_1: {<<: *rp1, target: [k_26, k_27, k_32]}
+rk403_2: {<<: *rp2, target: [k_17, k_18, k_25, k_31]}
+rk404_3: {<<: *rp3, target: [k_8, k_9, k_16, k_24]}
+rk405_4: {<<: *rp4, target: [k_6, k_7, k_14, k_15, k_23]}
+rk406_5: {<<: *rp5, target: [k_4, k_5, k_13, k_22]}
+rk407_1: {<<: *rp1, target: [k_32, k_27]}
+rk408_2: {<<: *rp2, target: [k_31, k_18]}
+rk409_3: {<<: *rp3, target: [k_30, k_8]}
+rk410_4: {<<: *rp4, target: k_29}

@@ -1,0 +1,176 @@
+icon_bksp_arrow:
+  rect:
+    x: 75
+    y: 108
+    width: 55
+    height: 24
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+icon_bksp_arrow_pressed:
+  rect:
+    x: 136
+    y: 108
+    width: 55
+    height: 24
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+icon_comma_period:
+  rect:
+    x: 370
+    y: 6
+    width: 24
+    height: 67
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+icon_comma_period_pressed:
+  rect:
+    x: 400
+    y: 6
+    width: 24
+    height: 67
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+icon_grid_3x3:
+  rect:
+    x: 210
+    y: 6
+    width: 74
+    height: 74
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+icon_grid_3x3_pressed:
+  rect:
+    x: 290
+    y: 6
+    width: 74
+    height: 74
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+icon_wave_dismiss:
+  rect:
+    x: 430
+    y: 6
+    width: 63
+    height: 62
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+icon_wave_dismiss_pressed:
+  rect:
+    x: 6
+    y: 108
+    width: 63
+    height: 62
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+knob_idle:
+  rect:
+    x: 6
+    y: 6
+    width: 96
+    height: 96
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+knob_pressed:
+  rect:
+    x: 108
+    y: 6
+    width: 96
+    height: 96
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+pill_led_6seg_amber:
+  rect:
+    x: 197
+    y: 108
+    width: 84
+    height: 22
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+pill_led_6seg_azure:
+  rect:
+    x: 287
+    y: 108
+    width: 84
+    height: 22
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+pill_led_6seg_moonbow:
+  rect:
+    x: 377
+    y: 108
+    width: 84
+    height: 22
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+pill_led_6seg_mute:
+  rect:
+    x: 6
+    y: 176
+    width: 84
+    height: 22
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+pill_led_6seg_sakura:
+  rect:
+    x: 96
+    y: 176
+    width: 84
+    height: 22
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
+pill_led_6seg_violet:
+  rect:
+    x: 186
+    y: 176
+    width: 84
+    height: 22
+  insets:
+    top: 0
+    left: 0
+    bottom: 0
+    right: 0
