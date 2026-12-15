@@ -129,6 +129,21 @@ GRADIENT_TYPES = ["axial", "conic", "radial"]
 PLACEMENTS = ["button", "underlay", "overlay"]
 CORNER_CURVES = ["continuous", "circular"]
 SHADOW_PATH_MODES = ["underEdge", "bounds"]
+HINT_BLUR_STYLES = [
+    "ultraThin",
+    "thin",
+    "regular",
+    "thick",
+    "chrome",
+    "ultraThinLight",
+    "thinLight",
+    "light",
+    "thickLight",
+    "ultraThinDark",
+    "thinDark",
+    "dark",
+    "thickDark",
+]
 FONT_WEIGHTS = [
     "ultraLight",
     "thin",
@@ -176,6 +191,7 @@ BACKDROP_THEMES = [
     "rippleSonar",
     "topographic",
     "fireflies",
+    "raindrops",
 ]
 BACKDROP_SUPPORTED_FPS = [15, 20, 24, 30, 60]
 
@@ -1116,6 +1132,7 @@ class SkinValidator(object):
         self.validate_enum(where, node, "placement", PLACEMENTS)
         self.validate_enum(where, node, "cornerCurve", CORNER_CURVES)
         self.validate_enum(where, node, "shadowPathMode", SHADOW_PATH_MODES)
+        self.validate_enum(where, node, "blurStyle", HINT_BLUR_STYLES)
         self.validate_enum(where, node, "fontWeight", FONT_WEIGHTS)
         self.validate_enum(where, node, "notificationType", NOTIFICATION_TYPES)
         self.validate_enum(where, node, "rimeNotificationType", RIME_NOTIFICATION_TYPES)
