@@ -101,14 +101,23 @@ local letterSlot(row, index) = if row == 2 then index + 1 else index;
 
 local keyName(character) = character + 'Button';
 
+// 全角顿号角标在 PingFang SC 9pt 下偏向左下，用固定 size + insets 视觉归中。
+local badgeDesc(swipe, isPortrait) =
+  if swipe == '、' then {
+    text: swipe,
+    size: { width: 28, height: 28 },
+    insets: { left: 4.67, bottom: if isPortrait then 38.4 else 30.0 },
+  }
+  else { text: swipe };
+
 // 一个字母键：主标签 + 角标 + 短按气泡（大写字母，右上角是上划符号）
-local letterKey(character, swipe, role, anchor, extra={}, name=null) =
+local letterKey(character, swipe, role, anchor, extra={}, name=null, isPortrait=true) =
   local upper = std.asciiUpper(character);
   Button.new(if name == null then keyName(character) else name, {
     role: role,
     label: { text: character },
     uppercasedLabel: { text: upper },
-    badge: { text: swipe },
+    badge: badgeDesc(swipe, isPortrait),
     hint: { label: { text: upper }, swipeUp: { text: swipe } },
     action: { character: character },
     uppercased: { action: { character: upper } },
@@ -124,6 +133,56 @@ local punctuationKey(name, character, swipe, role, extra={}) =
     action: { character: character },
     swipeUpAction: { character: swipe },
   } + extra);
+
+// 逗号键长按采用「月虹」7 格标准，默认选中正中「。」（col: 3）。
+local commaSymbols = ['，', '、', '；', '。', '：', '“', '”'];
+
+// 逗号键：动作保持英文 ',' / '.' 不变，键面显示上空心句号 + 下中文全角逗号，
+// 用固定 size + insets 补偿 CoreText 排版偏移，保证上下同轴且整组垂直居中。
+local commaKey(name, isPortrait, role, extra={}) =
+  local ringName = name + 'PeriodRing';
+  local labelName = name + 'Label';
+  local ring =
+    if isPortrait then {
+      size: { width: 5.8, height: 5.8 },
+      borderSize: 1.5,
+      insets: { bottom: 11.6 },
+    }
+    else {
+      size: { width: 5.0, height: 5.0 },
+      borderSize: 1.35,
+      insets: { bottom: 9.8 },
+    };
+  local label =
+    if isPortrait then {
+      text: '，',
+      fontSize: 22.5,
+      size: { width: 36, height: 44 },
+      insets: { left: 13.67, bottom: 10.61 },
+    }
+    else {
+      text: '，',
+      fontSize: 20,
+      size: { width: 36, height: 40 },
+      insets: { left: 12.0, bottom: 11.2 },
+    };
+  Button.new(name, {
+    role: role,
+    label: label,
+    foregroundStyle: [ringName, labelName],
+    action: { character: ',' },
+    swipeUpAction: { character: '.' },
+    longPress: commaSymbols,
+    longPressMoveStep: { horizontal: 22, vertical: 45 },
+  } + extra) + {
+    [ringName]: Style.geometry(ring + {
+      aspectRatio: 1.0,
+      cornerRadius: 'half',
+      cornerCurve: 'circular',
+      normalBorderColor: Theme.ink(role),
+      highlightBorderColor: Theme.inkPressed(role),
+    }),
+  };
 
 local semicolonName = 'semicolonButton';
 local commaName = 'commaButton';
@@ -227,7 +286,9 @@ local landscapeKeyboardLayout = [
             else if entry[0] == 'a' then Split.widthAnchored(sw.side, sw.sideVisibleFraction, 'right')
             else if entry[0] == 'l' then Split.widthAnchored(sw.side, sw.sideVisibleFraction, 'left')
             else Split.width(sw.unit)
-          )
+          ),
+          null,
+          isPortrait
         )
         for row in std.range(0, std.length(letterRows) - 1)
         for index in std.range(0, std.length(letterRows[row]) - 1)
@@ -235,9 +296,7 @@ local landscapeKeyboardLayout = [
       if addSemicolon then punctuationKey(semicolonName, ';', ':', at('plain', 1, 9), {
         longPress: [';', ':'], longPressAnchor: centers[1][9],
       }) else {},
-      punctuationKey(commaName, ',', '.', at('plain', 3, 1), {
-        longPress: ['，', '、', '；', '：', '“', '”'], longPressAnchor: centers[3][1],
-      } + widths.comma + splitOnly(Split.width(sw.smallKey))),
+      commaKey(commaName, isPortrait, at('plain', 3, 1), widths.comma + splitOnly(Split.width(sw.smallKey))),
       FunctionKeys.shift(
         shiftName, at('solid', 2, 0),
         widths.shift + splitOnly(Split.widthAnchored(sw.side, sw.sideVisibleFraction, 'left') + Split.enterSplitGesture)
@@ -271,11 +330,11 @@ local landscapeKeyboardLayout = [
         Split.spacer(gapSpaceName, sw.gap),
         letterKey(
           letterRows[1][4][0], letterRows[1][4][1], at('plain', 1, 4), centers[1][4],
-          { size: { width: 0 } } + Split.width(sw.unit), repeatedName(letterRows[1][4][0])
+          { size: { width: 0 } } + Split.width(sw.unit), repeatedName(letterRows[1][4][0]), false
         ),
         letterKey(
           letterRows[2][3][0], letterRows[2][3][1], at('plain', 2, letterSlot(2, 3)), centers[2][letterSlot(2, 3)],
-          { size: { width: 0 } } + Split.width(sw.unit), repeatedName(letterRows[2][3][0])
+          { size: { width: 0 } } + Split.width(sw.unit), repeatedName(letterRows[2][3][0]), false
         ),
         FunctionKeys.space(spaceRightName, at('space', 3, 2), { size: { width: 0 } } + Split.width(sw.space)),
       ]

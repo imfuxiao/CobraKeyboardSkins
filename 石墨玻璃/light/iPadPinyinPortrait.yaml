@@ -3697,8 +3697,12 @@ ideographicCommaLabel:
   buttonStyleType: text
   text: 、
   fontSize: 18.5
-  center:
-    y: 0.56
+  size:
+    width: 36
+    height: 36
+  insets:
+    top: 9.0
+    left: 9.67
   normalColor: '#1A2333'
   highlightColor: '#0E1624'
   normalShadowColor: '#FFFFFF88'
@@ -3715,8 +3719,12 @@ ideographicCommaBadge:
   buttonStyleType: text
   text: \
   fontSize: 9.5
-  center:
-    y: 0.21
+  size:
+    width: 28
+    height: 28
+  insets:
+    left: 0.67
+    bottom: 19.0
   normalColor: '#536785A6'
   highlightColor: '#536785A6'
   normalShadowColor: '#FFFFFF66'
@@ -7639,10 +7647,14 @@ commaButton:
   pressedZPosition: 16
 commaLabel:
   buttonStyleType: text
-  text: ','
+  text: ，
   fontSize: 18.5
-  center:
-    y: 0.56
+  size:
+    width: 36
+    height: 36
+  insets:
+    top: 5.67
+    left: 11.67
   normalColor: '#1A2333'
   highlightColor: '#0E1624'
   normalShadowColor: '#FFFFFF88'
@@ -7659,8 +7671,12 @@ commaBadge:
   buttonStyleType: text
   text: <
   fontSize: 9.5
-  center:
-    y: 0.21
+  size:
+    width: 28
+    height: 28
+  insets:
+    left: 0.34
+    bottom: 21.33
   normalColor: '#536785A6'
   highlightColor: '#536785A6'
   normalShadowColor: '#FFFFFF66'
@@ -8475,6 +8491,12 @@ commaGridCell0Label:
   buttonStyleType: text
   text: ，
   fontSize: 22
+  size:
+    width: 40
+    height: 46
+  insets:
+    left: 13.33
+    bottom: 21.33
   fontWeight: medium
   normalColor: '#1A2333'
   highlightColor: '#FFFFFF'
@@ -8496,6 +8518,12 @@ commaGridCell1Label:
   buttonStyleType: text
   text: 、
   fontSize: 22
+  size:
+    width: 40
+    height: 46
+  insets:
+    left: 11.0
+    bottom: 19.67
   fontWeight: medium
   normalColor: '#1A2333'
   highlightColor: '#FFFFFF'
@@ -8517,6 +8545,12 @@ commaGridCell2Label:
   buttonStyleType: text
   text: ；
   fontSize: 22
+  size:
+    width: 40
+    height: 46
+  insets:
+    left: 11.0
+    bottom: 8.67
   fontWeight: medium
   normalColor: '#1A2333'
   highlightColor: '#FFFFFF'
@@ -8538,6 +8572,12 @@ commaGridCell3Label:
   buttonStyleType: text
   text: 。
   fontSize: 22
+  size:
+    width: 40
+    height: 46
+  insets:
+    left: 11.0
+    bottom: 19.67
   fontWeight: medium
   normalColor: '#1A2333'
   highlightColor: '#FFFFFF'
@@ -8559,6 +8599,12 @@ commaGridCell4Label:
   buttonStyleType: text
   text: ：
   fontSize: 22
+  size:
+    width: 40
+    height: 46
+  insets:
+    left: 11.0
+    bottom: 5.33
   fontWeight: medium
   normalColor: '#1A2333'
   highlightColor: '#FFFFFF'
@@ -8580,6 +8626,12 @@ commaGridCell5Label:
   buttonStyleType: text
   text: “
   fontSize: 22
+  size:
+    width: 40
+    height: 46
+  insets:
+    top: 9.0
+    left: 0.33
   fontWeight: medium
   normalColor: '#1A2333'
   highlightColor: '#FFFFFF'
@@ -8601,6 +8653,12 @@ commaGridCell6Label:
   buttonStyleType: text
   text: ”
   fontSize: 22
+  size:
+    width: 40
+    height: 46
+  insets:
+    top: 9.0
+    left: 0.33
   fontWeight: medium
   normalColor: '#1A2333'
   highlightColor: '#FFFFFF'

@@ -106,6 +106,25 @@ def rounded(draw, box, radius, **kw):
     draw.rounded_rectangle([v * SCALE for v in box], radius=radius * SCALE, **kw)
 
 
+def ink_bbox(text: str, font) -> tuple[int, int, int, int]:
+    """用临时灰度画布取非零像素紧致包围盒，避开 Pillow textbbox 包含全角字框空白的问题。"""
+    size_px = max(32, int(getattr(font, "size", 32)))
+    pad = size_px
+    tmp = Image.new("L", (size_px * 3, size_px * 3), 0)
+    ImageDraw.Draw(tmp).text((pad, pad), text, font=font, fill=255)
+    bbox = tmp.getbbox()
+    if bbox is None:
+        return (0, 0, 0, 0)
+    return (bbox[0] - pad, bbox[1] - pad, bbox[2] - pad, bbox[3] - pad)
+
+
+def draw_ink_centered(draw, cx_px: float, cy_px: float, text: str, font, fill):
+    """按字形真实非零像素包围盒居中绘制，避免全角中文标点（如 ， 、）偏左下。"""
+    ix0, iy0, ix1, iy1 = ink_bbox(text, font)
+    draw.text((cx_px - (ix0 + ix1) / 2, cy_px - (iy0 + iy1) / 2), text, font=font, fill=fill)
+    return (ix1 - ix0), (iy1 - iy0)
+
+
 def draw_keyboard(skin: dict) -> Image.Image:
     preedit_h = skin["preeditHeight"]
     toolbar_h = skin["toolbarHeight"]
@@ -182,11 +201,37 @@ def draw_keyboard(skin: dict) -> Image.Image:
                 rounded(draw, (box[0], box[1] + 1, box[2], box[3] + 1), style.get("cornerRadius", 8), fill=edge)
             rounded(draw, box, style.get("cornerRadius", 8), fill=style.get("normalColor"))
 
+            cx = (box[0] + box[2]) / 2
+            cy = (box[1] + box[3]) / 2
+            ring = skin.get(name + "PeriodRing")
             label = cell_text(skin, name, "Label")
-            if label:
+            if isinstance(ring, dict) and ring.get("buttonStyleType") == "geometry" and label:
+                # 逗号键：上空心句号 + 下中文全角逗号，上下同轴且整组在键面内垂直居中
+                r_size = ring.get("size", {}).get("width", 5.8)
+                r_bottom = ring.get("insets", {}).get("bottom", 11.6)
+                r_cy = cy - r_bottom / 2
+                r_half = r_size / 2
+                draw.ellipse(
+                    [
+                        (cx - r_half) * SCALE,
+                        (r_cy - r_half) * SCALE,
+                        (cx + r_half) * SCALE,
+                        (r_cy + r_half) * SCALE,
+                    ],
+                    outline=ring.get("normalBorderColor"),
+                    width=max(1, round(ring.get("borderSize", 1.5) * SCALE)),
+                )
+                l_node = skin[name + "Label"]
+                l_font = load_font(int(l_node.get("fontSize", 22.5) * SCALE), label)
+                _, iy0, _, iy1 = ink_bbox(label, l_font)
+                gh = (iy1 - iy0) / SCALE
+                ring_top = r_cy - r_half
+                comma_cy = 2 * cy - ring_top - gh / 2
+                draw_ink_centered(draw, cx * SCALE, comma_cy * SCALE, label, l_font, l_node.get("normalColor"))
+            elif label:
                 size = skin.get(name + "Label", {}).get("fontSize", 20)
                 draw.text(
-                    ((box[0] + box[2]) / 2 * SCALE, (box[1] + box[3]) / 2 * SCALE),
+                    (cx * SCALE, cy * SCALE),
                     label,
                     font=load_font(int(size * SCALE), label),
                     fill=skin[name + "Label"].get("normalColor"),
@@ -195,14 +240,18 @@ def draw_keyboard(skin: dict) -> Image.Image:
             badge = cell_text(skin, name, "Badge")
             if badge:
                 node = skin[name + "Badge"]
-                cy = box[1] + (box[3] - box[1]) * node.get("center", {}).get("y", 0.2)
-                draw.text(
-                    ((box[0] + box[2]) / 2 * SCALE, cy * SCALE),
-                    badge,
-                    font=load_font(int(node.get("fontSize", 9) * SCALE), badge),
-                    fill=node.get("normalColor"),
-                    anchor="mm",
-                )
+                b_cy = box[1] + (box[3] - box[1]) * node.get("center", {}).get("y", 0.2)
+                b_font = load_font(int(node.get("fontSize", 9) * SCALE), badge)
+                if "insets" in node:
+                    draw_ink_centered(draw, cx * SCALE, b_cy * SCALE, badge, b_font, node.get("normalColor"))
+                else:
+                    draw.text(
+                        (cx * SCALE, b_cy * SCALE),
+                        badge,
+                        font=b_font,
+                        fill=node.get("normalColor"),
+                        anchor="mm",
+                    )
             x += width
     return img
 

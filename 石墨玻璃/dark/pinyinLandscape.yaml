@@ -7220,6 +7220,12 @@ commaGridCell0Label:
   buttonStyleType: text
   text: ，
   fontSize: 20
+  size:
+    width: 36
+    height: 42
+  insets:
+    left: 12.0
+    bottom: 20.0
   fontWeight: medium
   normalColor: '#F4F8FF'
   highlightColor: '#0D1520'
@@ -7241,6 +7247,12 @@ commaGridCell1Label:
   buttonStyleType: text
   text: 、
   fontSize: 20
+  size:
+    width: 36
+    height: 42
+  insets:
+    left: 10.0
+    bottom: 18.67
   fontWeight: medium
   normalColor: '#F4F8FF'
   highlightColor: '#0D1520'
@@ -7262,6 +7274,12 @@ commaGridCell2Label:
   buttonStyleType: text
   text: ；
   fontSize: 20
+  size:
+    width: 36
+    height: 42
+  insets:
+    left: 10.0
+    bottom: 8.33
   fontWeight: medium
   normalColor: '#F4F8FF'
   highlightColor: '#0D1520'
@@ -7283,6 +7301,12 @@ commaGridCell3Label:
   buttonStyleType: text
   text: 。
   fontSize: 20
+  size:
+    width: 36
+    height: 42
+  insets:
+    left: 10.0
+    bottom: 18.67
   fontWeight: medium
   normalColor: '#F4F8FF'
   highlightColor: '#0D1520'
@@ -7304,6 +7328,12 @@ commaGridCell4Label:
   buttonStyleType: text
   text: ：
   fontSize: 20
+  size:
+    width: 36
+    height: 42
+  insets:
+    left: 10.0
+    bottom: 5.67
   fontWeight: medium
   normalColor: '#F4F8FF'
   highlightColor: '#0D1520'
@@ -7325,6 +7355,12 @@ commaGridCell5Label:
   buttonStyleType: text
   text: “
   fontSize: 20
+  size:
+    width: 36
+    height: 42
+  insets:
+    top: 7.67
+    right: 0.33
   fontWeight: medium
   normalColor: '#F4F8FF'
   highlightColor: '#0D1520'
@@ -7346,6 +7382,12 @@ commaGridCell6Label:
   buttonStyleType: text
   text: ”
   fontSize: 20
+  size:
+    width: 36
+    height: 42
+  insets:
+    top: 7.67
+    right: 0.33
   fontWeight: medium
   normalColor: '#F4F8FF'
   highlightColor: '#0D1520'

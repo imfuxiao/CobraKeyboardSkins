@@ -9253,6 +9253,12 @@ chineseCommaGridLbl0:
   text: ，
   fontSize: 21.0
   fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    left: 13.0
+    bottom: 20.67
   normalColor: '#081810'
   highlightColor: '#FFFFFF'
   normalShadowColor: '#FFFFFFE6'
@@ -9267,9 +9273,6 @@ chineseCommaGridLbl0:
   highlightShadowOffset:
     x: 0
     y: 0.5
-  center:
-    x: 0.65
-    y: 0.29
 chineseCommaGridCell1:
   action:
     character: 、
@@ -9279,6 +9282,12 @@ chineseCommaGridLbl1:
   text: 、
   fontSize: 21.0
   fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    left: 11.0
+    bottom: 19.0
   normalColor: '#081810'
   highlightColor: '#FFFFFF'
   normalShadowColor: '#FFFFFFE6'
@@ -9293,9 +9302,6 @@ chineseCommaGridLbl1:
   highlightShadowOffset:
     x: 0
     y: 0.5
-  center:
-    x: 0.63
-    y: 0.3
 chineseCommaGridCell2:
   action:
     character: ；
@@ -9305,6 +9311,12 @@ chineseCommaGridLbl2:
   text: ；
   fontSize: 21.0
   fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    left: 10.67
+    bottom: 9.0
   normalColor: '#081810'
   highlightColor: '#FFFFFF'
   normalShadowColor: '#FFFFFFE6'
@@ -9319,18 +9331,50 @@ chineseCommaGridLbl2:
   highlightShadowOffset:
     x: 0
     y: 0.5
-  center:
-    x: 0.63
-    y: 0.45
 chineseCommaGridCell3:
   action:
-    character: ：
+    character: 。
   foregroundStyle: chineseCommaGridLbl3
 chineseCommaGridLbl3:
+  buttonStyleType: text
+  text: 。
+  fontSize: 21.0
+  fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    left: 10.67
+    bottom: 19.0
+  normalColor: '#081810'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#FFFFFFE6'
+  highlightShadowColor: '#06150E78'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.4
+  highlightShadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+chineseCommaGridCell4:
+  action:
+    character: ：
+  foregroundStyle: chineseCommaGridLbl4
+chineseCommaGridLbl4:
   buttonStyleType: text
   text: ：
   fontSize: 21.0
   fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    left: 10.67
+    bottom: 5.33
   normalColor: '#081810'
   highlightColor: '#FFFFFF'
   normalShadowColor: '#FFFFFFE6'
@@ -9345,18 +9389,20 @@ chineseCommaGridLbl3:
   highlightShadowOffset:
     x: 0
     y: 0.5
-  center:
-    x: 0.63
-    y: 0.47
-chineseCommaGridCell4:
+chineseCommaGridCell5:
   action:
     character: “
-  foregroundStyle: chineseCommaGridLbl4
-chineseCommaGridLbl4:
+  foregroundStyle: chineseCommaGridLbl5
+chineseCommaGridLbl5:
   buttonStyleType: text
   text: “
   fontSize: 21.0
   fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    top: 8.0
   normalColor: '#081810'
   highlightColor: '#FFFFFF'
   normalShadowColor: '#FFFFFFE6'
@@ -9371,18 +9417,20 @@ chineseCommaGridLbl4:
   highlightShadowOffset:
     x: 0
     y: 0.5
-  center:
-    x: 0.5
-    y: 0.59
-chineseCommaGridCell5:
+chineseCommaGridCell6:
   action:
     character: ”
-  foregroundStyle: chineseCommaGridLbl5
-chineseCommaGridLbl5:
+  foregroundStyle: chineseCommaGridLbl6
+chineseCommaGridLbl6:
   buttonStyleType: text
   text: ”
   fontSize: 21.0
   fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    top: 8.0
   normalColor: '#081810'
   highlightColor: '#FFFFFF'
   normalShadowColor: '#FFFFFFE6'
@@ -9397,9 +9445,6 @@ chineseCommaGridLbl5:
   highlightShadowOffset:
     x: 0
     y: 0.5
-  center:
-    x: 0.5
-    y: 0.59
 chineseCommaGrid:
   size:
     width: 40
@@ -9415,16 +9460,19 @@ chineseCommaGrid:
   offset:
     x: 0
     y: -56
+  moveStep:
+    horizontal: 24
+    vertical: 49
   moveThreshold: 8
   blurStyle: thinLight
   backgroundStyle: hintGridBg
   selectedBackgroundStyle: hintGridSelectedBg
   anchor:
     row: 0
-    col: 1
+    col: 2
   selected:
     row: 0
-    col: 1
+    col: 3
   symbolRows:
   - - chineseCommaGridCell0
     - chineseCommaGridCell1
@@ -9432,6 +9480,7 @@ chineseCommaGrid:
     - chineseCommaGridCell3
     - chineseCommaGridCell4
     - chineseCommaGridCell5
+    - chineseCommaGridCell6
 chineseCommaUpLbl:
   buttonStyleType: text
   text: 《

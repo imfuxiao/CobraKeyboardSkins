@@ -97,10 +97,28 @@ local letterLongPress(character, swipe, anchor) =
     longPressAnchor: anchor,
   };
 
-local gridFragment(name, symbols, anchor) =
+// 全角中文标点在 PingFang SC 20pt regular 下的 CoreText 视觉居中偏移补偿（36×42 单元）。
+local cjkGridOpticalInsets = {
+  '，': { left: 12.0, bottom: 20.0 },
+  '、': { left: 10.0, bottom: 18.67 },
+  '；': { left: 10.0, bottom: 8.33 },
+  '。': { left: 10.0, bottom: 18.67 },
+  '：': { left: 9.67, bottom: 5.33 },
+  '“': { top: 7.67, right: 0.33 },
+  '”': { top: 7.67, right: 0.33 },
+};
+
+local gridFragment(name, symbols, anchor, moveStep=null) =
   local cellName(i) = name + 'GridCell' + i;
   local indices = std.range(0, std.length(symbols) - 1);
   local selected = { row: 0, col: anchorCol(anchor, std.length(symbols)) };
+  local cellLabelDesc(sym) =
+    if std.objectHas(cjkGridOpticalInsets, sym) then {
+      text: sym,
+      size: Metrics.hintGrid.cell,
+      insets: cjkGridOpticalInsets[sym],
+    }
+    else { text: sym };
   {
     [name + 'Grid']: {
       size: Metrics.hintGrid.cell,
@@ -113,7 +131,7 @@ local gridFragment(name, symbols, anchor) =
       // anchor 还会对齐纵向中心；省略它才能让面板保持在按键上方。
       selected: selected,
       symbolRows: [[cellName(i) for i in indices]],
-    },
+    } + (if moveStep != null then { moveStep: moveStep } else {}),
   } + {
     [cellName(i)]: {
       foregroundStyle: cellName(i) + 'Label',
@@ -122,7 +140,7 @@ local gridFragment(name, symbols, anchor) =
     for i in indices
   } + {
     [cellName(i) + 'Label']: paint(
-      { text: symbols[i] },
+      cellLabelDesc(symbols[i]),
       { normalColor: Colors.hint.ink, highlightColor: Colors.hint.selectedInk },
       Fonts.hintGridLabel
     )
@@ -187,7 +205,9 @@ local new(name, opts) =
     if std.objectHas(opts, 'badge') then
       {
         [name + 'Badge']: paint(
-          { fontSize: Fonts.keyBadge, center: Metrics.key.badgeCenter } + opts.badge,
+          { fontSize: Fonts.keyBadge }
+          + (if std.objectHas(opts.badge, 'insets') then {} else { center: Metrics.key.badgeCenter })
+          + opts.badge,
           { normalColor: Theme.inkSoft(role), highlightColor: Theme.inkSoft(role) },
           Fonts.keyBadge
         ),
@@ -207,7 +227,8 @@ local new(name, opts) =
     if hasLongPress then gridFragment(
       name,
       opts.longPress,
-      if std.objectHas(opts, 'longPressAnchor') then opts.longPressAnchor else 0.5
+      if std.objectHas(opts, 'longPressAnchor') then opts.longPressAnchor else 0.5,
+      if std.objectHas(opts, 'longPressMoveStep') then opts.longPressMoveStep else null
     ) else {}
   );
 

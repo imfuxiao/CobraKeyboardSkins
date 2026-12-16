@@ -98,19 +98,53 @@ local firstRowHeight = { portrait: 55, landscape: 70 };
 local upperLabel = { fontSize: Fonts.iPadDoubleLabel, center: { y: 0.32 } };
 local lowerLabel = { fontSize: Fonts.iPadDoubleLabel, center: { y: 0.68 } };
 
+// 中文全角标点双标签键（15pt regular，36×36 框）：
+// 用固定 size + insets 补偿 CoreText 全角排版偏移，保证上下同轴且整组垂直居中（与键高无关）。
+local cjkDualSize = { fontSize: Fonts.iPadDoubleLabel, size: { width: 36, height: 36 } };
+local cjkDualOptical = {
+  portrait: {
+    bracketLeft: { upper: { bottom: 19.0, right: 8.33 }, lower: { top: 17.67, right: 8.0 } },
+    bracketRight: { upper: { left: 9.67, bottom: 28.33 }, lower: { top: 17.67, left: 9.67 } },
+    ideographicComma: { upper: { left: 0.33, bottom: 16.0 }, lower: { top: 12.0, left: 8.0 } },
+    semicolon: { upper: { left: 8.33, bottom: 19.33 }, lower: { top: 14.0, left: 8.0 } },
+    quote: { upper: { bottom: 7.67, right: 0.33 }, lower: { top: 19.67 } },
+    comma: { upper: { bottom: 14.33, right: 6.33 }, lower: { top: 11.0, left: 10.0 } },
+    period: { upper: { left: 8.0, bottom: 13.67 }, lower: { top: 12.33, left: 8.33 } },
+    slash: { upper: { left: 8.0, bottom: 23.33 }, lower: { top: 17.33, left: 0.33 } },
+  },
+  landscape: {
+    bracketLeft: { upper: { bottom: 22.0, right: 8.33 }, lower: { top: 20.67, right: 8.0 } },
+    bracketRight: { upper: { left: 9.67, bottom: 31.33 }, lower: { top: 20.67, left: 9.67 } },
+    ideographicComma: { upper: { left: 0.33, bottom: 19.0 }, lower: { top: 15.0, left: 8.0 } },
+    semicolon: { upper: { left: 8.33, bottom: 22.33 }, lower: { top: 17.0, left: 8.0 } },
+    quote: { upper: { bottom: 10.67, right: 0.33 }, lower: { top: 22.67 } },
+    comma: { upper: { bottom: 17.33, right: 6.33 }, lower: { top: 14.0, left: 10.0 } },
+    period: { upper: { left: 8.0, bottom: 16.67 }, lower: { top: 15.33, left: 8.33 } },
+    slash: { upper: { left: 8.0, bottom: 26.33 }, lower: { top: 20.33, left: 0.33 } },
+  },
+};
+
 local keyName(prefix) = prefix + 'Button';
 
 // 双标签键：点出下排字符，Shift 或上划出上排字符。
 // extra 合进 Button.new 的 opts（而不是加在返回的整份样式片段外面），
 // 这样 Split 覆盖块才会落在按键节点本层，不会在根节点凭空多出一个 `split` 键。
-local dualKey(entry, role, extra={}) =
-  local name = keyName(entry[0]);
+local dualKey(entry, role, extra={}, opticalMap=null) =
+  local prefix = entry[0];
+  local name = keyName(prefix);
   local lower = entry[1];
   local upper = entry[2];
+  local hasOptical = opticalMap != null && std.objectHas(opticalMap, prefix);
+  local loStyle =
+    if hasOptical then cjkDualSize + { insets: opticalMap[prefix].lower }
+    else lowerLabel;
+  local hiStyle =
+    if hasOptical then cjkDualSize + { insets: opticalMap[prefix].upper }
+    else upperLabel;
   Button.new(name, {
     role: role,
-    label: { text: lower } + lowerLabel,
-    secondaryLabel: { text: upper } + upperLabel,
+    label: { text: lower } + loStyle,
+    secondaryLabel: { text: upper } + hiStyle,
     action: { character: lower },
     uppercased: { action: { character: upper } },
     swipeUpAction: { character: upper },
@@ -182,8 +216,8 @@ local keyboardLayout = [
 ];
 
 // 每一行里的白键面：行号 + 该行第一颗白键的位置 + 那张表
-local dualKeysOf(table, row, firstSlot, extra={}) = Style.merge([
-  dualKey(table[i], at('plain', row, firstSlot + i), extra)
+local dualKeysOf(table, row, firstSlot, extra={}, opticalMap=null) = Style.merge([
+  dualKey(table[i], at('plain', row, firstSlot + i), extra, opticalMap)
   for i in std.range(0, std.length(table) - 1)
 ]);
 local letterKeysOf(row, rowIndex, firstSlot, extra={}) = Style.merge([
@@ -215,9 +249,9 @@ local letterKeysOf(row, rowIndex, firstSlot, extra={}) = Style.merge([
       // ===== 第一行：数字与符号。分体态整行消失，不必写 split =====
       dualKeysOf(numberRow, 0, 0),
       // ===== 标点：分体态下让位给中缝 =====
-      dualKeysOf(topPunctuation, 1, 11, Split.hidden),
-      dualKeysOf(homePunctuation, 2, 10, Split.hidden),
-      dualKeysOf(bottomPunctuation, 3, 8, Split.hidden),
+      dualKeysOf(topPunctuation, 1, 11, Split.hidden, cjkDualOptical[orientation]),
+      dualKeysOf(homePunctuation, 2, 10, Split.hidden, cjkDualOptical[orientation]),
+      dualKeysOf(bottomPunctuation, 3, 8, Split.hidden, cjkDualOptical[orientation]),
       // ===== 字母 =====
       letterKeysOf(letterRows[0], 1, 1, Split.width(sw.unit)),
       letterKeysOf(letterRows[1], 2, 1, Split.width(sw.unit)),

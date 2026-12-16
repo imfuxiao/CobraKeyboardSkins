@@ -2061,6 +2061,12 @@ commaGridLbl0:
   text: ，
   fontSize: 20.0
   fontWeight: medium
+  size:
+    width: 36
+    height: 38
+  insets:
+    left: 11.67
+    bottom: 19.67
   normalColor: '#081810'
   highlightColor: '#FFFFFF'
   normalShadowColor: '#FFFFFFE6'
@@ -2075,9 +2081,6 @@ commaGridLbl0:
   highlightShadowOffset:
     x: 0
     y: 0.5
-  center:
-    x: 0.67
-    y: 0.28
 commaGridCell1:
   action:
     character: 、
@@ -2087,6 +2090,12 @@ commaGridLbl1:
   text: 、
   fontSize: 20.0
   fontWeight: medium
+  size:
+    width: 36
+    height: 38
+  insets:
+    left: 10.0
+    bottom: 18.67
   normalColor: '#081810'
   highlightColor: '#FFFFFF'
   normalShadowColor: '#FFFFFFE6'
@@ -2101,9 +2110,6 @@ commaGridLbl1:
   highlightShadowOffset:
     x: 0
     y: 0.5
-  center:
-    x: 0.64
-    y: 0.29
 commaGridCell2:
   action:
     character: ；
@@ -2113,6 +2119,12 @@ commaGridLbl2:
   text: ；
   fontSize: 20.0
   fontWeight: medium
+  size:
+    width: 36
+    height: 38
+  insets:
+    left: 9.67
+    bottom: 8.67
   normalColor: '#081810'
   highlightColor: '#FFFFFF'
   normalShadowColor: '#FFFFFFE6'
@@ -2127,18 +2139,50 @@ commaGridLbl2:
   highlightShadowOffset:
     x: 0
     y: 0.5
-  center:
-    x: 0.64
-    y: 0.45
 commaGridCell3:
   action:
-    character: ：
+    character: 。
   foregroundStyle: commaGridLbl3
 commaGridLbl3:
+  buttonStyleType: text
+  text: 。
+  fontSize: 20.0
+  fontWeight: medium
+  size:
+    width: 36
+    height: 38
+  insets:
+    left: 9.67
+    bottom: 18.67
+  normalColor: '#081810'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#FFFFFFE6'
+  highlightShadowColor: '#06150E78'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.4
+  highlightShadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+commaGridCell4:
+  action:
+    character: ：
+  foregroundStyle: commaGridLbl4
+commaGridLbl4:
   buttonStyleType: text
   text: ：
   fontSize: 20.0
   fontWeight: medium
+  size:
+    width: 36
+    height: 38
+  insets:
+    left: 10.0
+    bottom: 5.33
   normalColor: '#081810'
   highlightColor: '#FFFFFF'
   normalShadowColor: '#FFFFFFE6'
@@ -2153,18 +2197,20 @@ commaGridLbl3:
   highlightShadowOffset:
     x: 0
     y: 0.5
-  center:
-    x: 0.64
-    y: 0.47
-commaGridCell4:
+commaGridCell5:
   action:
     character: “
-  foregroundStyle: commaGridLbl4
-commaGridLbl4:
+  foregroundStyle: commaGridLbl5
+commaGridLbl5:
   buttonStyleType: text
   text: “
   fontSize: 20.0
   fontWeight: medium
+  size:
+    width: 36
+    height: 38
+  insets:
+    top: 7.33
   normalColor: '#081810'
   highlightColor: '#FFFFFF'
   normalShadowColor: '#FFFFFFE6'
@@ -2179,18 +2225,20 @@ commaGridLbl4:
   highlightShadowOffset:
     x: 0
     y: 0.5
-  center:
-    x: 0.5
-    y: 0.59
-commaGridCell5:
+commaGridCell6:
   action:
     character: ”
-  foregroundStyle: commaGridLbl5
-commaGridLbl5:
+  foregroundStyle: commaGridLbl6
+commaGridLbl6:
   buttonStyleType: text
   text: ”
   fontSize: 20.0
   fontWeight: medium
+  size:
+    width: 36
+    height: 38
+  insets:
+    top: 7.33
   normalColor: '#081810'
   highlightColor: '#FFFFFF'
   normalShadowColor: '#FFFFFFE6'
@@ -2205,9 +2253,6 @@ commaGridLbl5:
   highlightShadowOffset:
     x: 0
     y: 0.5
-  center:
-    x: 0.5
-    y: 0.59
 commaGrid:
   size:
     width: 36
@@ -2223,16 +2268,19 @@ commaGrid:
   offset:
     x: 0
     y: -40
+  moveStep:
+    horizontal: 22
+    vertical: 45
   moveThreshold: 8
   blurStyle: thinLight
   backgroundStyle: hintGridBg
   selectedBackgroundStyle: hintGridSelectedBg
   anchor:
     row: 0
-    col: 1
+    col: 2
   selected:
     row: 0
-    col: 1
+    col: 3
   symbolRows:
   - - commaGridCell0
     - commaGridCell1
@@ -2240,6 +2288,7 @@ commaGrid:
     - commaGridCell3
     - commaGridCell4
     - commaGridCell5
+    - commaGridCell6
 equalLbl:
   buttonStyleType: text
   text: '='

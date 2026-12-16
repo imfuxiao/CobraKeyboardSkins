@@ -16,6 +16,7 @@ import shutil
 import string
 import subprocess
 import unittest
+import yaml
 
 SKINS = Path(__file__).resolve().parents[1]
 SKIN_NAMES = ("彩虹", "胭云", "莫吉托")
@@ -25,7 +26,12 @@ SWIPES = dict(zip(
     [*"1234567890", "`", "/", ":", ";", "(", ")", "~", "“", "”",
      "@", "'", "#", "、", "?", "!", "…"],
 ))
-COMMA_SYMBOLS = ["，", "、", "；", "：", "“", "”"]
+MOONBOW_COMMA_SYMBOLS = ["，", "、", "；", "。", "：", "“", "”"]
+PHONE_COMMA_MOVE_STEP = {"horizontal": 22, "vertical": 45}
+
+
+def expected_comma_long_press(skin):
+    return MOONBOW_COMMA_SYMBOLS, 3
 
 
 def strings(value):
@@ -251,9 +257,11 @@ class LongPressTest(unittest.TestCase):
             layout = set(strings(document["keyboardLayout"]))
             self.assertIn("commaButton", layout)
             symbols, column = self.grid(document, "commaButton")
-            self.assertEqual(symbols, COMMA_SYMBOLS)
-            # 逗号中心 0.25，六格默认第 2 格；不能强制默认第 1 格。
-            self.assertEqual(column, 1)
+            expected_symbols, expected_col = expected_comma_long_press(skin)
+            self.assertEqual(symbols, expected_symbols)
+            self.assertEqual(column, expected_col)
+            self.assertEqual(document["commaButtonGrid"].get("moveStep"), PHONE_COMMA_MOVE_STEP)
+            self.assertNotIn("moveStep", document["qButtonGrid"])
             self.assertEqual(document["commaButton"]["action"], {"character": ","})
             self.assertEqual(document["commaButton"]["swipeUpAction"], {"character": "."})
             if semicolon:
@@ -283,7 +291,8 @@ class LongPressTest(unittest.TestCase):
                 self.assertEqual(document[name]["size"]["width"], 0)
                 self.assertNotEqual(effective(document[name], True)["size"]["width"], 0)
                 self.assert_letter(document, character, name, split=True)
-            self.assertEqual(self.grid(document, "commaButton", True)[0], COMMA_SYMBOLS)
+            expected_symbols, _ = expected_comma_long_press(skin)
+            self.assertEqual(self.grid(document, "commaButton", True)[0], expected_symbols)
 
     def assert_grid_palette(self, document, grid_name, colors, resolved=False):
         grid = document[grid_name]
@@ -402,6 +411,54 @@ class LongPressTest(unittest.TestCase):
                 self.assertEqual(mapping["pinyin"]["pad"]["floating"], mapping["pinyin"]["phone"]["portrait"])
                 self.assertEqual(mapping["numeric"]["pad"]["floating"], mapping["numeric"]["phone"]["portrait"])
                 self.assert_letter(manifest(skin, "phone")["raw"], "q")
+
+    def assert_comma_leftmost_reachable(self, document, grid_name, label):
+        grid = document[grid_name]
+        row = grid["symbolRows"][0]
+        symbols = [document[cell]["action"]["character"] for cell in row]
+        self.assertEqual(symbols, MOONBOW_COMMA_SYMBOLS, label)
+        self.assertEqual(grid["selected"], {"row": 0, "col": 3}, label)
+
+        cw = grid["size"]["width"]
+        ch = grid["size"]["height"]
+        sx = grid["spacing"]["horizontal"]
+        ins_l = grid["insets"]["left"]
+        cell_step_x = cw + sx
+        move_step_x = (grid.get("moveStep") or {}).get("horizontal", cell_step_x)
+        anchor_center_x = ins_l + grid["selected"]["col"] * cell_step_x + cw / 2.0
+
+        # 375pt 窄屏下从逗号键偏左按下（82pt）向左滑到距屏幕左沿 18pt 处（deltaX = -64pt）
+        delta_x = 18.0 - 82.0
+        virtual_x = anchor_center_x + delta_x / move_step_x * cell_step_x
+        cancel_distance = max(cw, ch)
+        self.assertGreaterEqual(virtual_x, -cancel_distance, f"{label} 左滑过界触发取消选区")
+
+        centers = [ins_l + idx * cell_step_x + cw / 2.0 for idx in range(len(row))]
+        nearest_col = min(range(len(centers)), key=lambda idx: abs(virtual_x - centers[idx]))
+        self.assertEqual(
+            nearest_col, 0,
+            f"{label} 左滑到底仅选中第 {nearest_col} 格（{symbols[nearest_col]}），未到达最左侧逗号",
+        )
+        self.assertEqual(symbols[nearest_col], "，", label)
+
+    def test_comma_leftmost_cell_reachable_before_screen_left_edge(self):
+        for skin in SKIN_NAMES:
+            with self.subTest(skin=skin):
+                document = manifest(skin, "phone")["raw"]
+                self.assert_comma_leftmost_reachable(document, "commaButtonGrid", f"{skin}/phone")
+
+        yaml_skins = (
+            ("听雨", "commaGrid"),
+            ("风平", "commaButtonGrid"),
+            ("暮紫玻璃", "commaGrid"),
+            ("石墨玻璃", "commaGrid"),
+        )
+        for skin, grid_name in yaml_skins:
+            for side in ("light", "dark"):
+                with self.subTest(skin=skin, side=side):
+                    path = SKINS / skin / side / "pinyinPortrait.yaml"
+                    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+                    self.assert_comma_leftmost_reachable(document, grid_name, f"{skin}/{side}")
 
 
 if __name__ == "__main__":

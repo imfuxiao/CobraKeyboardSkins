@@ -2112,6 +2112,12 @@ commaGridCell0Fg:
   text: ，
   fontSize: 19
   fontWeight: regular
+  size:
+    width: 36
+    height: 42
+  insets:
+    left: 12.33
+    bottom: 14.67
   normalColor: '#F2F1EC'
   highlightColor: '#171716'
 commaGridCell0:
@@ -2123,6 +2129,12 @@ commaGridCell1Fg:
   text: 、
   fontSize: 19
   fontWeight: regular
+  size:
+    width: 36
+    height: 42
+  insets:
+    left: 10.0
+    bottom: 13.0
   normalColor: '#F2F1EC'
   highlightColor: '#171716'
 commaGridCell1:
@@ -2134,6 +2146,12 @@ commaGridCell2Fg:
   text: ；
   fontSize: 19
   fontWeight: regular
+  size:
+    width: 36
+    height: 42
+  insets:
+    left: 10.0
+    bottom: 3.33
   normalColor: '#F2F1EC'
   highlightColor: '#171716'
 commaGridCell2:
@@ -2142,35 +2160,68 @@ commaGridCell2:
     character: ；
 commaGridCell3Fg:
   buttonStyleType: text
-  text: ：
+  text: 。
   fontSize: 19
   fontWeight: regular
+  size:
+    width: 36
+    height: 42
+  insets:
+    left: 10.0
+    bottom: 13.33
   normalColor: '#F2F1EC'
   highlightColor: '#171716'
 commaGridCell3:
   foregroundStyle: commaGridCell3Fg
   action:
-    character: ：
+    character: 。
 commaGridCell4Fg:
   buttonStyleType: text
-  text: “
+  text: ：
   fontSize: 19
   fontWeight: regular
+  size:
+    width: 36
+    height: 42
+  insets:
+    left: 10.0
+    bottom: 0.33
   normalColor: '#F2F1EC'
   highlightColor: '#171716'
 commaGridCell4:
   foregroundStyle: commaGridCell4Fg
   action:
-    character: “
+    character: ：
 commaGridCell5Fg:
   buttonStyleType: text
-  text: ”
+  text: “
   fontSize: 19
   fontWeight: regular
+  size:
+    width: 36
+    height: 42
+  insets:
+    top: 7.67
   normalColor: '#F2F1EC'
   highlightColor: '#171716'
 commaGridCell5:
   foregroundStyle: commaGridCell5Fg
+  action:
+    character: “
+commaGridCell6Fg:
+  buttonStyleType: text
+  text: ”
+  fontSize: 19
+  fontWeight: regular
+  size:
+    width: 36
+    height: 42
+  insets:
+    top: 7.67
+  normalColor: '#F2F1EC'
+  highlightColor: '#171716'
+commaGridCell6:
+  foregroundStyle: commaGridCell6Fg
   action:
     character: ”
 commaButtonGrid:
@@ -2185,13 +2236,16 @@ commaButtonGrid:
     left: 5
     bottom: 5
     right: 5
+  moveStep:
+    horizontal: 22
+    vertical: 45
   moveThreshold: 8
   anchor:
     row: 0
-    col: 1
+    col: 2
   selected:
     row: 0
-    col: 1
+    col: 3
   offset:
     x: 0
     y: -50.0
@@ -2204,6 +2258,7 @@ commaButtonGrid:
     - commaGridCell3
     - commaGridCell4
     - commaGridCell5
+    - commaGridCell6
 commaButton:
   size:
     width: 110/1125
