@@ -44,3 +44,6 @@ build-solid/
 !Macintosh/dark/
 !Macintosh/light/
 !Macintosh/config.yaml
+!Matrix/dark/
+!Matrix/light/
+!Matrix/config.yaml

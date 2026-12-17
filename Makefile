@@ -7,7 +7,7 @@ export JSONNET
 # Jsonnet 编译型皮肤（含子目录 Makefile）
 JSONNET_SKINS = default numeric sbxlm46 hamster T9 cangjie zhuyin 胭云 莫吉托 彩虹 Gboard Noctua
 # 纯 YAML 皮肤（源码直接维护 config.yaml、light/、dark/，无子目录 Makefile）
-YAML_SKINS = 石墨玻璃 暮紫玻璃 拾光 风平 云朵抓抓乐 月虹 听雨 Macintosh
+YAML_SKINS = 石墨玻璃 暮紫玻璃 拾光 风平 云朵抓抓乐 月虹 听雨 Macintosh Matrix
 SKINS = $(JSONNET_SKINS) $(YAML_SKINS)
 # 支持 GRADIENT 参数（iOS 渐变/系统底版 vs 纯色/Android 版）的皮肤，其余皮肤两个版本完全相同
 GRADIENT_SKINS = 胭云 莫吉托 彩虹 Gboard Noctua

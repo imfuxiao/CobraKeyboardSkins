@@ -357,6 +357,119 @@ backdropStyle:
         self.assertIn("macintosh/files[1]", joined)
         self.assertIn("macintosh/patterns[0]", joined)
 
+    def test_matrix_skin_passes_with_zero_errors_and_warnings(self):
+        skin_dir = SKINS_ROOT / "Matrix"
+        report = validate_skin.Report()
+        validate_skin.SkinValidator(str(skin_dir), report).validate()
+        self.assertEqual(report.errors, [], "\n".join(report.errors))
+        self.assertEqual(report.warnings, [], "\n".join(report.warnings))
+
+        checked = 0
+        for side in ("light", "dark"):
+            files = sorted((skin_dir / side).glob("*.yaml"))
+            self.assertEqual(len(files), 8, f"Matrix/{side} 应包含 8 份布局文件")
+            for fp in files:
+                doc = validate_skin.load_yaml(str(fp))
+                bs = doc.get("backdropStyle")
+                self.assertIsInstance(bs, dict, f"Matrix/{side}/{fp.name} 缺少 backdropStyle")
+                self.assertEqual(bs.get("theme"), "matrixRain")
+                self.assertEqual(bs.get("preferredFPS"), 30)
+                self.assertIs(bs.get("pauseInLowPowerMode"), True)
+                self.assertNotIn("overlayColor", bs)
+                mr = bs.get("matrixRain")
+                self.assertIsInstance(mr, dict)
+                self.assertEqual(mr.get("charset"), "binary")
+                self.assertAlmostEqual(mr.get("glyphScale"), 1.05, places=2)
+                self.assertAlmostEqual(mr.get("trailLength"), 1.12, places=2)
+                self.assertAlmostEqual(mr.get("speed"), 1.05, places=2)
+                if fp.stem.startswith("iPad") and fp.stem.endswith("Landscape"):
+                    self.assertEqual(mr.get("columnCount"), 24)
+                elif fp.stem.startswith("iPad") or fp.stem.endswith("Landscape"):
+                    self.assertEqual(mr.get("columnCount"), 22)
+                else:
+                    self.assertEqual(mr.get("columnCount"), 18)
+                if side == "dark":
+                    self.assertEqual(mr.get("preset"), "matrixGreen")
+                    self.assertEqual(mr.get("backgroundColor"), "#000000")
+                else:
+                    self.assertEqual(mr.get("color"), "#00AD38")
+                    self.assertEqual(mr.get("backgroundColor"), "#D6EFE088")
+
+                # iOS 26+ 顶部圆角与 preediting 候选栏透底约束
+                self.assertEqual(doc["preeditStyle"].get("backgroundStyle"), "transparentBg")
+                self.assertEqual(doc["toolbarStyle"].get("backgroundStyle"), "transparentBg")
+                self.assertEqual(
+                    doc["horizontalCandidatesStyle"].get("backgroundStyle"), "transparentBg"
+                )
+                self.assertNotIn("preeditVeilBg", doc)
+                self.assertNotIn("candidateBarBg", doc)
+                self.assertNotIn("backgroundColor", doc["candidateFilterPanelStyle"])
+
+                # 回车键最后一条规则为空框禁用并关闭动画
+                enter_states = doc["enterButton"]["states"]
+                self.assertEqual(enter_states[-1]["when"], {"returnKeyEnabled": False})
+                self.assertIs(enter_states[-1]["disabled"], True)
+                self.assertIsNone(enter_states[-1].get("animation"))
+
+                if "pinyin" in fp.name.lower() and not fp.name.startswith("iPad"):
+                    comma_btn = doc["commaButton"]
+                    self.assertEqual(comma_btn.get("hintSymbolsGridStyle"), "commaGrid")
+                    self.assertEqual(comma_btn.get("action"), {"character": ","})
+                    self.assertEqual(comma_btn.get("swipeUpAction"), {"character": "."})
+                    cgrid = doc["commaGrid"]
+                    self.assertEqual(cgrid.get("selected"), {"row": 0, "col": 3})
+                    self.assertEqual(cgrid.get("offset"), {"x": 0, "y": -4})
+                    self.assertNotIn("anchor", cgrid)
+                    self.assertIsInstance(cgrid.get("moveStep"), dict)
+                    row_cells = cgrid["symbolRows"][0]
+                    chars = [doc[cn]["action"]["character"] for cn in row_cells]
+                    self.assertEqual(chars, ["，", "、", "；", "。", "：", "“", "”"])
+                checked += 1
+        self.assertEqual(checked, 16)
+
+    def test_matrix_rain_params_validation(self):
+        valid_yaml = """
+backdropStyle:
+  theme: matrixRain
+  preferredFPS: 30
+  pauseInLowPowerMode: true
+  matrixRain:
+    charset: binary
+    preset: matrixGreen
+    backgroundColor: "#000000"
+    columnCount: 20
+    glyphScale: 1.05
+    trailLength: 1.15
+    speed: 1.1
+    text: "0123456789"
+    shufflesColumns: false
+"""
+        report = run_validator_on_yaml(valid_yaml)
+        self.assertEqual(report.errors, [], "\n".join(report.errors))
+        self.assertEqual(report.warnings, [], "\n".join(report.warnings))
+
+        invalid_yaml = """
+backdropStyle:
+  theme: matrixRain
+  matrixRain:
+    charset: katakana
+    columnCount: 40
+    glyphScale: 2.0
+    trailLength: 0.1
+    speed: 5.0
+    shufflesColumns: "yes"
+    text: 12345
+"""
+        bad = run_validator_on_yaml(invalid_yaml)
+        joined = "\n".join(bad.errors)
+        self.assertIn("matrixRain/charset", joined)
+        self.assertIn("matrixRain/columnCount", joined)
+        self.assertIn("matrixRain/glyphScale", joined)
+        self.assertIn("matrixRain/trailLength", joined)
+        self.assertIn("matrixRain/speed", joined)
+        self.assertIn("matrixRain/shufflesColumns", joined)
+        self.assertIn("matrixRain/text", joined)
+
 
 if __name__ == "__main__":
     unittest.main()

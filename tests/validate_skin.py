@@ -1854,6 +1854,70 @@ class SkinValidator(object):
                                 "%s/patterns[%d]" % (where, idx),
                                 "每组点阵必须是非空字符串数组",
                             )
+        elif theme_name == "matrixRain":
+            charset = params.get("charset")
+            if charset is not None and (
+                not isinstance(charset, str)
+                or charset not in ("hexAscii", "binary", "bagua")
+            ):
+                self.r.error(
+                    "%s/charset" % where,
+                    "值 `%r` 无效，可选：hexAscii / binary / bagua" % (charset,),
+                )
+            col_count = params.get("columnCount")
+            if col_count is not None:
+                if (
+                    isinstance(col_count, bool)
+                    or not isinstance(col_count, int)
+                    or col_count < 10
+                    or col_count > 24
+                ):
+                    self.r.error(
+                        "%s/columnCount" % where,
+                        "值 `%r` 无效，应为 10~24 整数" % (col_count,),
+                    )
+            speed = params.get("speed")
+            if speed is not None:
+                if (
+                    isinstance(speed, bool)
+                    or not isinstance(speed, (int, float))
+                    or speed < 0.0
+                    or speed > 3.0
+                ):
+                    self.r.error(
+                        "%s/speed" % where,
+                        "值 `%r` 无效，范围应为 0.0~3.0" % (speed,),
+                    )
+            glyph_scale = params.get("glyphScale")
+            if glyph_scale is not None:
+                if (
+                    isinstance(glyph_scale, bool)
+                    or not isinstance(glyph_scale, (int, float))
+                    or glyph_scale < 0.7
+                    or glyph_scale > 1.4
+                ):
+                    self.r.error(
+                        "%s/glyphScale" % where,
+                        "值 `%r` 无效，范围应为 0.7~1.4" % (glyph_scale,),
+                    )
+            trail_length = params.get("trailLength")
+            if trail_length is not None:
+                if (
+                    isinstance(trail_length, bool)
+                    or not isinstance(trail_length, (int, float))
+                    or trail_length < 0.4
+                    or trail_length > 1.5
+                ):
+                    self.r.error(
+                        "%s/trailLength" % where,
+                        "值 `%r` 无效，范围应为 0.4~1.5" % (trail_length,),
+                    )
+            shuffles_cols = params.get("shufflesColumns")
+            if shuffles_cols is not None and not isinstance(shuffles_cols, bool):
+                self.r.error("%s/shufflesColumns" % where, "必须是布尔值")
+            text_val = params.get("text")
+            if text_val is not None and not isinstance(text_val, str):
+                self.r.error("%s/text" % where, "必须是字符串")
 
     def validate_colors(self, where, node):
         for k, v in node.items():
