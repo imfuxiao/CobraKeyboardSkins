@@ -1738,6 +1738,122 @@ class SkinValidator(object):
                             "%s/file" % where,
                             "背景图片不存在：%s/resources/%s" % (side, fname.strip()),
                         )
+        elif theme_name == "macintosh":
+            motion = params.get("motion")
+            if motion is not None and (
+                not isinstance(motion, str)
+                or motion not in ("parallax", "glide", "static")
+            ):
+                self.r.error(
+                    "%s/motion" % where,
+                    "值 `%r` 无效，可选：parallax / glide / static" % (motion,),
+                )
+            density = params.get("density")
+            if density is not None and (
+                not isinstance(density, str)
+                or density not in ("sparse", "balanced", "rich")
+            ):
+                self.r.error(
+                    "%s/density" % where,
+                    "值 `%r` 无效，可选：sparse / balanced / rich" % (density,),
+                )
+            icon_scale = params.get("iconScale")
+            if icon_scale is not None:
+                if (
+                    isinstance(icon_scale, bool)
+                    or not isinstance(icon_scale, (int, float))
+                    or icon_scale < 0.4
+                    or icon_scale > 1.5
+                ):
+                    self.r.error(
+                        "%s/iconScale" % where,
+                        "值 `%r` 无效，范围应为 0.4~1.5" % (icon_scale,),
+                    )
+            speed = params.get("speed")
+            if speed is not None:
+                if (
+                    isinstance(speed, bool)
+                    or not isinstance(speed, (int, float))
+                    or speed < 0.0
+                    or speed > 2.0
+                ):
+                    self.r.error(
+                        "%s/speed" % where,
+                        "值 `%r` 无效，范围应为 0.0~2.0" % (speed,),
+                    )
+            scanlines = params.get("showsScanlines")
+            if scanlines is not None and not isinstance(scanlines, bool):
+                self.r.error("%s/showsScanlines" % where, "必须是布尔值")
+            shuffles_scenes = params.get("shufflesScenes")
+            if shuffles_scenes is not None and not isinstance(shuffles_scenes, bool):
+                self.r.error("%s/shufflesScenes" % where, "必须是布尔值")
+            scenes = params.get("scenes")
+            if scenes is not None:
+                allowed_scenes = (
+                    "boot",
+                    "welcome",
+                    "calculator",
+                    "controlPanel",
+                    "icons",
+                    "custom",
+                )
+                if not isinstance(scenes, list) or not scenes:
+                    self.r.error("%s/scenes" % where, "必须是非空场景名字符串数组")
+                else:
+                    for idx, sc in enumerate(scenes):
+                        if not isinstance(sc, str) or sc not in allowed_scenes:
+                            self.r.error(
+                                "%s/scenes[%d]" % (where, idx),
+                                "场景 `%r` 无效，可选：%s"
+                                % (sc, " / ".join(allowed_scenes)),
+                            )
+            text_val = params.get("text")
+            if text_val is not None and not isinstance(text_val, str):
+                self.r.error("%s/text" % where, "必须是字符串")
+            files_val = params.get("files")
+            if files_val is not None:
+                if not isinstance(files_val, list):
+                    self.r.error("%s/files" % where, "必须是图片文件名字符串数组")
+                else:
+                    for idx, fname in enumerate(files_val):
+                        if not isinstance(fname, str) or not fname.strip():
+                            self.r.error(
+                                "%s/files[%d]" % (where, idx),
+                                "必须是非空图片文件名字符串",
+                            )
+                            continue
+                        clean_name = fname.strip()
+                        if "/" in clean_name or "\\" in clean_name or ".." in clean_name:
+                            self.r.error(
+                                "%s/files[%d]" % (where, idx),
+                                "文件名 `%s` 不允许包含路径分隔符或上级目录" % clean_name,
+                            )
+                            continue
+                        if side in ("light", "dark"):
+                            res_path = os.path.join(
+                                self.root, side, "resources", clean_name
+                            )
+                            if not os.path.isfile(res_path):
+                                self.r.error(
+                                    "%s/files[%d]" % (where, idx),
+                                    "自定义背景图片不存在：%s/resources/%s"
+                                    % (side, clean_name),
+                                )
+            patterns_val = params.get("patterns")
+            if patterns_val is not None:
+                if not isinstance(patterns_val, list) or not patterns_val:
+                    self.r.error("%s/patterns" % where, "必须是非空二维 ASCII 点阵数组")
+                else:
+                    for idx, matrix in enumerate(patterns_val):
+                        if (
+                            not isinstance(matrix, list)
+                            or not matrix
+                            or any(not isinstance(row, str) for row in matrix)
+                        ):
+                            self.r.error(
+                                "%s/patterns[%d]" % (where, idx),
+                                "每组点阵必须是非空字符串数组",
+                            )
 
     def validate_colors(self, where, node):
         for k, v in node.items():

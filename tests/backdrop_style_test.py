@@ -248,6 +248,115 @@ backdropStyle:
         self.assertIn("colors[0]", joined)
         self.assertIn("禁止再嵌套 split", joined)
 
+    def test_macintosh_skin_passes_with_zero_errors_and_warnings(self):
+        skin_dir = SKINS_ROOT / "Macintosh"
+        report = validate_skin.Report()
+        validate_skin.SkinValidator(str(skin_dir), report).validate()
+        self.assertEqual(report.errors, [], "\n".join(report.errors))
+        self.assertEqual(report.warnings, [], "\n".join(report.warnings))
+
+        checked = 0
+        for side in ("light", "dark"):
+            files = sorted((skin_dir / side).glob("*.yaml"))
+            self.assertEqual(len(files), 8, f"Macintosh/{side} 应包含 8 份布局文件")
+            for fp in files:
+                doc = validate_skin.load_yaml(str(fp))
+                bs = doc.get("backdropStyle")
+                self.assertIsInstance(bs, dict, f"Macintosh/{side}/{fp.name} 缺少 backdropStyle")
+                self.assertEqual(bs.get("theme"), "macintosh")
+                self.assertEqual(bs.get("preferredFPS"), 30)
+                self.assertIs(bs.get("pauseInLowPowerMode"), True)
+                self.assertNotIn("overlayColor", bs)
+                mac = bs.get("macintosh")
+                self.assertIsInstance(mac, dict)
+                self.assertEqual(mac.get("preset"), "spectrum1984")
+                self.assertEqual(mac.get("motion"), "glide")
+                self.assertEqual(mac.get("density"), "balanced")
+                self.assertAlmostEqual(mac.get("iconScale"), 0.92, places=2)
+                if side == "dark":
+                    self.assertEqual(len(mac.get("colors", [])), 8)
+                else:
+                    self.assertNotIn("colors", mac)
+
+                # iOS 26+ 顶部圆角与 preediting 候选栏透底约束
+                self.assertEqual(doc["preeditStyle"].get("backgroundStyle"), "transparentBg")
+                self.assertEqual(doc["toolbarStyle"].get("backgroundStyle"), "transparentBg")
+                self.assertEqual(
+                    doc["horizontalCandidatesStyle"].get("backgroundStyle"), "transparentBg"
+                )
+                self.assertNotIn("preeditVeilBg", doc)
+                self.assertNotIn("candidateBarBg", doc)
+                self.assertNotIn("backgroundColor", doc["candidateFilterPanelStyle"])
+
+                # 回车键最后一条规则为空框禁用并关闭动画
+                enter_states = doc["enterButton"]["states"]
+                self.assertEqual(enter_states[-1]["when"], {"returnKeyEnabled": False})
+                self.assertIs(enter_states[-1]["disabled"], True)
+                self.assertIsNone(enter_states[-1].get("animation"))
+
+                if "pinyin" in fp.name.lower() and not fp.name.startswith("iPad"):
+                    comma_btn = doc["commaButton"]
+                    self.assertEqual(comma_btn.get("hintSymbolsGridStyle"), "commaGrid")
+                    self.assertEqual(comma_btn.get("action"), {"character": ","})
+                    self.assertEqual(comma_btn.get("swipeUpAction"), {"character": "."})
+                    cgrid = doc["commaGrid"]
+                    self.assertEqual(cgrid.get("selected"), {"row": 0, "col": 3})
+                    self.assertEqual(cgrid.get("offset"), {"x": 0, "y": -4})
+                    self.assertNotIn("anchor", cgrid)
+                    self.assertIsInstance(cgrid.get("moveStep"), dict)
+                    row_cells = cgrid["symbolRows"][0]
+                    chars = [doc[cn]["action"]["character"] for cn in row_cells]
+                    self.assertEqual(chars, ["，", "、", "；", "。", "：", "“", "”"])
+                checked += 1
+        self.assertEqual(checked, 16)
+
+    def test_macintosh_custom_params_validation(self):
+        valid_yaml = """
+backdropStyle:
+  theme: macintosh
+  preferredFPS: 24
+  pauseInLowPowerMode: true
+  macintosh:
+    preset: spectrum1984
+    motion: glide
+    density: balanced
+    iconScale: 0.5
+    speed: 1.0
+    showsScanlines: false
+    shufflesScenes: false
+    scenes: [welcome, calculator, custom]
+    text: "Hello, Hamster3!"
+    patterns:
+      - - ".##."
+        - "####"
+        - ".##."
+"""
+        report = run_validator_on_yaml(valid_yaml)
+        self.assertEqual(report.errors, [], "\n".join(report.errors))
+        self.assertEqual(report.warnings, [], "\n".join(report.warnings))
+
+        invalid_yaml = """
+backdropStyle:
+  theme: macintosh
+  macintosh:
+    iconScale: 0.2
+    shufflesScenes: "yes"
+    scenes: [welcome, unknownScene]
+    files:
+      - "../secret.png"
+      - "missing_icon.png"
+    patterns:
+      - []
+"""
+        bad = run_validator_on_yaml(invalid_yaml)
+        joined = "\n".join(bad.errors)
+        self.assertIn("macintosh/iconScale", joined)
+        self.assertIn("macintosh/shufflesScenes", joined)
+        self.assertIn("macintosh/scenes[1]", joined)
+        self.assertIn("macintosh/files[0]", joined)
+        self.assertIn("macintosh/files[1]", joined)
+        self.assertIn("macintosh/patterns[0]", joined)
+
 
 if __name__ == "__main__":
     unittest.main()

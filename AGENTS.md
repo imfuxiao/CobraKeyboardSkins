@@ -60,7 +60,21 @@
 - **滑动步进（`moveStep`）**：7 格面板默认高亮 `col: 3` 且 `commaButton` 位于屏幕偏左（`midX ≈ 0.25 * W`），必须显式配置缩小后的水平步进（手机 `36pt` 格宽配 `moveStep: { horizontal: 22, vertical: 45 }`，iPad `40~42pt` 格宽配 `moveStep: { horizontal: 24, vertical: 49 }`），避免手指滑到屏幕最左边缘仍不足 `2.5 * cellStep` 而无法选中最左侧 `，`。
 - **格内居中**：7 个格子的 `text` 前景层全部按第 2 节标准配置固定 `size` + 非负 `insets` 光学居中。
 
-## 4. 构建、预览图与校验清单
+## 4. iOS 26+ 系统键盘顶部圆角与候选栏透底规范
+
+iOS 26+ 宿主为第三方键盘容器强制施加顶部连续圆角（顶冠约 `17~25 pt`）与 Liquid Glass 容壳，而扩展内的 `KeyboardView`、`KeyboardBackdropView` 为严格保持零离屏渲染均维持直角（`cornerRadius == 0`）。此外，当用户启用「内嵌输入」时 `preeditHeight = 0`，`toolbarStyle`、`horizontalCandidatesStyle` 与 `CandidateFilterPanel` 会直接顶格紧贴容器最顶端 `y = 0`。设计带 `backdropStyle` 或顶部背景色的皮肤时，必须遵守以下规则：
+
+- **顶栏三区域透底铁律（动态/全幅背景皮肤）**：
+  - `preeditStyle`、`toolbarStyle`、`horizontalCandidatesStyle` 的 `backgroundStyle` 必须统一指向 `transparentBg`（使用 `#RRGGBB01` 低 Alpha 哑色，严禁 `#00000000` 以防命中穿透）。
+  - 严禁在 `horizontalCandidatesStyle` 或 `preeditStyle` 上铺设不透明或半不透明白底/深底遮罩条（例如 `candidateBarBg`、`preeditVeilBg`）：否则在 `preediting` 输入态会直接遮挡底层 `backdropStyle` 动画，并在 iOS 26+ 顶部左右圆角处暴露直角切边与视觉割裂。
+  - 候选字在动态背景上的可读性应通过高对比文字色，配合 `candidateCellStyle` 的柔和半透圆角胶囊高亮（`preferredBackgroundColor`、`highlightBackgroundColor`）解决，而非整栏盖白底。
+- **候选筛选面板同步透底**：动态/透底背景皮肤中的 `candidateFilterPanelStyle` 应省略顶层 `backgroundColor`（引擎默认回退 `Colors.touchedColor`），仅在选中项、按压项与分组胶囊上使用半透底色，避免展开筛选面板时在 `y = 0` 盖出直角实底。
+- **全幅动态/图片背景顶边渐隐规范**：
+  - `staticImage` 全幅底图皮肤：设置 `topEdgeFadeHeight: 0.20~0.25`（离线 `smoothstep(t^1.35)` 纯 Alpha 羽化）；可按需叠加 `overlayColor`（仅在存在 `staticImage` 时由 `KeyboardBackdropView` 同步顶边羽化）。
+  - 纯程序化动态背景皮肤（无 `staticImage`）：**必须省略 `overlayColor`**（`overlayLayer` 在无静态底图时不做顶边羽化，会直接露出顶边直角）。若动态主题自绘铺满顶缘的高饱和均匀色场（如 `macintosh`），仅在 `~64 pt`（候选栏与首排键交界）做低分段三次 `smoothstep` 仍会产生二阶导数马赫带横纹与饱和度断层——必须在保持 RGB 色相恒定的前提下，将纯 Alpha 大气渐隐延伸至首两排键帽后方（约 `134 pt`，即 `fadeEnd = min(0.56, max(0.26, 134 / H))`），配置 `>= 15` 个采样点的 $C^2$ 连续五次 `smootherstep`（`6u⁵ - 15u⁴ + 10u³`，首尾一二阶导数均归零，确保 `0..25 pt` 顶冠 Alpha `< 2.5%`、中段过渡自然隐入磨砂键帽下方），并在顶部薄雾区延迟深色润色层介入；同时前景不透明像素/精灵/粒子重心锚定中下部按键区并避让 `y < 24~28 pt` 的系统圆角冠部。
+- **实色区域皮肤顶边过渡**：不依赖全幅 `backdropStyle` 的实色区域皮肤（参考 `胭云`），统一采用 3 段式无缝过渡：`preedit` 极淡（`#RRGGBB03`）+ `toolbar` 5 段 `smoothstep`（位置 `0.00 / 0.25 / 0.50 / 0.75 / 1.00`）+ `keyboard` 实色衔接。
+
+## 5. 构建、预览图与校验清单
 
 - **Jsonnet 皮肤**（如 `胭云`、`莫吉托`）：
   1. 修改 `jsonnet/` 源码；
