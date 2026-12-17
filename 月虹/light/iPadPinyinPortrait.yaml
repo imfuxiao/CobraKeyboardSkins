@@ -54,8 +54,8 @@ toolbarHeight: 42
 keyboardHeight: 264
 fusedAreaBg: {buttonStyleType: geometry, normalColor: '#F2F6FA01', highlightColor: '#F2F6FA01'}
 preeditStyle: {backgroundStyle: fusedAreaBg, foregroundStyle: preeditFg, insets: {top: 2, left: 12, bottom: 1, right: 12}}
-_tx1: &tx1 {buttonStyleType: text, fontSize: 11.5, fontWeight: semibold, center: {x: 0.62, y: 0.5}, normalColor: '#8C9BAE98', highlightColor: '#8C9BAE98', size: {width: 33, height: 18}}
-_tx6: &tx6 {buttonStyleType: text, fontSize: 11.5, fontWeight: semibold, center: {x: 0.35, y: 0.35}, normalColor: '#2C3E55', highlightColor: '#2C3E55', size: {width: 33, height: 18}}
+_tx1: &tx1 {buttonStyleType: text, fontSize: 11.5, fontWeight: semibold, center: {x: 0.37, y: 0.5}, normalColor: '#8C9BAE98', highlightColor: '#8C9BAE98', size: {width: 33, height: 18}}
+_tx6: &tx6 {buttonStyleType: text, fontSize: 11.5, fontWeight: semibold, center: {x: 0.37, y: 0.5}, normalColor: '#2C3E55', highlightColor: '#2C3E55', size: {width: 33, height: 18}}
 _tx14: &tx14 {buttonStyleType: text, fontSize: 14.8, fontWeight: semibold, center: {x: 0.5, y: 0.42}, normalColor: '#FFFFFF', highlightColor: '#FFFFFF', size: {width: 51, height: 29}, normalShadowColor: '#101C2E34', highlightShadowColor: '#0C16242A', shadowRadius: 1.55, shadowOffset: {x: 0, y: 0.35}, highlightShadowRadius: 1.05, highlightShadowOffset: {x: 0, y: 0.18}}
 _tx15: &tx15 {buttonStyleType: text, fontSize: 7.8, fontWeight: semibold, center: {x: 0.5, y: 0.72}, normalColor: '#FFFFFFEB', highlightColor: '#FFFFFF', size: {width: 42, height: 19}, normalShadowColor: '#101C2E1E', highlightShadowColor: '#0C162418', shadowRadius: 1.05, shadowOffset: {x: 0, y: 0.2}, highlightShadowRadius: 0.7, highlightShadowOffset: {x: 0, y: 0.1}}
 _tx16: &tx16 {buttonStyleType: text, fontSize: 18.0, fontWeight: medium, center: {x: 0.5, y: 0.47}, normalColor: '#1E2E42', highlightColor: '#FFFFFF', size: {width: 34, height: 31}, normalShadowColor: '#00000000', highlightShadowColor: '#5A140232', shadowRadius: 1.35, shadowOffset: {x: 0, y: 0.35}}
@@ -81,61 +81,55 @@ tbTapScaleAnim: {animationType: scale, scale: 0.92, pressDuration: 40, releaseDu
 tbMenuIcon: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: icon_grid_3x3}, highlightImage: {file: moonbow_atlas, image: icon_grid_3x3_pressed}, size: {width: 22.0, height: 22.0}}
 tbMenuButton: {size: {width: 38}, foregroundStyle: tbMenuIcon, action: {shortcut: '#keyboardMenu'}, animation: [tbTapScaleAnim]}
 tbPillBg_moonbow: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#FFF4F8EC', '#ECF6FEE0'], highlightColor: ['#FFF4F8EC', '#ECF6FEE0'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#B86EFAB4', highlightShadowColor: '#B86EFAB4', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 5.6, highlightShadowRadius: 7.0, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.3}}
-tbPillLed_moonbow: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: pill_led_6seg_moonbow}, highlightImage: {file: moonbow_atlas, image: pill_led_6seg_moonbow}, size: {width: 32.0, height: 7.8}, center: {x: 0.35, y: 0.72}}
 tbPillGlow_moonbow: {animationType: breathe, target: tbPillBg_moonbow, duration: 3000, preferredFPS: 30, minShadowOpacity: 0.22, maxShadowOpacity: 1.0, pauseWhileHighlighted: true, pauseInLowPowerMode: true}
 tbPillBg_azure: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#EEF5FFEC', '#D6E8FEE0'], highlightColor: ['#EEF5FFEC', '#D6E8FEE0'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#3E88F8B4', highlightShadowColor: '#3E88F8B4', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 5.6, highlightShadowRadius: 7.0, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.3}}
-tbPillLed_azure: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: pill_led_6seg_azure}, highlightImage: {file: moonbow_atlas, image: pill_led_6seg_azure}, size: {width: 32.0, height: 7.8}, center: {x: 0.35, y: 0.72}}
 tbPillGlow_azure: {animationType: breathe, target: tbPillBg_azure, duration: 3000, preferredFPS: 30, minShadowOpacity: 0.22, maxShadowOpacity: 1.0, pauseWhileHighlighted: true, pauseInLowPowerMode: true}
 tbPillBg_violet: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#F5F0FFEC', '#E6DCFEE0'], highlightColor: ['#F5F0FFEC', '#E6DCFEE0'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#9458F8B4', highlightShadowColor: '#9458F8B4', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 5.6, highlightShadowRadius: 7.0, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.3}}
-tbPillLed_violet: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: pill_led_6seg_violet}, highlightImage: {file: moonbow_atlas, image: pill_led_6seg_violet}, size: {width: 32.0, height: 7.8}, center: {x: 0.35, y: 0.72}}
 tbPillGlow_violet: {animationType: breathe, target: tbPillBg_violet, duration: 3000, preferredFPS: 30, minShadowOpacity: 0.22, maxShadowOpacity: 1.0, pauseWhileHighlighted: true, pauseInLowPowerMode: true}
 tbPillBg_sakura: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#FFF0F6EC', '#FCDCEAE0'], highlightColor: ['#FFF0F6EC', '#FCDCEAE0'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#F44A90B4', highlightShadowColor: '#F44A90B4', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 5.6, highlightShadowRadius: 7.0, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.3}}
-tbPillLed_sakura: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: pill_led_6seg_sakura}, highlightImage: {file: moonbow_atlas, image: pill_led_6seg_sakura}, size: {width: 32.0, height: 7.8}, center: {x: 0.35, y: 0.72}}
 tbPillGlow_sakura: {animationType: breathe, target: tbPillBg_sakura, duration: 3000, preferredFPS: 30, minShadowOpacity: 0.22, maxShadowOpacity: 1.0, pauseWhileHighlighted: true, pauseInLowPowerMode: true}
 tbPillBg_amber: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#FFF4EEEC', '#FDE0D2E0'], highlightColor: ['#FFF4EEEC', '#FDE0D2E0'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#FF6838B4', highlightShadowColor: '#FF6838B4', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 5.6, highlightShadowRadius: 7.0, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.3}}
-tbPillLed_amber: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: pill_led_6seg_amber}, highlightImage: {file: moonbow_atlas, image: pill_led_6seg_amber}, size: {width: 32.0, height: 7.8}, center: {x: 0.35, y: 0.72}}
 tbPillGlow_amber: {animationType: breathe, target: tbPillBg_amber, duration: 3000, preferredFPS: 30, minShadowOpacity: 0.22, maxShadowOpacity: 1.0, pauseWhileHighlighted: true, pauseInLowPowerMode: true}
 tbPillBg_mute: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#EAEFF5DC', '#D8E1ECD4'], highlightColor: ['#EAEFF5DC', '#D8E1ECD4'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#1420321E', highlightShadowColor: '#1420321E', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 1.8, highlightShadowRadius: 1.4, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.4}}
-tbPillLed_mute: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: pill_led_6seg_mute}, highlightImage: {file: moonbow_atlas, image: pill_led_6seg_mute}, size: {width: 32.0, height: 7.8}, center: {x: 0.35, y: 0.72}}
 tbPillBg_disabled: {buttonStyleType: geometry, insets: {top: 4.0, bottom: 4.0, left: 2.0, right: 2.0}, cornerRadius: half, cornerCurve: continuous, normalColor: ['#E4EAF2C8', '#D2DCE8C0'], highlightColor: ['#E4EAF2C8', '#D2DCE8C0'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.5, y: 0.0}, colorEndPoint: {x: 0.5, y: 1.0}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#14203214', highlightShadowColor: '#14203214', shadowOpacity: 1.0, highlightShadowOpacity: 1.0, shadowRadius: 1.8, highlightShadowRadius: 1.4, shadowOffset: {x: 0, y: 0.6}, highlightShadowOffset: {x: 0, y: 0.4}}
-tbColSwatch_disabled: {buttonStyleType: geometry, size: {width: 16.5, height: 16.5}, aspectRatio: 1.0, center: {x: 0.25, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#CBD5E1A8', '#94A3B8A8'], highlightColor: ['#CBD5E1A8', '#94A3B8A8'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial}
-tbColSwatch_moonbow: {buttonStyleType: geometry, size: {width: 16.5, height: 16.5}, aspectRatio: 1.0, center: {x: 0.25, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#FF8664', '#F45E9A', '#A268F8', '#5496FA', '#38C8F2', '#FF8664'], highlightColor: ['#FF8664', '#F45E9A', '#A268F8', '#5496FA', '#38C8F2', '#FF8664'], colorLocation: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0], colorStartPoint: {x: 0.5, y: 0.5}, colorEndPoint: {x: 0.5, y: 0.0}, colorGradientType: conic, shadowPathMode: bounds, normalShadowColor: '#B86EFAB4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
-tbColLbl_moonbow: {buttonStyleType: text, text: 月虹, fontSize: 11.5, fontWeight: semibold, center: {x: 0.62, y: 0.5}, normalColor: '#86349E', highlightColor: '#86349E', size: {width: 33, height: 18}}
+tbColSwatch_disabled: {buttonStyleType: geometry, size: {width: 16.5, height: 16.5}, aspectRatio: 1.0, center: {x: 0.78, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#CBD5E1A8', '#94A3B8A8'], highlightColor: ['#CBD5E1A8', '#94A3B8A8'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial}
+tbColSwatch_moonbow: {buttonStyleType: geometry, size: {width: 16.5, height: 16.5}, aspectRatio: 1.0, center: {x: 0.78, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#FF8664', '#F45E9A', '#A268F8', '#5496FA', '#38C8F2', '#FF8664'], highlightColor: ['#FF8664', '#F45E9A', '#A268F8', '#5496FA', '#38C8F2', '#FF8664'], colorLocation: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0], colorStartPoint: {x: 0.5, y: 0.5}, colorEndPoint: {x: 0.5, y: 0.0}, colorGradientType: conic, shadowPathMode: bounds, normalShadowColor: '#B86EFAB4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
+tbColLbl_moonbow: {buttonStyleType: text, text: 月虹, fontSize: 11.5, fontWeight: semibold, center: {x: 0.37, y: 0.5}, normalColor: '#86349E', highlightColor: '#86349E', size: {width: 33, height: 18}}
 tbColLbl_dis_moonbow: {<<: *tx1, text: 月虹}
-tbColSwatch_azure: {buttonStyleType: geometry, size: {width: 16.5, height: 16.5}, aspectRatio: 1.0, center: {x: 0.25, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#94C2FF', '#3678EE'], highlightColor: ['#94C2FF', '#3678EE'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#3E88F8B4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
-tbColLbl_azure: {buttonStyleType: text, text: 星蓝, fontSize: 11.5, fontWeight: semibold, center: {x: 0.62, y: 0.5}, normalColor: '#1D5BBF', highlightColor: '#1D5BBF', size: {width: 33, height: 18}}
+tbColSwatch_azure: {buttonStyleType: geometry, size: {width: 16.5, height: 16.5}, aspectRatio: 1.0, center: {x: 0.78, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#94C2FF', '#3678EE'], highlightColor: ['#94C2FF', '#3678EE'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#3E88F8B4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
+tbColLbl_azure: {buttonStyleType: text, text: 星蓝, fontSize: 11.5, fontWeight: semibold, center: {x: 0.37, y: 0.5}, normalColor: '#1D5BBF', highlightColor: '#1D5BBF', size: {width: 33, height: 18}}
 tbColLbl_dis_azure: {<<: *tx1, text: 星蓝}
-tbColSwatch_violet: {buttonStyleType: geometry, size: {width: 16.5, height: 16.5}, aspectRatio: 1.0, center: {x: 0.25, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#CBA8FF', '#8446EC'], highlightColor: ['#CBA8FF', '#8446EC'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#9458F8B4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
-tbColLbl_violet: {buttonStyleType: text, text: 星紫, fontSize: 11.5, fontWeight: semibold, center: {x: 0.62, y: 0.5}, normalColor: '#6B28C4', highlightColor: '#6B28C4', size: {width: 33, height: 18}}
+tbColSwatch_violet: {buttonStyleType: geometry, size: {width: 16.5, height: 16.5}, aspectRatio: 1.0, center: {x: 0.78, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#CBA8FF', '#8446EC'], highlightColor: ['#CBA8FF', '#8446EC'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#9458F8B4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
+tbColLbl_violet: {buttonStyleType: text, text: 星紫, fontSize: 11.5, fontWeight: semibold, center: {x: 0.37, y: 0.5}, normalColor: '#6B28C4', highlightColor: '#6B28C4', size: {width: 33, height: 18}}
 tbColLbl_dis_violet: {<<: *tx1, text: 星紫}
-tbColSwatch_sakura: {buttonStyleType: geometry, size: {width: 16.5, height: 16.5}, aspectRatio: 1.0, center: {x: 0.25, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#FFA8CC', '#E64086'], highlightColor: ['#FFA8CC', '#E64086'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#F44A90B4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
-tbColLbl_sakura: {buttonStyleType: text, text: 樱霞, fontSize: 11.5, fontWeight: semibold, center: {x: 0.62, y: 0.5}, normalColor: '#BE185D', highlightColor: '#BE185D', size: {width: 33, height: 18}}
+tbColSwatch_sakura: {buttonStyleType: geometry, size: {width: 16.5, height: 16.5}, aspectRatio: 1.0, center: {x: 0.78, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#FFA8CC', '#E64086'], highlightColor: ['#FFA8CC', '#E64086'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#F44A90B4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
+tbColLbl_sakura: {buttonStyleType: text, text: 樱霞, fontSize: 11.5, fontWeight: semibold, center: {x: 0.37, y: 0.5}, normalColor: '#BE185D', highlightColor: '#BE185D', size: {width: 33, height: 18}}
 tbColLbl_dis_sakura: {<<: *tx1, text: 樱霞}
-tbColSwatch_amber: {buttonStyleType: geometry, size: {width: 16.5, height: 16.5}, aspectRatio: 1.0, center: {x: 0.25, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#FFB880', '#F2562A'], highlightColor: ['#FFB880', '#F2562A'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#FF6838B4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
-tbColLbl_amber: {buttonStyleType: text, text: 暖珀, fontSize: 11.5, fontWeight: semibold, center: {x: 0.62, y: 0.5}, normalColor: '#C83E18', highlightColor: '#C83E18', size: {width: 33, height: 18}}
+tbColSwatch_amber: {buttonStyleType: geometry, size: {width: 16.5, height: 16.5}, aspectRatio: 1.0, center: {x: 0.78, y: 0.5}, cornerRadius: half, cornerCurve: circular, normalColor: ['#FFB880', '#F2562A'], highlightColor: ['#FFB880', '#F2562A'], colorLocation: [0.0, 1.0], colorStartPoint: {x: 0.2, y: 0.1}, colorEndPoint: {x: 0.85, y: 0.9}, colorGradientType: axial, shadowPathMode: bounds, normalShadowColor: '#FF6838B4', shadowOpacity: 0.95, shadowRadius: 3.2, shadowOffset: {x: 0, y: 0}}
+tbColLbl_amber: {buttonStyleType: text, text: 暖珀, fontSize: 11.5, fontWeight: semibold, center: {x: 0.37, y: 0.5}, normalColor: '#C83E18', highlightColor: '#C83E18', size: {width: 33, height: 18}}
 tbColLbl_dis_amber: {<<: *tx1, text: 暖珀}
 tbPillPressAnim: {animationType: transform, holdUntilRelease: true, completePressOnTap: true, duration: 40, releaseDuration: 115, timing: [0.16, 0.86, 0.3, 1.0], releaseTiming: [0.22, 1.08, 0.36, 1.0], endPosition: {x: 0, y: 0.8}, endScale: 0.968}
 tbColorButton:
   size: {width: 94}
   pressedZPosition: 24
   backgroundStyle: tbPillBg_moonbow
-  foregroundStyle: [tbColSwatch_moonbow, tbColLbl_moonbow]
+  foregroundStyle: [tbColLbl_moonbow, tbColSwatch_moonbow]
   action: {toggleSkinState: {key: rgb, values: ['', breath_azure, breath_violet, breath_sakura, breath_amber]}}
   animation: [tbPillPressAnim, tbPillGlow_moonbow]
   states:
-  - {when: *w_az, backgroundStyle: tbPillBg_azure, foregroundStyle: [tbColSwatch_azure, tbColLbl_azure], animation: [tbPillPressAnim, tbPillGlow_azure]}
-  - {when: *w_vi, backgroundStyle: tbPillBg_violet, foregroundStyle: [tbColSwatch_violet, tbColLbl_violet], animation: [tbPillPressAnim, tbPillGlow_violet]}
-  - {when: *w_sa, backgroundStyle: tbPillBg_sakura, foregroundStyle: [tbColSwatch_sakura, tbColLbl_sakura], animation: [tbPillPressAnim, tbPillGlow_sakura]}
-  - {when: *w_am, backgroundStyle: tbPillBg_amber, foregroundStyle: [tbColSwatch_amber, tbColLbl_amber], animation: [tbPillPressAnim, tbPillGlow_amber]}
+  - {when: *w_az, backgroundStyle: tbPillBg_azure, foregroundStyle: [tbColLbl_azure, tbColSwatch_azure], animation: [tbPillPressAnim, tbPillGlow_azure]}
+  - {when: *w_vi, backgroundStyle: tbPillBg_violet, foregroundStyle: [tbColLbl_violet, tbColSwatch_violet], animation: [tbPillPressAnim, tbPillGlow_violet]}
+  - {when: *w_sa, backgroundStyle: tbPillBg_sakura, foregroundStyle: [tbColLbl_sakura, tbColSwatch_sakura], animation: [tbPillPressAnim, tbPillGlow_sakura]}
+  - {when: *w_am, backgroundStyle: tbPillBg_amber, foregroundStyle: [tbColLbl_amber, tbColSwatch_amber], animation: [tbPillPressAnim, tbPillGlow_amber]}
   - {when: {skinState: rgb, value: [wave_moonbow, wave_azure, wave_violet, wave_sakura, wave_amber]}, action: {toggleSkinState: {key: rgb, values: [wave_moonbow, wave_azure, wave_violet, wave_sakura, wave_amber]}}}
   - {when: *w_sng5, action: {toggleSkinState: {key: rgb, values: [single_moonbow, single_azure, single_violet, single_sakura, single_amber]}}}
   - {when: *w_rip5, action: {toggleSkinState: {key: rgb, values: [ripple_moonbow, ripple_azure, ripple_violet, ripple_sakura, ripple_amber]}}}
   - {when: *w_crs5, action: {toggleSkinState: {key: rgb, values: [cross_moonbow, cross_azure, cross_violet, cross_sakura, cross_amber]}}}
-  - {when: {skinState: rgb, value: mute_moonbow}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColSwatch_disabled, tbColLbl_dis_moonbow], animation: ~}
-  - {when: {skinState: rgb, value: mute_azure}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColSwatch_disabled, tbColLbl_dis_azure], animation: ~}
-  - {when: {skinState: rgb, value: mute_violet}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColSwatch_disabled, tbColLbl_dis_violet], animation: ~}
-  - {when: {skinState: rgb, value: mute_sakura}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColSwatch_disabled, tbColLbl_dis_sakura], animation: ~}
-  - {when: {skinState: rgb, value: mute_amber}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColSwatch_disabled, tbColLbl_dis_amber], animation: ~}
+  - {when: {skinState: rgb, value: mute_moonbow}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColLbl_dis_moonbow, tbColSwatch_disabled], animation: ~}
+  - {when: {skinState: rgb, value: mute_azure}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColLbl_dis_azure, tbColSwatch_disabled], animation: ~}
+  - {when: {skinState: rgb, value: mute_violet}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColLbl_dis_violet, tbColSwatch_disabled], animation: ~}
+  - {when: {skinState: rgb, value: mute_sakura}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColLbl_dis_sakura, tbColSwatch_disabled], animation: ~}
+  - {when: {skinState: rgb, value: mute_amber}, disabled: true, backgroundStyle: tbPillBg_disabled, foregroundStyle: [tbColLbl_dis_amber, tbColSwatch_disabled], animation: ~}
 tbKnobFg: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: knob_idle}, highlightImage: {file: moonbow_atlas, image: knob_pressed}, size: {width: 21.5, height: 21.5}, center: {x: 0.79, y: 0.5}}
 tbKnobRotateAnim: {animationType: transform, target: tbKnobFg, holdUntilRelease: true, completePressOnTap: true, duration: 65, releaseDuration: 150, timing: easeOut, releaseTiming: [0.24, 1.16, 0.4, 1.0], useRotation: true, startAngle: 0, endAngle: 45, endScale: 0.968}
 tbModeLbl_breath: {<<: *tx6, text: 呼吸}
@@ -143,12 +137,12 @@ tbModeLbl_wave: {<<: *tx6, text: 流光}
 tbModeLbl_single: {<<: *tx6, text: 单点}
 tbModeLbl_ripple: {<<: *tx6, text: 涟漪}
 tbModeLbl_cross: {<<: *tx6, text: 十字}
-tbModeLbl_mute: {buttonStyleType: text, text: 关灯, fontSize: 11.5, fontWeight: semibold, center: {x: 0.35, y: 0.35}, normalColor: '#64748B', highlightColor: '#64748B', size: {width: 33, height: 18}}
+tbModeLbl_mute: {buttonStyleType: text, text: 关灯, fontSize: 11.5, fontWeight: semibold, center: {x: 0.37, y: 0.5}, normalColor: '#64748B', highlightColor: '#64748B', size: {width: 33, height: 18}}
 tbLightKnobButton:
   size: {width: 94}
   pressedZPosition: 24
   backgroundStyle: tbPillBg_moonbow
-  foregroundStyle: [tbModeLbl_breath, tbPillLed_moonbow, tbKnobFg]
+  foregroundStyle: [tbModeLbl_breath, tbKnobFg]
   action: {toggleSkinState: {key: rgb, values: ['', wave_moonbow, single_moonbow, ripple_moonbow, cross_moonbow, mute_moonbow]}}
   animation: [tbKnobRotateAnim, tbPillPressAnim, tbPillGlow_moonbow]
   states:
@@ -156,31 +150,11 @@ tbLightKnobButton:
   - {when: {skinState: rgb, value: [breath_violet, wave_violet, single_violet, ripple_violet, cross_violet, mute_violet]}, backgroundStyle: tbPillBg_violet, action: {toggleSkinState: {key: rgb, values: [breath_violet, wave_violet, single_violet, ripple_violet, cross_violet, mute_violet]}}, animation: [tbKnobRotateAnim, tbPillPressAnim, tbPillGlow_violet]}
   - {when: {skinState: rgb, value: [breath_sakura, wave_sakura, single_sakura, ripple_sakura, cross_sakura, mute_sakura]}, backgroundStyle: tbPillBg_sakura, action: {toggleSkinState: {key: rgb, values: [breath_sakura, wave_sakura, single_sakura, ripple_sakura, cross_sakura, mute_sakura]}}, animation: [tbKnobRotateAnim, tbPillPressAnim, tbPillGlow_sakura]}
   - {when: {skinState: rgb, value: [breath_amber, wave_amber, single_amber, ripple_amber, cross_amber, mute_amber]}, backgroundStyle: tbPillBg_amber, action: {toggleSkinState: {key: rgb, values: [breath_amber, wave_amber, single_amber, ripple_amber, cross_amber, mute_amber]}}, animation: [tbKnobRotateAnim, tbPillPressAnim, tbPillGlow_amber]}
-  - {when: {skinState: rgb, value: breath_azure}, foregroundStyle: [tbModeLbl_breath, tbPillLed_azure, tbKnobFg]}
-  - {when: {skinState: rgb, value: breath_violet}, foregroundStyle: [tbModeLbl_breath, tbPillLed_violet, tbKnobFg]}
-  - {when: {skinState: rgb, value: breath_sakura}, foregroundStyle: [tbModeLbl_breath, tbPillLed_sakura, tbKnobFg]}
-  - {when: {skinState: rgb, value: breath_amber}, foregroundStyle: [tbModeLbl_breath, tbPillLed_amber, tbKnobFg]}
-  - {when: *w_wav_mb, foregroundStyle: [tbModeLbl_wave, tbPillLed_moonbow, tbKnobFg]}
-  - {when: {skinState: rgb, value: wave_azure}, foregroundStyle: [tbModeLbl_wave, tbPillLed_azure, tbKnobFg]}
-  - {when: {skinState: rgb, value: wave_violet}, foregroundStyle: [tbModeLbl_wave, tbPillLed_violet, tbKnobFg]}
-  - {when: {skinState: rgb, value: wave_sakura}, foregroundStyle: [tbModeLbl_wave, tbPillLed_sakura, tbKnobFg]}
-  - {when: {skinState: rgb, value: wave_amber}, foregroundStyle: [tbModeLbl_wave, tbPillLed_amber, tbKnobFg]}
-  - {when: {skinState: rgb, value: single_moonbow}, foregroundStyle: [tbModeLbl_single, tbPillLed_moonbow, tbKnobFg]}
-  - {when: {skinState: rgb, value: single_azure}, foregroundStyle: [tbModeLbl_single, tbPillLed_azure, tbKnobFg]}
-  - {when: {skinState: rgb, value: single_violet}, foregroundStyle: [tbModeLbl_single, tbPillLed_violet, tbKnobFg]}
-  - {when: {skinState: rgb, value: single_sakura}, foregroundStyle: [tbModeLbl_single, tbPillLed_sakura, tbKnobFg]}
-  - {when: {skinState: rgb, value: single_amber}, foregroundStyle: [tbModeLbl_single, tbPillLed_amber, tbKnobFg]}
-  - {when: {skinState: rgb, value: ripple_moonbow}, foregroundStyle: [tbModeLbl_ripple, tbPillLed_moonbow, tbKnobFg]}
-  - {when: {skinState: rgb, value: ripple_azure}, foregroundStyle: [tbModeLbl_ripple, tbPillLed_azure, tbKnobFg]}
-  - {when: {skinState: rgb, value: ripple_violet}, foregroundStyle: [tbModeLbl_ripple, tbPillLed_violet, tbKnobFg]}
-  - {when: {skinState: rgb, value: ripple_sakura}, foregroundStyle: [tbModeLbl_ripple, tbPillLed_sakura, tbKnobFg]}
-  - {when: {skinState: rgb, value: ripple_amber}, foregroundStyle: [tbModeLbl_ripple, tbPillLed_amber, tbKnobFg]}
-  - {when: {skinState: rgb, value: cross_moonbow}, foregroundStyle: [tbModeLbl_cross, tbPillLed_moonbow, tbKnobFg]}
-  - {when: {skinState: rgb, value: cross_azure}, foregroundStyle: [tbModeLbl_cross, tbPillLed_azure, tbKnobFg]}
-  - {when: {skinState: rgb, value: cross_violet}, foregroundStyle: [tbModeLbl_cross, tbPillLed_violet, tbKnobFg]}
-  - {when: {skinState: rgb, value: cross_sakura}, foregroundStyle: [tbModeLbl_cross, tbPillLed_sakura, tbKnobFg]}
-  - {when: {skinState: rgb, value: cross_amber}, foregroundStyle: [tbModeLbl_cross, tbPillLed_amber, tbKnobFg]}
-  - {when: *w_mute5, backgroundStyle: tbPillBg_mute, foregroundStyle: [tbModeLbl_mute, tbPillLed_mute, tbKnobFg], animation: [tbKnobRotateAnim, tbPillPressAnim]}
+  - {when: {skinState: rgb, value: [wave_moonbow, wave_azure, wave_violet, wave_sakura, wave_amber]}, foregroundStyle: [tbModeLbl_wave, tbKnobFg]}
+  - {when: *w_sng5, foregroundStyle: [tbModeLbl_single, tbKnobFg]}
+  - {when: *w_rip5, foregroundStyle: [tbModeLbl_ripple, tbKnobFg]}
+  - {when: *w_crs5, foregroundStyle: [tbModeLbl_cross, tbKnobFg]}
+  - {when: *w_mute5, backgroundStyle: tbPillBg_mute, foregroundStyle: [tbModeLbl_mute, tbKnobFg], animation: [tbKnobRotateAnim, tbPillPressAnim]}
 tbDismissIcon: {buttonStyleType: fileImage, contentMode: scaleAspectFit, normalImage: {file: moonbow_atlas, image: icon_wave_dismiss}, highlightImage: {file: moonbow_atlas, image: icon_wave_dismiss_pressed}, size: {width: 22.0, height: 22.0}}
 tbDismissButton: {size: {width: 38}, foregroundStyle: tbDismissIcon, action: dismissKeyboard, animation: [tbTapScaleAnim]}
 horizontalCandidatesStyle: {backgroundStyle: fusedAreaBg, insets: {top: 2, left: 8, bottom: 2, right: 6}}
