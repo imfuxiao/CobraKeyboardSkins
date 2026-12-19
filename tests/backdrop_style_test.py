@@ -373,27 +373,33 @@ backdropStyle:
                 bs = doc.get("backdropStyle")
                 self.assertIsInstance(bs, dict, f"Matrix/{side}/{fp.name} 缺少 backdropStyle")
                 self.assertEqual(bs.get("theme"), "matrixRain")
-                self.assertEqual(bs.get("preferredFPS"), 30)
+                self.assertEqual(bs.get("preferredFPS"), 60)
                 self.assertIs(bs.get("pauseInLowPowerMode"), True)
                 self.assertNotIn("overlayColor", bs)
                 mr = bs.get("matrixRain")
                 self.assertIsInstance(mr, dict)
                 self.assertEqual(mr.get("charset"), "binary")
-                self.assertAlmostEqual(mr.get("glyphScale"), 1.05, places=2)
-                self.assertAlmostEqual(mr.get("trailLength"), 1.12, places=2)
-                self.assertAlmostEqual(mr.get("speed"), 1.05, places=2)
+                self.assertAlmostEqual(mr.get("glyphScale"), 1.0, places=2)
+                self.assertAlmostEqual(mr.get("trailLength"), 1.08, places=2)
+                self.assertAlmostEqual(mr.get("speed"), 1.0, places=2)
                 if fp.stem.startswith("iPad") and fp.stem.endswith("Landscape"):
-                    self.assertEqual(mr.get("columnCount"), 24)
-                elif fp.stem.startswith("iPad") or fp.stem.endswith("Landscape"):
                     self.assertEqual(mr.get("columnCount"), 22)
+                elif fp.stem.startswith("iPad") or fp.stem.endswith("Landscape"):
+                    self.assertEqual(mr.get("columnCount"), 21)
                 else:
                     self.assertEqual(mr.get("columnCount"), 18)
                 if side == "dark":
-                    self.assertEqual(mr.get("preset"), "matrixGreen")
+                    self.assertEqual(mr.get("preset"), "amberCyan")
                     self.assertEqual(mr.get("backgroundColor"), "#000000")
                 else:
-                    self.assertEqual(mr.get("color"), "#00AD38")
-                    self.assertEqual(mr.get("backgroundColor"), "#D6EFE088")
+                    self.assertEqual(mr.get("colors"), ["#00A858", "#008EC8"])
+                    self.assertEqual(mr.get("backgroundColor"), "#CAE8EA9E")
+
+                # 移除逐键 24fps 边环常驻动画，保持 60fps/30fps 整数倍帧率协调与零触控 IPC 抖动
+                self.assertNotIn("keyEdgeRim", doc)
+                self.assertNotIn("ambientKeyRim", doc)
+                self.assertEqual(doc["spaceBarBreathe"].get("preferredFPS"), 30)
+                self.assertEqual(doc["enterAccentBreathe"].get("preferredFPS"), 30)
 
                 # iOS 26+ 顶部圆角与 preediting 候选栏透底约束
                 self.assertEqual(doc["preeditStyle"].get("backgroundStyle"), "transparentBg")
@@ -435,13 +441,16 @@ backdropStyle:
   pauseInLowPowerMode: true
   matrixRain:
     charset: binary
-    preset: matrixGreen
+    preset: amberCyan
+    colors:
+      - "#FFC83B"
+      - "#1EE3FF"
     backgroundColor: "#000000"
     columnCount: 20
-    glyphScale: 1.05
-    trailLength: 1.15
-    speed: 1.1
-    text: "0123456789"
+    glyphScale: 1.0
+    trailLength: 1.08
+    speed: 1.0
+    text: "01"
     shufflesColumns: false
 """
         report = run_validator_on_yaml(valid_yaml)
@@ -452,6 +461,9 @@ backdropStyle:
 backdropStyle:
   theme: matrixRain
   matrixRain:
+    preset: unknownMatrix
+    colors:
+      - "#ZZZZZZ"
     charset: katakana
     columnCount: 40
     glyphScale: 2.0
@@ -462,6 +474,8 @@ backdropStyle:
 """
         bad = run_validator_on_yaml(invalid_yaml)
         joined = "\n".join(bad.errors)
+        self.assertIn("matrixRain/preset", joined)
+        self.assertIn("matrixRain/colors[0]", joined)
         self.assertIn("matrixRain/charset", joined)
         self.assertIn("matrixRain/columnCount", joined)
         self.assertIn("matrixRain/glyphScale", joined)
@@ -469,6 +483,172 @@ backdropStyle:
         self.assertIn("matrixRain/speed", joined)
         self.assertIn("matrixRain/shufflesColumns", joined)
         self.assertIn("matrixRain/text", joined)
+
+        too_many_colors_yaml = """
+backdropStyle:
+  theme: matrixRain
+  matrixRain:
+    colors:
+      - "#FFC83B"
+      - "#1EE3FF"
+      - "#00FF41"
+      - "#FF3B5C"
+      - "#B87BFF"
+"""
+        too_many = run_validator_on_yaml(too_many_colors_yaml)
+        self.assertTrue(
+            any("matrixRain/colors" in msg and "4" in msg for msg in too_many.errors),
+            f"期望超过 4 色报错，实际：{too_many.errors}",
+        )
+
+    def test_circuit_skin_passes_with_zero_errors_and_warnings(self):
+        skin_dir = SKINS_ROOT / "Circuit"
+        report = validate_skin.Report()
+        validate_skin.SkinValidator(str(skin_dir), report).validate()
+        self.assertEqual(report.errors, [], "\n".join(report.errors))
+        self.assertEqual(report.warnings, [], "\n".join(report.warnings))
+
+        checked = 0
+        for side in ("light", "dark"):
+            files = sorted((skin_dir / side).glob("*.yaml"))
+            self.assertEqual(len(files), 8, f"Circuit/{side} 应包含 8 份布局文件")
+            for fp in files:
+                doc = validate_skin.load_yaml(str(fp))
+                bs = doc.get("backdropStyle")
+                self.assertIsInstance(bs, dict, f"Circuit/{side}/{fp.name} 缺少 backdropStyle")
+                self.assertEqual(bs.get("theme"), "circuit")
+                self.assertEqual(bs.get("preferredFPS"), 30)
+                self.assertIs(bs.get("pauseInLowPowerMode"), True)
+                self.assertNotIn("overlayColor", bs)
+                cc = bs.get("circuit")
+                self.assertIsInstance(cc, dict)
+                self.assertEqual(cc.get("density"), "standard")
+                self.assertAlmostEqual(cc.get("pulseLength"), 0.16, places=2)
+                self.assertAlmostEqual(cc.get("speed"), 1.0, places=2)
+                self.assertEqual(cc.get("seed"), 2026)
+
+                # states 支持三档一键切换（赛博青 / 熔岩赤金 / 银白硅晶）
+                states = bs.get("states")
+                self.assertIsInstance(states, list)
+                self.assertEqual(len(states), 2)
+                self.assertEqual(
+                    states[0].get("when"), {"skinState": "circuitMode", "value": "magma"}
+                )
+                self.assertEqual(
+                    states[1].get("when"), {"skinState": "circuitMode", "value": "mono"}
+                )
+
+                if side == "dark":
+                    self.assertEqual(cc.get("preset"), "cyberCyan")
+                    self.assertEqual(cc.get("color"), "#1CE8FF")
+                    self.assertEqual(cc.get("backgroundColor"), "#11161A")
+                    self.assertEqual(states[0]["circuit"].get("color"), "#FF7A1A")
+                    self.assertEqual(states[0]["circuit"].get("backgroundColor"), "#170A07")
+                    self.assertEqual(states[1]["circuit"].get("color"), "#EEF4FA")
+                    self.assertEqual(states[1]["circuit"].get("backgroundColor"), "#141619")
+                else:
+                    self.assertEqual(cc.get("color"), "#0096B4")
+                    self.assertEqual(cc.get("backgroundColor"), "#DCEFF48C")
+                    self.assertEqual(states[0]["circuit"].get("color"), "#D44812")
+                    self.assertEqual(states[0]["circuit"].get("backgroundColor"), "#F7E6DC94")
+                    self.assertEqual(states[1]["circuit"].get("color"), "#3E4856")
+                    self.assertEqual(states[1]["circuit"].get("backgroundColor"), "#E6E9EE8C")
+
+                # iOS 26+ 顶部圆角与 preediting 候选栏透底约束
+                self.assertEqual(doc["preeditStyle"].get("backgroundStyle"), "transparentBg")
+                self.assertEqual(doc["toolbarStyle"].get("backgroundStyle"), "transparentBg")
+                self.assertEqual(
+                    doc["horizontalCandidatesStyle"].get("backgroundStyle"), "transparentBg"
+                )
+                self.assertNotIn("preeditVeilBg", doc)
+                self.assertNotIn("candidateBarBg", doc)
+                self.assertNotIn("backgroundColor", doc["candidateFilterPanelStyle"])
+
+                # 回车键最后一条规则为空框禁用并关闭动画
+                enter_states = doc["enterButton"]["states"]
+                self.assertEqual(enter_states[-1]["when"], {"returnKeyEnabled": False})
+                self.assertIs(enter_states[-1]["disabled"], True)
+                self.assertIsNone(enter_states[-1].get("animation"))
+
+                if "pinyin" in fp.name.lower() and not fp.name.startswith("iPad"):
+                    comma_btn = doc["commaButton"]
+                    self.assertEqual(comma_btn.get("hintSymbolsGridStyle"), "commaGrid")
+                    self.assertEqual(comma_btn.get("action"), {"character": ","})
+                    self.assertEqual(comma_btn.get("swipeUpAction"), {"character": "."})
+                    cgrid = doc["commaGrid"]
+                    self.assertEqual(cgrid.get("selected"), {"row": 0, "col": 3})
+                    self.assertEqual(cgrid.get("offset"), {"x": 0, "y": -4})
+                    self.assertNotIn("anchor", cgrid)
+                    self.assertIsInstance(cgrid.get("moveStep"), dict)
+                    row_cells = cgrid["symbolRows"][0]
+                    chars = [doc[cn]["action"]["character"] for cn in row_cells]
+                    self.assertEqual(chars, ["，", "、", "；", "。", "：", "“", "”"])
+                    if side == "light":
+                        self.assertEqual(doc["commaGridLbl3"].get("highlightColor"), "#FFFFFF")
+                        self.assertEqual(doc["qGridLbl0"].get("highlightColor"), "#FFFFFF")
+                    self.assertEqual(doc["vBadge"].get("fontWeight"), "medium")
+                    self.assertEqual(doc["commaGridLbl3"].get("fontWeight"), "medium")
+                checked += 1
+        self.assertEqual(checked, 16)
+
+    def test_circuit_params_validation(self):
+        valid_yaml = """
+backdropStyle:
+  theme: circuit
+  preferredFPS: 30
+  pauseInLowPowerMode: true
+  circuit:
+    preset: cyberCyan
+    color: "#1CE8FF"
+    accentColor: "#FF2E9C"
+    traceColor: "#166E8288"
+    backgroundColor: "#11161A"
+    density: dense
+    pulseLength: 0.16
+    speed: 1.0
+    seed: 2026
+    showsChip: true
+    chipText: "A20 PRO"
+  states:
+    - when: { skinState: circuitMode, value: magma }
+      circuit:
+        color: "#FF7A1A"
+        backgroundColor: "#170A07"
+    - when: { skinState: circuitMode, value: mono }
+      circuit:
+        color: "#EEF4FA"
+        backgroundColor: "#141619"
+"""
+        report = run_validator_on_yaml(valid_yaml)
+        self.assertEqual(report.errors, [], "\n".join(report.errors))
+        self.assertEqual(report.warnings, [], "\n".join(report.warnings))
+
+        invalid_yaml = """
+backdropStyle:
+  theme: circuit
+  circuit:
+    preset: unknownCircuit
+    density: ultra
+    accentColor: "not-a-color"
+    speed: 6.0
+    pulseLength: 0.01
+    seed: -5
+    showsChip: "yes"
+    chipText: 12345
+    pulseLen: 0.2
+"""
+        bad = run_validator_on_yaml(invalid_yaml)
+        joined = "\n".join(bad.errors)
+        joined_warns = "\n".join(bad.warnings)
+        self.assertIn("circuit/preset", joined)
+        self.assertIn("circuit/density", joined)
+        self.assertIn("circuit/accentColor", joined)
+        self.assertIn("circuit/speed", joined)
+        self.assertIn("circuit/pulseLength", joined)
+        self.assertIn("circuit/seed", joined)
+        self.assertIn("circuit/showsChip", joined)
+        self.assertIn("circuit/chipText", joined)
+        self.assertIn("circuit/pulseLen", joined_warns)
 
 
 if __name__ == "__main__":

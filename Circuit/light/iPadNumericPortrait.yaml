@@ -1,0 +1,2883 @@
+# Circuit — 浅色模式 · 白昼冰青 A20 — iPadNumericPortrait
+preeditHeight: 25
+toolbarHeight: 42
+keyboardHeight: 311
+backdropStyle:
+  theme: circuit
+  preferredFPS: 30
+  pauseInLowPowerMode: true
+  circuit:
+    color: '#0096B4'
+    traceColor: '#0E728844'
+    backgroundColor: '#DCEFF48C'
+    density: standard
+    pulseLength: 0.16
+    speed: 1.0
+    seed: 2026
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    circuit:
+      color: '#D44812'
+      traceColor: '#A8381046'
+      backgroundColor: '#F7E6DC94'
+  - when:
+      skinState: circuitMode
+      value: mono
+    circuit:
+      color: '#3E4856'
+      traceColor: '#4E58663A'
+      backgroundColor: '#E6E9EE8C'
+transparentBg:
+  buttonStyleType: geometry
+  normalColor: '#EFF8FA01'
+  highlightColor: '#EFF8FA01'
+toolbarPillBg:
+  buttonStyleType: geometry
+  insets:
+    top: 4
+    left: 3
+    bottom: 4
+    right: 3
+  cornerRadius: half
+  cornerCurve: continuous
+  normalColor:
+  - '#E0F5F8B6'
+  - '#CEECEFAA'
+  highlightColor:
+  - '#F2FDFEEC'
+  - '#E0F5F8E4'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.95
+  normalBorderColor: '#008EA06A'
+  highlightBorderColor: '#007DA8CC'
+  normalLowerEdgeColor: '#00526242'
+  highlightLowerEdgeColor: '#00526242'
+  lowerEdgeHeight: 1.0
+  shadowPathMode: underEdge
+  normalShadowColor: '#00344028'
+  highlightShadowColor: '#00344028'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.2
+  highlightShadowRadius: 1.0
+  shadowOffset:
+    x: 0
+    y: 1.4
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    normalColor:
+    - '#FDF8F5DC'
+    - '#F5EBE4D2'
+    highlightColor:
+    - '#FFFFFFF4'
+    - '#FAF2ECE8'
+    normalBorderColor: '#FFFFFFF0'
+    highlightBorderColor: '#D44812B0'
+  - when:
+      skinState: circuitMode
+      value: mono
+    normalColor:
+    - '#F8F9FBDC'
+    - '#ECEFF4D2'
+    highlightColor:
+    - '#FFFFFFF4'
+    - '#F2F4F8E8'
+    normalBorderColor: '#FFFFFFF0'
+    highlightBorderColor: '#4A5568B0'
+preeditStyle:
+  backgroundStyle: transparentBg
+  foregroundStyle: preeditFg
+  insets:
+    top: 2
+    left: 200
+    bottom: 1
+    right: 200
+preeditFg:
+  buttonStyleType: text
+  fontSize: 15
+  fontWeight: medium
+  textColor: '#00435E'
+toolbarStyle:
+  backgroundStyle: transparentBg
+  insets:
+    top: 0
+    left: 8
+    bottom: 0
+    right: 8
+toolbarLayout:
+- HStack:
+    subviews:
+    - Cell: toolbarMenuButton
+    - Cell: toolbarSpacer
+    - Cell: toolbarModeToggleButton
+    - Cell: toolbarDismissButton
+toolbarSpacer: {}
+toolbarTapAnim:
+  animationType: scale
+  scale: 0.92
+  pressDuration: 40
+  releaseDuration: 110
+  isAutoReverse: true
+toolbarMenuButton:
+  size:
+    width: 44
+  action:
+    shortcut: '#keyboardMenu'
+  foregroundStyle: toolbarMenuIcon
+  animation:
+  - toolbarTapAnim
+  backgroundStyle: toolbarPillBg
+toolbarMenuIcon:
+  buttonStyleType: systemImage
+  systemImageName: cpu
+  fontSize: 17
+  fontWeight: regular
+  normalColor: '#005A7C'
+  highlightColor: '#007FA8'
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    normalColor: '#2A120A'
+    highlightColor: '#D44812'
+  - when:
+      skinState: circuitMode
+      value: mono
+    normalColor: '#1A202C'
+    highlightColor: '#4A5568'
+toolbarModeToggleButton:
+  size:
+    width: 44
+  action:
+    toggleSkinState:
+      key: circuitMode
+      values:
+      - ''
+      - magma
+      - mono
+  foregroundStyle: toolbarModeIcon
+  animation:
+  - toolbarTapAnim
+  backgroundStyle: toolbarPillBg
+toolbarModeIcon:
+  buttonStyleType: systemImage
+  systemImageName: bolt.horizontal.circle
+  fontSize: 17
+  fontWeight: regular
+  normalColor: '#008EA8'
+  highlightColor: '#0A2229'
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    systemImageName: flame.circle.fill
+    normalColor: '#D44812'
+    highlightColor: '#8C2C08'
+  - when:
+      skinState: circuitMode
+      value: mono
+    systemImageName: bolt.horizontal.circle.fill
+    normalColor: '#2D3748'
+    highlightColor: '#1A202C'
+toolbarDismissButton:
+  size:
+    width: 44
+  action: dismissKeyboard
+  foregroundStyle: toolbarDismissIcon
+  animation:
+  - toolbarTapAnim
+  backgroundStyle: toolbarPillBg
+toolbarDismissIcon:
+  buttonStyleType: systemImage
+  systemImageName: keyboard.chevron.compact.down
+  fontSize: 18
+  fontWeight: regular
+  normalColor: '#06323C'
+  highlightColor: '#00678E'
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    normalColor: '#2A120A'
+    highlightColor: '#D44812'
+  - when:
+      skinState: circuitMode
+      value: mono
+    normalColor: '#1A202C'
+    highlightColor: '#4A5568'
+horizontalCandidatesStyle:
+  backgroundStyle: transparentBg
+  insets:
+    top: 2
+    left: 6
+    bottom: 2
+    right: 6
+horizontalCandidatesLayout:
+- HStack:
+    subviews:
+    - Cell: horizontalCandidatesCell
+    - Cell: candidatesExpandButton
+horizontalCandidatesCell:
+  type: horizontalCandidates
+  candidateStyle: candidateCellStyle
+  maxColumns: 7
+candidatesExpandButton:
+  size:
+    width: 44
+  action:
+    shortcut: '#candidateFilterPanelToggle'
+  foregroundStyle: candidatesExpandIcon
+  animation:
+  - toolbarTapAnim
+  backgroundStyle: toolbarPillBg
+candidatesExpandIcon:
+  buttonStyleType: systemImage
+  systemImageName: chevron.down
+  fontSize: 15
+  fontWeight: medium
+  normalColor: '#06323C'
+  highlightColor: '#00678E'
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    normalColor: '#2A120A'
+    highlightColor: '#D44812'
+  - when:
+      skinState: circuitMode
+      value: mono
+    normalColor: '#1A202C'
+    highlightColor: '#4A5568'
+candidateCellStyle:
+  insets:
+    top: 3
+    left: 0
+    bottom: 3
+    right: 0
+  backgroundCornerRadius: 9
+  textFontSize: 18
+  commentFontSize: 12
+  indexFontSize: 11
+  textColor: '#041A20'
+  commentColor: '#12545EE0'
+  indexColor: '#005378D4'
+  preferredBackgroundColor: '#007AA828'
+  preferredTextColor: '#021216'
+  preferredCommentColor: '#084850EA'
+  preferredIndexColor: '#004D6EE4'
+  highlightBackgroundColor: '#008EC838'
+candidateFilterPanelStyle:
+  textColor: '#041A20'
+  selected:
+    textColor: '#021216'
+    backgroundColor: '#0077A432'
+  pressed:
+    textColor: '#021216'
+    backgroundColor: '#008EC83E'
+  stroke:
+    textColor: '#082830EB'
+    selected:
+      textColor: '#FFFFFF'
+      backgroundColor: '#005E82'
+    pressed:
+      textColor: '#021216'
+      backgroundColor: '#008EC83E'
+  tool:
+    textColor: '#082830EB'
+    selected:
+      textColor: '#FFFFFF'
+      backgroundColor: '#005E82'
+    pressed:
+      textColor: '#021216'
+      backgroundColor: '#0077A432'
+  heading:
+    textColor: '#0E5660E0'
+candidateContextMenu:
+- name: 复制
+  action:
+    shortcut: '#copy'
+keyboardStyle:
+  backgroundStyle: transparentBg
+letterKeyBg:
+  buttonStyleType: geometry
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 9.0
+  cornerCurve: continuous
+  normalColor:
+  - '#FFFFFFBC'
+  - '#F2F8FBAA'
+  - '#E8F1F6B4'
+  highlightColor:
+  - '#F4FEFFEC'
+  - '#E2F8FBE4'
+  - '#D0F0F5E8'
+  colorLocation:
+  - 0.0
+  - 0.36
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.95
+  normalBorderColor: '#0096A468'
+  highlightBorderColor: '#007DA8D0'
+  normalLowerEdgeColor: '#005A6856'
+  highlightLowerEdgeColor: '#00537474'
+  lowerEdgeHeight: 1.55
+  shadowPathMode: underEdge
+  normalShadowColor: '#0036422E'
+  highlightShadowColor: '#00364222'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 3.0
+  highlightShadowRadius: 1.4
+  shadowOffset:
+    x: 0
+    y: 1.8
+  highlightShadowOffset:
+    x: 0
+    y: 0.6
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    normalColor:
+    - '#FFFBF8BC'
+    - '#F8EFE9AA'
+    - '#F2E7DFB4'
+    highlightColor:
+    - '#FFFFFFF4'
+    - '#FBF3EEEE'
+    - '#F6ECE4F2'
+    normalBorderColor: '#FFFFFFEC'
+    highlightBorderColor: '#D4481298'
+  - when:
+      skinState: circuitMode
+      value: mono
+    normalColor:
+    - '#FFFFFFBC'
+    - '#F1F4F8AA'
+    - '#EAEFF4B4'
+    highlightColor:
+    - '#FFFFFFF4'
+    - '#F4F6F9EE'
+    - '#ECEFF4F2'
+    normalBorderColor: '#FFFFFFEC'
+    highlightBorderColor: '#4A556898'
+spaceKeyBg:
+  buttonStyleType: geometry
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 9.0
+  cornerCurve: continuous
+  normalColor:
+  - '#FFFFFFBC'
+  - '#F2F8FBAA'
+  - '#E8F1F6B4'
+  highlightColor:
+  - '#F4FEFFEC'
+  - '#E2F8FBE4'
+  - '#D0F0F5E8'
+  colorLocation:
+  - 0.0
+  - 0.36
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.95
+  normalBorderColor: '#0096A468'
+  highlightBorderColor: '#007DA8D0'
+  normalLowerEdgeColor: '#005A6856'
+  highlightLowerEdgeColor: '#00537474'
+  lowerEdgeHeight: 1.55
+  shadowPathMode: underEdge
+  normalShadowColor: '#0036422E'
+  highlightShadowColor: '#00364222'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 3.0
+  highlightShadowRadius: 1.4
+  shadowOffset:
+    x: 0
+    y: 1.8
+  highlightShadowOffset:
+    x: 0
+    y: 0.6
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    normalColor:
+    - '#FFFBF8BC'
+    - '#F8EFE9AA'
+    - '#F2E7DFB4'
+    highlightColor:
+    - '#FFFFFFF4'
+    - '#FBF3EEEE'
+    - '#F6ECE4F2'
+    normalBorderColor: '#FFFFFFEC'
+    highlightBorderColor: '#D4481298'
+  - when:
+      skinState: circuitMode
+      value: mono
+    normalColor:
+    - '#FFFFFFBC'
+    - '#F1F4F8AA'
+    - '#EAEFF4B4'
+    highlightColor:
+    - '#FFFFFFF4'
+    - '#F4F6F9EE'
+    - '#ECEFF4F2'
+    normalBorderColor: '#FFFFFFEC'
+    highlightBorderColor: '#4A556898'
+funcKeyBg:
+  buttonStyleType: geometry
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 9.0
+  cornerCurve: continuous
+  normalColor:
+  - '#E8F0F6C8'
+  - '#DCE6EEB8'
+  - '#D0DEE8C2'
+  highlightColor:
+  - '#E6FAFCE8'
+  - '#D4F1F6E0'
+  - '#C2E8F0E6'
+  colorLocation:
+  - 0.0
+  - 0.36
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.95
+  normalBorderColor: '#00829474'
+  highlightBorderColor: '#007DA8D0'
+  normalLowerEdgeColor: '#004E5E5E'
+  highlightLowerEdgeColor: '#004A6878'
+  lowerEdgeHeight: 1.55
+  shadowPathMode: underEdge
+  normalShadowColor: '#00323E34'
+  highlightShadowColor: '#00323E26'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 3.0
+  highlightShadowRadius: 1.4
+  shadowOffset:
+    x: 0
+    y: 1.8
+  highlightShadowOffset:
+    x: 0
+    y: 0.6
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    normalColor:
+    - '#F6E9E1C8'
+    - '#EDE0D7B8'
+    - '#E7D8CEC2'
+    highlightColor:
+    - '#FBF2ECF2'
+    - '#F4E8E0EA'
+    - '#EFE0D6EE'
+    normalBorderColor: '#FFFFFFDE'
+    highlightBorderColor: '#D4481288'
+  - when:
+      skinState: circuitMode
+      value: mono
+    normalColor:
+    - '#EDF0F5C8'
+    - '#E2E6EEB8'
+    - '#DCE1EAC2'
+    highlightColor:
+    - '#F7F9FBF2'
+    - '#ECEFF4EA'
+    - '#E6EAF0EE'
+    normalBorderColor: '#FFFFFFDE'
+    highlightBorderColor: '#4A556888'
+enterKeyBg:
+  buttonStyleType: geometry
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 9.0
+  cornerCurve: continuous
+  normalColor:
+  - '#E8F0F6C8'
+  - '#DCE6EEB8'
+  - '#D0DEE8C2'
+  highlightColor:
+  - '#E6FAFCE8'
+  - '#D4F1F6E0'
+  - '#C2E8F0E6'
+  colorLocation:
+  - 0.0
+  - 0.36
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.95
+  normalBorderColor: '#00829474'
+  highlightBorderColor: '#007DA8D0'
+  normalLowerEdgeColor: '#004E5E5E'
+  highlightLowerEdgeColor: '#004A6878'
+  lowerEdgeHeight: 1.55
+  shadowPathMode: underEdge
+  normalShadowColor: '#00323E34'
+  highlightShadowColor: '#00323E26'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 3.0
+  highlightShadowRadius: 1.4
+  shadowOffset:
+    x: 0
+    y: 1.8
+  highlightShadowOffset:
+    x: 0
+    y: 0.6
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    normalColor:
+    - '#F6E9E1C8'
+    - '#EDE0D7B8'
+    - '#E7D8CEC2'
+    highlightColor:
+    - '#FBF2ECF2'
+    - '#F4E8E0EA'
+    - '#EFE0D6EE'
+    normalBorderColor: '#FFFFFFDE'
+    highlightBorderColor: '#D4481288'
+  - when:
+      skinState: circuitMode
+      value: mono
+    normalColor:
+    - '#EDF0F5C8'
+    - '#E2E6EEB8'
+    - '#DCE1EAC2'
+    highlightColor:
+    - '#F7F9FBF2'
+    - '#ECEFF4EA'
+    - '#E6EAF0EE'
+    normalBorderColor: '#FFFFFFDE'
+    highlightBorderColor: '#4A556888'
+enterAccentKeyBg:
+  buttonStyleType: geometry
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 9.0
+  cornerCurve: continuous
+  normalColor:
+  - '#006A90F5'
+  - '#00547CF8'
+  - '#006678FA'
+  highlightColor:
+  - '#006082F8'
+  - '#004A6EFA'
+  - '#005A6CFC'
+  colorLocation:
+  - 0.0
+  - 0.36
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.85
+  normalBorderColor: '#84D7F8AC'
+  highlightBorderColor: '#A8E5FCCC'
+  normalLowerEdgeColor: '#002E428C'
+  highlightLowerEdgeColor: '#002434A8'
+  lowerEdgeHeight: 1.4
+  shadowPathMode: bounds
+  normalShadowColor: '#00344C52'
+  highlightShadowColor: '#00344C6A'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 4.6
+  highlightShadowRadius: 2.2
+  shadowOffset:
+    x: 0
+    y: 2.4
+  highlightShadowOffset:
+    x: 0
+    y: 0.8
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    normalColor:
+    - '#DF521CF6'
+    - '#C84212F8'
+    - '#AE340AFC'
+    highlightColor:
+    - '#EE622AF8'
+    - '#D64E1AFA'
+    - '#BC3E10FC'
+    normalBorderColor: '#FFD4B896'
+    highlightBorderColor: '#FFE4D0B8'
+  - when:
+      skinState: circuitMode
+      value: mono
+    normalColor:
+    - '#4A5568F6'
+    - '#394252F8'
+    - '#2B3340FC'
+    highlightColor:
+    - '#5A667AF8'
+    - '#465063FA'
+    - '#353E4DFC'
+    normalBorderColor: '#CBD5E096'
+    highlightBorderColor: '#E2E8F0B8'
+enterDisabledKeyBg:
+  buttonStyleType: geometry
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  cornerRadius: 9.0
+  cornerCurve: continuous
+  normalColor:
+  - '#D8ECEF88'
+  - '#CCE3E87C'
+  - '#C0DAE086'
+  highlightColor:
+  - '#D8ECEF88'
+  - '#CCE3E87C'
+  - '#C0DAE086'
+  colorLocation:
+  - 0.0
+  - 0.36
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#00829438'
+  highlightBorderColor: '#00829438'
+  normalLowerEdgeColor: '#004A5828'
+  highlightLowerEdgeColor: '#004A5828'
+  lowerEdgeHeight: 1.15
+  shadowPathMode: underEdge
+  normalShadowColor: '#00323E20'
+  highlightShadowColor: '#00323E20'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.6
+  highlightShadowRadius: 2.6
+  shadowOffset:
+    x: 0
+    y: 1.4
+  highlightShadowOffset:
+    x: 0
+    y: 1.4
+keyTopBevel:
+  buttonStyleType: geometry
+  insets:
+    top: 4.8
+    left: 5.0
+    bottom: 4.8
+    right: 5.0
+  size:
+    width: 1/1
+    height: 42/100
+  center:
+    x: 0.5
+    y: 0.22
+  cornerRadius: 8.2
+  cornerCurve: continuous
+  normalColor:
+  - '#E8FFFF6C'
+  - '#B8F6FF00'
+  highlightColor:
+  - '#FFFFFF86'
+  - '#CCF8FF00'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+accentTopBevel:
+  buttonStyleType: geometry
+  insets:
+    top: 4.8
+    left: 5.0
+    bottom: 4.8
+    right: 5.0
+  size:
+    width: 1/1
+    height: 42/100
+  center:
+    x: 0.5
+    y: 0.22
+  cornerRadius: 8.2
+  cornerCurve: continuous
+  normalColor:
+  - '#FFFFFF3E'
+  - '#FFFFFF00'
+  highlightColor:
+  - '#FFFFFF54'
+  - '#FFFFFF00'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+tapPulseRing:
+  buttonStyleType: geometry
+  insets:
+    top: 4
+    left: 4
+    bottom: 4
+    right: 4
+  size:
+    width: 30
+    height: 30
+  aspectRatio: 1.0
+  cornerRadius: half
+  cornerCurve: circular
+  borderSize: 1.2
+  normalBorderColor: '#007CA8B4'
+  highlightBorderColor: '#007CA8B4'
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    normalBorderColor: '#E0307EA4'
+    highlightBorderColor: '#D44812A4'
+  - when:
+      skinState: circuitMode
+      value: mono
+    normalBorderColor: '#4A5568A4'
+    highlightBorderColor: '#2D3748A4'
+keyPressAnim:
+  animationType: transform
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 38
+  releaseDuration: 130
+  timing:
+  - 0.16
+  - 0.88
+  - 0.3
+  - 1.0
+  releaseTiming:
+  - 0.22
+  - 1.18
+  - 0.36
+  - 1.0
+  endPosition:
+    x: 0
+    y: 1.0
+  endScale: 0.96
+tapPulseAnim:
+  animationType: transform
+  target: tapPulseRing
+  duration: 320
+  timing:
+  - 0.14
+  - 0.88
+  - 0.26
+  - 1.0
+  restoreOnFinish: true
+  startScale: 0.24
+  endScale: 1.34
+  useOpacity: true
+  startOpacity: 0.92
+  endOpacity: 0.0
+tapRingRestHide:
+  animationType: breathe
+  target: tapPulseRing
+  minOpacity: 0.0
+  maxOpacity: 0.0
+  pauseWhileHighlighted: false
+  pauseInLowPowerMode: false
+enterAccentBreathe:
+  animationType: breathe
+  target: enterAccentKeyBg
+  duration: 3200
+  preferredFPS: 30
+  minShadowOpacity: 0.38
+  maxShadowOpacity: 0.98
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+spaceCircuitBar:
+  buttonStyleType: geometry
+  size:
+    width: 40
+    height: 2.2
+  center:
+    x: 0.5
+    y: 0.8
+  cornerRadius: half
+  cornerCurve: continuous
+  normalColor:
+  - '#0081A8CC'
+  - '#12A4DFF5'
+  - '#008EC8CC'
+  highlightColor:
+  - '#0096C4E6'
+  - '#2EBDF5FF'
+  - '#00AAE6E6'
+  colorLocation:
+  - 0.0
+  - 0.5
+  - 1.0
+  colorStartPoint:
+    x: 0.0
+    y: 0.5
+  colorEndPoint:
+    x: 1.0
+    y: 0.5
+  colorGradientType: axial
+  shadowPathMode: bounds
+  normalShadowColor: '#0079A872'
+  highlightShadowColor: '#008EC490'
+  shadowOpacity: 0.92
+  highlightShadowOpacity: 1.0
+  shadowRadius: 3.4
+  highlightShadowRadius: 4.8
+  shadowOffset:
+    x: 0
+    y: 0
+  highlightShadowOffset:
+    x: 0
+    y: 0
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    normalColor:
+    - '#D45A2880'
+    - '#C83C10D4'
+    - '#D45A2880'
+    highlightColor:
+    - '#E06632A0'
+    - '#B02E08EB'
+    - '#E06632A0'
+  - when:
+      skinState: circuitMode
+      value: mono
+    normalColor:
+    - '#5A657780'
+    - '#2F3947D4'
+    - '#5A657780'
+    highlightColor:
+    - '#4A5568A0'
+    - '#1E2530EB'
+    - '#4A5568A0'
+spaceBarBreathe:
+  animationType: breathe
+  target: spaceCircuitBar
+  duration: 3400
+  preferredFPS: 30
+  minOpacity: 0.5
+  maxOpacity: 0.98
+  minShadowOpacity: 0.3
+  maxShadowOpacity: 1.0
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+hintBg:
+  buttonStyleType: geometry
+  cornerRadius: 15
+  cornerCurve: continuous
+  normalColor:
+  - '#ECFCFDF0'
+  - '#DCF4F7E8'
+  - '#CCEBF0EC'
+  highlightColor:
+  - '#ECFCFDF0'
+  - '#DCF4F7E8'
+  - '#CCEBF0EC'
+  colorLocation:
+  - 0.0
+  - 0.42
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 1.0
+  normalBorderColor: '#0096A47A'
+  highlightBorderColor: '#0096A47A'
+  normalLowerEdgeColor: '#0052603C'
+  highlightLowerEdgeColor: '#0052603C'
+  lowerEdgeHeight: 1.2
+  shadowPathMode: bounds
+  normalShadowColor: '#00323E3A'
+  highlightShadowColor: '#00323E3A'
+  shadowOpacity: 1.0
+  shadowRadius: 8.5
+  shadowOffset:
+    x: 0
+    y: 3.5
+hintGridBg:
+  buttonStyleType: geometry
+  cornerRadius: 14
+  cornerCurve: continuous
+  normalColor:
+  - '#ECFCFDF4'
+  - '#DCF4F7EC'
+  - '#CCEBF0F0'
+  highlightColor:
+  - '#ECFCFDF4'
+  - '#DCF4F7EC'
+  - '#CCEBF0F0'
+  colorLocation:
+  - 0.0
+  - 0.45
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 1.0
+  normalBorderColor: '#0096A47E'
+  highlightBorderColor: '#0096A47E'
+  shadowPathMode: bounds
+  normalShadowColor: '#00323E3C'
+  highlightShadowColor: '#00323E3C'
+  shadowOpacity: 1.0
+  shadowRadius: 10.0
+  shadowOffset:
+    x: 0
+    y: 4.0
+hintGridSelectedBg:
+  buttonStyleType: geometry
+  insets:
+    top: 3
+    left: 3
+    bottom: 3
+    right: 3
+  cornerRadius: 10
+  cornerCurve: continuous
+  normalColor:
+  - '#00688EF5'
+  - '#00687AF8'
+  highlightColor:
+  - '#00688EF5'
+  - '#00687AF8'
+  colorLocation:
+  - 0.0
+  - 1.0
+  colorStartPoint:
+    x: 0.5
+    y: 0.0
+  colorEndPoint:
+    x: 0.5
+    y: 1.0
+  colorGradientType: axial
+  borderSize: 0.65
+  normalBorderColor: '#90DBF8A0'
+  highlightBorderColor: '#90DBF8A0'
+  shadowPathMode: bounds
+  normalShadowColor: '#002A3E48'
+  highlightShadowColor: '#002A3E48'
+  shadowOpacity: 1.0
+  shadowRadius: 2.5
+  shadowOffset:
+    x: 0
+    y: 1.2
+  states:
+  - when:
+      skinState: circuitMode
+      value: magma
+    normalColor:
+    - '#E05018F5'
+    - '#B8360AF8'
+    highlightColor:
+    - '#E05018F5'
+    - '#B8360AF8'
+    normalBorderColor: '#FFC29296'
+    highlightBorderColor: '#FFC29296'
+  - when:
+      skinState: circuitMode
+      value: mono
+    normalColor:
+    - '#4A5568F5'
+    - '#2D3748F8'
+    highlightColor:
+    - '#4A5568F5'
+    - '#2D3748F8'
+    normalBorderColor: '#E2E8F096'
+    highlightBorderColor: '#E2E8F096'
+colNarrow:
+  size:
+    width: 185/1125
+colWide:
+  size:
+    width: 251.6667/1125
+keyboardLayout:
+- VStack:
+    style: colNarrow
+    subviews:
+    - Cell: numericSymbolList
+    - Cell: symbolicButton
+- VStack:
+    style: colWide
+    subviews:
+    - Cell: oneButton
+    - Cell: fourButton
+    - Cell: sevenButton
+    - Cell: returnLastKeyboardButton
+- VStack:
+    style: colWide
+    subviews:
+    - Cell: twoButton
+    - Cell: fiveButton
+    - Cell: eightButton
+    - Cell: zeroButton
+- VStack:
+    style: colWide
+    subviews:
+    - Cell: threeButton
+    - Cell: sixButton
+    - Cell: nineButton
+    - Cell: spaceButton
+- VStack:
+    style: colNarrow
+    subviews:
+    - Cell: backspaceButton
+    - Cell: periodButton
+    - Cell: equalButton
+    - Cell: enterButton
+numericSymbolCellStyle:
+  insets:
+    top: 2
+    left: 2
+    bottom: 2
+    right: 2
+  textFontSize: 18.0
+  normalColor: '#041A20'
+  highlightColor: '#021014'
+  backgroundColor: '#00000000'
+  highlightBackgroundColor: '#007AA82E'
+numericSymbolList:
+  type: numericSymbols
+  size:
+    height: 3/4
+  backgroundStyle: spaceKeyBg
+  cellStyle: numericSymbolCellStyle
+  displaySeparatorLine: true
+  separatorLineColor: '#008C9E32'
+  insets:
+    top: 6
+    left: 4
+    bottom: 4
+    right: 4
+symbolicLbl:
+  buttonStyleType: text
+  text: '#+='
+  fontSize: 15.5
+  fontWeight: medium
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+symbolicButton:
+  size:
+    height: 1/4
+  action:
+    keyboardType: symbolic
+  backgroundStyle: funcKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - symbolicLbl
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+oneLbl:
+  buttonStyleType: text
+  text: '1'
+  fontSize: 24.0
+  fontWeight: semibold
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  center:
+    x: 0.5
+    y: 0.56
+oneBadge:
+  buttonStyleType: text
+  text: '!'
+  fontSize: 9.5
+  fontWeight: semibold
+  normalColor: '#1A2E3B'
+  highlightColor: '#041A20'
+  normalShadowColor: '#FFFFFFF5'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.8
+  highlightShadowRadius: 0.8
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
+  center:
+    x: 0.78
+    y: 0.24
+oneButton:
+  action:
+    character: '1'
+  swipeUpAction:
+    character: '!'
+  backgroundStyle: letterKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - oneLbl
+  - oneBadge
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+  hintStyle: oneHint
+oneHintLbl:
+  buttonStyleType: text
+  text: '1'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+oneSwHintLbl:
+  buttonStyleType: text
+  text: '!'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+oneHint:
+  size:
+    width: 58
+    height: 56
+  blurStyle: thinLight
+  backgroundStyle: hintBg
+  foregroundStyle: oneHintLbl
+  swipeUpForegroundStyle: oneSwHintLbl
+twoLbl:
+  buttonStyleType: text
+  text: '2'
+  fontSize: 24.0
+  fontWeight: semibold
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  center:
+    x: 0.5
+    y: 0.56
+twoBadge:
+  buttonStyleType: text
+  text: '@'
+  fontSize: 9.5
+  fontWeight: semibold
+  normalColor: '#1A2E3B'
+  highlightColor: '#041A20'
+  normalShadowColor: '#FFFFFFF5'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.8
+  highlightShadowRadius: 0.8
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
+  center:
+    x: 0.78
+    y: 0.24
+twoButton:
+  action:
+    character: '2'
+  swipeUpAction:
+    character: '@'
+  backgroundStyle: letterKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - twoLbl
+  - twoBadge
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+  hintStyle: twoHint
+twoHintLbl:
+  buttonStyleType: text
+  text: '2'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+twoSwHintLbl:
+  buttonStyleType: text
+  text: '@'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+twoHint:
+  size:
+    width: 58
+    height: 56
+  blurStyle: thinLight
+  backgroundStyle: hintBg
+  foregroundStyle: twoHintLbl
+  swipeUpForegroundStyle: twoSwHintLbl
+threeLbl:
+  buttonStyleType: text
+  text: '3'
+  fontSize: 24.0
+  fontWeight: semibold
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  center:
+    x: 0.5
+    y: 0.56
+threeBadge:
+  buttonStyleType: text
+  text: '#'
+  fontSize: 9.5
+  fontWeight: semibold
+  normalColor: '#1A2E3B'
+  highlightColor: '#041A20'
+  normalShadowColor: '#FFFFFFF5'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.8
+  highlightShadowRadius: 0.8
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
+  center:
+    x: 0.78
+    y: 0.24
+threeButton:
+  action:
+    character: '3'
+  swipeUpAction:
+    character: '#'
+  backgroundStyle: letterKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - threeLbl
+  - threeBadge
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+  hintStyle: threeHint
+threeHintLbl:
+  buttonStyleType: text
+  text: '3'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+threeSwHintLbl:
+  buttonStyleType: text
+  text: '#'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+threeHint:
+  size:
+    width: 58
+    height: 56
+  blurStyle: thinLight
+  backgroundStyle: hintBg
+  foregroundStyle: threeHintLbl
+  swipeUpForegroundStyle: threeSwHintLbl
+fourLbl:
+  buttonStyleType: text
+  text: '4'
+  fontSize: 24.0
+  fontWeight: semibold
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  center:
+    x: 0.5
+    y: 0.56
+fourBadge:
+  buttonStyleType: text
+  text: $
+  fontSize: 9.5
+  fontWeight: semibold
+  normalColor: '#1A2E3B'
+  highlightColor: '#041A20'
+  normalShadowColor: '#FFFFFFF5'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.8
+  highlightShadowRadius: 0.8
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
+  center:
+    x: 0.78
+    y: 0.24
+fourButton:
+  action:
+    character: '4'
+  swipeUpAction:
+    character: $
+  backgroundStyle: letterKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - fourLbl
+  - fourBadge
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+  hintStyle: fourHint
+fourHintLbl:
+  buttonStyleType: text
+  text: '4'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+fourSwHintLbl:
+  buttonStyleType: text
+  text: $
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+fourHint:
+  size:
+    width: 58
+    height: 56
+  blurStyle: thinLight
+  backgroundStyle: hintBg
+  foregroundStyle: fourHintLbl
+  swipeUpForegroundStyle: fourSwHintLbl
+fiveLbl:
+  buttonStyleType: text
+  text: '5'
+  fontSize: 24.0
+  fontWeight: semibold
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  center:
+    x: 0.5
+    y: 0.56
+fiveBadge:
+  buttonStyleType: text
+  text: '%'
+  fontSize: 9.5
+  fontWeight: semibold
+  normalColor: '#1A2E3B'
+  highlightColor: '#041A20'
+  normalShadowColor: '#FFFFFFF5'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.8
+  highlightShadowRadius: 0.8
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
+  center:
+    x: 0.78
+    y: 0.24
+fiveButton:
+  action:
+    character: '5'
+  swipeUpAction:
+    character: '%'
+  backgroundStyle: letterKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - fiveLbl
+  - fiveBadge
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+  hintStyle: fiveHint
+fiveHintLbl:
+  buttonStyleType: text
+  text: '5'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+fiveSwHintLbl:
+  buttonStyleType: text
+  text: '%'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+fiveHint:
+  size:
+    width: 58
+    height: 56
+  blurStyle: thinLight
+  backgroundStyle: hintBg
+  foregroundStyle: fiveHintLbl
+  swipeUpForegroundStyle: fiveSwHintLbl
+sixLbl:
+  buttonStyleType: text
+  text: '6'
+  fontSize: 24.0
+  fontWeight: semibold
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  center:
+    x: 0.5
+    y: 0.56
+sixBadge:
+  buttonStyleType: text
+  text: ^
+  fontSize: 9.5
+  fontWeight: semibold
+  normalColor: '#1A2E3B'
+  highlightColor: '#041A20'
+  normalShadowColor: '#FFFFFFF5'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.8
+  highlightShadowRadius: 0.8
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
+  center:
+    x: 0.78
+    y: 0.24
+sixButton:
+  action:
+    character: '6'
+  swipeUpAction:
+    character: ^
+  backgroundStyle: letterKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - sixLbl
+  - sixBadge
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+  hintStyle: sixHint
+sixHintLbl:
+  buttonStyleType: text
+  text: '6'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+sixSwHintLbl:
+  buttonStyleType: text
+  text: ^
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+sixHint:
+  size:
+    width: 58
+    height: 56
+  blurStyle: thinLight
+  backgroundStyle: hintBg
+  foregroundStyle: sixHintLbl
+  swipeUpForegroundStyle: sixSwHintLbl
+sevenLbl:
+  buttonStyleType: text
+  text: '7'
+  fontSize: 24.0
+  fontWeight: semibold
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  center:
+    x: 0.5
+    y: 0.56
+sevenBadge:
+  buttonStyleType: text
+  text: '&'
+  fontSize: 9.5
+  fontWeight: semibold
+  normalColor: '#1A2E3B'
+  highlightColor: '#041A20'
+  normalShadowColor: '#FFFFFFF5'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.8
+  highlightShadowRadius: 0.8
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
+  center:
+    x: 0.78
+    y: 0.24
+sevenButton:
+  action:
+    character: '7'
+  swipeUpAction:
+    character: '&'
+  backgroundStyle: letterKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - sevenLbl
+  - sevenBadge
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+  hintStyle: sevenHint
+sevenHintLbl:
+  buttonStyleType: text
+  text: '7'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+sevenSwHintLbl:
+  buttonStyleType: text
+  text: '&'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+sevenHint:
+  size:
+    width: 58
+    height: 56
+  blurStyle: thinLight
+  backgroundStyle: hintBg
+  foregroundStyle: sevenHintLbl
+  swipeUpForegroundStyle: sevenSwHintLbl
+eightLbl:
+  buttonStyleType: text
+  text: '8'
+  fontSize: 24.0
+  fontWeight: semibold
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  center:
+    x: 0.5
+    y: 0.56
+eightBadge:
+  buttonStyleType: text
+  text: '*'
+  fontSize: 9.5
+  fontWeight: semibold
+  normalColor: '#1A2E3B'
+  highlightColor: '#041A20'
+  normalShadowColor: '#FFFFFFF5'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.8
+  highlightShadowRadius: 0.8
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
+  center:
+    x: 0.78
+    y: 0.24
+eightButton:
+  action:
+    character: '8'
+  swipeUpAction:
+    character: '*'
+  backgroundStyle: letterKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - eightLbl
+  - eightBadge
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+  hintStyle: eightHint
+eightHintLbl:
+  buttonStyleType: text
+  text: '8'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+eightSwHintLbl:
+  buttonStyleType: text
+  text: '*'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+eightHint:
+  size:
+    width: 58
+    height: 56
+  blurStyle: thinLight
+  backgroundStyle: hintBg
+  foregroundStyle: eightHintLbl
+  swipeUpForegroundStyle: eightSwHintLbl
+nineLbl:
+  buttonStyleType: text
+  text: '9'
+  fontSize: 24.0
+  fontWeight: semibold
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  center:
+    x: 0.5
+    y: 0.56
+nineBadge:
+  buttonStyleType: text
+  text: (
+  fontSize: 9.5
+  fontWeight: semibold
+  normalColor: '#1A2E3B'
+  highlightColor: '#041A20'
+  normalShadowColor: '#FFFFFFF5'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.8
+  highlightShadowRadius: 0.8
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
+  center:
+    x: 0.78
+    y: 0.24
+nineButton:
+  action:
+    character: '9'
+  swipeUpAction:
+    character: (
+  backgroundStyle: letterKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - nineLbl
+  - nineBadge
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+  hintStyle: nineHint
+nineHintLbl:
+  buttonStyleType: text
+  text: '9'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+nineSwHintLbl:
+  buttonStyleType: text
+  text: (
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+nineHint:
+  size:
+    width: 58
+    height: 56
+  blurStyle: thinLight
+  backgroundStyle: hintBg
+  foregroundStyle: nineHintLbl
+  swipeUpForegroundStyle: nineSwHintLbl
+zeroLbl:
+  buttonStyleType: text
+  text: '0'
+  fontSize: 24.0
+  fontWeight: semibold
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  center:
+    x: 0.5
+    y: 0.56
+zeroBadge:
+  buttonStyleType: text
+  text: )
+  fontSize: 9.5
+  fontWeight: semibold
+  normalColor: '#1A2E3B'
+  highlightColor: '#041A20'
+  normalShadowColor: '#FFFFFFF5'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.8
+  highlightShadowRadius: 0.8
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
+  center:
+    x: 0.78
+    y: 0.24
+zeroButton:
+  action:
+    character: '0'
+  swipeUpAction:
+    character: )
+  backgroundStyle: letterKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - zeroLbl
+  - zeroBadge
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+  hintStyle: zeroHint
+zeroHintLbl:
+  buttonStyleType: text
+  text: '0'
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+zeroSwHintLbl:
+  buttonStyleType: text
+  text: )
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+zeroHint:
+  size:
+    width: 58
+    height: 56
+  blurStyle: thinLight
+  backgroundStyle: hintBg
+  foregroundStyle: zeroHintLbl
+  swipeUpForegroundStyle: zeroSwHintLbl
+returnLastLbl:
+  buttonStyleType: text
+  text: 返回
+  fontSize: 15.5
+  fontWeight: medium
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+returnLastKeyboardButton:
+  action: returnLastKeyboard
+  backgroundStyle: funcKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - returnLastLbl
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+spaceNumLbl:
+  buttonStyleType: text
+  text: 空格
+  fontSize: 14.5
+  fontWeight: medium
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  center:
+    x: 0.5
+    y: 0.44
+spaceButton:
+  action: space
+  backgroundStyle: spaceKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - spaceNumLbl
+  - spaceCircuitBar
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  - spaceBarBreathe
+  pressedZPosition: 16
+backspaceIcon:
+  buttonStyleType: systemImage
+  systemImageName: delete.left
+  highlightSystemImageName: delete.left.fill
+  fontSize: 18.5
+  fontWeight: medium
+  normalColor: '#041A20'
+  highlightColor: '#021014'
+backspaceButton:
+  action: backspace
+  repeatAction: backspace
+  backgroundStyle: funcKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - backspaceIcon
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+periodLbl:
+  buttonStyleType: text
+  text: .
+  fontSize: 22.0
+  fontWeight: semibold
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  center:
+    x: 0.5
+    y: 0.56
+periodBadge:
+  buttonStyleType: text
+  text: ','
+  fontSize: 9.5
+  fontWeight: semibold
+  normalColor: '#1A2E3B'
+  highlightColor: '#041A20'
+  normalShadowColor: '#FFFFFFF5'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.8
+  highlightShadowRadius: 0.8
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
+  center:
+    x: 0.78
+    y: 0.24
+periodButton:
+  action:
+    character: .
+  backgroundStyle: funcKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - periodLbl
+  - periodBadge
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+  swipeUpAction:
+    character: ','
+  hintSymbolsGridStyle: commaGrid
+  hintStyle: periodHint
+periodHintLbl:
+  buttonStyleType: text
+  text: .
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+periodSwHintLbl:
+  buttonStyleType: text
+  text: ','
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+periodHint:
+  size:
+    width: 58
+    height: 56
+  blurStyle: thinLight
+  backgroundStyle: hintBg
+  foregroundStyle: periodHintLbl
+  swipeUpForegroundStyle: periodSwHintLbl
+commaGridCell0:
+  action:
+    character: ，
+  foregroundStyle: commaGridLbl0
+commaGridLbl0:
+  buttonStyleType: text
+  text: ，
+  fontSize: 21.0
+  fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    left: 13.0
+    bottom: 20.67
+  normalColor: '#041A20'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#02243478'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.1
+  highlightShadowRadius: 1.1
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+commaGridCell1:
+  action:
+    character: 、
+  foregroundStyle: commaGridLbl1
+commaGridLbl1:
+  buttonStyleType: text
+  text: 、
+  fontSize: 21.0
+  fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    left: 11.0
+    bottom: 19.0
+  normalColor: '#041A20'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#02243478'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.1
+  highlightShadowRadius: 1.1
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+commaGridCell2:
+  action:
+    character: ；
+  foregroundStyle: commaGridLbl2
+commaGridLbl2:
+  buttonStyleType: text
+  text: ；
+  fontSize: 21.0
+  fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    left: 10.67
+    bottom: 9.0
+  normalColor: '#041A20'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#02243478'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.1
+  highlightShadowRadius: 1.1
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+commaGridCell3:
+  action:
+    character: 。
+  foregroundStyle: commaGridLbl3
+commaGridLbl3:
+  buttonStyleType: text
+  text: 。
+  fontSize: 21.0
+  fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    left: 10.67
+    bottom: 19.0
+  normalColor: '#041A20'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#02243478'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.1
+  highlightShadowRadius: 1.1
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+commaGridCell4:
+  action:
+    character: ：
+  foregroundStyle: commaGridLbl4
+commaGridLbl4:
+  buttonStyleType: text
+  text: ：
+  fontSize: 21.0
+  fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    left: 10.67
+    bottom: 5.33
+  normalColor: '#041A20'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#02243478'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.1
+  highlightShadowRadius: 1.1
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+commaGridCell5:
+  action:
+    character: “
+  foregroundStyle: commaGridLbl5
+commaGridLbl5:
+  buttonStyleType: text
+  text: “
+  fontSize: 21.0
+  fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    top: 8.0
+  normalColor: '#041A20'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#02243478'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.1
+  highlightShadowRadius: 1.1
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+commaGridCell6:
+  action:
+    character: ”
+  foregroundStyle: commaGridLbl6
+commaGridLbl6:
+  buttonStyleType: text
+  text: ”
+  fontSize: 21.0
+  fontWeight: medium
+  size:
+    width: 40
+    height: 44
+  insets:
+    top: 8.0
+  normalColor: '#041A20'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#02243478'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.1
+  highlightShadowRadius: 1.1
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+commaGrid:
+  size:
+    width: 40
+    height: 44
+  spacing:
+    horizontal: 3
+    vertical: 3
+  insets:
+    top: 5
+    left: 5
+    bottom: 5
+    right: 5
+  offset:
+    x: 0
+    y: -4
+  moveStep:
+    horizontal: 24
+    vertical: 49
+  moveThreshold: 8
+  blurStyle: thinLight
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  selected:
+    row: 0
+    col: 3
+  symbolRows:
+  - - commaGridCell0
+    - commaGridCell1
+    - commaGridCell2
+    - commaGridCell3
+    - commaGridCell4
+    - commaGridCell5
+    - commaGridCell6
+equalLbl:
+  buttonStyleType: text
+  text: '='
+  fontSize: 20.0
+  fontWeight: semibold
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+  center:
+    x: 0.5
+    y: 0.56
+equalBadge:
+  buttonStyleType: text
+  text: +
+  fontSize: 9.5
+  fontWeight: semibold
+  normalColor: '#1A2E3B'
+  highlightColor: '#041A20'
+  normalShadowColor: '#FFFFFFF5'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.8
+  highlightShadowRadius: 0.8
+  shadowOffset:
+    x: 0
+    y: 0.45
+  highlightShadowOffset:
+    x: 0
+    y: 0.35
+  center:
+    x: 0.78
+    y: 0.24
+equalButton:
+  action:
+    character: '='
+  swipeUpAction:
+    character: +
+  backgroundStyle: funcKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - equalLbl
+  - equalBadge
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  pressedZPosition: 16
+  hintStyle: equalHint
+equalHintLbl:
+  buttonStyleType: text
+  text: '='
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+equalSwHintLbl:
+  buttonStyleType: text
+  text: +
+  fontSize: 27.5
+  fontWeight: semibold
+  normalColor: '#041A20'
+  highlightColor: '#041A20'
+  normalShadowColor: '#F0FCFEE6'
+  highlightShadowColor: '#F0FCFEE6'
+  shadowOpacity: 1.0
+  shadowRadius: 1.2
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOpacity: 1.0
+  highlightShadowRadius: 1.2
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+equalHint:
+  size:
+    width: 58
+    height: 56
+  blurStyle: thinLight
+  backgroundStyle: hintBg
+  foregroundStyle: equalHintLbl
+  swipeUpForegroundStyle: equalSwHintLbl
+enterNormalLbl:
+  buttonStyleType: text
+  text: $returnKeyType
+  fontSize: 15.5
+  fontWeight: medium
+  normalColor: '#050E14'
+  highlightColor: '#000000'
+  normalShadowColor: '#FFFFFFFA'
+  highlightShadowColor: '#FFFFFFFF'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.4
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.6
+  highlightShadowOffset:
+    x: 0
+    y: 0.4
+enterAccentLbl:
+  buttonStyleType: text
+  text: $returnKeyType
+  fontSize: 15.5
+  fontWeight: semibold
+  normalColor: '#FFFFFF'
+  highlightColor: '#FFFFFF'
+  normalShadowColor: '#02243468'
+  highlightShadowColor: '#02243468'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 1.3
+  highlightShadowRadius: 1.3
+  shadowOffset:
+    x: 0
+    y: 0.7
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+enterDisabledLbl:
+  buttonStyleType: text
+  text: $returnKeyType
+  fontSize: 15.5
+  fontWeight: medium
+  normalColor: '#38646EA0'
+  highlightColor: '#38646EA0'
+  normalShadowColor: '#FFFFFF84'
+  highlightShadowColor: '#FFFFFF84'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 0.9
+  highlightShadowRadius: 0.9
+  shadowOffset:
+    x: 0
+    y: 0.5
+  highlightShadowOffset:
+    x: 0
+    y: 0.5
+enterButton:
+  action: enter
+  swipeUpAction:
+    symbol: "\r\n"
+  backgroundStyle: enterKeyBg
+  foregroundStyle:
+  - keyTopBevel
+  - tapPulseRing
+  - enterNormalLbl
+  animation:
+  - keyPressAnim
+  - tapPulseAnim
+  - tapRingRestHide
+  states:
+  - when:
+      returnKeyType:
+      - 1
+      - 4
+      - 6
+      - 7
+      - 9
+      - 10
+      - 11
+    backgroundStyle: enterAccentKeyBg
+    foregroundStyle:
+    - accentTopBevel
+    - tapPulseRing
+    - enterAccentLbl
+    animation:
+    - keyPressAnim
+    - tapPulseAnim
+    - tapRingRestHide
+    - enterAccentBreathe
+  - when:
+      returnKeyEnabled: false
+    disabled: true
+    backgroundStyle: enterDisabledKeyBg
+    foregroundStyle:
+    - keyTopBevel
+    - enterDisabledLbl
+    animation: null
+  pressedZPosition: 16

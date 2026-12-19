@@ -47,3 +47,6 @@ build-solid/
 !Matrix/dark/
 !Matrix/light/
 !Matrix/config.yaml
+!Circuit/dark/
+!Circuit/light/
+!Circuit/config.yaml

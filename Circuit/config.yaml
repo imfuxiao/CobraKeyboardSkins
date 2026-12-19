@@ -1,0 +1,20 @@
+# Circuit（脉冲电路图 · Apple A20 赛博硅晶动态皮肤）
+schemaVersion: 2
+name: Circuit
+author: Morse
+pinyin:
+  phone:
+    portrait: pinyinPortrait
+    landscape: pinyinLandscape
+  pad:
+    portrait: iPadPinyinPortrait
+    landscape: iPadPinyinLandscape
+    floating: pinyinPortrait
+numeric:
+  phone:
+    portrait: numericPortrait
+    landscape: numericLandscape
+  pad:
+    portrait: iPadNumericPortrait
+    landscape: iPadNumericLandscape
+    floating: numericPortrait

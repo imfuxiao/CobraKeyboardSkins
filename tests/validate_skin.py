@@ -1618,16 +1618,24 @@ class SkinValidator(object):
         else:
             self.r.error(where, "必须是映射或顶层背景样式名字符串")
 
-    def _validate_backdrop_block(self, where, block, side, allow_partial=False):
+    def _validate_backdrop_block(
+        self, where, block, side, allow_partial=False, is_split=False, is_state_rule=False
+    ):
         theme_param_keys = set(BACKDROP_THEMES) - {"none"}
         control_keys = {"theme", "overlayColor", "preferredFPS", "pauseInLowPowerMode"}
         allowed_keys = control_keys | theme_param_keys
-        if not allow_partial:
+        if not is_split:
             allowed_keys = allowed_keys | {"split"}
+        if not allow_partial and not is_split and not is_state_rule:
+            allowed_keys = allowed_keys | {"states"}
+        if is_state_rule:
+            allowed_keys = allowed_keys | {"when"}
 
         for k in block:
-            if k == "split" and allow_partial:
+            if k == "split" and is_split:
                 self.r.error("%s/split" % where, "split 块内禁止再嵌套 split")
+            elif k == "states" and (is_split or is_state_rule):
+                self.r.error("%s/states" % where, "split 或 states 规则内禁止再嵌套 states")
             elif k not in allowed_keys:
                 self.r.warn("%s/%s" % (where, k), "未知的背景配置 Key")
 
@@ -1678,16 +1686,54 @@ class SkinValidator(object):
                 continue
             self._validate_backdrop_theme_params(swhere, tk, sub, side)
 
-        if not allow_partial and "split" in block and block["split"] is not None:
+        if not is_split and "split" in block and block["split"] is not None:
             sp = block["split"]
             swhere = "%s/split" % where
             if not isinstance(sp, dict):
                 self.r.error(swhere, "split 覆盖块必须是映射")
             else:
-                self._validate_backdrop_block(swhere, sp, side, allow_partial=True)
+                self._validate_backdrop_block(
+                    swhere,
+                    sp,
+                    side,
+                    allow_partial=True,
+                    is_split=True,
+                    is_state_rule=is_state_rule,
+                )
+
+        if (
+            not allow_partial
+            and not is_split
+            and not is_state_rule
+            and "states" in block
+            and block["states"] is not None
+        ):
+            st = block["states"]
+            stwhere = "%s/states" % where
+            if not isinstance(st, list):
+                self.r.error(stwhere, "states 必须是规则数组")
+            else:
+                for idx, item in enumerate(st):
+                    iwhere = "%s[%d]" % (stwhere, idx)
+                    if not isinstance(item, dict):
+                        self.r.error(iwhere, "每条状态规则必须是映射")
+                        continue
+                    when = item.get("when")
+                    if not isinstance(when, dict) or not when:
+                        self.r.error("%s/when" % iwhere, "缺少非空 when 条件映射")
+                    else:
+                        self.validate_when("%s/when" % iwhere, when)
+                    self._validate_backdrop_block(
+                        iwhere,
+                        item,
+                        side,
+                        allow_partial=True,
+                        is_split=False,
+                        is_state_rule=True,
+                    )
 
     def _validate_backdrop_theme_params(self, where, theme_name, params, side):
-        for ck in ("color", "traceColor", "backgroundColor"):
+        for ck in ("color", "accentColor", "traceColor", "backgroundColor"):
             if ck in params and params[ck] is not None:
                 val = params[ck]
                 if not isinstance(val, str) or not COLOR_RE.match(val):
@@ -1855,6 +1901,40 @@ class SkinValidator(object):
                                 "每组点阵必须是非空字符串数组",
                             )
         elif theme_name == "matrixRain":
+            allowed_matrix_keys = {
+                "preset",
+                "charset",
+                "color",
+                "colors",
+                "backgroundColor",
+                "columnCount",
+                "speed",
+                "glyphScale",
+                "trailLength",
+                "shufflesColumns",
+                "text",
+            }
+            for k in params:
+                if k not in allowed_matrix_keys:
+                    self.r.warn("%s/%s" % (where, k), "未知的 matrixRain 背景参数 Key")
+            preset = params.get("preset")
+            if preset is not None and (
+                not isinstance(preset, str)
+                or preset
+                not in (
+                    "matrixGreen",
+                    "amberCyan",
+                    "cyberBlue",
+                    "crimsonAlert",
+                    "goldMatrix",
+                    "violetTerminal",
+                )
+            ):
+                self.r.error(
+                    "%s/preset" % where,
+                    "值 `%r` 无效，可选：matrixGreen / amberCyan / cyberBlue / crimsonAlert / goldMatrix / violetTerminal"
+                    % (preset,),
+                )
             charset = params.get("charset")
             if charset is not None and (
                 not isinstance(charset, str)
@@ -1918,6 +1998,91 @@ class SkinValidator(object):
             text_val = params.get("text")
             if text_val is not None and not isinstance(text_val, str):
                 self.r.error("%s/text" % where, "必须是字符串")
+            cols_val = params.get("colors")
+            if isinstance(cols_val, list) and len(cols_val) > 4:
+                self.r.error(
+                    "%s/colors" % where,
+                    "最多支持 4 种颜色（当前 %d 种）" % len(cols_val),
+                )
+        elif theme_name == "circuit":
+            allowed_circuit_keys = {
+                "preset",
+                "color",
+                "accentColor",
+                "traceColor",
+                "backgroundColor",
+                "density",
+                "speed",
+                "pulseLength",
+                "seed",
+                "showsChip",
+                "chipText",
+                "text",
+            }
+            for k in params:
+                if k not in allowed_circuit_keys:
+                    self.r.warn("%s/%s" % (where, k), "未知的 circuit 背景参数 Key")
+            preset = params.get("preset")
+            if preset is not None and (
+                not isinstance(preset, str)
+                or preset
+                not in (
+                    "cyberCyan",
+                    "blackGold",
+                    "classicGreen",
+                    "crimsonCore",
+                    "minimalSilver",
+                )
+            ):
+                self.r.error(
+                    "%s/preset" % where,
+                    "值 `%r` 无效，可选：cyberCyan / blackGold / classicGreen / crimsonCore / minimalSilver"
+                    % (preset,),
+                )
+            density = params.get("density")
+            if density is not None and (
+                not isinstance(density, str)
+                or density not in ("minimal", "standard", "dense")
+            ):
+                self.r.error(
+                    "%s/density" % where,
+                    "值 `%r` 无效，可选：minimal / standard / dense" % (density,),
+                )
+            speed = params.get("speed")
+            if speed is not None:
+                if (
+                    isinstance(speed, bool)
+                    or not isinstance(speed, (int, float))
+                    or speed < 0.0
+                    or speed > 3.0
+                ):
+                    self.r.error(
+                        "%s/speed" % where,
+                        "值 `%r` 无效，范围应为 0.0~3.0" % (speed,),
+                    )
+            pulse_len = params.get("pulseLength")
+            if pulse_len is not None:
+                if (
+                    isinstance(pulse_len, bool)
+                    or not isinstance(pulse_len, (int, float))
+                    or pulse_len < 0.08
+                    or pulse_len > 0.35
+                ):
+                    self.r.error(
+                        "%s/pulseLength" % where,
+                        "值 `%r` 无效，范围应为 0.08~0.35" % (pulse_len,),
+                    )
+            seed_val = params.get("seed")
+            if seed_val is not None:
+                if isinstance(seed_val, bool) or not isinstance(seed_val, int) or seed_val < 0:
+                    self.r.error("%s/seed" % where, "值 `%r` 无效，应为非负整数" % (seed_val,))
+            shows_chip = params.get("showsChip")
+            if shows_chip is not None and not isinstance(shows_chip, bool):
+                self.r.error("%s/showsChip" % where, "必须是布尔值")
+            for tk in ("chipText", "text"):
+                tv = params.get(tk)
+                if tv is not None and not isinstance(tv, str):
+                    self.r.error("%s/%s" % (where, tk), "必须是字符串")
 
     def validate_colors(self, where, node):
         for k, v in node.items():
