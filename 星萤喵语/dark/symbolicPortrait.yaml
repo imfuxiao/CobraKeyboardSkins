@@ -1,0 +1,2032 @@
+# 星萤喵语 — 深色模式 · 静夜星溪 — symbolicPortrait
+preeditHeight: 25
+toolbarHeight: 40
+keyboardHeight: 216
+
+# ── 动态背景（林溪流萤 × 主题适配背景插画，与键帽后繁星层融合常驻） ──
+backdropStyle:
+  theme: fireflies
+  overlayColor: '#080F2024'
+  preferredFPS: 24
+  pauseInLowPowerMode: true
+  staticImage:
+    file: backdrop.jpg
+    contentMode: aspectFill
+    zoom: 1.03
+    offsetX: 0.0
+    offsetY: 0.0
+    blurAmount: 0.05
+    topEdgeFadeHeight: 0.22
+    opacity: 1.0
+  fireflies:
+    preset: summerFirefly
+    color: '#C8FF78'
+    count: 24
+    speed: 0.90
+    pulseIntensity: 0.90
+
+# ── 顶部透明容器与预编辑栏（与底层背景自然融合） ──
+transparentBg:
+  buttonStyleType: geometry
+  normalColor: '#0B122401'
+  highlightColor: '#0B122401'
+
+preeditStyle:
+  backgroundStyle: transparentBg
+  foregroundStyle: preeditFg
+  insets: { top: 2, left: 10, bottom: 1, right: 10 }
+
+preeditFg:
+  buttonStyleType: text
+  fontSize: 14.5
+  fontWeight: medium
+  textColor: '#F0F5FF'
+
+# ── 简洁工具栏 ──
+toolbarStyle:
+  backgroundStyle: transparentBg
+  insets: { top: 0, left: 6, bottom: 0, right: 6 }
+
+toolbarLayout:
+  - HStack:
+      subviews:
+        - Cell: toolbarMenuButton
+        - Cell: toolbarSpacer
+        - Cell: toolbarLockButton
+        - Cell: toolbarDismissButton
+
+toolbarSpacer: {}
+
+toolbarTapAnim:
+  animationType: scale
+  scale: 0.92
+  pressDuration: 40
+  releaseDuration: 110
+  isAutoReverse: true
+
+toolbarMenuButton:
+  size: { width: 40 }
+  action: { shortcut: '#keyboardMenu' }
+  foregroundStyle: toolbarMenuIcon
+  animation: [toolbarTapAnim]
+toolbarMenuIcon:
+  buttonStyleType: systemImage
+  systemImageName: command
+  fontSize: 16.5
+  fontWeight: regular
+  normalColor: '#DCE6FFEB'
+  highlightColor: '#FFE38A'
+
+toolbarLockActiveBg:
+  buttonStyleType: geometry
+  insets: { top: 5.5, bottom: 5.5, left: 4.0, right: 4.0 }
+  cornerRadius: half
+  cornerCurve: continuous
+  normalColor: ['#584A24DE', '#403418DC']
+  highlightColor: ['#584A24DE', '#403418DC']
+  colorLocation: [0.0, 1.0]
+  colorStartPoint: { x: 0.5, y: 0.0 }
+  colorEndPoint: { x: 0.5, y: 1.0 }
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#9BB6F852'
+  highlightBorderColor: '#9BB6F852'
+  shadowPathMode: bounds
+  normalShadowColor: '#B8F26862'
+  highlightShadowColor: '#B8F26862'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 3.2
+  highlightShadowRadius: 1.8
+  shadowOffset: { x: 0, y: 0.6 }
+  highlightShadowOffset: { x: 0, y: 0.3 }
+toolbarLockOffIcon:
+  buttonStyleType: systemImage
+  systemImageName: lock.open
+  fontSize: 15.5
+  fontWeight: regular
+  normalColor: '#DCE6FFEB'
+  highlightColor: '#FFE38A'
+toolbarLockOnIcon:
+  buttonStyleType: systemImage
+  systemImageName: lock.fill
+  fontSize: 15.5
+  fontWeight: semibold
+  normalColor: '#FFE694'
+  highlightColor: '#FFE694'
+toolbarLockButton:
+  size: { width: 40 }
+  action: symbolicKeyboardLockStateToggle
+  foregroundStyle: toolbarLockOffIcon
+  animation: [toolbarTapAnim]
+  states:
+    - when: { symbolicKeyboardLocked: true }
+      backgroundStyle: toolbarLockActiveBg
+      foregroundStyle: toolbarLockOnIcon
+
+toolbarDismissButton:
+  size: { width: 40 }
+  action: dismissKeyboard
+  foregroundStyle: toolbarDismissIcon
+  animation: [toolbarTapAnim]
+toolbarDismissIcon:
+  buttonStyleType: systemImage
+  systemImageName: keyboard.chevron.compact.down
+  fontSize: 17.5
+  fontWeight: regular
+  normalColor: '#DCE6FFEB'
+  highlightColor: '#FFE38A'
+
+# ── 候选栏与候选筛选面板 ──
+horizontalCandidatesStyle:
+  backgroundStyle: transparentBg
+  insets: { top: 2, left: 6, bottom: 2, right: 4 }
+
+horizontalCandidatesLayout:
+  - HStack:
+      subviews:
+        - Cell: horizontalCandidatesCell
+        - Cell: candidatesExpandButton
+
+horizontalCandidatesCell:
+  type: horizontalCandidates
+  candidateStyle: candidateCellStyle
+  maxColumns: 7
+
+candidatesExpandButton:
+  size: { width: 40 }
+  action: { shortcut: '#candidateFilterPanelToggle' }
+  foregroundStyle: candidatesExpandIcon
+  animation: [toolbarTapAnim]
+candidatesExpandIcon:
+  buttonStyleType: systemImage
+  systemImageName: chevron.down
+  fontSize: 15.0
+  fontWeight: medium
+  normalColor: '#DCE6FFEB'
+  highlightColor: '#FFE38A'
+
+candidateCellStyle:
+  insets: { top: 3, left: 0, bottom: 3, right: 0 }
+  backgroundCornerRadius: 10
+  textFontSize: 17
+  commentFontSize: 12
+  indexFontSize: 11
+  textColor: '#F0F5FF'
+  commentColor: '#9FB4DFCC'
+  indexColor: '#8298C6B8'
+  preferredBackgroundColor: '#5A4B24C8'
+  preferredTextColor: '#FFE89C'
+  preferredCommentColor: '#F2D888CC'
+  preferredIndexColor: '#DEC478C0'
+  highlightBackgroundColor: '#364672C8'
+
+candidateFilterPanelStyle:
+  textColor: '#F0F5FF'
+  selected:
+    textColor: '#FFE89C'
+    backgroundColor: '#5A4B24D4'
+  pressed:
+    textColor: '#FFFFFF'
+    backgroundColor: '#31406AD4'
+  stroke:
+    textColor: '#F0F5FF'
+    selected:
+      textColor: '#181E30'
+      backgroundColor: '#D9A83C'
+    pressed:
+      textColor: '#FFFFFF'
+      backgroundColor: '#31406AD4'
+  tool:
+    textColor: '#F0F5FF'
+    selected:
+      textColor: '#181E30'
+      backgroundColor: '#D9A83C'
+    pressed:
+      textColor: '#FFFFFF'
+      backgroundColor: '#31406AD4'
+  heading:
+    textColor: '#9FB4DFCC'
+
+candidateContextMenu:
+  - name: 复制
+    action: { shortcut: '#copy' }
+
+# ── 空格键无缝一体三层幼猫（挂载于 spaceButton.foregroundStyle，零碎块、零跨键强制闭眼、150ms 柔化衔接） ──
+spaceCatTailFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 42.0, height: 42.0 }
+  center: { x: 0.31, y: 0.48 }
+  anchorPoint: { x: 0.58, y: 0.8 }
+  normalImage: { file: firefly_atlas, image: cat_tail }
+  highlightImage: { file: firefly_atlas, image: cat_tail }
+spaceCatBodyFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 42.0, height: 42.0 }
+  center: { x: 0.31, y: 0.48 }
+  anchorPoint: { x: 0.5, y: 0.92 }
+  normalImage: { file: firefly_atlas, image: cat_body }
+  highlightImage: { file: firefly_atlas, image: cat_body_happy }
+spaceCatBlinkFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 42.0, height: 42.0 }
+  center: { x: 0.31, y: 0.48 }
+  anchorPoint: { x: 0.5, y: 0.92 }
+  normalImage: { file: firefly_atlas, image: cat_blink }
+  highlightImage: { file: firefly_atlas, image: cat_empty }
+
+# ── 幼猫连贯常驻与空格欢跳动画（每子层至多 1 条 breathe，按下原生礼让并切笑眼，落地 150ms 柔化回归） ──
+spaceCatTailIdleAnim:
+  animationType: breathe
+  target: spaceCatTailFg
+  duration: 2400
+  preferredFPS: 24
+  minScale: { x: 0.95, y: 0.98 }
+  maxScale: { x: 1.08, y: 1.04 }
+  timing: easeInEaseOut
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+
+spaceCatBodyIdleAnim:
+  animationType: breathe
+  target: spaceCatBodyFg
+  duration: 3200
+  preferredFPS: 24
+  minScale: { x: 1.008, y: 0.988 }
+  maxScale: { x: 0.992, y: 1.022 }
+  timing: easeInEaseOut
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+
+spaceCatBlinkIdleAnim:
+  animationType: breathe
+  target: spaceCatBlinkFg
+  duration: 4200
+  dutyCycle: 0.08
+  preferredFPS: 24
+  minOpacity: 0.0
+  maxOpacity: 1.0
+  timing: easeInEaseOut
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+
+spaceCatBodyJumpAnim:
+  animationType: transform
+  target: spaceCatBodyFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 95
+  releaseDuration: 245
+  timing: [0.20, 0.90, 0.32, 1.0]
+  releaseTiming: [0.26, 1.34, 0.44, 1.0]
+  anchorPoint: { x: 0.50, y: 0.92 }
+  endPosition: { x: 0, y: -5.2 }
+  endScale: { x: 0.96, y: 1.06 }
+
+spaceCatTailJumpAnim:
+  animationType: transform
+  target: spaceCatTailFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 95
+  releaseDuration: 245
+  timing: [0.20, 0.90, 0.32, 1.0]
+  releaseTiming: [0.26, 1.34, 0.44, 1.0]
+  anchorPoint: { x: 0.58, y: 0.80 }
+  endPosition: { x: 0, y: -5.2 }
+  endScale: 1.05
+  useRotation: true
+  startAngle: 0
+  endAngle: 16
+
+# ── 星野闪烁繁星背景装饰层（zPosition: -12，与林溪流萤合并常驻） ──
+starTwinkle1:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  zPosition: -12
+  size: { width: 13.0, height: 13.0 }
+  center: { x: 0.1, y: 0.14 }
+  normalImage: { file: firefly_atlas, image: star_twinkle }
+  highlightImage: { file: firefly_atlas, image: star_twinkle }
+starTwinkle2:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  zPosition: -12
+  size: { width: 11.0, height: 11.0 }
+  center: { x: 0.29, y: 0.36 }
+  normalImage: { file: firefly_atlas, image: star_twinkle }
+  highlightImage: { file: firefly_atlas, image: star_twinkle }
+starTwinkle3:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  zPosition: -12
+  size: { width: 15.0, height: 15.0 }
+  center: { x: 0.48, y: 0.15 }
+  normalImage: { file: firefly_atlas, image: star_twinkle }
+  highlightImage: { file: firefly_atlas, image: star_twinkle }
+starTwinkle4:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  zPosition: -12
+  size: { width: 12.0, height: 12.0 }
+  center: { x: 0.68, y: 0.37 }
+  normalImage: { file: firefly_atlas, image: star_twinkle }
+  highlightImage: { file: firefly_atlas, image: star_twinkle }
+starTwinkle5:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  zPosition: -12
+  size: { width: 14.0, height: 14.0 }
+  center: { x: 0.88, y: 0.16 }
+  normalImage: { file: firefly_atlas, image: star_twinkle }
+  highlightImage: { file: firefly_atlas, image: star_twinkle }
+starTwinkle6:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  zPosition: -12
+  size: { width: 12.0, height: 12.0 }
+  center: { x: 0.18, y: 0.63 }
+  normalImage: { file: firefly_atlas, image: star_twinkle }
+  highlightImage: { file: firefly_atlas, image: star_twinkle }
+starTwinkle7:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  zPosition: -12
+  size: { width: 14.0, height: 14.0 }
+  center: { x: 0.55, y: 0.62 }
+  normalImage: { file: firefly_atlas, image: star_twinkle }
+  highlightImage: { file: firefly_atlas, image: star_twinkle }
+starTwinkle8:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  zPosition: -12
+  size: { width: 11.0, height: 11.0 }
+  center: { x: 0.83, y: 0.65 }
+  normalImage: { file: firefly_atlas, image: star_twinkle }
+  highlightImage: { file: firefly_atlas, image: star_twinkle }
+starfieldTwinkleAnim:
+  animationType: breathe
+  target: [starTwinkle1, starTwinkle2, starTwinkle3, starTwinkle4, starTwinkle5, starTwinkle6, starTwinkle7, starTwinkle8]
+  duration: 3800
+  preferredFPS: 20
+  minOpacity: 0.15
+  maxOpacity: 0.92
+  minScale: 0.76
+  maxScale: 1.16
+  dutyCycle: 0.72
+  phaseMode: random
+  phaseSpread: 1.0
+  pauseWhileHighlighted: false
+  pauseInLowPowerMode: true
+
+# ── 键盘主容器样式 ──
+keyboardStyle:
+  backgroundStyle: transparentBg
+  insets: { top: 2, left: 2, bottom: 2, right: 2 }
+  decorations: [starTwinkle1, starTwinkle2, starTwinkle3, starTwinkle4, starTwinkle5, starTwinkle6, starTwinkle7, starTwinkle8]
+  animation: [starfieldTwinkleAnim]
+
+# ── 按键触感微弹性与萤火微星粒子 ──
+keyPressAnim:
+  animationType: transform
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 42
+  releaseDuration: 125
+  timing: [0.18, 0.86, 0.32, 1.0]
+  releaseTiming: [0.22, 1.18, 0.38, 1.0]
+  endPosition: { x: 0, y: 1.0 }
+  endScale: 0.968
+
+fireflySparkAnim:
+  animationType: physics
+  zPosition: 1000
+  images: [firefly_spark.png]
+  targetScale: 0.36
+  duration: 420
+  randomImage: false
+  startPosition: { x: 0, y: -14.0 }
+  endPosition: { x: 0, y: -36.0 }
+  startRandomPosition: { x: 10.0, y: 4.0 }
+  endRandomPosition: { x: 24.0, y: 10.0 }
+  useRotation: true
+  startAngle: -18
+  endAngle: 86
+  randomAngle: 55
+  useOpacity: true
+  startOpacity: 0.96
+  endOpacity: 0.0
+
+# ── 磨砂液态玻璃键帽背景 ──
+letterKeyBg:
+  buttonStyleType: geometry
+  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  cornerRadius: 9.5
+  cornerCurve: continuous
+  normalColor: ['#26335AB2', '#1C2748A8', '#151E3AB4']
+  highlightColor: ['#38487CD8', '#2B3862CE', '#222E52D6']
+  colorLocation: [0.0, 0.38, 1.0]
+  colorStartPoint: { x: 0.5, y: 0.0 }
+  colorEndPoint: { x: 0.5, y: 1.0 }
+  colorGradientType: axial
+  borderSize: 0.88
+  normalBorderColor: '#A6C0FA48'
+  highlightBorderColor: '#D8E8FF84'
+  normalLowerEdgeColor: '#05091488'
+  highlightLowerEdgeColor: '#040710A2'
+  lowerEdgeHeight: 1.3
+  shadowPathMode: underEdge
+  normalShadowColor: '#03071258'
+  highlightShadowColor: '#03071238'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.8
+  highlightShadowRadius: 1.2
+  shadowOffset: { x: 0, y: 1.6 }
+  highlightShadowOffset: { x: 0, y: 0.5 }
+spaceKeyBg:
+  buttonStyleType: geometry
+  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  cornerRadius: 9.5
+  cornerCurve: continuous
+  normalColor: ['#26335AB2', '#1C2748A8', '#151E3AB4']
+  highlightColor: ['#38487CD8', '#2B3862CE', '#222E52D6']
+  colorLocation: [0.0, 0.38, 1.0]
+  colorStartPoint: { x: 0.5, y: 0.0 }
+  colorEndPoint: { x: 0.5, y: 1.0 }
+  colorGradientType: axial
+  borderSize: 0.92
+  normalBorderColor: '#A6C0FA48'
+  highlightBorderColor: '#D8E8FF84'
+  normalLowerEdgeColor: '#05091488'
+  highlightLowerEdgeColor: '#040710A2'
+  lowerEdgeHeight: 1.3
+  shadowPathMode: underEdge
+  normalShadowColor: '#03071258'
+  highlightShadowColor: '#03071238'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 3.0
+  highlightShadowRadius: 1.4
+  shadowOffset: { x: 0, y: 1.6 }
+  highlightShadowOffset: { x: 0, y: 0.5 }
+funcKeyBg:
+  buttonStyleType: geometry
+  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  cornerRadius: 9.5
+  cornerCurve: continuous
+  normalColor: ['#1E294AB8', '#161F3BAE', '#101830B8']
+  highlightColor: ['#2F3E6CD8', '#243158CC', '#1C2748D6']
+  colorLocation: [0.0, 0.38, 1.0]
+  colorStartPoint: { x: 0.5, y: 0.0 }
+  colorEndPoint: { x: 0.5, y: 1.0 }
+  colorGradientType: axial
+  borderSize: 0.85
+  normalBorderColor: '#90ACE842'
+  highlightBorderColor: '#C6DAFF76'
+  normalLowerEdgeColor: '#05091488'
+  highlightLowerEdgeColor: '#040710A2'
+  lowerEdgeHeight: 1.3
+  shadowPathMode: underEdge
+  normalShadowColor: '#03071258'
+  highlightShadowColor: '#03071238'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 2.8
+  highlightShadowRadius: 1.2
+  shadowOffset: { x: 0, y: 1.6 }
+  highlightShadowOffset: { x: 0, y: 0.5 }
+enterKeyBg:
+  buttonStyleType: geometry
+  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  cornerRadius: 9.5
+  cornerCurve: continuous
+  normalColor: ['#313E6EC8', '#24305AC2', '#1B2448CE']
+  highlightColor: ['#42528CE0', '#324174DA', '#273462E2']
+  colorLocation: [0.0, 0.38, 1.0]
+  colorStartPoint: { x: 0.5, y: 0.0 }
+  colorEndPoint: { x: 0.5, y: 1.0 }
+  colorGradientType: axial
+  borderSize: 0.92
+  normalBorderColor: '#F5D68A8C'
+  highlightBorderColor: '#FFE9A8CC'
+  normalLowerEdgeColor: '#070B1896'
+  highlightLowerEdgeColor: '#050812B0'
+  lowerEdgeHeight: 1.3
+  shadowPathMode: underEdge
+  normalShadowColor: '#04081464'
+  highlightShadowColor: '#03071238'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 3.2
+  highlightShadowRadius: 1.4
+  shadowOffset: { x: 0, y: 1.6 }
+  highlightShadowOffset: { x: 0, y: 0.5 }
+enterAccentKeyBg:
+  buttonStyleType: geometry
+  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  cornerRadius: 9.5
+  cornerCurve: continuous
+  normalColor: ['#4A5A9AE8', '#35447CF2', '#263362F6']
+  highlightColor: ['#586AB0F4', '#425390F8', '#324178FA']
+  colorLocation: [0.0, 0.38, 1.0]
+  colorStartPoint: { x: 0.5, y: 0.0 }
+  colorEndPoint: { x: 0.5, y: 1.0 }
+  colorGradientType: axial
+  borderSize: 0.95
+  normalBorderColor: '#FFE498D0'
+  highlightBorderColor: '#FFE498D0'
+  normalLowerEdgeColor: '#070B1896'
+  highlightLowerEdgeColor: '#050812B0'
+  lowerEdgeHeight: 1.3
+  shadowPathMode: bounds
+  normalShadowColor: '#E8C26448'
+  highlightShadowColor: '#E8C26448'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 4.2
+  highlightShadowRadius: 2.2
+  shadowOffset: { x: 0, y: 2.0 }
+  highlightShadowOffset: { x: 0, y: 0.8 }
+enterDisabledKeyBg:
+  buttonStyleType: geometry
+  insets: { top: 4, left: 3, bottom: 4, right: 3 }
+  cornerRadius: 9.5
+  cornerCurve: continuous
+  normalColor: ['#1E27446E', '#161E3664', '#11182C6C']
+  highlightColor: ['#1E27446E', '#161E3664', '#11182C6C']
+  colorLocation: [0.0, 0.38, 1.0]
+  colorStartPoint: { x: 0.5, y: 0.0 }
+  colorEndPoint: { x: 0.5, y: 1.0 }
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#7A90C42E'
+  highlightBorderColor: '#7A90C42E'
+
+# ── 按键气泡背景 ──
+hintBubbleBg:
+  buttonStyleType: geometry
+  insets: { top: 0, left: 0, bottom: 0, right: 0 }
+  cornerRadius: 12.5
+  cornerCurve: continuous
+  normalColor: ['#243052F4', '#1B2542F0', '#141D36F4']
+  highlightColor: ['#243052F4', '#1B2542F0', '#141D36F4']
+  colorLocation: [0.0, 0.38, 1.0]
+  colorStartPoint: { x: 0.5, y: 0.0 }
+  colorEndPoint: { x: 0.5, y: 1.0 }
+  colorGradientType: axial
+  borderSize: 0.9
+  normalBorderColor: '#A8C2FA58'
+  highlightBorderColor: '#A8C2FA58'
+  shadowPathMode: bounds
+  normalShadowColor: '#02061066'
+  highlightShadowColor: '#02061066'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 8.0
+  highlightShadowRadius: 8.0
+  shadowOffset: { x: 0, y: 3.2 }
+  highlightShadowOffset: { x: 0, y: 3.2 }
+
+# ── 逗号键 7 格长按标点弹窗（CoreText @3x 光学居中） ──
+hintGridBg:
+  buttonStyleType: geometry
+  insets: { top: 0, left: 0, bottom: 0, right: 0 }
+  cornerRadius: 13.0
+  cornerCurve: continuous
+  normalColor: ['#243052F4', '#1B2542F0', '#141D36F4']
+  highlightColor: ['#243052F4', '#1B2542F0', '#141D36F4']
+  colorLocation: [0.0, 0.38, 1.0]
+  colorStartPoint: { x: 0.5, y: 0.0 }
+  colorEndPoint: { x: 0.5, y: 1.0 }
+  colorGradientType: axial
+  borderSize: 0.9
+  normalBorderColor: '#A8C2FA58'
+  highlightBorderColor: '#A8C2FA58'
+  shadowPathMode: bounds
+  normalShadowColor: '#02061066'
+  highlightShadowColor: '#02061066'
+  shadowOpacity: 1.0
+  highlightShadowOpacity: 1.0
+  shadowRadius: 9.0
+  highlightShadowRadius: 9.0
+  shadowOffset: { x: 0, y: 3.6 }
+  highlightShadowOffset: { x: 0, y: 3.6 }
+hintGridSelectedBg:
+  buttonStyleType: geometry
+  insets: { top: 1, left: 1, bottom: 1, right: 1 }
+  cornerRadius: 8.5
+  cornerCurve: continuous
+  normalColor: ['#5E4E24F2', '#473A18F6']
+  highlightColor: ['#5E4E24F2', '#473A18F6']
+  colorLocation: [0.0, 1.0]
+  colorStartPoint: { x: 0.5, y: 0.0 }
+  colorEndPoint: { x: 0.5, y: 1.0 }
+  colorGradientType: axial
+  borderSize: 0.8
+  normalBorderColor: '#F5D68A8C'
+  highlightBorderColor: '#F5D68A8C'
+commaCell0Fg:
+  buttonStyleType: text
+  text: ，
+  fontSize: 20
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFE89C'
+  size: { width: 36, height: 42 }
+  insets: { left: 12.0, bottom: 20.0 }
+commaGridCell0:
+  action: { character: ， }
+  foregroundStyle: commaCell0Fg
+commaCell1Fg:
+  buttonStyleType: text
+  text: 、
+  fontSize: 20
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFE89C'
+  size: { width: 36, height: 42 }
+  insets: { left: 10.0, bottom: 18.67 }
+commaGridCell1:
+  action: { character: 、 }
+  foregroundStyle: commaCell1Fg
+commaCell2Fg:
+  buttonStyleType: text
+  text: ；
+  fontSize: 20
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFE89C'
+  size: { width: 36, height: 42 }
+  insets: { left: 10.0, bottom: 8.33 }
+commaGridCell2:
+  action: { character: ； }
+  foregroundStyle: commaCell2Fg
+commaCell3Fg:
+  buttonStyleType: text
+  text: 。
+  fontSize: 20
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFE89C'
+  size: { width: 36, height: 42 }
+  insets: { left: 10.0, bottom: 18.67 }
+commaGridCell3:
+  action: { character: 。 }
+  foregroundStyle: commaCell3Fg
+commaCell4Fg:
+  buttonStyleType: text
+  text: ：
+  fontSize: 20
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFE89C'
+  size: { width: 36, height: 42 }
+  insets: { left: 9.67, bottom: 5.33 }
+commaGridCell4:
+  action: { character: ： }
+  foregroundStyle: commaCell4Fg
+commaCell5Fg:
+  buttonStyleType: text
+  text: “
+  fontSize: 20
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFE89C'
+  size: { width: 36, height: 42 }
+  insets: { top: 7.67, right: 0.33 }
+commaGridCell5:
+  action: { symbol: “ }
+  foregroundStyle: commaCell5Fg
+commaCell6Fg:
+  buttonStyleType: text
+  text: ”
+  fontSize: 20
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFE89C'
+  size: { width: 36, height: 42 }
+  insets: { top: 7.67, right: 0.33 }
+commaGridCell6:
+  action: { symbol: ” }
+  foregroundStyle: commaCell6Fg
+commaGrid:
+  size: { width: 36, height: 42 }
+  spacing: { horizontal: 3, vertical: 3 }
+  insets: { top: 5, left: 5, bottom: 5, right: 5 }
+  offset: { x: 0, y: 0 }
+  moveStep: { horizontal: 22, vertical: 45 }
+  moveThreshold: 8
+  blurStyle: thinDark
+  backgroundStyle: hintGridBg
+  selectedBackgroundStyle: hintGridSelectedBg
+  selected: { row: 0, col: 3 }
+  symbolRows:
+    - [commaGridCell0, commaGridCell1, commaGridCell2, commaGridCell3, commaGridCell4, commaGridCell5, commaGridCell6]
+
+funcSparkleFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 9.5, height: 9.5 }
+  center: { x: 0.8, y: 0.25 }
+  normalImage: { file: firefly_atlas, image: func_sparkle }
+  highlightImage: { file: firefly_atlas, image: func_sparkle }
+
+# ── 符号键盘第 1~3 行符号键 ──
+lbrackButtonMainFg:
+  buttonStyleType: text
+  text: '['
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+lbrackButtonSubFg:
+  buttonStyleType: text
+  text: 【
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+lbrackButtonHintFg:
+  buttonStyleType: text
+  text: '['
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+lbrackButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: lbrackButtonHintFg
+lbrackButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: '[' }
+  swipeUpAction: { symbol: 【 }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [lbrackButtonMainFg, lbrackButtonSubFg]
+  hintStyle: lbrackButtonHint
+  animation: [keyPressAnim]
+rbrackButtonMainFg:
+  buttonStyleType: text
+  text: ']'
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+rbrackButtonSubFg:
+  buttonStyleType: text
+  text: 】
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+rbrackButtonHintFg:
+  buttonStyleType: text
+  text: ']'
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+rbrackButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: rbrackButtonHintFg
+rbrackButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: ']' }
+  swipeUpAction: { symbol: 】 }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [rbrackButtonMainFg, rbrackButtonSubFg]
+  hintStyle: rbrackButtonHint
+  animation: [keyPressAnim]
+lbraceButtonMainFg:
+  buttonStyleType: text
+  text: '{'
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+lbraceButtonSubFg:
+  buttonStyleType: text
+  text: 「
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+lbraceButtonHintFg:
+  buttonStyleType: text
+  text: '{'
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+lbraceButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: lbraceButtonHintFg
+lbraceButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: '{' }
+  swipeUpAction: { symbol: 「 }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [lbraceButtonMainFg, lbraceButtonSubFg]
+  hintStyle: lbraceButtonHint
+  animation: [keyPressAnim]
+rbraceButtonMainFg:
+  buttonStyleType: text
+  text: '}'
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+rbraceButtonSubFg:
+  buttonStyleType: text
+  text: 」
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+rbraceButtonHintFg:
+  buttonStyleType: text
+  text: '}'
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+rbraceButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: rbraceButtonHintFg
+rbraceButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: '}' }
+  swipeUpAction: { symbol: 」 }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [rbraceButtonMainFg, rbraceButtonSubFg]
+  hintStyle: rbraceButtonHint
+  animation: [keyPressAnim]
+hashButtonMainFg:
+  buttonStyleType: text
+  text: '#'
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+hashButtonSubFg:
+  buttonStyleType: text
+  text: №
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+hashButtonHintFg:
+  buttonStyleType: text
+  text: '#'
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+hashButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: hashButtonHintFg
+hashButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: '#' }
+  swipeUpAction: { symbol: № }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [hashButtonMainFg, hashButtonSubFg]
+  hintStyle: hashButtonHint
+  animation: [keyPressAnim]
+pctButtonMainFg:
+  buttonStyleType: text
+  text: '%'
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+pctButtonSubFg:
+  buttonStyleType: text
+  text: ‰
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+pctButtonHintFg:
+  buttonStyleType: text
+  text: '%'
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+pctButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: pctButtonHintFg
+pctButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: '%' }
+  swipeUpAction: { symbol: ‰ }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [pctButtonMainFg, pctButtonSubFg]
+  hintStyle: pctButtonHint
+  animation: [keyPressAnim]
+caretButtonMainFg:
+  buttonStyleType: text
+  text: ^
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+caretButtonSubFg:
+  buttonStyleType: text
+  text: °
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+caretButtonHintFg:
+  buttonStyleType: text
+  text: ^
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+caretButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: caretButtonHintFg
+caretButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: ^ }
+  swipeUpAction: { symbol: ° }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [caretButtonMainFg, caretButtonSubFg]
+  hintStyle: caretButtonHint
+  animation: [keyPressAnim]
+starButtonMainFg:
+  buttonStyleType: text
+  text: '*'
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+starButtonSubFg:
+  buttonStyleType: text
+  text: ×
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+starButtonHintFg:
+  buttonStyleType: text
+  text: '*'
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+starButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: starButtonHintFg
+starButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: '*' }
+  swipeUpAction: { symbol: × }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [starButtonMainFg, starButtonSubFg]
+  hintStyle: starButtonHint
+  animation: [keyPressAnim]
+splusButtonMainFg:
+  buttonStyleType: text
+  text: +
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+splusButtonSubFg:
+  buttonStyleType: text
+  text: '='
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+splusButtonHintFg:
+  buttonStyleType: text
+  text: +
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+splusButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: splusButtonHintFg
+splusButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: + }
+  swipeUpAction: { symbol: '=' }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [splusButtonMainFg, splusButtonSubFg]
+  hintStyle: splusButtonHint
+  animation: [keyPressAnim]
+eqButtonMainFg:
+  buttonStyleType: text
+  text: '='
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+eqButtonSubFg:
+  buttonStyleType: text
+  text: ≠
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+eqButtonHintFg:
+  buttonStyleType: text
+  text: '='
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+eqButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: eqButtonHintFg
+eqButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: '=' }
+  swipeUpAction: { symbol: ≠ }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [eqButtonMainFg, eqButtonSubFg]
+  hintStyle: eqButtonHint
+  animation: [keyPressAnim]
+underButtonMainFg:
+  buttonStyleType: text
+  text: _
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+underButtonSubFg:
+  buttonStyleType: text
+  text: —
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+underButtonHintFg:
+  buttonStyleType: text
+  text: _
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+underButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: underButtonHintFg
+underButton:
+  size: { width: 168.75/1125 }
+  bounds: { width: 112.5/168.75, alignment: right }
+  pressedZPosition: 16
+  action: { symbol: _ }
+  swipeUpAction: { symbol: — }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [underButtonMainFg, underButtonSubFg]
+  hintStyle: underButtonHint
+  animation: [keyPressAnim]
+bslashButtonMainFg:
+  buttonStyleType: text
+  text: "\\"
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+bslashButtonSubFg:
+  buttonStyleType: text
+  text: 、
+  fontSize: 9.5
+  fontWeight: regular
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  size: { width: 24, height: 24 }
+  center: { x: 0.76, y: 0.22 }
+  insets: { left: 4.67, bottom: 6.0 }
+bslashButtonHintFg:
+  buttonStyleType: text
+  text: "\\"
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+bslashButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: bslashButtonHintFg
+bslashButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: "\\" }
+  swipeUpAction: { symbol: 、 }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [bslashButtonMainFg, bslashButtonSubFg]
+  hintStyle: bslashButtonHint
+  animation: [keyPressAnim]
+pipeButtonMainFg:
+  buttonStyleType: text
+  text: '|'
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+pipeButtonSubFg:
+  buttonStyleType: text
+  text: /
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+pipeButtonHintFg:
+  buttonStyleType: text
+  text: '|'
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+pipeButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: pipeButtonHintFg
+pipeButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: '|' }
+  swipeUpAction: { symbol: / }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [pipeButtonMainFg, pipeButtonSubFg]
+  hintStyle: pipeButtonHint
+  animation: [keyPressAnim]
+tildeButtonMainFg:
+  buttonStyleType: text
+  text: '~'
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+tildeButtonSubFg:
+  buttonStyleType: text
+  text: '`'
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+tildeButtonHintFg:
+  buttonStyleType: text
+  text: '~'
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+tildeButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: tildeButtonHintFg
+tildeButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: '~' }
+  swipeUpAction: { symbol: '`' }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [tildeButtonMainFg, tildeButtonSubFg]
+  hintStyle: tildeButtonHint
+  animation: [keyPressAnim]
+ltButtonMainFg:
+  buttonStyleType: text
+  text: '<'
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+ltButtonSubFg:
+  buttonStyleType: text
+  text: 《
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+ltButtonHintFg:
+  buttonStyleType: text
+  text: '<'
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+ltButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: ltButtonHintFg
+ltButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: '<' }
+  swipeUpAction: { symbol: 《 }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [ltButtonMainFg, ltButtonSubFg]
+  hintStyle: ltButtonHint
+  animation: [keyPressAnim]
+gtButtonMainFg:
+  buttonStyleType: text
+  text: '>'
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+gtButtonSubFg:
+  buttonStyleType: text
+  text: 》
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+gtButtonHintFg:
+  buttonStyleType: text
+  text: '>'
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+gtButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: gtButtonHintFg
+gtButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: '>' }
+  swipeUpAction: { symbol: 》 }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [gtButtonMainFg, gtButtonSubFg]
+  hintStyle: gtButtonHint
+  animation: [keyPressAnim]
+euroButtonMainFg:
+  buttonStyleType: text
+  text: €
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+euroButtonSubFg:
+  buttonStyleType: text
+  text: ÷
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+euroButtonHintFg:
+  buttonStyleType: text
+  text: €
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+euroButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: euroButtonHintFg
+euroButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: € }
+  swipeUpAction: { symbol: ÷ }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [euroButtonMainFg, euroButtonSubFg]
+  hintStyle: euroButtonHint
+  animation: [keyPressAnim]
+syenButtonMainFg:
+  buttonStyleType: text
+  text: ¥
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+syenButtonSubFg:
+  buttonStyleType: text
+  text: $
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+syenButtonHintFg:
+  buttonStyleType: text
+  text: ¥
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+syenButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: syenButtonHintFg
+syenButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: ¥ }
+  swipeUpAction: { symbol: $ }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [syenButtonMainFg, syenButtonSubFg]
+  hintStyle: syenButtonHint
+  animation: [keyPressAnim]
+middotButtonMainFg:
+  buttonStyleType: text
+  text: ·
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+middotButtonSubFg:
+  buttonStyleType: text
+  text: …
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+middotButtonHintFg:
+  buttonStyleType: text
+  text: ·
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+middotButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: middotButtonHintFg
+middotButton:
+  size: { width: 168.75/1125 }
+  bounds: { width: 112.5/168.75, alignment: left }
+  pressedZPosition: 16
+  action: { symbol: · }
+  swipeUpAction: { symbol: … }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [middotButtonMainFg, middotButtonSubFg]
+  hintStyle: middotButtonHint
+  animation: [keyPressAnim]
+sdotButtonMainFg:
+  buttonStyleType: text
+  text: .
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+sdotButtonSubFg:
+  buttonStyleType: text
+  text: ','
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+sdotButtonHintFg:
+  buttonStyleType: text
+  text: .
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+sdotButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: sdotButtonHintFg
+sdotButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: . }
+  swipeUpAction: { symbol: ',' }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [sdotButtonMainFg, sdotButtonSubFg]
+  hintStyle: sdotButtonHint
+  animation: [keyPressAnim]
+cncommaButtonMainFg:
+  buttonStyleType: text
+  text: ，
+  fontSize: 20.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  size: { width: 36, height: 42 }
+  insets: { left: 12.0, bottom: 20.0 }
+cncommaButtonSubFg:
+  buttonStyleType: text
+  text: 《
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+cncommaButtonHintFg:
+  buttonStyleType: text
+  text: ，
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+cncommaButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: cncommaButtonHintFg
+cncommaButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: ， }
+  swipeUpAction: { symbol: 《 }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [cncommaButtonMainFg, cncommaButtonSubFg]
+  hintStyle: cncommaButtonHint
+  animation: [keyPressAnim]
+cnperiodButtonMainFg:
+  buttonStyleType: text
+  text: 。
+  fontSize: 20.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  size: { width: 36, height: 42 }
+  insets: { left: 10.0, bottom: 18.67 }
+cnperiodButtonSubFg:
+  buttonStyleType: text
+  text: 》
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+cnperiodButtonHintFg:
+  buttonStyleType: text
+  text: 。
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+cnperiodButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: cnperiodButtonHintFg
+cnperiodButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: 。 }
+  swipeUpAction: { symbol: 》 }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [cnperiodButtonMainFg, cnperiodButtonSubFg]
+  hintStyle: cnperiodButtonHint
+  animation: [keyPressAnim]
+cnqmarkButtonMainFg:
+  buttonStyleType: text
+  text: ？
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+cnqmarkButtonSubFg:
+  buttonStyleType: text
+  text: '?'
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+cnqmarkButtonHintFg:
+  buttonStyleType: text
+  text: ？
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+cnqmarkButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: cnqmarkButtonHintFg
+cnqmarkButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: ？ }
+  swipeUpAction: { symbol: '?' }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [cnqmarkButtonMainFg, cnqmarkButtonSubFg]
+  hintStyle: cnqmarkButtonHint
+  animation: [keyPressAnim]
+cnbangButtonMainFg:
+  buttonStyleType: text
+  text: ！
+  fontSize: 20.5
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  center: { x: 0.5, y: 0.54 }
+  normalShadowColor: '#060B1A80'
+  highlightShadowColor: '#060B1A80'
+  shadowRadius: 1.2
+  shadowOffset: { x: 0, y: 0.4 }
+cnbangButtonSubFg:
+  buttonStyleType: text
+  text: '!'
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+cnbangButtonHintFg:
+  buttonStyleType: text
+  text: ！
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+cnbangButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: cnbangButtonHintFg
+cnbangButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: ！ }
+  swipeUpAction: { symbol: '!' }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [cnbangButtonMainFg, cnbangButtonSubFg]
+  hintStyle: cnbangButtonHint
+  animation: [keyPressAnim]
+lquoteButtonMainFg:
+  buttonStyleType: text
+  text: ‘
+  fontSize: 20.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  size: { width: 36, height: 42 }
+  insets: { top: 7.67, right: 0.33 }
+lquoteButtonSubFg:
+  buttonStyleType: text
+  text: “
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+lquoteButtonHintFg:
+  buttonStyleType: text
+  text: ‘
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+lquoteButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: lquoteButtonHintFg
+lquoteButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: ‘ }
+  swipeUpAction: { symbol: “ }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [lquoteButtonMainFg, lquoteButtonSubFg]
+  hintStyle: lquoteButtonHint
+  animation: [keyPressAnim]
+rquoteButtonMainFg:
+  buttonStyleType: text
+  text: ’
+  fontSize: 20.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#FFFFFF'
+  size: { width: 36, height: 42 }
+  insets: { top: 7.67, right: 0.33 }
+rquoteButtonSubFg:
+  buttonStyleType: text
+  text: ”
+  fontSize: 9.5
+  fontWeight: medium
+  normalColor: '#9AB0DCCC'
+  highlightColor: '#D4E4FFEE'
+  center: { x: 0.76, y: 0.22 }
+rquoteButtonHintFg:
+  buttonStyleType: text
+  text: ’
+  fontSize: 26.0
+  fontWeight: regular
+  normalColor: '#F0F5FF'
+  highlightColor: '#F0F5FF'
+  center: { x: 0.5, y: 0.48 }
+rquoteButtonHint:
+  size: { width: 50, height: 56 }
+  backgroundStyle: hintBubbleBg
+  foregroundStyle: rquoteButtonHintFg
+rquoteButton:
+  size: { width: 112.5/1125 }
+  pressedZPosition: 16
+  action: { symbol: ’ }
+  swipeUpAction: { symbol: ” }
+  backgroundStyle: letterKeyBg
+  foregroundStyle: [rquoteButtonMainFg, rquoteButtonSubFg]
+  hintStyle: rquoteButtonHint
+  animation: [keyPressAnim]
+
+# ── 符号键盘功能键 ──
+toNumericLbl:
+  buttonStyleType: text
+  text: 123
+  fontSize: 14.5
+  fontWeight: medium
+  normalColor: '#DDE8FF'
+  highlightColor: '#FFFFFF'
+toNumericButton:
+  size: { width: '168.75/1125' }
+  bounds: { width: '152/168.75', alignment: left }
+  pressedZPosition: 16
+  action: { keyboardType: numeric }
+  backgroundStyle: funcKeyBg
+  foregroundStyle: toNumericLbl
+  animation: [keyPressAnim]
+backspaceIcon:
+  buttonStyleType: systemImage
+  systemImageName: delete.left
+  fontSize: 18.0
+  fontWeight: regular
+  normalColor: '#DDE8FF'
+  highlightColor: '#FFFFFF'
+backspaceButton:
+  size: { width: '168.75/1125' }
+  bounds: { width: '152/168.75', alignment: right }
+  pressedZPosition: 16
+  action: backspace
+  repeatAction: backspace
+  swipeUpAction: { shortcut: '#deleteTextBeforeCursor' }
+  swipeDownAction: { shortcut: '#undo' }
+  backgroundStyle: funcKeyBg
+  foregroundStyle: [backspaceIcon, funcSparkleFg]
+  animation: [keyPressAnim]
+switchModeLbl:
+  buttonStyleType: text
+  text: 返回
+  fontSize: 14.5
+  fontWeight: medium
+  normalColor: '#DDE8FF'
+  highlightColor: '#FFFFFF'
+switchModeButton:
+  size: { width: '145/1125' }
+  pressedZPosition: 16
+  action: { keyboardType: pinyin }
+  backgroundStyle: funcKeyBg
+  foregroundStyle: switchModeLbl
+  animation: [keyPressAnim]
+emojiIcon:
+  buttonStyleType: systemImage
+  systemImageName: face.smiling
+  fontSize: 17.5
+  fontWeight: regular
+  normalColor: '#DDE8FF'
+  highlightColor: '#FFFFFF'
+emojiButton:
+  size: { width: '110/1125' }
+  pressedZPosition: 16
+  action: { keyboardType: emojis }
+  backgroundStyle: funcKeyBg
+  foregroundStyle: emojiIcon
+  animation: [keyPressAnim]
+commaPeriodRing:
+  buttonStyleType: geometry
+  size: { width: 5.8, height: 5.8 }
+  aspectRatio: 1.0
+  cornerRadius: half
+  cornerCurve: circular
+  borderSize: 1.5
+  insets: { bottom: 11.6 }
+  normalBorderColor: '#DDE8FF'
+  highlightBorderColor: '#FFFFFF'
+commaMarkFg:
+  buttonStyleType: text
+  text: ，
+  fontSize: 22.5
+  fontWeight: regular
+  normalColor: '#DDE8FF'
+  highlightColor: '#FFFFFF'
+  size: { width: 36, height: 44 }
+  insets: { left: 13.67, bottom: 10.61 }
+commaButton:
+  size: { width: '110/1125' }
+  pressedZPosition: 16
+  action: { character: ',' }
+  swipeUpAction: { character: '.' }
+  backgroundStyle: funcKeyBg
+  foregroundStyle: [commaPeriodRing, commaMarkFg]
+  hintSymbolsGridStyle: commaGrid
+  animation: [keyPressAnim]
+spaceMainLbl:
+  buttonStyleType: text
+  text: 星萤喵语
+  fontSize: 13.0
+  fontWeight: medium
+  normalColor: '#EAE29EEB'
+  highlightColor: '#FFF2AE'
+  center: { x: 0.66, y: 0.5 }
+spaceButton:
+  size: { width: '410/1125' }
+  pressedZPosition: 18
+  action: space
+  swipeUpAction: { shortcut: '#次选上屏' }
+  backgroundStyle: spaceKeyBg
+  foregroundStyle: [spaceCatTailFg, spaceCatBodyFg, spaceCatBlinkFg, spaceMainLbl]
+  animation: [keyPressAnim, spaceCatTailIdleAnim, spaceCatBodyIdleAnim, spaceCatBlinkIdleAnim, spaceCatBodyJumpAnim, spaceCatTailJumpAnim, fireflySparkAnim]
+asciiZhLbl:
+  buttonStyleType: text
+  text: 中
+  fontSize: 14.5
+  fontWeight: medium
+  normalColor: '#DDE8FF'
+  highlightColor: '#FFFFFF'
+asciiEnLbl:
+  buttonStyleType: text
+  text: 英
+  fontSize: 14.5
+  fontWeight: medium
+  normalColor: '#DDE8FF'
+  highlightColor: '#FFFFFF'
+asciiModeButton:
+  size: { width: '120/1125' }
+  pressedZPosition: 16
+  action: { shortcut: '#中英切换' }
+  backgroundStyle: funcKeyBg
+  foregroundStyle: asciiZhLbl
+  states:
+    - when: { rimeOption: ascii_mode }
+      foregroundStyle: asciiEnLbl
+  animation: [keyPressAnim]
+
+enterPawStarFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 17.5, height: 15.8 }
+  center: { x: 0.26, y: 0.5 }
+  normalImage: { file: firefly_atlas, image: enter_paw_star }
+  highlightImage: { file: firefly_atlas, image: enter_paw_star }
+enterPawDisabledFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 15.0, height: 13.5 }
+  center: { x: 0.26, y: 0.5 }
+  normalImage: { file: firefly_atlas, image: enter_paw_disabled }
+  highlightImage: { file: firefly_atlas, image: enter_paw_disabled }
+enterNormalLbl:
+  buttonStyleType: text
+  text: $returnKeyType
+  fontSize: 14.5
+  fontWeight: medium
+  normalColor: '#FFF0C2'
+  highlightColor: '#FFFFFF'
+  size: { width: 56/100, height: 24 }
+  center: { x: 0.64, y: 0.5 }
+enterAccentLbl:
+  buttonStyleType: text
+  text: $returnKeyType
+  fontSize: 14.5
+  fontWeight: semibold
+  normalColor: '#FFF8DE'
+  highlightColor: '#FFF8DE'
+  size: { width: 56/100, height: 24 }
+  center: { x: 0.64, y: 0.5 }
+enterDisabledLbl:
+  buttonStyleType: text
+  text: $returnKeyType
+  fontSize: 14.5
+  fontWeight: regular
+  normalColor: '#7C90B880'
+  highlightColor: '#7C90B880'
+  size: { width: 56/100, height: 24 }
+  center: { x: 0.64, y: 0.5 }
+
+enterButton:
+  size: { width: '230/1125' }
+  pressedZPosition: 16
+  action: enter
+  swipeUpAction: { symbol: "\r\n" }
+  backgroundStyle: enterKeyBg
+  foregroundStyle: [enterPawStarFg, enterNormalLbl]
+  animation: [keyPressAnim]
+  states:
+    - when: { returnKeyType: [1, 4, 6, 7, 9, 10, 11] }
+      backgroundStyle: enterAccentKeyBg
+      foregroundStyle: [enterPawStarFg, enterAccentLbl]
+    - when: { returnKeyEnabled: false }
+      disabled: true
+      backgroundStyle: enterDisabledKeyBg
+      foregroundStyle: [enterPawDisabledFg, enterDisabledLbl]
+      animation: ~
+
+# ── 符号键盘 4 行布局树 ──
+keyboardLayout:
+  - HStack:
+      subviews:
+        - Cell: lbrackButton
+        - Cell: rbrackButton
+        - Cell: lbraceButton
+        - Cell: rbraceButton
+        - Cell: hashButton
+        - Cell: pctButton
+        - Cell: caretButton
+        - Cell: starButton
+        - Cell: splusButton
+        - Cell: eqButton
+  - HStack:
+      subviews:
+        - Cell: underButton
+        - Cell: bslashButton
+        - Cell: pipeButton
+        - Cell: tildeButton
+        - Cell: ltButton
+        - Cell: gtButton
+        - Cell: euroButton
+        - Cell: syenButton
+        - Cell: middotButton
+  - HStack:
+      subviews:
+        - Cell: toNumericButton
+        - Cell: sdotButton
+        - Cell: cncommaButton
+        - Cell: cnperiodButton
+        - Cell: cnqmarkButton
+        - Cell: cnbangButton
+        - Cell: lquoteButton
+        - Cell: rquoteButton
+        - Cell: backspaceButton
+  - HStack:
+      subviews:
+        - Cell: switchModeButton
+        - Cell: emojiButton
+        - Cell: commaButton
+        - Cell: spaceButton
+        - Cell: asciiModeButton
+        - Cell: enterButton

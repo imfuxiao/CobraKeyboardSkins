@@ -1,0 +1,28 @@
+# 星萤喵语（林溪流萤 × 星野繁星 × 真透明连贯动画幼猫主题皮肤）
+schemaVersion: 2
+name: 星萤喵语
+author: Morse
+pinyin:
+  phone:
+    portrait: pinyinPortrait
+    landscape: pinyinLandscape
+  pad:
+    portrait: iPadPinyinPortrait
+    landscape: iPadPinyinLandscape
+    floating: pinyinPortrait
+numeric:
+  phone:
+    portrait: numericPortrait
+    landscape: numericLandscape
+  pad:
+    portrait: iPadNumericPortrait
+    landscape: iPadNumericLandscape
+    floating: numericPortrait
+symbolic:
+  phone:
+    portrait: symbolicPortrait
+    landscape: symbolicLandscape
+  pad:
+    portrait: iPadSymbolicPortrait
+    landscape: iPadSymbolicLandscape
+    floating: symbolicPortrait
