@@ -23,6 +23,7 @@
   - 上下组合外包框 `[topInkMinY, bottomInkMaxY]` 的垂直中点与按键高度中心 `H/2` 偏差 `<= 0.25pt`。
   - 长按面板与角标中所有全角标点零贴边裁切，视觉中心与目标位置偏差 `<= 0.34pt`（`@3x` 1 物理像素内）。
 - **测量提醒**：验证几何必须复刻 `StringLayer.draw(in:)`（`CATextLayer` 覆写 `contentsAreFlipped() -> true` 并以 `CTLineGetTypographicBounds` 计算 `yOffset = (bounds.height - ceil(ascent + descent + leading)) / 2` 后调用 `super.draw(in:)`）。裸 `CTLineDraw` 与 `CATextLayer` 存在约 `2.3pt` 纵向差异，Pillow 渲染器亦不能替代真实 CoreText 几何校验。
+  - **iOS 26+ `zh-Hans` 半宽标点压缩陷阱**：在简体中文系统（`zh-Hans`）下，`.PingFangUIDisplaySC` / `.PingFangUITextSC` 会对独立全角中文标点自动施加半宽排版压缩（例如 `22.5pt` 的 `，` 在 `en` 下 advance ≈ `21.4pt`、`dx ≈ -7.0pt`，而在 `zh-Hans` 下 advance 缩半为 `10.85pt`、`dx ≈ -1.67pt`）；`xcrun simctl spawn` 默认以 `en` 运行，直接套用默认 locale 测出的大 `left` 补偿会在真实简体中文设备上将逗号向右推偏约 `5.3pt`（繁体 `zh-Hant` 下 `.PingFangUIDisplayTC` 还会改变逗号纵置基线）。因此实测全角中文标点偏移时必须显式传入 `-AppleLanguages "(zh-Hans)"`；对于已包含精灵图集的皮肤，建议左下角双符号逗号键直接采用第 1 节的同轴居中 `fileImage` 切片（如 `comma_period` / `comma_period_hi`），彻底脱离系统语言与字体差异。
 
 ### 常用 `PingFang SC` 实测光学补偿速查（`@3x` `StringLayer`）
 

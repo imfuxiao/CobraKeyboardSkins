@@ -650,6 +650,203 @@ backdropStyle:
         self.assertIn("circuit/chipText", joined)
         self.assertIn("circuit/pulseLen", joined_warns)
 
+    def test_patrol_and_split_animation_validation_dedup(self):
+        valid_yaml = """
+keyboardLayout:
+  - HStack:
+      subviews:
+        - Cell: spaceBtn
+spaceFg:
+  buttonStyleType: geometry
+  normalColor: "#FFFFFF"
+spaceBtn:
+  backgroundStyle: transparentBg
+  foregroundStyle: [spaceFg]
+  animation: [spacePatrol]
+spacePatrol:
+  animationType: patrol
+  role: carry
+  target: spaceFg
+  duration: 16000
+  preferredFPS: 60
+  restRatio: 0.70
+  positionUnit: button
+  distance: 0.22
+  phaseMode: horizontalWave
+  phaseSpread: 0.5
+  phaseOrigin: { x: 0.5, y: 0.5 }
+  phaseOffset: 200
+  pauseWhilePreediting: true
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+  split:
+    distance: 0.14
+"""
+        ok_report = run_validator_on_yaml(valid_yaml)
+        self.assertEqual(ok_report.errors, [], "\n".join(ok_report.errors))
+        self.assertEqual(ok_report.warnings, [], "\n".join(ok_report.warnings))
+
+        split_only_motion_yaml = """
+keyboardLayout:
+  - HStack:
+      subviews:
+        - Cell: spaceBtn
+spaceFg:
+  buttonStyleType: geometry
+  normalColor: "#FFFFFF"
+spaceBtn:
+  backgroundStyle: transparentBg
+  foregroundStyle: [spaceFg]
+  animation: [splitOnlyPatrol]
+splitOnlyPatrol:
+  animationType: patrol
+  role: carry
+  target: spaceFg
+  distance: 0
+  split:
+    distance: 0.14
+"""
+        split_ok = run_validator_on_yaml(split_only_motion_yaml)
+        self.assertEqual(split_ok.errors, [], "\n".join(split_ok.errors))
+        self.assertEqual(split_ok.warnings, [], "\n".join(split_ok.warnings))
+
+        empty_motion_yaml = """
+keyboardLayout:
+  - HStack:
+      subviews:
+        - Cell: spaceBtn
+spaceFg:
+  buttonStyleType: geometry
+  normalColor: "#FFFFFF"
+spaceBtn:
+  backgroundStyle: transparentBg
+  foregroundStyle: [spaceFg]
+  animation: [emptyPatrol]
+emptyPatrol:
+  animationType: patrol
+  role: carry
+  target: spaceFg
+  distance: 0
+  split:
+    duration: 12000
+"""
+        empty_report = run_validator_on_yaml(empty_motion_yaml)
+        self.assertEqual(empty_report.errors, [], "\n".join(empty_report.errors))
+        light_empty_warns = [
+            w for w in empty_report.warnings if w.startswith("light/pinyinPortrait.yaml/emptyPatrol")
+        ]
+        self.assertEqual(
+            len(light_empty_warns),
+            1,
+            "父级空位移告警不应在 /split 下重复翻倍：%r" % light_empty_warns,
+        )
+        self.assertNotIn("/split", light_empty_warns[0])
+
+        dedup_yaml = """
+keyboardLayout:
+  - HStack:
+      subviews:
+        - Cell: spaceBtn
+spaceFg:
+  buttonStyleType: geometry
+  normalColor: "#FFFFFF"
+spaceBtn:
+  backgroundStyle: transparentBg
+  foregroundStyle: [spaceFg]
+  animation: [badPatrol]
+badPatrol:
+  animationType: patrol
+  role: walk
+  target: spaceFg
+  duration: 999999
+  distance: 0.22
+  walkImages: [missing_walk.png]
+  split:
+    distance: 0.12
+    restRatio: 1.5
+"""
+        dedup_report = run_validator_on_yaml(dedup_yaml)
+        light_errors = [
+            e for e in dedup_report.errors if e.startswith("light/pinyinPortrait.yaml/badPatrol")
+        ]
+        light_warns = [
+            w for w in dedup_report.warnings if w.startswith("light/pinyinPortrait.yaml/badPatrol")
+        ]
+        self.assertEqual(
+            len(light_errors),
+            1,
+            "父级缺失 walkImages 错误不应在 /split 下重复报错：%r" % light_errors,
+        )
+        self.assertIn("badPatrol/walkImages[0]", light_errors[0])
+        self.assertNotIn("/split", light_errors[0])
+
+        duration_warns = [w for w in light_warns if "duration" in w]
+        self.assertEqual(
+            len(duration_warns),
+            1,
+            "父级 duration 越界告警不应在 /split 下重复告警：%r" % duration_warns,
+        )
+        self.assertNotIn("/split", duration_warns[0])
+
+        split_rest_warns = [w for w in light_warns if "badPatrol/split/restRatio" in w]
+        self.assertEqual(
+            len(split_rest_warns),
+            1,
+            "写在 split 块内的非法 restRatio 必须精确报在 /split/restRatio：%r" % light_warns,
+        )
+
+        waypoints_valid_yaml = """
+keyboardLayout:
+  - HStack:
+      subviews:
+        - Cell: spaceBtn
+spaceFg:
+  buttonStyleType: geometry
+  normalColor: "#FFFFFF"
+spaceBtn:
+  backgroundStyle: transparentBg
+  foregroundStyle: [spaceFg]
+  animation: [wpPatrol]
+wpPatrol:
+  animationType: patrol
+  role: carry
+  target: spaceFg
+  duration: 108000
+  restRatio: 0.68
+  positionUnit: button
+  waypoints: [0.0, 0.31, 0.0, -0.31]
+  split:
+    waypoints: [0.0, 0.24, 0.0, -0.24]
+"""
+        wp_ok = run_validator_on_yaml(waypoints_valid_yaml)
+        self.assertEqual(wp_ok.errors, [], "\n".join(wp_ok.errors))
+        self.assertEqual(wp_ok.warnings, [], "\n".join(wp_ok.warnings))
+
+        waypoints_bad_yaml = """
+keyboardLayout:
+  - HStack:
+      subviews:
+        - Cell: spaceBtn
+spaceFg:
+  buttonStyleType: geometry
+  normalColor: "#FFFFFF"
+spaceBtn:
+  backgroundStyle: transparentBg
+  foregroundStyle: [spaceFg]
+  animation: [badWpPatrol]
+badWpPatrol:
+  animationType: patrol
+  role: walk
+  target: spaceFg
+  waypoints: [0.1]
+  turnImage: missing_turn.png
+  walkImages: [missing_walk.png]
+"""
+        wp_bad = run_validator_on_yaml(waypoints_bad_yaml)
+        joined_err = "\n".join(wp_bad.errors)
+        self.assertIn("badWpPatrol/waypoints", joined_err)
+        self.assertIn("badWpPatrol/turnImage", joined_err)
+
 
 if __name__ == "__main__":
     unittest.main()

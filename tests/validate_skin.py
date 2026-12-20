@@ -157,10 +157,11 @@ FONT_WEIGHTS = [
 ]
 NOTIFICATION_TYPES = ["rime", "keyboardAction", "returnKeyType", "preeditChanged"]
 RIME_NOTIFICATION_TYPES = ["optionChanged", "schemaChanged"]
-ANIMATION_TYPES = ["scale", "cartoon", "physics", "transform", "marquee", "breathe"]
+ANIMATION_TYPES = ["scale", "cartoon", "physics", "transform", "marquee", "breathe", "patrol"]
 ANIMATION_TRIGGERS = ["press", "release", "both"]
 TIMING_FUNCTIONS = ["linear", "easeIn", "easeOut", "easeInEaseOut", "default"]
 POSITION_UNITS = ["point", "layer", "button"]
+PATROL_ROLES = ["carry", "rest", "walk", "act"]
 AMBIENT_PHASE_MODES = [
     "uniform",
     "horizontalWave",
@@ -551,11 +552,33 @@ def scan_merge_traps(path):
 # ---------------------------------------------------------------- 校验器
 
 
+class _DiagnosticCapture(object):
+    def __init__(self):
+        self.records = []
+
+    def error(self, where, msg):
+        self.records.append((where, msg, True))
+
+    def warn(self, where, msg):
+        self.records.append((where, msg, False))
+
+
 class SkinValidator(object):
     def __init__(self, root, report):
         self.root = root
         self.r = report
         self.schema_version = 1
+        self._patrol_atlas_cache = {}
+
+    def _capture_animation_validation(self, where, anim_node, referenced, root_node=None):
+        capture = _DiagnosticCapture()
+        prev_report = self.r
+        self.r = capture
+        try:
+            self.validate_animation(where, anim_node, referenced, root_node=root_node)
+        finally:
+            self.r = prev_report
+        return capture.records
 
     def validate(self):
         config_path = os.path.join(self.root, "config.yaml")
@@ -839,17 +862,21 @@ class SkinValidator(object):
                         ):
                             self.r.error(
                                 "%s/%s/animation" % (rel, k),
-                                "必须是常驻动画样式名数组（animationType 为 marquee 或 breathe）",
+                                "必须是常驻动画样式名数组（animationType 为 marquee、breathe 或 patrol）",
                             )
                         else:
                             for anim_name in area_anims:
                                 anim_def = node.get(anim_name)
                                 if isinstance(anim_def, dict):
                                     atype = anim_def.get("animationType")
-                                    if atype is not None and atype not in ("marquee", "breathe"):
+                                    if atype is not None and atype not in (
+                                        "marquee",
+                                        "breathe",
+                                        "patrol",
+                                    ):
                                         self.r.warn(
                                             "%s/%s/animation" % (rel, k),
-                                            "区域样式 animation 仅支持 marquee / breathe，`%s`（%s）将被忽略"
+                                            "区域样式 animation 仅支持 marquee / breathe / patrol，`%s`（%s）将被忽略"
                                             % (anim_name, atype),
                                         )
                     else:
@@ -1148,7 +1175,17 @@ class SkinValidator(object):
         )
         self.validate_colors(where, node)
         self.validate_notification(where, node)
-        self.validate_animation(where, node, referenced, root_node=root_node)
+        parent_anim_records = self._capture_animation_validation(
+            where, node, referenced, root_node=root_node
+        )
+        parent_anim_diags = set()
+        for loc, msg, is_error in parent_anim_records:
+            if is_error:
+                self.r.error(loc, msg)
+            else:
+                self.r.warn(loc, msg)
+            if loc.startswith(where):
+                parent_anim_diags.add((loc[len(where) :], msg, is_error))
         self.validate_hint_symbols(where, node)
         is_substyle = node.get("buttonStyleType") is not None
         cell_type = node.get("type") or "button"
@@ -1191,6 +1228,32 @@ class SkinValidator(object):
                 self.validate_states(
                     swhere, split_node, is_substyle=is_substyle, cell_type=cell_type
                 )
+                if node.get("animationType") is not None or split_node.get("animationType") is not None:
+                    merged_anim = dict(node)
+                    merged_anim.pop("split", None)
+                    merged_anim.update(split_node)
+                    if split_node.get("animationType") is not None:
+                        self.validate_enum(swhere, split_node, "animationType", ANIMATION_TYPES)
+                    split_referenced = set()
+                    split_records = self._capture_animation_validation(
+                        swhere, merged_anim, split_referenced, root_node=root_node
+                    )
+                    referenced.update(split_referenced)
+                    for s_loc, s_msg, is_error in split_records:
+                        suffix = s_loc[len(swhere) :] if s_loc.startswith(swhere) else s_loc
+                        top_key = (
+                            suffix.lstrip("/").split("/")[0].split("[")[0]
+                            if suffix
+                            else ""
+                        )
+                        if (suffix, s_msg, is_error) in parent_anim_diags and (
+                            not top_key or top_key not in split_node
+                        ):
+                            continue
+                        if is_error:
+                            self.r.error(s_loc, s_msg)
+                        else:
+                            self.r.warn(s_loc, s_msg)
 
         for k in ACTION_KEYS:
             if k in node:
@@ -2255,7 +2318,7 @@ class SkinValidator(object):
                     self.r.error(
                         "%s/%s" % (where, key), "必须是大于 0 的数值，或 { x:, y: }"
                     )
-        elif t in ("marquee", "breathe"):
+        elif t in ("marquee", "breathe", "patrol"):
             target = node.get("target")
             target_names = []
             if target is None:
@@ -2279,12 +2342,16 @@ class SkinValidator(object):
                 self.r.error("%s/target" % where, "必须是样式名字符串或字符串数组")
 
             self.validate_enum(where, node, "phaseMode", AMBIENT_PHASE_MODES)
+            max_dur = 180000 if t == "patrol" else 30000
             if "duration" in node and node["duration"] is not None:
                 d = node["duration"]
                 if not is_number(d):
                     self.r.error("%s/duration" % where, "必须是数值（毫秒）")
-                elif d < 300 or d > 30000:
-                    self.r.warn("%s/duration" % where, "建议设置在 300~30000ms，超出范围将自动钳位")
+                elif d < 300 or d > max_dur:
+                    self.r.warn(
+                        "%s/duration" % where,
+                        "建议设置在 300~%dms，超出范围将自动钳位" % max_dur,
+                    )
             if "preferredFPS" in node and node["preferredFPS"] is not None:
                 fps = node["preferredFPS"]
                 if not isinstance(fps, int) or isinstance(fps, bool) or fps not in AMBIENT_FPS_TIERS:
@@ -2378,6 +2445,286 @@ class SkinValidator(object):
                                     "visibleStops（%d）低于推荐抗混叠下限 %d（%d 色 × wavelength %.2f），平移时可能出现混叠闪烁"
                                     % (node["visibleStops"], min_stops, eff_colors, eff_wl),
                                 )
+            elif t == "patrol":
+                self.validate_enum(where, node, "role", PATROL_ROLES)
+                self.validate_enum(where, node, "positionUnit", POSITION_UNITS)
+                if "restRatio" in node and node["restRatio"] is not None:
+                    rr = node["restRatio"]
+                    if not is_number(rr):
+                        self.r.error("%s/restRatio" % where, "必须是数值（0.0~0.92）")
+                    elif rr < 0.0 or rr > 0.92:
+                        self.r.warn("%s/restRatio" % where, "超出 0.0~0.92，将自动钳位")
+                if "distance" in node and node["distance"] is not None:
+                    if not is_number(node["distance"]):
+                        self.r.error("%s/distance" % where, "必须是数值")
+                waypoints = node.get("waypoints")
+                if "waypoints" in node and waypoints is not None:
+                    if not isinstance(waypoints, list) or len(waypoints) < 2:
+                        self.r.error(
+                            "%s/waypoints" % where, "必须是至少包含 2 个数值的数组（最多 16 个驻点）"
+                        )
+                    else:
+                        if len(waypoints) > 16:
+                            self.r.warn(
+                                "%s/waypoints" % where, "超过 16 个驻点，超出部分将被忽略"
+                            )
+                        for idx, wp in enumerate(waypoints):
+                            if not is_number(wp):
+                                self.r.error(
+                                    "%s/waypoints[%d]" % (where, idx), "驻点偏移必须是数值"
+                                )
+                            elif abs(wp) > 2000.0:
+                                self.r.warn(
+                                    "%s/waypoints[%d]" % (where, idx),
+                                    "超出 -2000~2000，将自动钳位",
+                                )
+                if "strideCount" in node and node["strideCount"] is not None:
+                    sc = node["strideCount"]
+                    if not isinstance(sc, int) or isinstance(sc, bool):
+                        self.r.error("%s/strideCount" % where, "必须是整数（1~12）")
+                    elif sc < 1 or sc > 12:
+                        self.r.warn("%s/strideCount" % where, "超出 1~12，将自动钳位")
+                if "stepBounce" in node and node["stepBounce"] is not None:
+                    sb = node["stepBounce"]
+                    if not is_number(sb):
+                        self.r.error("%s/stepBounce" % where, "必须是数值（>= 0）")
+                    elif sb < 0:
+                        self.r.warn("%s/stepBounce" % where, "为负数，将自动钳位为 0")
+                for bk in ("flipOnReturn", "pauseWhilePreediting"):
+                    if bk in node and node[bk] is not None and not isinstance(node[bk], bool):
+                        self.r.error("%s/%s" % (where, bk), "必须是布尔值 true 或 false")
+                side = where.split("/")[0] if "/" in where else ""
+                atlas_cache = self._patrol_atlas_cache
+
+                def _validate_patrol_frame(item_where, item):
+                    if isinstance(item, str):
+                        if not item.strip():
+                            self.r.error(item_where, "图片文件名不能为空")
+                        elif side in ("light", "dark"):
+                            res_path = os.path.join(
+                                self.root, side, "resources", item.strip()
+                            )
+                            if not os.path.isfile(res_path):
+                                self.r.error(
+                                    item_where,
+                                    "行走帧图片不存在：%s/resources/%s"
+                                    % (side, item.strip()),
+                                )
+                    elif isinstance(item, dict):
+                        f = item.get("file")
+                        im = item.get("image")
+                        if (
+                            not isinstance(f, str)
+                            or not f.strip()
+                            or not isinstance(im, str)
+                            or not im.strip()
+                        ):
+                            self.r.error(
+                                item_where,
+                                "图集切片项需要同时提供非空 file 与 image",
+                            )
+                        elif side in ("light", "dark"):
+                            atlas_key = (side, f.strip())
+                            if atlas_key not in atlas_cache:
+                                atlas_yaml = os.path.join(
+                                    self.root,
+                                    side,
+                                    "resources",
+                                    "%s.yaml" % f.strip(),
+                                )
+                                if not os.path.isfile(atlas_yaml):
+                                    atlas_cache[atlas_key] = None
+                                else:
+                                    try:
+                                        atlas_cache[atlas_key] = load_yaml(atlas_yaml)
+                                    except YamlError:
+                                        atlas_cache[atlas_key] = {}
+                            atlas_doc = atlas_cache[atlas_key]
+                            if atlas_doc is None:
+                                self.r.error(
+                                    item_where,
+                                    "图集描述文件不存在：%s/resources/%s.yaml"
+                                    % (side, f.strip()),
+                                )
+                            elif isinstance(atlas_doc, dict):
+                                imgs_map = (
+                                    atlas_doc.get("images")
+                                    if isinstance(atlas_doc.get("images"), dict)
+                                    else atlas_doc
+                                )
+                                if im.strip() not in imgs_map:
+                                    self.r.error(
+                                        item_where,
+                                        "图集 %s.yaml 中不存在切片 `%s`"
+                                        % (f.strip(), im.strip()),
+                                    )
+                    else:
+                        self.r.error(
+                            item_where,
+                            "必须为图片文件名字符串或 { file, image } 图集切片映射",
+                        )
+
+                role = node.get("role") or "carry"
+                walk_images = node.get("walkImages")
+                if role == "walk" or walk_images is not None:
+                    if not isinstance(walk_images, list) or not walk_images:
+                        if role == "walk":
+                            self.r.warn(
+                                "%s/walkImages" % where,
+                                "patrol role 为 walk 时建议提供非空 walkImages 帧序列",
+                            )
+                        else:
+                            self.r.error("%s/walkImages" % where, "必须是非空数组")
+                    else:
+                        for idx, item in enumerate(walk_images):
+                            _validate_patrol_frame("%s/walkImages[%d]" % (where, idx), item)
+                if "turnImage" in node and node["turnImage"] is not None:
+                    _validate_patrol_frame("%s/turnImage" % where, node["turnImage"])
+
+                act_images = node.get("actImages")
+                if role == "act" or act_images is not None:
+                    if not isinstance(act_images, list) or not act_images:
+                        if role == "act":
+                            self.r.warn(
+                                "%s/actImages" % where,
+                                "patrol role 为 act 时建议提供非空 actImages 帧序列",
+                            )
+                        else:
+                            self.r.error("%s/actImages" % where, "必须是非空数组")
+                    else:
+                        if len(act_images) > 32:
+                            self.r.warn(
+                                "%s/actImages" % where,
+                                "超过 32 帧，超出部分将被忽略",
+                            )
+                        for idx, item in enumerate(act_images):
+                            _validate_patrol_frame("%s/actImages[%d]" % (where, idx), item)
+
+                act_segments = node.get("actSegments")
+                if "actSegments" in node and act_segments is not None:
+                    if not isinstance(act_segments, list):
+                        self.r.error("%s/actSegments" % where, "必须是驻点索引整数数组")
+                    else:
+                        for idx, seg in enumerate(act_segments):
+                            if not isinstance(seg, int) or isinstance(seg, bool):
+                                self.r.error(
+                                    "%s/actSegments[%d]" % (where, idx),
+                                    "驻点索引必须是整数（0~15）",
+                                )
+                            elif seg < 0 or seg > 15:
+                                self.r.warn(
+                                    "%s/actSegments[%d]" % (where, idx),
+                                    "超出 0~15，将自动钳位",
+                                )
+
+                act_range = node.get("actRange")
+                if "actRange" in node and act_range is not None:
+                    if not isinstance(act_range, dict):
+                        self.r.error("%s/actRange" % where, "必须是包含 start / end 的映射")
+                    else:
+                        ar_start = act_range.get("start")
+                        ar_end = act_range.get("end")
+                        for rk, rv in (("start", ar_start), ("end", ar_end)):
+                            if rv is not None:
+                                if not is_number(rv):
+                                    self.r.error(
+                                        "%s/actRange/%s" % (where, rk),
+                                        "必须是 0.0~1.0 的数值",
+                                    )
+                                elif rv < 0.0 or rv > 1.0:
+                                    self.r.warn(
+                                        "%s/actRange/%s" % (where, rk),
+                                        "超出 0.0~1.0，将自动钳位",
+                                    )
+                        if (
+                            is_number(ar_start)
+                            and is_number(ar_end)
+                            and ar_end <= ar_start
+                        ):
+                            self.r.warn(
+                                "%s/actRange" % where,
+                                "end 不大于 start，停驻动作窗口为空",
+                            )
+
+                if "actCycles" in node and node["actCycles"] is not None:
+                    ac = node["actCycles"]
+                    if not isinstance(ac, int) or isinstance(ac, bool):
+                        self.r.error("%s/actCycles" % where, "必须是整数（1~16）")
+                    elif ac < 1 or ac > 16:
+                        self.r.warn("%s/actCycles" % where, "超出 1~16，将自动钳位")
+
+                def _patrol_horizontal_motion(wps, dist):
+                    if isinstance(wps, list):
+                        nums = [v for v in wps[:16] if is_number(v)]
+                        if len(nums) >= 2:
+                            return any(
+                                abs(nums[(i + 1) % len(nums)] - nums[i]) > 1e-4
+                                for i in range(len(nums))
+                            )
+                    return is_number(dist) and abs(dist) > 1e-4
+
+                def _patrol_act_motion(r, rr_v, segs, ar, sb_v, aimgs):
+                    if r != "act":
+                        return False
+                    eff_rr = rr_v if is_number(rr_v) else 0.70
+                    if eff_rr <= 1e-4:
+                        return False
+                    if isinstance(segs, list) and len(segs) == 0:
+                        return False
+                    if isinstance(ar, dict):
+                        s_v = ar.get("start", 0.20)
+                        e_v = ar.get("end", 0.85)
+                        if is_number(s_v) and is_number(e_v) and e_v - s_v <= 1e-4:
+                            return False
+                    return (is_number(sb_v) and sb_v > 1e-4) or (
+                        isinstance(aimgs, list) and len(aimgs) >= 2
+                    )
+
+                dist_val = node.get("distance")
+                sb_val = node.get("stepBounce")
+                rr_val = node.get("restRatio")
+                has_motion = (
+                    _patrol_horizontal_motion(waypoints, dist_val)
+                    or (
+                        role == "walk"
+                        and (
+                            (is_number(sb_val) and sb_val > 1e-4)
+                            or (isinstance(walk_images, list) and len(walk_images) >= 2)
+                        )
+                    )
+                    or _patrol_act_motion(
+                        role, rr_val, act_segments, act_range, sb_val, act_images
+                    )
+                )
+                if not has_motion and isinstance(node.get("split"), dict):
+                    snode = node["split"]
+                    srole = snode.get("role") or role
+                    sdist = snode.get("distance", dist_val)
+                    swps = snode.get("waypoints", waypoints)
+                    ssb = snode.get("stepBounce", sb_val)
+                    srr = snode.get("restRatio", rr_val)
+                    swalk = snode.get("walkImages", walk_images)
+                    sact = snode.get("actImages", act_images)
+                    ssegs = snode.get("actSegments", act_segments)
+                    srange = snode.get("actRange", act_range)
+                    has_motion = (
+                        _patrol_horizontal_motion(swps, sdist)
+                        or (
+                            srole == "walk"
+                            and (
+                                (is_number(ssb) and ssb > 1e-4)
+                                or (isinstance(swalk, list) and len(swalk) >= 2)
+                            )
+                        )
+                        or _patrol_act_motion(
+                            srole, srr, ssegs, srange, ssb, sact
+                        )
+                    )
+                if not has_motion:
+                    self.r.warn(
+                        where,
+                        "patrol 动画未配置有效位移（distance / waypoints）、步态帧（walkImages）或驻足动作帧（actImages），不会产生效果",
+                    )
             else:
                 self.validate_enum(where, node, "timing", BREATHE_TIMINGS)
                 if "dutyCycle" in node and node["dutyCycle"] is not None:

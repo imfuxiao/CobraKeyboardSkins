@@ -1,40 +1,124 @@
-# 星萤喵语 32-bit RGBA 无缝一体精灵拼合图描述 (firefly_atlas.png)
+# 星萤喵语 32-bit RGBA 紧凑无接缝多层、8+1 帧猫步、4 帧吃鱼与 4 帧睡觉精灵拼合图描述 (firefly_atlas.png, 723x543)
+cat_shadow:
+  rect: { x: 3, y: 3, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
 cat_tail:
-  rect: { x: 8, y: 8, width: 240, height: 240 }
+  rect: { x: 111, y: 3, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_ear_l:
+  rect: { x: 219, y: 3, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_ear_r:
+  rect: { x: 327, y: 3, width: 105, height: 105 }
   insets: { top: 0, bottom: 0, left: 0, right: 0 }
 cat_body:
-  rect: { x: 256, y: 8, width: 240, height: 240 }
-  insets: { top: 0, bottom: 0, left: 0, right: 0 }
-cat_blink:
-  rect: { x: 8, y: 256, width: 240, height: 240 }
+  rect: { x: 435, y: 3, width: 105, height: 105 }
   insets: { top: 0, bottom: 0, left: 0, right: 0 }
 cat_body_happy:
-  rect: { x: 256, y: 256, width: 240, height: 240 }
+  rect: { x: 543, y: 3, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_eye_shine:
+  rect: { x: 3, y: 111, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_blink:
+  rect: { x: 111, y: 111, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_paw:
+  rect: { x: 219, y: 111, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_firefly_buddy:
+  rect: { x: 327, y: 111, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_preedit_sparks:
+  rect: { x: 435, y: 111, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_paw_ripple:
+  rect: { x: 543, y: 111, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_joy_notes:
+  rect: { x: 3, y: 219, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_walk_turn:
+  rect: { x: 111, y: 219, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_walk_1:
+  rect: { x: 219, y: 219, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_walk_2:
+  rect: { x: 327, y: 219, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_walk_3:
+  rect: { x: 435, y: 219, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_walk_4:
+  rect: { x: 543, y: 219, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_walk_5:
+  rect: { x: 3, y: 327, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_walk_6:
+  rect: { x: 111, y: 327, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_walk_7:
+  rect: { x: 219, y: 327, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_walk_8:
+  rect: { x: 327, y: 327, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_eat_1:
+  rect: { x: 435, y: 327, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_eat_2:
+  rect: { x: 543, y: 327, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_eat_3:
+  rect: { x: 3, y: 435, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_eat_4:
+  rect: { x: 111, y: 435, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_sleep_1:
+  rect: { x: 219, y: 435, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_sleep_2:
+  rect: { x: 327, y: 435, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_sleep_3:
+  rect: { x: 435, y: 435, width: 105, height: 105 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+cat_sleep_4:
+  rect: { x: 543, y: 435, width: 105, height: 105 }
   insets: { top: 0, bottom: 0, left: 0, right: 0 }
 cat_empty:
-  rect: { x: 504, y: 8, width: 16, height: 16 }
+  rect: { x: 700, y: 258, width: 16, height: 16 }
   insets: { top: 0, bottom: 0, left: 0, right: 0 }
 deco_star_q:
-  rect: { x: 8, y: 512, width: 64, height: 64 }
+  rect: { x: 651, y: 68, width: 64, height: 64 }
   insets: { top: 0, bottom: 0, left: 0, right: 0 }
 deco_butterfly_p:
-  rect: { x: 80, y: 512, width: 64, height: 64 }
+  rect: { x: 651, y: 135, width: 64, height: 64 }
   insets: { top: 0, bottom: 0, left: 0, right: 0 }
 deco_paw_a:
-  rect: { x: 152, y: 512, width: 58, height: 53 }
+  rect: { x: 651, y: 202, width: 58, height: 53 }
   insets: { top: 0, bottom: 0, left: 0, right: 0 }
 deco_bell_m:
-  rect: { x: 218, y: 512, width: 46, height: 55 }
+  rect: { x: 651, y: 258, width: 46, height: 55 }
   insets: { top: 0, bottom: 0, left: 0, right: 0 }
 enter_paw_star:
-  rect: { x: 272, y: 512, width: 69, height: 62 }
+  rect: { x: 651, y: 3, width: 69, height: 62 }
   insets: { top: 0, bottom: 0, left: 0, right: 0 }
 enter_paw_disabled:
-  rect: { x: 349, y: 512, width: 49, height: 44 }
+  rect: { x: 651, y: 416, width: 49, height: 44 }
   insets: { top: 0, bottom: 0, left: 0, right: 0 }
 func_sparkle:
-  rect: { x: 406, y: 512, width: 47, height: 46 }
+  rect: { x: 651, y: 367, width: 47, height: 46 }
   insets: { top: 0, bottom: 0, left: 0, right: 0 }
 star_twinkle:
-  rect: { x: 461, y: 512, width: 48, height: 48 }
+  rect: { x: 651, y: 316, width: 48, height: 48 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+comma_period:
+  rect: { x: 651, y: 468, width: 32, height: 68 }
+  insets: { top: 0, bottom: 0, left: 0, right: 0 }
+comma_period_hi:
+  rect: { x: 687, y: 468, width: 32, height: 68 }
   insets: { top: 0, bottom: 0, left: 0, right: 0 }

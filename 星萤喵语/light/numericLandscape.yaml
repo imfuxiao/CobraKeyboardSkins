@@ -127,20 +127,20 @@ candidateCellStyle:
   textColor: '#15281C'
   commentColor: '#395944CC'
   indexColor: '#4A6B55B8'
-  preferredBackgroundColor: '#FFE498D8'
-  preferredTextColor: '#2E2008'
-  preferredCommentColor: '#5E4314CC'
-  preferredIndexColor: '#6B4E18C0'
-  highlightBackgroundColor: '#FFFFFFDC'
+  preferredBackgroundColor: '#1F6343EB'
+  preferredTextColor: '#FFFFFF'
+  preferredCommentColor: '#E2F6EAE8'
+  preferredIndexColor: '#CEEBDAD8'
+  highlightBackgroundColor: '#1F63432B'
 
 candidateFilterPanelStyle:
   textColor: '#15281C'
   selected:
-    textColor: '#2E2008'
-    backgroundColor: '#FFE498E0'
+    textColor: '#FFFFFF'
+    backgroundColor: '#1F6343EB'
   pressed:
     textColor: '#15281C'
-    backgroundColor: '#DCF0E0D8'
+    backgroundColor: '#1F63432B'
   stroke:
     textColor: '#15281C'
     selected:
@@ -148,7 +148,7 @@ candidateFilterPanelStyle:
       backgroundColor: '#D49228'
     pressed:
       textColor: '#15281C'
-      backgroundColor: '#DCF0E0D8'
+      backgroundColor: '#1F63432B'
   tool:
     textColor: '#15281C'
     selected:
@@ -156,7 +156,7 @@ candidateFilterPanelStyle:
       backgroundColor: '#D49228'
     pressed:
       textColor: '#15281C'
-      backgroundColor: '#DCF0E0D8'
+      backgroundColor: '#1F63432B'
   heading:
     textColor: '#3A5A46CC'
 
@@ -499,7 +499,7 @@ commaCell0Fg:
   normalColor: '#15281C'
   highlightColor: '#3B2406'
   size: { width: 36, height: 42 }
-  insets: { left: 12.0, bottom: 20.0 }
+  insets: { left: 3.0, bottom: 19.33 }
 commaGridCell0:
   action: { character: ， }
   foregroundStyle: commaCell0Fg
@@ -511,7 +511,7 @@ commaCell1Fg:
   normalColor: '#15281C'
   highlightColor: '#3B2406'
   size: { width: 36, height: 42 }
-  insets: { left: 10.0, bottom: 18.67 }
+  insets: { left: 1.67, bottom: 18.0 }
 commaGridCell1:
   action: { character: 、 }
   foregroundStyle: commaCell1Fg
@@ -523,7 +523,7 @@ commaCell2Fg:
   normalColor: '#15281C'
   highlightColor: '#3B2406'
   size: { width: 36, height: 42 }
-  insets: { left: 10.0, bottom: 8.33 }
+  insets: { left: 0.33, bottom: 8.0 }
 commaGridCell2:
   action: { character: ； }
   foregroundStyle: commaCell2Fg
@@ -535,7 +535,7 @@ commaCell3Fg:
   normalColor: '#15281C'
   highlightColor: '#3B2406'
   size: { width: 36, height: 42 }
-  insets: { left: 10.0, bottom: 18.67 }
+  insets: { left: 1.67, bottom: 18.0 }
 commaGridCell3:
   action: { character: 。 }
   foregroundStyle: commaCell3Fg
@@ -547,7 +547,7 @@ commaCell4Fg:
   normalColor: '#15281C'
   highlightColor: '#3B2406'
   size: { width: 36, height: 42 }
-  insets: { left: 9.67, bottom: 5.33 }
+  insets: { left: 0.67, bottom: 5.0 }
 commaGridCell4:
   action: { character: ： }
   foregroundStyle: commaCell4Fg
@@ -559,7 +559,7 @@ commaCell5Fg:
   normalColor: '#15281C'
   highlightColor: '#3B2406'
   size: { width: 36, height: 42 }
-  insets: { top: 7.67, right: 0.33 }
+  insets: { top: 8.67, right: 1.67 }
 commaGridCell5:
   action: { symbol: “ }
   foregroundStyle: commaCell5Fg
@@ -571,7 +571,7 @@ commaCell6Fg:
   normalColor: '#15281C'
   highlightColor: '#3B2406'
   size: { width: 36, height: 42 }
-  insets: { top: 7.67, right: 0.33 }
+  insets: { top: 8.67, left: 0.67 }
 commaGridCell6:
   action: { symbol: ” }
   foregroundStyle: commaCell6Fg

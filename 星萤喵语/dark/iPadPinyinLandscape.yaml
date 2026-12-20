@@ -164,49 +164,218 @@ candidateContextMenu:
   - name: 复制
     action: { shortcut: '#copy' }
 
-# ── 空格键无缝一体三层幼猫（挂载于 spaceButton.foregroundStyle，零碎块、零跨键强制闭眼、150ms 柔化衔接） ──
+# ── 空格键无缝一体多层幼猫（无文字全幅巡游居中锚定，60fps 连贯律动、零接缝、零跨键强制闭眼） ──
+spaceCatShadowFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 64.0, height: 64.0 }
+  center: { x: 0.5, y: 0.48 }
+  anchorPoint: { x: 0.5, y: 0.86 }
+  normalImage: { file: firefly_atlas, image: cat_shadow }
+  highlightImage: { file: firefly_atlas, image: cat_shadow }
+  split:
+    size: { width: 48.0, height: 48.0 }
+    center: { x: 0.5, y: 0.48 }
+spaceCatPawRippleFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 64.0, height: 64.0 }
+  center: { x: 0.5, y: 0.48 }
+  anchorPoint: { x: 0.5, y: 0.85 }
+  highlightImage: { file: firefly_atlas, image: cat_paw_ripple }
+  split:
+    size: { width: 48.0, height: 48.0 }
+    center: { x: 0.5, y: 0.48 }
 spaceCatTailFg:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size: { width: 64.0, height: 64.0 }
-  center: { x: 0.42, y: 0.48 }
+  center: { x: 0.5, y: 0.48 }
   anchorPoint: { x: 0.58, y: 0.8 }
   normalImage: { file: firefly_atlas, image: cat_tail }
   highlightImage: { file: firefly_atlas, image: cat_tail }
   split:
     size: { width: 48.0, height: 48.0 }
-    center: { x: 0.3, y: 0.48 }
+    center: { x: 0.5, y: 0.48 }
+spaceCatEarLFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 64.0, height: 64.0 }
+  center: { x: 0.5, y: 0.48 }
+  anchorPoint: { x: 0.36, y: 0.33 }
+  normalImage: { file: firefly_atlas, image: cat_ear_l }
+  highlightImage: { file: firefly_atlas, image: cat_ear_l }
+  split:
+    size: { width: 48.0, height: 48.0 }
+    center: { x: 0.5, y: 0.48 }
+spaceCatEarRFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 64.0, height: 64.0 }
+  center: { x: 0.5, y: 0.48 }
+  anchorPoint: { x: 0.64, y: 0.33 }
+  normalImage: { file: firefly_atlas, image: cat_ear_r }
+  highlightImage: { file: firefly_atlas, image: cat_ear_r }
+  split:
+    size: { width: 48.0, height: 48.0 }
+    center: { x: 0.5, y: 0.48 }
 spaceCatBodyFg:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size: { width: 64.0, height: 64.0 }
-  center: { x: 0.42, y: 0.48 }
+  center: { x: 0.5, y: 0.48 }
   anchorPoint: { x: 0.5, y: 0.92 }
   normalImage: { file: firefly_atlas, image: cat_body }
   highlightImage: { file: firefly_atlas, image: cat_body_happy }
   split:
     size: { width: 48.0, height: 48.0 }
-    center: { x: 0.3, y: 0.48 }
+    center: { x: 0.5, y: 0.48 }
+spaceCatEyeShineFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 64.0, height: 64.0 }
+  center: { x: 0.5, y: 0.48 }
+  anchorPoint: { x: 0.5, y: 0.44 }
+  normalImage: { file: firefly_atlas, image: cat_eye_shine }
+  highlightImage: { file: firefly_atlas, image: cat_empty }
+  split:
+    size: { width: 48.0, height: 48.0 }
+    center: { x: 0.5, y: 0.48 }
 spaceCatBlinkFg:
   buttonStyleType: fileImage
   contentMode: scaleAspectFit
   size: { width: 64.0, height: 64.0 }
-  center: { x: 0.42, y: 0.48 }
+  center: { x: 0.5, y: 0.48 }
   anchorPoint: { x: 0.5, y: 0.92 }
   normalImage: { file: firefly_atlas, image: cat_blink }
   highlightImage: { file: firefly_atlas, image: cat_empty }
   split:
     size: { width: 48.0, height: 48.0 }
-    center: { x: 0.3, y: 0.48 }
+    center: { x: 0.5, y: 0.48 }
+spaceCatPawFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 64.0, height: 64.0 }
+  center: { x: 0.5, y: 0.48 }
+  anchorPoint: { x: 0.44, y: 0.75 }
+  normalImage: { file: firefly_atlas, image: cat_paw }
+  highlightImage: { file: firefly_atlas, image: cat_paw }
+  split:
+    size: { width: 48.0, height: 48.0 }
+    center: { x: 0.5, y: 0.48 }
+spaceCatWalkFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 64.0, height: 64.0 }
+  center: { x: 0.5, y: 0.48 }
+  anchorPoint: { x: 0.5, y: 0.5 }
+  normalImage: { file: firefly_atlas, image: cat_empty }
+  highlightImage: { file: firefly_atlas, image: cat_empty }
+  split:
+    size: { width: 48.0, height: 48.0 }
+    center: { x: 0.5, y: 0.48 }
+spaceCatEatFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 64.0, height: 64.0 }
+  center: { x: 0.5, y: 0.48 }
+  anchorPoint: { x: 0.5, y: 0.5 }
+  normalImage: { file: firefly_atlas, image: cat_empty }
+  highlightImage: { file: firefly_atlas, image: cat_empty }
+  split:
+    size: { width: 48.0, height: 48.0 }
+    center: { x: 0.5, y: 0.48 }
+spaceCatSleepFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 64.0, height: 64.0 }
+  center: { x: 0.5, y: 0.48 }
+  anchorPoint: { x: 0.5, y: 0.86 }
+  normalImage: { file: firefly_atlas, image: cat_empty }
+  highlightImage: { file: firefly_atlas, image: cat_empty }
+  split:
+    size: { width: 48.0, height: 48.0 }
+    center: { x: 0.5, y: 0.48 }
+spaceCatFireflyFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 64.0, height: 64.0 }
+  center: { x: 0.5, y: 0.48 }
+  anchorPoint: { x: 0.34, y: 0.66 }
+  normalImage: { file: firefly_atlas, image: cat_firefly_buddy }
+  highlightImage: { file: firefly_atlas, image: cat_firefly_buddy }
+  split:
+    size: { width: 48.0, height: 48.0 }
+    center: { x: 0.5, y: 0.48 }
+spaceCatPreeditFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 64.0, height: 64.0 }
+  center: { x: 0.5, y: 0.48 }
+  anchorPoint: { x: 0.5, y: 0.46 }
+  normalImage: { file: firefly_atlas, image: cat_preedit_sparks }
+  highlightImage: { file: firefly_atlas, image: cat_empty }
+  split:
+    size: { width: 48.0, height: 48.0 }
+    center: { x: 0.5, y: 0.48 }
+spaceCatJoyBurstFg:
+  buttonStyleType: fileImage
+  contentMode: scaleAspectFit
+  size: { width: 64.0, height: 64.0 }
+  center: { x: 0.5, y: 0.48 }
+  anchorPoint: { x: 0.5, y: 0.24 }
+  highlightImage: { file: firefly_atlas, image: cat_joy_notes }
+  split:
+    size: { width: 48.0, height: 48.0 }
+    center: { x: 0.5, y: 0.48 }
 
-# ── 幼猫连贯常驻与空格欢跳动画（每子层至多 1 条 breathe，按下原生礼让并切笑眼，落地 150ms 柔化回归） ──
+# ── 幼猫静谧常驻律动与仿射关节锁步欢跳动画（眨眼/摇尾为主导，其余微动作舒缓低频 + 脱离式星涟漪与喵音符） ──
+spaceCatShadowIdleAnim:
+  animationType: breathe
+  target: spaceCatShadowFg
+  duration: 6200
+  preferredFPS: 24
+  minOpacity: 0.78
+  maxOpacity: 0.92
+  minScale: { x: 1.008, y: 1.0 }
+  maxScale: { x: 0.985, y: 0.992 }
+  timing: easeInEaseOut
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+
 spaceCatTailIdleAnim:
   animationType: breathe
   target: spaceCatTailFg
-  duration: 2400
-  preferredFPS: 24
-  minScale: { x: 0.95, y: 0.98 }
-  maxScale: { x: 1.08, y: 1.04 }
+  duration: 2100
+  preferredFPS: 60
+  minScale: { x: 0.93, y: 1.05 }
+  maxScale: { x: 1.08, y: 0.92 }
+  timing: easeInEaseOut
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+
+spaceCatEarLIdleAnim:
+  animationType: breathe
+  target: spaceCatEarLFg
+  duration: 14500
+  dutyCycle: 0.055
+  phaseOffset: -4200
+  preferredFPS: 30
+  minScale: { x: 1.0, y: 1.0 }
+  maxScale: { x: 1.09, y: 0.90 }
+  timing: easeInEaseOut
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+
+spaceCatEarRIdleAnim:
+  animationType: breathe
+  target: spaceCatEarRFg
+  duration: 18500
+  dutyCycle: 0.052
+  phaseOffset: -11500
+  preferredFPS: 30
+  minScale: { x: 1.0, y: 1.0 }
+  maxScale: { x: 1.10, y: 0.89 }
   timing: easeInEaseOut
   pauseWhileHighlighted: true
   pauseInLowPowerMode: true
@@ -214,10 +383,23 @@ spaceCatTailIdleAnim:
 spaceCatBodyIdleAnim:
   animationType: breathe
   target: spaceCatBodyFg
-  duration: 3200
-  preferredFPS: 24
-  minScale: { x: 1.008, y: 0.988 }
-  maxScale: { x: 0.992, y: 1.022 }
+  duration: 6200
+  preferredFPS: 30
+  minScale: { x: 1.006, y: 0.992 }
+  maxScale: { x: 0.994, y: 1.011 }
+  timing: easeInEaseOut
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+
+spaceCatEyeShineIdleAnim:
+  animationType: breathe
+  target: spaceCatEyeShineFg
+  duration: 7200
+  preferredFPS: 20
+  minOpacity: 0.72
+  maxOpacity: 1.0
+  minScale: { x: 0.985, y: 0.985 }
+  maxScale: { x: 1.015, y: 1.015 }
   timing: easeInEaseOut
   pauseWhileHighlighted: true
   pauseInLowPowerMode: true
@@ -225,43 +407,348 @@ spaceCatBodyIdleAnim:
 spaceCatBlinkIdleAnim:
   animationType: breathe
   target: spaceCatBlinkFg
-  duration: 4200
-  dutyCycle: 0.08
-  preferredFPS: 24
+  duration: 2600
+  dutyCycle: 0.088
+  preferredFPS: 60
   minOpacity: 0.0
   maxOpacity: 1.0
   timing: easeInEaseOut
   pauseWhileHighlighted: true
   pauseInLowPowerMode: true
 
+spaceCatPawIdleAnim:
+  animationType: breathe
+  target: spaceCatPawFg
+  duration: 16000
+  dutyCycle: 0.07
+  phaseOffset: -7600
+  preferredFPS: 30
+  minScale: { x: 1.0, y: 1.0 }
+  maxScale: { x: 1.03, y: 0.91 }
+  timing: easeInEaseOut
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+
+spaceCatFireflyIdleAnim:
+  animationType: breathe
+  target: spaceCatFireflyFg
+  duration: 7800
+  preferredFPS: 20
+  minOpacity: 0.55
+  maxOpacity: 0.95
+  minScale: { x: 0.95, y: 0.93 }
+  maxScale: { x: 1.05, y: 1.07 }
+  timing: easeInEaseOut
+  pauseWhileHighlighted: false
+  pauseInLowPowerMode: true
+
+spaceCatPreeditIdleAnim:
+  animationType: breathe
+  target: spaceCatPreeditFg
+  duration: 4200
+  preferredFPS: 20
+  minOpacity: 0.48
+  maxOpacity: 0.92
+  minScale: { x: 0.98, y: 0.98 }
+  maxScale: { x: 1.02, y: 1.02 }
+  timing: easeInEaseOut
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+
+spaceCatSleepIdleAnim:
+  animationType: breathe
+  target: spaceCatSleepFg
+  duration: 4800
+  preferredFPS: 30
+  minScale: { x: 1.014, y: 0.982 }
+  maxScale: { x: 0.988, y: 1.020 }
+  timing: easeInEaseOut
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+
+spaceCatDetachedRestHide:
+  animationType: breathe
+  target: [spaceCatPawRippleFg, spaceCatJoyBurstFg]
+  minOpacity: 0.0
+  maxOpacity: 0.0
+  pauseWhileHighlighted: false
+  pauseInLowPowerMode: false
+
+spaceCatShadowJumpAnim:
+  animationType: transform
+  target: spaceCatShadowFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 90
+  releaseDuration: 245
+  timing: [0.20, 0.90, 0.32, 1.0]
+  releaseTiming: [0.25, 1.24, 0.42, 1.0]
+  anchorPoint: { x: 0.5, y: 0.86 }
+  positionUnit: layer
+  endPosition: { x: 0.0, y: 0.012 }
+  endScale: { x: 0.72, y: 0.78 }
+  useOpacity: true
+  startOpacity: 0.86
+  endOpacity: 0.40
+
 spaceCatBodyJumpAnim:
   animationType: transform
   target: spaceCatBodyFg
   holdUntilRelease: true
   completePressOnTap: true
-  duration: 95
+  duration: 90
   releaseDuration: 245
   timing: [0.20, 0.90, 0.32, 1.0]
-  releaseTiming: [0.26, 1.34, 0.44, 1.0]
-  anchorPoint: { x: 0.50, y: 0.92 }
-  endPosition: { x: 0, y: -5.2 }
-  endScale: { x: 0.96, y: 1.06 }
+  releaseTiming: [0.25, 1.24, 0.42, 1.0]
+  anchorPoint: { x: 0.5, y: 0.92 }
+  positionUnit: layer
+  endPosition: { x: 0.0, y: -0.135 }
+  endScale: { x: 0.965, y: 1.055 }
+
+spaceCatEarLJumpAnim:
+  animationType: transform
+  target: spaceCatEarLFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 90
+  releaseDuration: 275
+  timing: [0.20, 0.90, 0.32, 1.0]
+  releaseTiming: [0.24, 1.28, 0.42, 1.0]
+  anchorPoint: { x: 0.36, y: 0.33 }
+  positionUnit: layer
+  endPosition: { x: 0.005, y: -0.167 }
+  endScale: { x: 1.03, y: 1.05 }
+  useRotation: true
+  startAngle: 0
+  endAngle: -9
+
+spaceCatEarRJumpAnim:
+  animationType: transform
+  target: spaceCatEarRFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 90
+  releaseDuration: 275
+  timing: [0.20, 0.90, 0.32, 1.0]
+  releaseTiming: [0.24, 1.28, 0.42, 1.0]
+  anchorPoint: { x: 0.64, y: 0.33 }
+  positionUnit: layer
+  endPosition: { x: -0.005, y: -0.167 }
+  endScale: { x: 1.03, y: 1.05 }
+  useRotation: true
+  startAngle: 0
+  endAngle: 9
+
+spaceCatPawJumpAnim:
+  animationType: transform
+  target: spaceCatPawFg
+  holdUntilRelease: true
+  completePressOnTap: true
+  duration: 90
+  releaseDuration: 265
+  timing: [0.20, 0.90, 0.32, 1.0]
+  releaseTiming: [0.24, 1.26, 0.42, 1.0]
+  anchorPoint: { x: 0.44, y: 0.75 }
+  positionUnit: layer
+  endPosition: { x: 0.002, y: -0.144 }
+  endScale: { x: 1.04, y: 1.06 }
+  useRotation: true
+  startAngle: 0
+  endAngle: -13
 
 spaceCatTailJumpAnim:
   animationType: transform
   target: spaceCatTailFg
   holdUntilRelease: true
   completePressOnTap: true
-  duration: 95
-  releaseDuration: 245
+  duration: 90
+  releaseDuration: 290
   timing: [0.20, 0.90, 0.32, 1.0]
-  releaseTiming: [0.26, 1.34, 0.44, 1.0]
-  anchorPoint: { x: 0.58, y: 0.80 }
-  endPosition: { x: 0, y: -5.2 }
-  endScale: 1.05
+  releaseTiming: [0.24, 1.30, 0.42, 1.0]
+  anchorPoint: { x: 0.58, y: 0.8 }
+  positionUnit: layer
+  endPosition: { x: -0.003, y: -0.142 }
+  endScale: { x: 1.06, y: 1.04 }
   useRotation: true
   startAngle: 0
-  endAngle: 16
+  endAngle: 18
+
+spaceCatPawRippleAnim:
+  animationType: transform
+  target: spaceCatPawRippleFg
+  detached: true
+  zPosition: 1005
+  duration: 350
+  timing: [0.16, 0.86, 0.28, 1.0]
+  anchorPoint: { x: 0.5, y: 0.85 }
+  startScale: 0.62
+  endScale: 1.28
+  useOpacity: true
+  startOpacity: 0.88
+  endOpacity: 0.0
+
+spaceCatJoyBurstAnim:
+  animationType: transform
+  target: spaceCatJoyBurstFg
+  detached: true
+  zPosition: 1020
+  duration: 450
+  timing: [0.18, 0.88, 0.28, 1.0]
+  anchorPoint: { x: 0.5, y: 0.24 }
+  positionUnit: layer
+  startPosition: { x: 0.0, y: 0.03 }
+  endPosition: { x: 0.03, y: -0.25 }
+  startScale: 0.58
+  endScale: 1.14
+  useRotation: true
+  startAngle: -7
+  endAngle: 9
+  useOpacity: true
+  startOpacity: 0.96
+  endOpacity: 0.0
+
+spaceCatSparkBurstAnim:
+  animationType: physics
+  zPosition: 1015
+  images: [firefly_spark.png, cat_paw_spark.png]
+  targetScale: 0.36
+  duration: 480
+  randomImage: false
+  startPosition: { x: 0.0, y: -18.0 }
+  endPosition: { x: 2.0, y: -38.0 }
+  startRandomPosition: { x: 14.0, y: 5.0 }
+  endRandomPosition: { x: 28.0, y: 12.0 }
+  useRotation: true
+  startAngle: -20
+  endAngle: 82
+  randomAngle: 55
+  useOpacity: true
+  startOpacity: 0.95
+  endOpacity: 0.0
+
+# ── 空格键幼猫 GPU 原生舒缓巡游、偶发捧鱼开吃与蜷团睡觉（108s 长周期：中静坐 ↔ 右偶发吃鱼 ↔ 中静坐 ↔ 左偶发打盹） ──
+spaceCatSitPatrolAnim:
+  animationType: patrol
+  role: rest
+  target: [spaceCatTailFg, spaceCatEarLFg, spaceCatEarRFg, spaceCatBodyFg, spaceCatEyeShineFg, spaceCatBlinkFg, spaceCatPawFg]
+  duration: 108000
+  preferredFPS: 60
+  restRatio: 0.91
+  positionUnit: button
+  waypoints: [0.0, 0.36, 0.0, -0.36]
+  actSegments: [1, 3]
+  actRange: { start: 0.32, end: 0.62 }
+  pauseWhilePreediting: true
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+  split:
+    waypoints: [0.0, 0.26, 0.0, -0.26]
+
+spaceCatCarryPatrolAnim:
+  animationType: patrol
+  role: carry
+  target: [spaceCatShadowFg, spaceCatFireflyFg, spaceCatPawRippleFg, spaceCatPreeditFg, spaceCatJoyBurstFg]
+  duration: 108000
+  preferredFPS: 60
+  restRatio: 0.91
+  positionUnit: button
+  waypoints: [0.0, 0.36, 0.0, -0.36]
+  pauseWhilePreediting: true
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+  split:
+    waypoints: [0.0, 0.26, 0.0, -0.26]
+
+spaceCatWalkPatrolAnim:
+  animationType: patrol
+  role: walk
+  target: spaceCatWalkFg
+  duration: 108000
+  preferredFPS: 60
+  restRatio: 0.91
+  positionUnit: button
+  waypoints: [0.0, 0.36, 0.0, -0.36]
+  turnImage: { file: firefly_atlas, image: cat_walk_turn }
+  walkImages:
+    - { file: firefly_atlas, image: cat_walk_1 }
+    - { file: firefly_atlas, image: cat_walk_2 }
+    - { file: firefly_atlas, image: cat_walk_3 }
+    - { file: firefly_atlas, image: cat_walk_4 }
+    - { file: firefly_atlas, image: cat_walk_5 }
+    - { file: firefly_atlas, image: cat_walk_6 }
+    - { file: firefly_atlas, image: cat_walk_7 }
+    - { file: firefly_atlas, image: cat_walk_8 }
+  strideCount: 5
+  stepBounce: 0.024
+  flipOnReturn: true
+  pauseWhilePreediting: true
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+  split:
+    waypoints: [0.0, 0.26, 0.0, -0.26]
+    strideCount: 3
+
+spaceCatEatPatrolAnim:
+  animationType: patrol
+  role: act
+  target: spaceCatEatFg
+  duration: 108000
+  preferredFPS: 60
+  restRatio: 0.91
+  positionUnit: button
+  waypoints: [0.0, 0.36, 0.0, -0.36]
+  actSegments: [1]
+  actRange: { start: 0.32, end: 0.62 }
+  actImages:
+    - { file: firefly_atlas, image: cat_eat_1 }
+    - { file: firefly_atlas, image: cat_eat_2 }
+    - { file: firefly_atlas, image: cat_eat_3 }
+    - { file: firefly_atlas, image: cat_eat_4 }
+    - { file: firefly_atlas, image: cat_eat_3 }
+    - { file: firefly_atlas, image: cat_eat_4 }
+    - { file: firefly_atlas, image: cat_eat_2 }
+    - { file: firefly_atlas, image: cat_eat_3 }
+    - { file: firefly_atlas, image: cat_eat_4 }
+    - { file: firefly_atlas, image: cat_eat_3 }
+    - { file: firefly_atlas, image: cat_eat_4 }
+  stepBounce: 0.008
+  flipOnReturn: false
+  pauseWhilePreediting: true
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+  split:
+    waypoints: [0.0, 0.26, 0.0, -0.26]
+
+spaceCatSleepPatrolAnim:
+  animationType: patrol
+  role: act
+  target: spaceCatSleepFg
+  duration: 108000
+  preferredFPS: 60
+  restRatio: 0.91
+  positionUnit: button
+  waypoints: [0.0, 0.36, 0.0, -0.36]
+  actSegments: [3]
+  actRange: { start: 0.32, end: 0.62 }
+  actImages:
+    - { file: firefly_atlas, image: cat_sleep_1 }
+    - { file: firefly_atlas, image: cat_sleep_2 }
+    - { file: firefly_atlas, image: cat_sleep_3 }
+    - { file: firefly_atlas, image: cat_sleep_4 }
+    - { file: firefly_atlas, image: cat_sleep_2 }
+    - { file: firefly_atlas, image: cat_sleep_3 }
+    - { file: firefly_atlas, image: cat_sleep_4 }
+    - { file: firefly_atlas, image: cat_sleep_2 }
+    - { file: firefly_atlas, image: cat_sleep_3 }
+    - { file: firefly_atlas, image: cat_sleep_4 }
+    - { file: firefly_atlas, image: cat_sleep_1 }
+  stepBounce: 0.0
+  flipOnReturn: false
+  pauseWhilePreediting: true
+  pauseWhileHighlighted: true
+  pauseInLowPowerMode: true
+  split:
+    waypoints: [0.0, 0.26, 0.0, -0.26]
 
 # ── 星野闪烁繁星背景装饰层（zPosition: -12，与林溪流萤合并常驻） ──
 starTwinkle1:
@@ -624,7 +1111,7 @@ commaCell0Fg:
   normalColor: '#F0F5FF'
   highlightColor: '#FFE89C'
   size: { width: 36, height: 42 }
-  insets: { left: 12.0, bottom: 20.0 }
+  insets: { left: 3.0, bottom: 19.33 }
 commaGridCell0:
   action: { character: ， }
   foregroundStyle: commaCell0Fg
@@ -636,7 +1123,7 @@ commaCell1Fg:
   normalColor: '#F0F5FF'
   highlightColor: '#FFE89C'
   size: { width: 36, height: 42 }
-  insets: { left: 10.0, bottom: 18.67 }
+  insets: { left: 1.67, bottom: 18.0 }
 commaGridCell1:
   action: { character: 、 }
   foregroundStyle: commaCell1Fg
@@ -648,7 +1135,7 @@ commaCell2Fg:
   normalColor: '#F0F5FF'
   highlightColor: '#FFE89C'
   size: { width: 36, height: 42 }
-  insets: { left: 10.0, bottom: 8.33 }
+  insets: { left: 0.33, bottom: 8.0 }
 commaGridCell2:
   action: { character: ； }
   foregroundStyle: commaCell2Fg
@@ -660,7 +1147,7 @@ commaCell3Fg:
   normalColor: '#F0F5FF'
   highlightColor: '#FFE89C'
   size: { width: 36, height: 42 }
-  insets: { left: 10.0, bottom: 18.67 }
+  insets: { left: 1.67, bottom: 18.0 }
 commaGridCell3:
   action: { character: 。 }
   foregroundStyle: commaCell3Fg
@@ -672,7 +1159,7 @@ commaCell4Fg:
   normalColor: '#F0F5FF'
   highlightColor: '#FFE89C'
   size: { width: 36, height: 42 }
-  insets: { left: 9.67, bottom: 5.33 }
+  insets: { left: 0.67, bottom: 5.0 }
 commaGridCell4:
   action: { character: ： }
   foregroundStyle: commaCell4Fg
@@ -684,7 +1171,7 @@ commaCell5Fg:
   normalColor: '#F0F5FF'
   highlightColor: '#FFE89C'
   size: { width: 36, height: 42 }
-  insets: { top: 7.67, right: 0.33 }
+  insets: { top: 8.67, right: 1.67 }
 commaGridCell5:
   action: { symbol: “ }
   foregroundStyle: commaCell5Fg
@@ -696,7 +1183,7 @@ commaCell6Fg:
   normalColor: '#F0F5FF'
   highlightColor: '#FFE89C'
   size: { width: 36, height: 42 }
-  insets: { top: 7.67, right: 0.33 }
+  insets: { top: 8.67, left: 0.67 }
 commaGridCell6:
   action: { symbol: ” }
   foregroundStyle: commaCell6Fg
@@ -3395,9 +3882,8 @@ chineseCommaButtonDnFg:
   fontWeight: regular
   normalColor: '#F0F5FF'
   highlightColor: '#FFFFFF'
-  size: { width: 36, height: 36 }
-  center: { x: 0.5, y: 0.64 }
-  insets: { left: 10.0, bottom: 12.0 }
+  size: { width: 40, height: 44 }
+  insets: { top: 9.0, left: 3.33 }
 chineseCommaButtonUpFg:
   buttonStyleType: text
   text: 《
@@ -3405,7 +3891,8 @@ chineseCommaButtonUpFg:
   fontWeight: regular
   normalColor: '#9AB0DCCC'
   highlightColor: '#D4E4FFEE'
-  center: { x: 0.5, y: 0.24 }
+  size: { width: 40, height: 40 }
+  insets: { left: 1.33, bottom: 25.67 }
 chineseCommaButtonHintFg:
   buttonStyleType: text
   text: ，
@@ -3413,7 +3900,8 @@ chineseCommaButtonHintFg:
   fontWeight: regular
   normalColor: '#F0F5FF'
   highlightColor: '#F0F5FF'
-  center: { x: 0.5, y: 0.48 }
+  size: { width: 48, height: 52 }
+  insets: { left: 4.33, bottom: 35.3 }
 chineseCommaButtonHint:
   size: { width: 60, height: 66 }
   backgroundStyle: hintBubbleBg
@@ -3437,9 +3925,8 @@ chinesePeriodButtonDnFg:
   fontWeight: regular
   normalColor: '#F0F5FF'
   highlightColor: '#FFFFFF'
-  size: { width: 36, height: 36 }
-  center: { x: 0.5, y: 0.64 }
-  insets: { left: 10.0, bottom: 12.0 }
+  size: { width: 40, height: 44 }
+  insets: { top: 11.67, left: 2.0 }
 chinesePeriodButtonUpFg:
   buttonStyleType: text
   text: 》
@@ -3447,7 +3934,8 @@ chinesePeriodButtonUpFg:
   fontWeight: regular
   normalColor: '#9AB0DCCC'
   highlightColor: '#D4E4FFEE'
-  center: { x: 0.5, y: 0.24 }
+  size: { width: 40, height: 40 }
+  insets: { right: 0.33, bottom: 25.67 }
 chinesePeriodButtonHintFg:
   buttonStyleType: text
   text: 。
@@ -3455,7 +3943,8 @@ chinesePeriodButtonHintFg:
   fontWeight: regular
   normalColor: '#F0F5FF'
   highlightColor: '#F0F5FF'
-  center: { x: 0.5, y: 0.48 }
+  size: { width: 48, height: 52 }
+  insets: { left: 2.67, bottom: 32.98 }
 chinesePeriodButtonHint:
   size: { width: 60, height: 66 }
   backgroundStyle: hintBubbleBg
@@ -3717,27 +4206,6 @@ dismissButton:
   backgroundStyle: funcKeyBg
   foregroundStyle: dismissKeyIcon
   animation: [keyPressAnim]
-spaceMainLbl:
-  buttonStyleType: text
-  text: 星萤喵语
-  fontSize: 17.0
-  fontWeight: medium
-  normalColor: '#EAE29EEB'
-  highlightColor: '#FFF2AE'
-  center: { x: 0.56, y: 0.5 }
-  split:
-    fontSize: 13.0
-    center: { x: 0.68, y: 0.5 }
-spaceCommitLbl:
-  buttonStyleType: text
-  text: 确认
-  fontSize: 18.0
-  fontWeight: semibold
-  normalColor: '#EAE29EEB'
-  highlightColor: '#FFF2AE'
-  center: { x: 0.56, y: 0.5 }
-  split:
-    center: { x: 0.68, y: 0.5 }
 spaceButton:
   split:
     size: { width: '2.5/16' }
@@ -3745,10 +4213,10 @@ spaceButton:
   action: space
   swipeUpAction: { shortcut: '#次选上屏' }
   backgroundStyle: spaceKeyBg
-  foregroundStyle: [spaceCatTailFg, spaceCatBodyFg, spaceCatBlinkFg, spaceMainLbl]
+  foregroundStyle: [spaceCatShadowFg, spaceCatPawRippleFg, spaceCatTailFg, spaceCatEarLFg, spaceCatEarRFg, spaceCatBodyFg, spaceCatEyeShineFg, spaceCatBlinkFg, spaceCatPawFg, spaceCatWalkFg, spaceCatEatFg, spaceCatSleepFg, spaceCatFireflyFg, spaceCatJoyBurstFg]
   preediting:
-    foregroundStyle: [spaceCatTailFg, spaceCatBodyFg, spaceCatBlinkFg, spaceCommitLbl]
-  animation: [keyPressAnim, spaceCatTailIdleAnim, spaceCatBodyIdleAnim, spaceCatBlinkIdleAnim, spaceCatBodyJumpAnim, spaceCatTailJumpAnim, fireflySparkAnim]
+    foregroundStyle: [spaceCatShadowFg, spaceCatPawRippleFg, spaceCatTailFg, spaceCatEarLFg, spaceCatEarRFg, spaceCatBodyFg, spaceCatEyeShineFg, spaceCatBlinkFg, spaceCatPawFg, spaceCatWalkFg, spaceCatEatFg, spaceCatSleepFg, spaceCatFireflyFg, spaceCatPreeditFg, spaceCatJoyBurstFg]
+  animation: [keyPressAnim, spaceCatShadowIdleAnim, spaceCatTailIdleAnim, spaceCatEarLIdleAnim, spaceCatEarRIdleAnim, spaceCatBodyIdleAnim, spaceCatEyeShineIdleAnim, spaceCatBlinkIdleAnim, spaceCatPawIdleAnim, spaceCatFireflyIdleAnim, spaceCatPreeditIdleAnim, spaceCatDetachedRestHide, spaceCatShadowJumpAnim, spaceCatBodyJumpAnim, spaceCatEarLJumpAnim, spaceCatEarRJumpAnim, spaceCatPawJumpAnim, spaceCatTailJumpAnim, spaceCatPawRippleAnim, spaceCatJoyBurstAnim, spaceCatSparkBurstAnim, spaceCatSitPatrolAnim, spaceCatCarryPatrolAnim, spaceCatWalkPatrolAnim, spaceCatEatPatrolAnim, spaceCatSleepIdleAnim, spaceCatSleepPatrolAnim]
 spaceRightLbl:
   buttonStyleType: text
   text: 空格
