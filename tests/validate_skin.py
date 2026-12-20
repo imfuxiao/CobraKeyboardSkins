@@ -2653,6 +2653,13 @@ class SkinValidator(object):
                     elif ac < 1 or ac > 16:
                         self.r.warn("%s/actCycles" % where, "超出 1~16，将自动钳位")
 
+                def _patrol_segment_count(wps):
+                    if isinstance(wps, list):
+                        nums = [v for v in wps[:16] if is_number(v)]
+                        if len(nums) >= 2:
+                            return len(nums)
+                    return 2
+
                 def _patrol_horizontal_motion(wps, dist):
                     if isinstance(wps, list):
                         nums = [v for v in wps[:16] if is_number(v)]
@@ -2663,62 +2670,88 @@ class SkinValidator(object):
                             )
                     return is_number(dist) and abs(dist) > 1e-4
 
-                def _patrol_act_motion(r, rr_v, segs, ar, sb_v, aimgs):
-                    if r != "act":
-                        return False
+                def _patrol_has_active_act_segment(r, wps, rr_v, segs, ar):
                     eff_rr = rr_v if is_number(rr_v) else 0.70
                     if eff_rr <= 1e-4:
-                        return False
-                    if isinstance(segs, list) and len(segs) == 0:
                         return False
                     if isinstance(ar, dict):
                         s_v = ar.get("start", 0.20)
                         e_v = ar.get("end", 0.85)
                         if is_number(s_v) and is_number(e_v) and e_v - s_v <= 1e-4:
                             return False
-                    return (is_number(sb_v) and sb_v > 1e-4) or (
-                        isinstance(aimgs, list) and len(aimgs) >= 2
-                    )
+                    seg_count = _patrol_segment_count(wps)
+                    if r == "rest":
+                        if not isinstance(segs, list) or not segs:
+                            return False
+                        clamped = {
+                            min(max(s, 0), 15)
+                            for s in segs
+                            if isinstance(s, int) and not isinstance(s, bool)
+                        }
+                        return any(i in clamped for i in range(seg_count))
+                    if r == "act":
+                        if segs is None:
+                            return True
+                        if not isinstance(segs, list) or not segs:
+                            return False
+                        clamped = {
+                            min(max(s, 0), 15)
+                            for s in segs
+                            if isinstance(s, int) and not isinstance(s, bool)
+                        }
+                        return any(i in clamped for i in range(seg_count))
+                    return False
+
+                def _patrol_has_effective_motion(
+                    r, wps, dist, rr_v, sb_v, wimgs, timg, segs, ar, aimgs
+                ):
+                    if _patrol_horizontal_motion(wps, dist):
+                        return True
+                    if r == "rest":
+                        return _patrol_has_active_act_segment(r, wps, rr_v, segs, ar)
+                    if r == "walk":
+                        eff_rr = rr_v if is_number(rr_v) else 0.70
+                        return (1.0 - eff_rr > 1e-4) and (
+                            (is_number(sb_v) and sb_v > 1e-4)
+                            or (isinstance(wimgs, list) and len(wimgs) >= 1)
+                            or (timg is not None)
+                        )
+                    if r == "act":
+                        return _patrol_has_active_act_segment(r, wps, rr_v, segs, ar) and (
+                            (is_number(sb_v) and sb_v > 1e-4)
+                            or (isinstance(aimgs, list) and len(aimgs) >= 1)
+                        )
+                    return False
 
                 dist_val = node.get("distance")
                 sb_val = node.get("stepBounce")
                 rr_val = node.get("restRatio")
-                has_motion = (
-                    _patrol_horizontal_motion(waypoints, dist_val)
-                    or (
-                        role == "walk"
-                        and (
-                            (is_number(sb_val) and sb_val > 1e-4)
-                            or (isinstance(walk_images, list) and len(walk_images) >= 2)
-                        )
-                    )
-                    or _patrol_act_motion(
-                        role, rr_val, act_segments, act_range, sb_val, act_images
-                    )
+                turn_img = node.get("turnImage")
+                has_motion = _patrol_has_effective_motion(
+                    role,
+                    waypoints,
+                    dist_val,
+                    rr_val,
+                    sb_val,
+                    walk_images,
+                    turn_img,
+                    act_segments,
+                    act_range,
+                    act_images,
                 )
                 if not has_motion and isinstance(node.get("split"), dict):
                     snode = node["split"]
-                    srole = snode.get("role") or role
-                    sdist = snode.get("distance", dist_val)
-                    swps = snode.get("waypoints", waypoints)
-                    ssb = snode.get("stepBounce", sb_val)
-                    srr = snode.get("restRatio", rr_val)
-                    swalk = snode.get("walkImages", walk_images)
-                    sact = snode.get("actImages", act_images)
-                    ssegs = snode.get("actSegments", act_segments)
-                    srange = snode.get("actRange", act_range)
-                    has_motion = (
-                        _patrol_horizontal_motion(swps, sdist)
-                        or (
-                            srole == "walk"
-                            and (
-                                (is_number(ssb) and ssb > 1e-4)
-                                or (isinstance(swalk, list) and len(swalk) >= 2)
-                            )
-                        )
-                        or _patrol_act_motion(
-                            srole, srr, ssegs, srange, ssb, sact
-                        )
+                    has_motion = _patrol_has_effective_motion(
+                        snode.get("role") or role,
+                        snode.get("waypoints", waypoints),
+                        snode.get("distance", dist_val),
+                        snode.get("restRatio", rr_val),
+                        snode.get("stepBounce", sb_val),
+                        snode.get("walkImages", walk_images),
+                        snode.get("turnImage", turn_img),
+                        snode.get("actSegments", act_segments),
+                        snode.get("actRange", act_range),
+                        snode.get("actImages", act_images),
                     )
                 if not has_motion:
                     self.r.warn(
