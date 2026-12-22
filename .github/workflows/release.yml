@@ -33,10 +33,10 @@ jobs:
           chmod +x "$RUNNER_TEMP/bin/jrsonnet"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 
-      - name: Install make & zip
+      - name: Install make, zip & PyYAML
         run: |
           sudo apt-get update
-          sudo apt-get install -y make zip
+          sudo apt-get install -y make zip python3-yaml
 
       - name: Build skins
         run: |
